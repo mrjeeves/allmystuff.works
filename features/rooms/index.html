@@ -33,13 +33,14 @@
     </nav>
     <nav class="feature-subnav" aria-label="All features">
       <ul class="wrap feature-jump-list" role="list">
+        <li><a class="features-home" href="../../#features">Features</a></li>
         <li><a href="../../features/remote-control/">
           Remote control
           <img class="feature-preview" src="../../assets/features/remote-control.webp" alt="" loading="lazy" decoding="async">
         </a></li>
-        <li><a href="../../features/device-setup/">
-          Device setup
-          <img class="feature-preview" src="../../assets/features/device-setup.webp" alt="" loading="lazy" decoding="async">
+        <li><a href="../../features/private-networking/">
+          Private networking
+          <img class="feature-preview" src="../../assets/features/private-networking.webp" alt="" loading="lazy" decoding="async">
         </a></li>
         <li><a href="../../features/always-on/">
           Always On
@@ -47,15 +48,15 @@
         </a></li>
         <li><a href="../../features/support/">
           Support
-          <img class="feature-preview feature-closeup" src="../../assets/features/support.webp" alt="" loading="lazy" decoding="async">
+          <img class="feature-preview" src="../../assets/features/support.webp" alt="" loading="lazy" decoding="async">
         </a></li>
         <li><a href="../../features/sites/">
           Sites
-          <img class="feature-preview feature-closeup" src="../../assets/features/sites.webp" alt="" loading="lazy" decoding="async">
+          <img class="feature-preview" src="../../assets/features/sites.webp" alt="" loading="lazy" decoding="async">
         </a></li>
         <li><a href="../../features/mapped-drives/">
           Mapped drives
-          <img class="feature-preview feature-closeup" src="../../assets/features/mapped-drives.webp" alt="" loading="lazy" decoding="async">
+          <img class="feature-preview" src="../../assets/features/mapped-drives.webp" alt="" loading="lazy" decoding="async">
         </a></li>
         <li><a href="../../features/files/">
           Files
@@ -73,13 +74,13 @@
           Rooms
           <img class="feature-preview" src="../../assets/features/rooms.webp" alt="" loading="lazy" decoding="async">
         </a></li>
-        <li><a href="../../features/private-networking/">
-          Private networking
-          <img class="feature-preview" src="../../assets/features/private-networking.webp" alt="" loading="lazy" decoding="async">
+        <li><a href="../../features/agents/">
+          Agents
+          <img class="feature-preview" src="../../assets/features/agents.webp" alt="" loading="lazy" decoding="async">
         </a></li>
         <li><a href="../../features/hardware-kvm/">
           Hardware KVM
-          <img class="feature-preview feature-photo" src="../../assets/kvm-angled.png" alt="" loading="lazy" decoding="async">
+          <img class="feature-preview" src="../../assets/features/hardware-kvm.webp" alt="" loading="lazy" decoding="async">
         </a></li>
       </ul>
     </nav>
@@ -88,46 +89,43 @@
 
   <main class="feature-story">
     <div class="wrap">
-      <a class="back-link" href="../../#features"><span aria-hidden="true">←</span> All features</a>
       <header class="feature-hero">
-        <div>
-          <h1 class="display-xl">Rooms</h1>
-          <p class="lede">Bring people and devices into one call, then share the screens, cameras, microphones, controls, or files you choose.</p>
-        </div>
-        <figure>
-          <img src="../../assets/features/rooms.webp" alt="AllMyStuff Room with the participant view and buttons to share screen, sound, controls, and files" decoding="async">
-          <figcaption>Room controls let participants choose what they share.</figcaption>
-        </figure>
+        <h1 class="display-xl">Rooms</h1>
+        <p class="lede">Bring people and devices into one call, then share the screens, cameras, microphones, controls, or files you choose.</p>
       </header>
-
-      <div class="feature-body">
-        <section aria-labelledby="uses-title">
-          <h2 class="display-s" id="uses-title">What you can do</h2>
-          <div class="feature-uses">
-            <div>
-              <h3>Choose which device shares</h3>
-              <p>Present a screen from one device and use a camera or microphone from another. Sharing controls are separate so you can choose what to offer.</p>
-            </div>
-            <div>
-              <h3>Transfer files in context</h3>
-              <p>Choose Share files from the Room to make a file available there. Participants can open the Room’s Files view.</p>
-            </div>
-            <div>
-              <h3>Decide who can join</h3>
-              <p>Use an invite-only room for a restricted call. The host can review requests and admit participants.</p>
-            </div>
-          </div>
-        </section>
-
+      <div class="workspace-guide">
+        <figure class="workspace-shot">
+          <a href="../../assets/features/workspaces/rooms.webp" aria-label="View full-size Rooms screenshot">
+            <img src="../../assets/features/workspaces/rooms.webp" width="1525" height="523" alt="Join with an ID and Create room sit above the list of rooms and their participants." decoding="async">
+          </a>
+          <figcaption><span>Join with an ID and Create room sit above the list of rooms and their participants.</span> <a href="../../assets/features/workspaces/rooms.webp">View full-size sample <span aria-hidden="true">↗</span></a></figcaption>
+        </figure>
         <section class="quick-start" aria-labelledby="start-title">
           <h2 class="display-s" id="start-title">Get started</h2>
           <ol>
-            <li>Create or join a Room from the sidebar.</li>
-            <li>Invite participants or approve their join requests.</li>
-            <li>Choose the controls for what you want to share. Check the Room’s Files view for shared files.</li>
+            <li>Open <strong>Rooms</strong> and choose <strong>Create room</strong> or <strong>Join with an ID</strong>.</li>
+            <li>Invite the people you want to join. In the room, choose the screen, camera, or microphone you want to share.</li>
+            <li>Use <strong>Share files</strong> to offer a file. Other participants can find it under <strong>Shared Files</strong>.</li>
           </ol>
         </section>
       </div>
+      <section aria-labelledby="uses-title">
+        <h2 class="display-s" id="uses-title">What you can do</h2>
+        <div class="feature-uses">
+          <div>
+            <h3>Choose which device shares</h3>
+            <p>Present a screen from one device and use a camera or microphone from another. Sharing controls are separate so you can choose what to offer.</p>
+          </div>
+          <div>
+            <h3>Transfer files in context</h3>
+            <p>Choose Share files from the Room to make a file available there. Participants can open Shared Files in the room.</p>
+          </div>
+          <div>
+            <h3>Decide who can join</h3>
+            <p>Use an invite-only room for a restricted call. The host can review requests and admit participants.</p>
+          </div>
+        </div>
+      </section>
 
       <nav class="feature-related" aria-label="Related features">
         <h2 class="display-s">Related features</h2>
@@ -166,7 +164,7 @@
             <ul>
               <li><a href="../../download/">Download AllMyStuff</a></li>
               <li><a href="../../#agent-skill">Install the agent skill</a></li>
-              <li><a href="../../features/device-setup/">Connect a device</a></li>
+              <li><a href="../../features/private-networking/#fleet-setup">Connect a device</a></li>
               <li><a href="../../linux/">Linux compatibility</a></li>
             </ul>
           </div>

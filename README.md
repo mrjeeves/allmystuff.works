@@ -25,8 +25,11 @@ skill.
   options. The plain HTML works independently of `assets/home.js`, which adds
   copy buttons.
 - `features/`: one page per feature, with an image, capabilities, and the
-  steps to get started. Images in `assets/features/` use the AllMyStuff GUI's
-  demo workspace. Files, Terminal, Always On, and Support show sample data.
+  steps to get started. The directory order and labels follow `gui/src/workspace-features.ts`
+  in the app. The status previews in `assets/features/` and full screenshots in
+  `assets/features/workspaces/` were captured from [app PR #333](https://github.com/mrjeeves/AllMyStuff/pull/333)
+  using sample devices, permissions, and services. The old Device setup URL redirects
+  to Fleet setup in Private networking.
 - `scripts/sync_navigation.py`: updates the shared header and footer in the
   checked-in HTML. Every content page includes the feature bar, with titles,
   links, and thumbnails from the homepage grid. After changing the grid or shared navigation, run
@@ -34,7 +37,7 @@ skill.
 - `software/`: redirects for previous feature and console addresses.
 - `hardware/`: optional, the CEC KVM line: OS-down recovery demo, wiring diagram, full specs. Plain HTML + vanilla JS, no framework.
 - `service/`: the upcoming Private Line, a managed VPS with its own cec.direct subdomain, automatic TLS, and signaling/STUN/TURN services. The page compares it with the free shared layer and links to the CEC contact form.
-- `linux/`: Linux in detail: remote control by desktop session (GNOME Wayland and X11 full control, other Wayland view-only via the portal, headless), rootless drive mapping, packages, Always On, the honest limits of unattended access, and a troubleshooting checklist. Mirrors `AllMyStuff/docs/linux-remote-desktop.md`; keep the two in step. Plain HTML.
+- `linux/`: Linux in detail: remote control by desktop session (GNOME Wayland and X11 full control, other Wayland view-only via the portal, headless), native SMB drive mapping, packages, Always On, the honest limits of unattended access, and a troubleshooting checklist. Mirrors `AllMyStuff/docs/linux-remote-desktop.md`; keep the two in step. Plain HTML.
 - `faq/`: every question, grouped by topic.
 - `download/`: downloads for every platform, with a "for this machine" suggestion sniffed from the user agent (hidden on phones / when unsure) and a tabbed one-liner picker (macOS/Linux · Windows · from source, auto-picked, with copy buttons, the same wiring myownmesh.net uses). Static links to `releases/latest`; a small script upgrades them to direct versioned asset URLs via the GitHub API when reachable.
 - `install.sh` / `install.ps1`: the one-liner URLs the site advertises (`curl -fsSL https://allmystuff.works/install.sh | sh`). They are thin stubs that fetch and run the canonical installers maintained in the app repo (`AllMyStuff/scripts/install.{sh,ps1}`), forwarding all flags: one source of truth, zero drift.

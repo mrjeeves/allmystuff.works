@@ -58,18 +58,28 @@ main {
 .feature-thumb {
   display: block;
   width: 100%;
-  height: clamp(68px, 5.5vw, 82px);
-  object-fit: cover;
-  object-position: center 18%;
+  height: auto;
+  aspect-ratio: 345 / 136;
+  object-fit: contain;
   border-bottom: 1px solid var(--border);
   background: var(--bg);
 }
-.feature-thumb.feature-closeup { object-position: top center; }
-.feature-thumb.feature-photo {
-  object-fit: contain;
-  padding: 7px;
-  background: radial-gradient(ellipse at center, var(--surface-2), var(--bg) 85%);
+.workspace-overview { margin-top: 15px; }
+.workspace-overview summary {
+  width: fit-content;
+  color: var(--label);
+  font-size: 14px;
+  cursor: pointer;
 }
+.workspace-overview figure { margin: 10px 0 0; }
+.workspace-overview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.workspace-overview figcaption { margin-top: 7px; color: var(--dim); font-size: 14px; }
 .feature-copy {
   position: relative;
   padding: 9px 12px 11px;

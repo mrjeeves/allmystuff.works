@@ -33,13 +33,14 @@
     </nav>
     <nav class="feature-subnav" aria-label="All features">
       <ul class="wrap feature-jump-list" role="list">
+        <li><a class="features-home" href="../../#features">Features</a></li>
         <li><a href="../../features/remote-control/">
           Remote control
           <img class="feature-preview" src="../../assets/features/remote-control.webp" alt="" loading="lazy" decoding="async">
         </a></li>
-        <li><a href="../../features/device-setup/">
-          Device setup
-          <img class="feature-preview" src="../../assets/features/device-setup.webp" alt="" loading="lazy" decoding="async">
+        <li><a href="../../features/private-networking/">
+          Private networking
+          <img class="feature-preview" src="../../assets/features/private-networking.webp" alt="" loading="lazy" decoding="async">
         </a></li>
         <li><a href="../../features/always-on/">
           Always On
@@ -47,15 +48,15 @@
         </a></li>
         <li><a href="../../features/support/">
           Support
-          <img class="feature-preview feature-closeup" src="../../assets/features/support.webp" alt="" loading="lazy" decoding="async">
+          <img class="feature-preview" src="../../assets/features/support.webp" alt="" loading="lazy" decoding="async">
         </a></li>
         <li><a href="../../features/sites/">
           Sites
-          <img class="feature-preview feature-closeup" src="../../assets/features/sites.webp" alt="" loading="lazy" decoding="async">
+          <img class="feature-preview" src="../../assets/features/sites.webp" alt="" loading="lazy" decoding="async">
         </a></li>
         <li><a href="../../features/mapped-drives/">
           Mapped drives
-          <img class="feature-preview feature-closeup" src="../../assets/features/mapped-drives.webp" alt="" loading="lazy" decoding="async">
+          <img class="feature-preview" src="../../assets/features/mapped-drives.webp" alt="" loading="lazy" decoding="async">
         </a></li>
         <li><a href="../../features/files/">
           Files
@@ -73,13 +74,13 @@
           Rooms
           <img class="feature-preview" src="../../assets/features/rooms.webp" alt="" loading="lazy" decoding="async">
         </a></li>
-        <li><a href="../../features/private-networking/">
-          Private networking
-          <img class="feature-preview" src="../../assets/features/private-networking.webp" alt="" loading="lazy" decoding="async">
+        <li><a href="../../features/agents/">
+          Agents
+          <img class="feature-preview" src="../../assets/features/agents.webp" alt="" loading="lazy" decoding="async">
         </a></li>
         <li><a href="../../features/hardware-kvm/" aria-current="page">
           Hardware KVM
-          <img class="feature-preview feature-photo" src="../../assets/kvm-angled.png" alt="" loading="lazy" decoding="async">
+          <img class="feature-preview" src="../../assets/features/hardware-kvm.webp" alt="" loading="lazy" decoding="async">
         </a></li>
       </ul>
     </nav>
@@ -88,53 +89,50 @@
 
   <main class="feature-story">
     <div class="wrap">
-      <a class="back-link" href="../../#features"><span aria-hidden="true">←</span> All features</a>
       <header class="feature-hero">
-        <div>
-          <h1 class="display-xl">Hardware KVM</h1>
-          <p class="lede">Use a connected KVM to control a physical computer during startup, in the BIOS, or when the operating system is unavailable.</p>
-        </div>
-        <figure class="product-photo">
-          <img src="../../assets/kvm-angled.png" alt="The CEC KVM Pro hardware unit" decoding="async">
-          <figcaption>CEC KVM Pro is one option for out-of-band access.</figcaption>
-        </figure>
+        <h1 class="display-xl">Hardware KVM</h1>
+        <p class="lede">Use a connected KVM to control a physical computer during startup, in the BIOS, or when the operating system is unavailable.</p>
       </header>
-
-      <div class="feature-body">
-        <section aria-labelledby="uses-title">
-          <h2 class="display-s" id="uses-title">What you can do</h2>
-          <div class="feature-uses">
-            <div>
-              <h3>Control the physical machine</h3>
-              <p>Get video and keyboard input from the KVM even while the operating system is booting or has stopped responding.</p>
-            </div>
-            <div>
-              <h3>Manage power</h3>
-              <p>Use the power actions supported by the KVM and its connection to the computer.</p>
-            </div>
-            <div>
-              <h3>Present install media</h3>
-              <p>Attach an ISO, IMG, or USB device from an authorized source so the computer can boot from it.</p>
-            </div>
-          </div>
-        </section>
-
+      <div class="workspace-guide">
+        <figure class="workspace-shot">
+          <a href="../../assets/features/workspaces/hardware-kvm.webp" aria-label="View full-size Hardware KVM screenshot">
+            <img src="../../assets/features/workspaces/hardware-kvm.webp" width="1525" height="360" alt="Hardware and attached computers pairs a KVM with its computer so you can open the physical console." decoding="async">
+          </a>
+          <figcaption><span>Hardware and attached computers pairs a KVM with its computer so you can open the physical console.</span> <a href="../../assets/features/workspaces/hardware-kvm.webp">View full-size sample <span aria-hidden="true">↗</span></a></figcaption>
+        </figure>
         <section class="quick-start" aria-labelledby="start-title">
           <h2 class="display-s" id="start-title">Get started</h2>
           <ol>
-            <li>Connect and claim a supported KVM, then attach it to the computer in AllMyStuff.</li>
-            <li>Choose Remote or Power on the device card to work with the physical machine.</li>
-            <li>For an install or recovery, choose Drives and select the image or USB media to present.</li>
+            <li>Connect and claim a supported KVM and associate it with the attached computer in AllMyStuff.</li>
+            <li>Open <strong>Hardware KVM</strong>. Under <strong>Hardware and attached computers</strong>, select an online KVM to open its console.</li>
+            <li>Use the supported power controls or select boot media in Drives when you need to install or recover the operating system.</li>
           </ol>
           <a class="detail-link" href="../../hardware/">Explore CEC KVM models and wiring <span aria-hidden="true">→</span></a>
         </section>
       </div>
+      <section aria-labelledby="uses-title">
+        <h2 class="display-s" id="uses-title">What you can do</h2>
+        <div class="feature-uses">
+          <div>
+            <h3>Control the physical machine</h3>
+            <p>Get video and keyboard input from the KVM even while the operating system is booting or has stopped responding.</p>
+          </div>
+          <div>
+            <h3>Manage power</h3>
+            <p>Use the power actions supported by the KVM and its connection to the computer.</p>
+          </div>
+          <div>
+            <h3>Present install media</h3>
+            <p>Attach an ISO, IMG, or USB device from an authorized source so the computer can boot from it.</p>
+          </div>
+        </div>
+      </section>
 
       <nav class="feature-related" aria-label="Related features">
         <h2 class="display-s">Related features</h2>
         <ul>
           <li><a href="../remote-control/">Remote control <span aria-hidden="true">→</span></a></li>
-          <li><a href="../device-setup/">Device setup <span aria-hidden="true">→</span></a></li>
+          <li><a href="../private-networking/">Private networking <span aria-hidden="true">→</span></a></li>
           <li><a href="../always-on/">Always On <span aria-hidden="true">→</span></a></li>
         </ul>
       </nav>
@@ -167,7 +165,7 @@
             <ul>
               <li><a href="../../download/">Download AllMyStuff</a></li>
               <li><a href="../../#agent-skill">Install the agent skill</a></li>
-              <li><a href="../../features/device-setup/">Connect a device</a></li>
+              <li><a href="../../features/private-networking/#fleet-setup">Connect a device</a></li>
               <li><a href="../../linux/">Linux compatibility</a></li>
             </ul>
           </div>

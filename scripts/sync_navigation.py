@@ -105,7 +105,7 @@ def footer(prefix: str) -> str:
             <ul>
               <li><a href="{prefix}download/">Download AllMyStuff</a></li>
               <li><a href="{prefix}#agent-skill">Install the agent skill</a></li>
-              <li><a href="{prefix}features/device-setup/">Connect a device</a></li>
+              <li><a href="{prefix}features/private-networking/#fleet-setup">Connect a device</a></li>
               <li><a href="{prefix}linux/">Linux compatibility</a></li>
             </ul>
           </div>
@@ -146,6 +146,7 @@ def feature_nav(prefix: str, current: str, features: list[Feature]) -> str:
     links = "\n".join(items)
     return f"""    <nav class="feature-subnav" aria-label="All features">
       <ul class="wrap feature-jump-list" role="list">
+        <li><a class="features-home" href="{prefix}#features">Features</a></li>
 {links}
       </ul>
     </nav>"""

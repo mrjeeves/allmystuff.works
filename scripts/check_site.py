@@ -15,8 +15,11 @@ class ReferenceParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.references: list[tuple[str, str]] = []
+        self.is_feature_story = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag == "main" and "feature-story" in (dict(attrs).get("class") or "").split():
+            self.is_feature_story = True
         for name, value in attrs:
             if value and name in {"href", "src"}:
                 self.references.append((name, value))
@@ -52,6 +55,11 @@ def main() -> int:
         except (OSError, UnicodeError) as error:
             errors.append(f"{page.relative_to(ROOT)}: cannot parse: {error}")
             continue
+        if parser.is_feature_story:
+            expected_image = ROOT / "assets" / "features" / "workspaces" / f"{page.parent.name}.webp"
+            images = (resolve_reference(page, value) for name, value in parser.references if name == "src")
+            if not any(image and image.resolve() == expected_image for image in images):
+                errors.append(f"{page.relative_to(ROOT)}: missing its own workspace screenshot.")
         for attribute, value in parser.references:
             target = resolve_reference(page, value)
             if target is not None and not target.exists():

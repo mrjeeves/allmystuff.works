@@ -33,13 +33,14 @@
     </nav>
     <nav class="feature-subnav" aria-label="All features">
       <ul class="wrap feature-jump-list" role="list">
+        <li><a class="features-home" href="../../#features">Features</a></li>
         <li><a href="../../features/remote-control/">
           Remote control
           <img class="feature-preview" src="../../assets/features/remote-control.webp" alt="" loading="lazy" decoding="async">
         </a></li>
-        <li><a href="../../features/device-setup/">
-          Device setup
-          <img class="feature-preview" src="../../assets/features/device-setup.webp" alt="" loading="lazy" decoding="async">
+        <li><a href="../../features/private-networking/">
+          Private networking
+          <img class="feature-preview" src="../../assets/features/private-networking.webp" alt="" loading="lazy" decoding="async">
         </a></li>
         <li><a href="../../features/always-on/">
           Always On
@@ -47,15 +48,15 @@
         </a></li>
         <li><a href="../../features/support/">
           Support
-          <img class="feature-preview feature-closeup" src="../../assets/features/support.webp" alt="" loading="lazy" decoding="async">
+          <img class="feature-preview" src="../../assets/features/support.webp" alt="" loading="lazy" decoding="async">
         </a></li>
         <li><a href="../../features/sites/">
           Sites
-          <img class="feature-preview feature-closeup" src="../../assets/features/sites.webp" alt="" loading="lazy" decoding="async">
+          <img class="feature-preview" src="../../assets/features/sites.webp" alt="" loading="lazy" decoding="async">
         </a></li>
         <li><a href="../../features/mapped-drives/">
           Mapped drives
-          <img class="feature-preview feature-closeup" src="../../assets/features/mapped-drives.webp" alt="" loading="lazy" decoding="async">
+          <img class="feature-preview" src="../../assets/features/mapped-drives.webp" alt="" loading="lazy" decoding="async">
         </a></li>
         <li><a href="../../features/files/">
           Files
@@ -73,13 +74,13 @@
           Rooms
           <img class="feature-preview" src="../../assets/features/rooms.webp" alt="" loading="lazy" decoding="async">
         </a></li>
-        <li><a href="../../features/private-networking/">
-          Private networking
-          <img class="feature-preview" src="../../assets/features/private-networking.webp" alt="" loading="lazy" decoding="async">
+        <li><a href="../../features/agents/">
+          Agents
+          <img class="feature-preview" src="../../assets/features/agents.webp" alt="" loading="lazy" decoding="async">
         </a></li>
         <li><a href="../../features/hardware-kvm/">
           Hardware KVM
-          <img class="feature-preview feature-photo" src="../../assets/kvm-angled.png" alt="" loading="lazy" decoding="async">
+          <img class="feature-preview" src="../../assets/features/hardware-kvm.webp" alt="" loading="lazy" decoding="async">
         </a></li>
       </ul>
     </nav>
@@ -88,54 +89,51 @@
 
   <main class="feature-story">
     <div class="wrap">
-      <a class="back-link" href="../../#features"><span aria-hidden="true">←</span> All features</a>
       <header class="feature-hero">
-        <div>
-          <h1 class="display-xl">Terminal</h1>
-          <p class="lede">Run a command on another computer or share an interactive shell from the app or AMSTerm.</p>
-        </div>
-        <figure>
-          <img src="../../assets/features/terminal.webp" alt="The AllMyStuff terminal window showing an example hostname check and directory listing" decoding="async">
-          <figcaption>AllMyStuff terminal window with sample shell output.</figcaption>
-        </figure>
+        <h1 class="display-xl">Terminal</h1>
+        <p class="lede">Run a command on another computer or share an interactive shell from the app or AMSTerm.</p>
       </header>
-
-      <div class="feature-body">
-        <section aria-labelledby="uses-title">
-          <h2 class="display-s" id="uses-title">What you can do</h2>
-          <div class="feature-uses">
-            <div>
-              <h3>Work from either interface</h3>
-              <p>Open Terminal from the device or run AMSTerm from your own terminal. Both work with AllMyStuff’s device permissions.</p>
-            </div>
-            <div>
-              <h3>Join the same session</h3>
-              <p>Use Other Terminals in the app or list sessions with AMSTerm. Authorized viewers can attach to an existing shell.</p>
-            </div>
-            <div>
-              <h3>Check who is running the command</h3>
-              <p>Confirm the remote hostname and account when working with user folders or mounts. A Windows Always On terminal can run under LocalSystem.</p>
-            </div>
-          </div>
-        </section>
-
+      <div class="workspace-guide">
+        <figure class="workspace-shot">
+          <a href="../../assets/features/workspaces/terminal.webp" aria-label="View full-size Terminal screenshot">
+            <img src="../../assets/features/workspaces/terminal.webp" width="1525" height="584" alt="Local shell opens a terminal on this computer. Authorized hosts lists other computers where you can start a session." decoding="async">
+          </a>
+          <figcaption><span>Local shell opens a terminal on this computer. Authorized hosts lists other computers where you can start a session.</span> <a href="../../assets/features/workspaces/terminal.webp">View full-size sample <span aria-hidden="true">↗</span></a></figcaption>
+        </figure>
         <section class="quick-start" aria-labelledby="start-title">
           <h2 class="display-s" id="start-title">Get started</h2>
           <ol>
-            <li>Find the device in the app or run amst --list.</li>
-            <li>Open Terminal from the device card or run amst with the device name.</li>
-            <li>For a shared shell, use Other Terminals in the app or run amst with --sessions and then --attach followed by the session ID.</li>
+            <li>Open <strong>Terminal</strong>. Choose the computer under <strong>Local shell</strong> or <strong>Authorized hosts</strong>.</li>
+            <li>From a command line, run <code>amst --list</code>, then <code>amst</code> with the device name to open its shell.</li>
+            <li>To join an existing shell, use <strong>Other Terminals</strong> or list sessions with <code>--sessions</code> and attach with <code>--attach</code> and the session ID.</li>
           </ol>
           <pre><code>amst --list
 amst &quot;Desk PC&quot;</code></pre>
         </section>
       </div>
+      <section aria-labelledby="uses-title">
+        <h2 class="display-s" id="uses-title">What you can do</h2>
+        <div class="feature-uses">
+          <div>
+            <h3>Work from either interface</h3>
+            <p>Open Terminal from the device or run AMSTerm from your own terminal. Both work with AllMyStuff’s device permissions.</p>
+          </div>
+          <div>
+            <h3>Join the same session</h3>
+            <p>Use Other Terminals in the app or list sessions with AMSTerm. Authorized viewers can attach to an existing shell.</p>
+          </div>
+          <div>
+            <h3>Check who is running the command</h3>
+            <p>Confirm the remote hostname and account when working with user folders or mounts. A Windows Always On terminal can run under LocalSystem.</p>
+          </div>
+        </div>
+      </section>
 
       <nav class="feature-related" aria-label="Related features">
         <h2 class="display-s">Related features</h2>
         <ul>
           <li><a href="../always-on/">Always On <span aria-hidden="true">→</span></a></li>
-          <li><a href="../device-setup/">Device setup <span aria-hidden="true">→</span></a></li>
+          <li><a href="../private-networking/">Private networking <span aria-hidden="true">→</span></a></li>
           <li><a href="../remote-control/">Remote control <span aria-hidden="true">→</span></a></li>
         </ul>
       </nav>
@@ -168,7 +166,7 @@ amst &quot;Desk PC&quot;</code></pre>
             <ul>
               <li><a href="../../download/">Download AllMyStuff</a></li>
               <li><a href="../../#agent-skill">Install the agent skill</a></li>
-              <li><a href="../../features/device-setup/">Connect a device</a></li>
+              <li><a href="../../features/private-networking/#fleet-setup">Connect a device</a></li>
               <li><a href="../../linux/">Linux compatibility</a></li>
             </ul>
           </div>
