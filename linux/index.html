@@ -52,12 +52,6 @@
     .m-cell .lbl { display: block; margin-bottom: 5px; font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--label); }
   }
 
-  /* ---- What v0.2.122 fixed ---- */
-  .fixed { margin-top: 22px; padding: 16px 18px; border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 6px; background: var(--surface); display: grid; gap: 8px; }
-  .fixed-k { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
-  .fixed p { margin: 0; font-size: 14px; color: var(--dim); line-height: 1.55; }
-  .fixed strong { color: var(--text); font-weight: 600; }
-
   /* ---- Feature tiles ---- */
   .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; }
   .tile { background: linear-gradient(180deg, var(--surface), var(--bg-2)); border: 1px solid var(--border); border-radius: 8px; padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 10px; }
@@ -121,7 +115,7 @@
       <div>
         <span class="eyebrow">Linux · the reference platform</span>
         <h1 class="display-xl" style="margin: 16px 0 20px;">Linux: what works where.</h1>
-        <p class="lede" style="max-width: 60ch;">Linux has always been AllMyStuff's reference platform. This page sets out what each kind of Linux setup supports, including two gaps closed in v0.2.122.</p>
+        <p class="lede" style="max-width: 60ch;">Control a GNOME Wayland or X11 desktop, open a terminal on a headless server, or mount a shared folder as your regular Linux user.</p>
         <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px;">
           <a class="btn btn-primary" href="../download/">Download for Linux</a>
           <a class="btn btn-ghost" href="#sessions">What works where <span aria-hidden="true">→</span></a>
@@ -143,11 +137,6 @@
           <span class="chip">glibc 2.35+</span>
         </div>
         <p style="font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--label); line-height: 1.7; margin: 14px 0 0;">Ubuntu 22.04+, Debian 12, and anything newer. The installer brings what drive mapping needs along with it.</p>
-        <div class="fixed">
-          <span class="fixed-k">Fixed in v0.2.122</span>
-          <p><strong>Control on GNOME Wayland.</strong> Keyboard and mouse used to go through X11, which native Wayland apps ignore. They now use GNOME's own remote-desktop interface.</p>
-          <p><strong>Drive mapping without root.</strong> Mapping used to need permission to mount, which in practice meant root. It now runs as your signed-in user over FUSE.</p>
-        </div>
       </div>
     </div>
   </section>

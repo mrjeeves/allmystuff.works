@@ -45,4 +45,4 @@ Notes:
 
 ## Agent skill
 
-The homepage links to the [AllMyStuff skill](https://github.com/mrjeeves/AllMyStuff/tree/main/skills/allmystuff) and provides a Codex install prompt and a terminal command. The Codex link opens the same prompt as a draft in the desktop app. Feature pages link back to these options. Maintain the skill in the app repository so installations and future updates use the same source.
+The homepage links directly to [SKILL.md](https://raw.githubusercontent.com/mrjeeves/AllMyStuff/refs/heads/main/skills/allmystuff/SKILL.md). The Codex button and copyable prompt identify the repository and the `skills/allmystuff` folder that the installer needs. A terminal command is also available. Feature pages link back to these options. Maintain the skill in the app repository so installations and future updates use the same source.
