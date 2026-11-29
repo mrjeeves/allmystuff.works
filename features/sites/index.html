@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sites · AllMyStuff</title>
+  <meta name="description" content="Make web apps, databases, and other TCP services running on your machines reachable through AllMyStuff.">
+  <link rel="canonical" href="https://allmystuff.works/features/sites/">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="../../ds/cec/tokens/fonts.css">
+  <link rel="stylesheet" href="../../ds/cec/tokens/colors.css">
+  <link rel="stylesheet" href="../../ds/cec/tokens/typography.css">
+  <link rel="stylesheet" href="../../ds/cec/tokens/spacing.css">
+  <link rel="stylesheet" href="../../ds/cec/tokens/base.css">
+  <link rel="stylesheet" href="../../assets/home.css">
+  <link rel="stylesheet" href="../../assets/feature.css">
+</head>
+<body class="feature-page">
+  <header class="site-header">
+    <nav class="wrap site-nav" aria-label="Main navigation">
+      <a class="site-brand" href="../../">
+        <img src="../../favicon.svg" alt="" width="28" height="28">
+        <span>allmystuff<span>.works</span></span>
+      </a>
+      <div class="site-links">
+        <a href="../../#features">All features</a>
+        <a href="../../download/">Download</a>
+        <a href="https://support.cec.direct/">Support</a>
+      </div>
+      <a class="btn btn-ghost btn-sm nav-install" href="../../#agent-skill">Install skill</a>
+    </nav>
+  </header>
+
+  <main class="feature-story">
+    <div class="wrap">
+      <a class="back-link" href="../../#features"><span aria-hidden="true">←</span> All features</a>
+      <header class="feature-hero">
+        <div>
+          <h1 class="display-xl">Sites</h1>
+          <p class="lede">Make web apps, databases, and other TCP services running on your machines reachable through AllMyStuff.</p>
+        </div>
+        <figure>
+          <img src="../../assets/features/sites-workspace.webp" alt="The Sites sidebar beside the AllMyStuff device graph, with a localhost mapping and a PostgreSQL port listed" decoding="async">
+          <figcaption>Sites lists services and shows the local address assigned to a mapping.</figcaption>
+        </figure>
+      </header>
+
+      <div class="feature-body">
+        <section aria-labelledby="uses-title">
+          <h2 class="display-s" id="uses-title">What you can do</h2>
+          <div class="feature-uses">
+            <div>
+              <h3>Reach the service locally</h3>
+              <p>Map an approved Site on a client device. A browser, database client, or other TCP client connects to the local address AllMyStuff displays. Saved mappings reconnect when the host and service are available after a restart.</p>
+            </div>
+            <div>
+              <h3>Expose a service by name</h3>
+              <p>Choose a listening port from Your ports on the service host. Give it a name and verify who has access. Any login required by the application still applies.</p>
+            </div>
+            <div id="shared-storage">
+              <h3>Use a mapped drive for service files</h3>
+              <p>Map the shared folder on the computer running the service. Check that the application supports network storage and that its account can open the path. Watch the service start with that path before testing the Site.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="quick-start" aria-labelledby="start-title">
+          <h2 class="display-s" id="start-title">Get started</h2>
+          <ol>
+            <li>On the service host, start the app. In Sites → Your ports, find its listening port and choose Expose.</li>
+            <li>On the device that needs to connect, choose Map next to the Site.</li>
+            <li>Use the localhost address in the appropriate app. Check the assigned port if the client needs a fixed one.</li>
+          </ol>
+        </section>
+      </div>
+
+      <nav class="feature-related" aria-label="Related features">
+        <h2 class="display-s">Related features</h2>
+        <ul>
+          <li><a href="../mapped-drives/">Mapped drives <span aria-hidden="true">→</span></a></li>
+          <li><a href="../always-on/">Always On <span aria-hidden="true">→</span></a></li>
+          <li><a href="../private-networking/">Private networking <span aria-hidden="true">→</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-content">
+      <a class="footer-company" href="https://www.criticalerrorcomputing.com/">A Critical Error Computing product</a>
+      <div class="footer-links">
+        <a href="../../download/">Download AllMyStuff</a>
+        <a href="../../#agent-skill">Install the skill</a>
+        <a href="https://github.com/mrjeeves/AllMyStuff">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
