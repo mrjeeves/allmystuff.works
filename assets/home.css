@@ -64,8 +64,8 @@ main {
   border-bottom: 1px solid var(--border);
   background: var(--bg);
 }
-.feature-closeup { object-position: top center; }
-.feature-photo {
+.feature-thumb.feature-closeup { object-position: top center; }
+.feature-thumb.feature-photo {
   object-fit: contain;
   padding: 7px;
   background: radial-gradient(ellipse at center, var(--surface-2), var(--bg) 85%);

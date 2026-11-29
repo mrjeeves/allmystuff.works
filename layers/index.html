@@ -1,88 +1,29 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How it works · venue, mesh, fleet &amp; sharing · allmystuff.works</title>
-<meta name="description" content="How AllMyStuff connects, told as one school trip to a museum: the venue is where your devices meet (signaling, STUN, TURN), the mesh is the group name they call out, your fleet is the backpack of devices you own, and sharing lends one person one thing, revocable any time. Same group + same place = you can find each other.">
-<meta name="theme-color" content="#070711">
-<link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="icon" sizes="48x48 32x32 16x16" href="../favicon.ico">
-<link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<meta property="og:type" content="website">
-<meta property="og:title" content="How AllMyStuff connects · venue, mesh, fleet &amp; sharing">
-<meta property="og:description" content="One school trip to a museum explains the model: the venue is where devices meet, the mesh is the group name they call out, your fleet is the devices you own, and sharing lends one person one thing, taken back whenever. Same group + same place = you can find each other.">
-<meta property="og:url" content="https://allmystuff.works/layers/">
-<meta property="og:image" content="https://allmystuff.works/og.png">
-<link rel="stylesheet" href="../ds/cec/tokens/fonts.css">
-<link rel="stylesheet" href="../ds/cec/tokens/colors.css">
-<link rel="stylesheet" href="../ds/cec/tokens/typography.css">
-<link rel="stylesheet" href="../ds/cec/tokens/spacing.css">
-<link rel="stylesheet" href="../ds/cec/tokens/base.css">
-<link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="../ds/cec/styles.css">
-<style>
-  body {
-    margin: 0; background: oklch(0.135 0.022 285);
-    /* Per-concept colours: the same palette the app's explainer uses, so the
-       page reads in the app's vocabulary (venue · mesh · fleet · sharing). */
-    --c-venue: oklch(0.78 0.13 78);  --c-venue-soft: oklch(0.78 0.13 78 / 0.16);  --c-venue-ink: oklch(0.83 0.12 80);
-    --c-mesh:  var(--accent);        --c-mesh-soft:  var(--accent-soft);          --c-mesh-ink:  oklch(0.82 0.16 350);
-    --c-fleet: oklch(0.8 0.17 150);  --c-fleet-soft: oklch(0.8 0.17 150 / 0.16);  --c-fleet-ink: oklch(0.84 0.16 152);
-    --c-share: oklch(0.68 0.18 292); --c-share-soft: oklch(0.68 0.18 292 / 0.18); --c-share-ink: oklch(0.8 0.16 292);
-  }
-  .k-venue { --c: var(--c-venue); --c-soft: var(--c-venue-soft); --c-ink: var(--c-venue-ink); }
-  .k-mesh  { --c: var(--c-mesh);  --c-soft: var(--c-mesh-soft);  --c-ink: var(--c-mesh-ink); }
-  .k-fleet { --c: var(--c-fleet); --c-soft: var(--c-fleet-soft); --c-ink: var(--c-fleet-ink); }
-  .k-share { --c: var(--c-share); --c-soft: var(--c-share-soft); --c-ink: var(--c-share-ink); }
-
-  /* the story panel */
-  .story { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: clamp(20px, 3vw, 30px) clamp(22px, 3.4vw, 36px); max-width: 920px; }
-  .story p { margin: 0 0 14px; font-size: clamp(15px, 1.5vw, 17px); line-height: 1.7; color: var(--dim); }
-  .story p:last-child { margin-bottom: 0; }
-  .story .rule { font-weight: 700; color: var(--text); border-top: 1px solid var(--border); padding-top: 16px; margin-top: 4px; }
-
-  /* an inline concept word: glyph + word, tinted, lights with its trio */
-  .mark { display: inline-flex; align-items: center; gap: 6px; padding: 1px 9px 1px 7px; border-radius: var(--r-round); font-weight: 700; color: var(--c-ink); background: var(--c-soft); border: 1px solid transparent; white-space: nowrap; transition: border-color .12s ease, box-shadow .12s ease; }
-  .mark:hover, .mark.lit { border-color: var(--c); box-shadow: 0 0 0 3px var(--c-soft); }
-  .mark .mi { display: inline-flex; width: 15px; height: 15px; color: var(--c); }
-  .mark .mi svg { width: 100%; height: 100%; display: block; }
-
-  /* the diagram row */
-  .diagram { position: relative; display: flex; gap: 8px; max-width: 720px; margin: clamp(30px, 4vw, 48px) auto clamp(10px, 1.6vw, 16px); }
-  .diagram::before { content: ""; position: absolute; left: 12.5%; right: 12.5%; top: 30px; border-top: 2px dashed var(--border-bright); z-index: 0; }
-  .dnode { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 9px; position: relative; z-index: 1; border: none; background: transparent; padding: 0; cursor: default; }
-  .dchip { display: grid; place-items: center; width: 60px; height: 60px; border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--border-bright); color: var(--c); box-shadow: 0 8px 22px -14px rgb(0 0 0 / 0.8); transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease, background .12s ease; }
-  .dchip svg { width: 30px; height: 30px; }
-  .dnode:hover .dchip, .dnode.lit .dchip { background: var(--c-soft); border-color: var(--c); transform: translateY(-2px); box-shadow: 0 8px 22px -14px rgb(0 0 0 / 0.8), 0 6px 16px -8px var(--c); }
-  .dlabel { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--label); }
-  .dnode:hover .dlabel, .dnode.lit .dlabel { color: var(--c-ink); }
-
-  /* the four expanded cards */
-  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  .lcard { display: flex; flex-direction: column; gap: 10px; background: var(--surface); border: 1px solid var(--border); border-top: 2.5px solid var(--c); border-radius: var(--r-md); padding: 20px 18px 22px; transition: box-shadow .12s ease, transform .12s ease; }
-  .lcard:hover, .lcard.lit { box-shadow: 0 0 0 1.5px var(--c), 0 14px 30px -18px var(--c); transform: translateY(-2px); }
-  .lcard .ci { display: grid; place-items: center; width: 38px; height: 38px; border-radius: var(--r-sm); background: var(--c-soft); color: var(--c); }
-  .lcard .ci svg { width: 22px; height: 22px; }
-  .lcard h3 { margin: 2px 0 0; font-family: var(--font-display); font-size: 19px; font-weight: 700; color: var(--text); }
-  .lcard p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--dim); flex: 1; }
-  .lchips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
-  .lchip { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.02em; font-weight: 600; color: var(--c-ink); background: var(--c-soft); border: 1px solid transparent; border-radius: var(--r-round); padding: 3px 9px; }
-  .lchip.more { color: var(--faint); background: var(--bg-2); }
-  .lchip .tag { color: var(--faint); font-weight: 500; }
-
-  .next-row { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-top: clamp(34px, 4vw, 52px); }
-
-  @media (max-width: 760px) { .cards { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 460px) { .cards { grid-template-columns: 1fr; } .diagram { gap: 4px; } }
-  @keyframes layersPing { 0% { width: 10px; height: 10px; opacity: 0.9; } 70% { opacity: 0.14; } 100% { width: 130px; height: 130px; opacity: 0; } }
-  @keyframes layersFlow { to { stroke-dashoffset: -18; } }
-  @media (prefers-reduced-motion: reduce) { .mark, .dchip, .lcard { transition: none; } [style*="layersPing"], [style*="layersFlow"] { animation: none !important; } }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How your devices connect · AllMyStuff</title>
+  <meta name="description" content="Follow a laptop connecting to a studio PC. See how AllMyStuff finds devices nearby or over the internet, and how you choose who can use a shared folder.">
+  <meta name="theme-color" content="#070711">
+  <link rel="canonical" href="https://allmystuff.works/layers/">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" sizes="48x48 32x32 16x16" href="../favicon.ico">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="How your devices connect · AllMyStuff">
+  <meta property="og:description" content="Follow a laptop and a studio PC from discovery to opening a shared folder, at home or over the internet.">
+  <meta property="og:url" content="https://allmystuff.works/layers/">
+  <meta property="og:image" content="https://allmystuff.works/og.png">
+  <link rel="stylesheet" href="../ds/cec/tokens/fonts.css">
+  <link rel="stylesheet" href="../ds/cec/tokens/colors.css">
+  <link rel="stylesheet" href="../ds/cec/tokens/typography.css">
+  <link rel="stylesheet" href="../ds/cec/tokens/spacing.css">
+  <link rel="stylesheet" href="../ds/cec/tokens/base.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/layers.css">
 </head>
 <body>
-<div style="min-height: 100vh; background: var(--bg); color: var(--text); font-family: var(--font-body); overflow-x: clip;">
-
   <!-- site-header:start -->
   <header class="site-header">
     <nav class="wrap site-nav" aria-label="Main navigation">
@@ -92,92 +33,146 @@
       </a>
       <div class="site-links">
         <a href="../#features">Features</a>
-        <a href="../hardware/">Hardware</a>
         <a href="../layers/">How it works</a>
         <a href="../download/">Download</a>
+        <a href="../faq/">FAQ</a>
       </div>
       <a class="btn btn-ghost btn-sm nav-install" href="../#agent-skill">Install skill</a>
+    </nav>
+    <nav class="feature-subnav" aria-label="All features">
+      <ul class="wrap feature-jump-list" role="list">
+        <li><a href="../features/remote-control/">
+          Remote control
+          <img class="feature-preview" src="../assets/features/remote-control.webp" alt="" loading="lazy" decoding="async">
+        </a></li>
+        <li><a href="../features/device-setup/">
+          Device setup
+          <img class="feature-preview" src="../assets/features/device-setup.webp" alt="" loading="lazy" decoding="async">
+        </a></li>
+        <li><a href="../features/always-on/">
+          Always On
+          <img class="feature-preview" src="../assets/features/always-on.webp" alt="" loading="lazy" decoding="async">
+        </a></li>
+        <li><a href="../features/support/">
+          Support
+          <img class="feature-preview feature-closeup" src="../assets/features/support.webp" alt="" loading="lazy" decoding="async">
+        </a></li>
+        <li><a href="../features/sites/">
+          Sites
+          <img class="feature-preview feature-closeup" src="../assets/features/sites.webp" alt="" loading="lazy" decoding="async">
+        </a></li>
+        <li><a href="../features/mapped-drives/">
+          Mapped drives
+          <img class="feature-preview feature-closeup" src="../assets/features/mapped-drives.webp" alt="" loading="lazy" decoding="async">
+        </a></li>
+        <li><a href="../features/files/">
+          Files
+          <img class="feature-preview" src="../assets/features/files.webp" alt="" loading="lazy" decoding="async">
+        </a></li>
+        <li><a href="../features/terminal/">
+          Terminal
+          <img class="feature-preview" src="../assets/features/terminal.webp" alt="" loading="lazy" decoding="async">
+        </a></li>
+        <li><a href="../features/sharing/">
+          Sharing
+          <img class="feature-preview" src="../assets/features/sharing.webp" alt="" loading="lazy" decoding="async">
+        </a></li>
+        <li><a href="../features/rooms/">
+          Rooms
+          <img class="feature-preview" src="../assets/features/rooms.webp" alt="" loading="lazy" decoding="async">
+        </a></li>
+        <li><a href="../features/private-networking/">
+          Private networking
+          <img class="feature-preview" src="../assets/features/private-networking.webp" alt="" loading="lazy" decoding="async">
+        </a></li>
+        <li><a href="../features/hardware-kvm/">
+          Hardware KVM
+          <img class="feature-preview feature-photo" src="../assets/kvm-angled.png" alt="" loading="lazy" decoding="async">
+        </a></li>
+      </ul>
     </nav>
   </header>
   <!-- site-header:end -->
 
-  <!-- ════════ HERO ════════ -->
-  <header style="position: relative; padding: clamp(48px, 6vw, 84px) 0 clamp(26px, 3vw, 40px); overflow: hidden;">
-    <div class="grid-bg"></div>
-    <div class="glow" style="width: 460px; height: 400px; left: -8%; top: -22%; background: var(--violet); opacity: 0.14;"></div>
-    <div class="glow" style="width: 420px; height: 380px; right: -8%; top: -26%; background: var(--accent); opacity: 0.10;"></div>
-    <div class="wrap" style="position: relative; z-index: 2; max-width: min(900px, 92vw);">
-      <span class="eyebrow no-rule">How it works · one trip to a museum</span>
-      <h1 style="font-family: var(--font-display); font-weight: 700; font-size: clamp(40px, 5.4vw, 76px); line-height: 1.02; letter-spacing: -0.01em; margin: 20px 0 18px; text-wrap: pretty;">How AllMyStuff connects.</h1>
-      <p class="lede">Four ideas, one school trip to a museum. The <b style="color: var(--c-venue-ink);">venue</b> is the place everyone meets: the signal layer. The <b style="color: var(--c-mesh-ink);">mesh</b> is your group's name, called out so your devices find each other there. Your <b style="color: var(--c-fleet-ink);">fleet</b> is the backpack of devices you own. And <b style="color: var(--c-share-ink);">sharing</b> is lending a friend your umbrella: one thing, taken back whenever. The rule underneath: same group + same place = you can find each other.</p>
-    </div>
-  </header>
-
-  <!-- ════════ THE GRAPHIC ════════ -->
-  <section class="section" style="padding-top: clamp(8px, 2vw, 20px);">
-    <div class="wrap">
-      <!-- glyph sprite: museum (venue), bus (mesh), backpack (fleet), umbrella (sharing) -->
-      <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
-        <symbol id="g-venue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5"/><path d="M4.5 9.5V18M9 9.5V18M15 9.5V18M19.5 9.5V18"/><path d="M3 18h18"/><path d="M2.5 20.5h19"/></symbol>
-        <symbol id="g-mesh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="12" rx="2.5"/><path d="M3.5 9.5h17"/><path d="M8 9.5v7M16 9.5v7"/><circle cx="7.5" cy="19" r="1.6"/><circle cx="16.5" cy="19" r="1.6"/></symbol>
-        <symbol id="g-fleet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8.5a5 5 0 0 1 10 0V20a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 7 20Z"/><path d="M9.5 8.5a2.5 2.5 0 0 1 5 0"/><rect x="9.5" y="13" width="5" height="4" rx="1"/></symbol>
-        <symbol id="g-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v1.5"/><path d="M3 12a9 9 0 0 1 18 0c-1.6-1.3-3-1.3-4.5 0-1.5-1.3-3-1.3-4.5 0-1.5-1.3-3-1.3-4.5 0C5.9 10.7 4.6 10.7 3 12Z"/><path d="M12 12v6.5a2 2 0 0 1-4 0"/></symbol>
-      </defs></svg>
-
-      <!-- the story: one museum field trip -->
-      <div class="story">
-        <p>Picture a school trip to a museum. The museum is the place everyone meets; that's the <span class="mark k-venue" data-key="venue" tabindex="0"><span class="mi"><svg aria-hidden="true"><use href="#g-venue"/></svg></span>Venue</span> (the signal layer). You arrive with your group, all wearing the same lanyard; that's the <span class="mark k-mesh" data-key="mesh" tabindex="0"><span class="mi"><svg aria-hidden="true"><use href="#g-mesh"/></svg></span>Mesh</span>: a name your devices call out so they find each other at the venue.</p>
-        <p>You carry your own backpack: your <span class="mark k-fleet" data-key="fleet" tabindex="0"><span class="mi"><svg aria-hidden="true"><use href="#g-fleet"/></svg></span>Fleet</span>, the devices you own, private until you hand something over. And if a friend needs your umbrella, you lend it for the day and take it back whenever; that's <span class="mark k-share" data-key="share" tabindex="0"><span class="mi"><svg aria-hidden="true"><use href="#g-share"/></svg></span>Sharing</span>: one person, one thing, revocable any time.</p>
-        <p class="rule">Same group (mesh) + same place (venue) = you can find each other.</p>
-      </div>
-
-      <!-- the diagram: four icons on one line -->
-      <div class="diagram">
-        <button type="button" class="dnode k-venue" data-key="venue" aria-label="Venue"><span class="dchip"><svg aria-hidden="true"><use href="#g-venue"/></svg></span><span class="dlabel">Venue</span></button>
-        <button type="button" class="dnode k-mesh" data-key="mesh" aria-label="Mesh"><span class="dchip"><svg aria-hidden="true"><use href="#g-mesh"/></svg></span><span class="dlabel">Mesh</span></button>
-        <button type="button" class="dnode k-fleet" data-key="fleet" aria-label="Fleet"><span class="dchip"><svg aria-hidden="true"><use href="#g-fleet"/></svg></span><span class="dlabel">Fleet</span></button>
-        <button type="button" class="dnode k-share" data-key="share" aria-label="Sharing"><span class="dchip"><svg aria-hidden="true"><use href="#g-share"/></svg></span><span class="dlabel">Sharing</span></button>
-      </div>
-
-      <!-- the four layers, expanded -->
-      <div style="max-width: 920px; margin: clamp(34px, 4vw, 48px) 0 18px;">
-        <h2 class="display-s" style="margin: 0 0 8px;">The four layers, expanded</h2>
-        <p style="margin: 0; color: var(--dim); font-size: 15px; line-height: 1.6;">Each piece above, in plain terms: hover any word, icon, or card and the matching trio lights up.</p>
-      </div>
-      <div class="cards">
-        <div class="lcard k-venue" data-key="venue"><span class="ci"><svg aria-hidden="true"><use href="#g-venue"/></svg></span><h3>Venue</h3><p>Where your devices meet: the signaling, STUN &amp; TURN servers. Public by default; a Private Line is a venue that's just yours.</p><div class="lchips"><span class="lchip">Public<span class="tag"> · default</span></span><span class="lchip">Private Line<span class="tag"> · yours</span></span></div></div>
-        <div class="lcard k-mesh" data-key="mesh"><span class="ci"><svg aria-hidden="true"><use href="#g-mesh"/></svg></span><h3>Mesh</h3><p>A name your devices call out. Anyone answering the same name, at the same venue, can find each other.</p><div class="lchips"><span class="lchip">home</span><span class="lchip">studio</span></div></div>
-        <div class="lcard k-fleet" data-key="fleet"><span class="ci"><svg aria-hidden="true"><use href="#g-fleet"/></svg></span><h3>Fleet</h3><p>Every device you own, riding under your name, private and closed. This machine plus the rest of your own devices.</p><div class="lchips"><span class="lchip">this device</span><span class="lchip">den-tower</span><span class="lchip more">+ your others</span></div></div>
-        <div class="lcard k-share" data-key="share"><span class="ci"><svg aria-hidden="true"><use href="#g-share"/></svg></span><h3>Sharing</h3><p>Give one person one thing; any of their devices can use it, and you can take it back whenever you like.</p><div class="lchips"><span class="lchip">a teammate</span><span class="lchip">a friend</span></div></div>
-      </div>
-
-      <!-- the new wrinkle: same room = no front desk needed -->
-      <div style="max-width: 920px; margin: clamp(34px, 4vw, 48px) 0 0; background: var(--surface); border: 1px solid oklch(0.75 0.15 195 / 0.4); border-radius: var(--r-lg); padding: clamp(20px, 3vw, 30px) clamp(22px, 3.4vw, 36px); display: grid; grid-template-columns: minmax(0, auto) minmax(min(300px, 100%), 1fr); gap: clamp(20px, 3vw, 34px); align-items: center;">
-        <div style="position: relative; width: 190px; height: 130px; background: oklch(0.115 0.018 285); border: 1px solid var(--border); border-radius: var(--r-md); overflow: hidden; justify-self: center;">
-          <span style="position: absolute; left: 34%; top: 50%; transform: translate(-50%, -50%); width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid oklch(0.75 0.15 195); animation: layersPing 2.8s ease-out infinite;"></span>
-          <span style="position: absolute; left: 34%; top: 50%; transform: translate(-50%, -50%); width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid oklch(0.75 0.15 195); animation: layersPing 2.8s ease-out infinite 1.4s;"></span>
-          <svg viewBox="0 0 190 130" style="position: absolute; inset: 0; width: 100%; height: 100%;" aria-hidden="true">
-            <path d="M 76 65 L 114 65" stroke="oklch(0.75 0.15 195)" stroke-width="1.6" opacity="0.5"></path>
-            <path d="M 76 65 L 114 65" stroke="oklch(0.75 0.15 195)" stroke-width="1.6" stroke-dasharray="1 8" style="animation: layersFlow 1.2s linear infinite;"></path>
-          </svg>
-          <div style="position: absolute; left: 34%; top: 50%; transform: translate(-50%, -50%); width: 34px; height: 28px; background: var(--surface-2); border: 1px solid var(--border-bright); border-radius: 5px;"></div>
-          <div style="position: absolute; left: 72%; top: 50%; transform: translate(-50%, -50%); width: 34px; height: 28px; background: var(--surface-2); border: 1px solid var(--border-bright); border-radius: 5px;"></div>
-          <span style="position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.1em; text-transform: uppercase; color: oklch(0.75 0.15 195); white-space: nowrap;">same room · found · direct</span>
+  <main class="network-guide">
+    <header class="guide-intro">
+      <div class="wrap intro-layout">
+        <div class="intro-copy">
+          <h1>How your devices connect</h1>
+          <p>You’re on your laptop. The Projects folder is on your studio PC. AllMyStuff helps your laptop find the PC, then checks whether you have permission to open the folder.</p>
+          <a class="guide-link" href="../features/device-setup/">Connect your first device <span aria-hidden="true">→</span></a>
         </div>
-        <div>
-          <span style="font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: oklch(0.75 0.15 195);">New · the same-room shortcut</span>
-          <h2 style="font-family: var(--font-display); font-size: clamp(21px, 2.4vw, 26px); font-weight: 700; margin: 10px 0 8px;">Already in the same room? Skip the front desk.</h2>
-          <p style="margin: 0; font-size: 15px; line-height: 1.65; color: var(--dim);">Devices on one LAN now spot each other directly: mDNS, no venue needed, internet down or not. It's also how a brand-new device joins: fresh out of the box, it calls out on a channel that never leaves the room, even before it knows what time it is. The venue still matters the moment you leave the building.</p>
-        </div>
+
+        <fieldset class="connection-example">
+          <legend>Your laptop and studio PC</legend>
+          <div class="network-picker">
+            <label><input type="radio" name="network" value="away" checked><span>Across the internet</span></label>
+            <label><input type="radio" name="network" value="local"><span>On the same network</span></label>
+          </div>
+          <div class="network-map" aria-hidden="true">
+            <div class="discovery-path"></div>
+            <span class="meeting-point"><span class="away-copy">Shared venue</span><span class="local-copy">Local discovery</span></span>
+            <div class="data-path"><span>Direct link</span></div>
+            <div class="computer laptop">
+              <span class="machine"><span class="glass"></span></span>
+              <span>Your laptop</span>
+            </div>
+            <div class="computer desktop">
+              <span class="machine"><span class="glass"></span></span>
+              <span>Studio PC</span>
+            </div>
+          </div>
+          <p class="map-caption away-copy">The venue introduces the two computers. They try a direct connection first. If that path is blocked, a relay carries their encrypted traffic.</p>
+          <p class="map-caption local-copy">Your laptop can discover the PC on the local network and connect to it directly. They can keep working together even if the internet goes down.</p>
+        </fieldset>
+      </div>
+    </header>
+
+    <div class="wrap guide-body">
+      <div class="concepts">
+        <section aria-labelledby="discovery">
+          <h2 id="discovery">How do the devices find each other?</h2>
+          <dl>
+            <dt class="venue">Venue</dt>
+            <dd>The servers your devices use to find one another online. The shared venue is already configured when you install AllMyStuff.</dd>
+            <dt class="mesh">Mesh</dt>
+            <dd>A named group of devices. If both computers join a mesh called <strong>Studio</strong> at the same venue, they can discover each other there.</dd>
+          </dl>
+        </section>
+        <section aria-labelledby="access">
+          <h2 id="access">Who can open the folder?</h2>
+          <dl>
+            <dt class="fleet">Fleet</dt>
+            <dd>The devices you own and have claimed in AllMyStuff. Claim your studio PC and laptop in the same fleet to use your own files across both.</dd>
+            <dt class="sharing">Sharing</dt>
+            <dd>Someone else on the Studio mesh needs your permission. Share the <strong>Projects</strong> folder with a teammate, and they can open it from their devices. You can revoke that share at any time.</dd>
+          </dl>
+        </section>
       </div>
 
-      <div class="next-row">
-        <a class="btn btn-ghost btn-sm" href="../faq/">Reasonable questions <span aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost btn-sm" href="../self-host/">Self-host the servers <span aria-hidden="true">→</span></a>
-        <a class="btn btn-primary btn-sm" href="../download/">Download free</a>
-      </div>
+      <section class="connection-details" aria-labelledby="details-title">
+        <h2 id="details-title">A closer look</h2>
+        <div class="questions">
+          <details>
+            <summary>How do I add a computer on the same network?</summary>
+            <p>On the new computer, choose <strong>Make claimable</strong>. Open AllMyStuff on a device you own and claim the new computer when it appears. Nearby discovery uses mDNS and stays on your local network. <a href="../features/device-setup/">Device setup guide</a></p>
+          </details>
+          <details>
+            <summary>What do the connection servers do?</summary>
+            <p>Signaling introduces the devices. STUN helps them work out how to reach each other directly. When a direct route is blocked, TURN can relay the connection. The traffic stays encrypted end to end.</p>
+          </details>
+          <details>
+            <summary>Can I run my own venue?</summary>
+            <p>Yes. Use a machine you keep online and point your devices at its servers. The <a href="../self-host/">self-hosting guide</a> walks through setup. <a href="../service/#private-line">Private Line</a> is the planned managed option.</p>
+          </details>
+          <details>
+            <summary>Why call it a venue?</summary>
+            <p>Picture a group visiting a museum. The museum is the venue. Matching lanyards help the group find one another, like a mesh. What you carry in your backpack is yours, like the devices in your fleet. You can lend a friend your umbrella and take it back later. That’s sharing.</p>
+          </details>
+        </div>
+      </section>
     </div>
-  </section>
+  </main>
 
   <!-- site-footer:start -->
   <footer class="site-footer">
@@ -231,29 +226,5 @@
     </div>
   </footer>
   <!-- site-footer:end -->
-</div>
-
-<script>
-
-(function () {
-  "use strict";
-  // Cross-highlight: hovering or focusing any concept surface (a highlighted
-  // word, a diagram icon, or a card) lights the whole trio for that concept,
-  // the same binding the app's "how it connects" explainer uses.
-  var nodes = Array.prototype.slice.call(document.querySelectorAll("[data-key]"));
-  function light(key, on) {
-    nodes.forEach(function (n) {
-      if (n.getAttribute("data-key") === key) n.classList.toggle("lit", on);
-    });
-  }
-  nodes.forEach(function (n) {
-    var key = n.getAttribute("data-key");
-    n.addEventListener("mouseenter", function () { light(key, true); });
-    n.addEventListener("mouseleave", function () { light(key, false); });
-    n.addEventListener("focus", function () { light(key, true); });
-    n.addEventListener("blur", function () { light(key, false); });
-  });
-})();
-</script>
 </body>
 </html>

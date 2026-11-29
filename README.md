@@ -28,8 +28,8 @@ skill.
   steps to get started. Images in `assets/features/` use the AllMyStuff GUI's
   demo workspace. Files, Terminal, Always On, and Support show sample data.
 - `scripts/sync_navigation.py`: updates the shared header and footer in the
-  checked-in HTML. The feature bar uses the titles, links, and thumbnails from
-  the homepage grid. After changing the grid or shared navigation, run
+  checked-in HTML. Every content page includes the feature bar, with titles,
+  links, and thumbnails from the homepage grid. After changing the grid or shared navigation, run
   `python scripts/sync_navigation.py`. Site validation checks for drift.
 - `software/`: redirects for previous feature and console addresses.
 - `hardware/`: optional, the CEC KVM line: OS-down recovery demo, wiring diagram, full specs. Plain HTML + vanilla JS, no framework.
