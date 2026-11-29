@@ -58,13 +58,14 @@
     </nav>
     <nav class="feature-subnav" aria-label="All features">
       <ul class="wrap feature-jump-list" role="list">
+        <li><a class="features-home" href="../#features">Features</a></li>
         <li><a href="../features/remote-control/">
           Remote control
           <img class="feature-preview" src="../assets/features/remote-control.webp" alt="" loading="lazy" decoding="async">
         </a></li>
-        <li><a href="../features/device-setup/">
-          Device setup
-          <img class="feature-preview" src="../assets/features/device-setup.webp" alt="" loading="lazy" decoding="async">
+        <li><a href="../features/private-networking/">
+          Private networking
+          <img class="feature-preview" src="../assets/features/private-networking.webp" alt="" loading="lazy" decoding="async">
         </a></li>
         <li><a href="../features/always-on/">
           Always On
@@ -72,15 +73,15 @@
         </a></li>
         <li><a href="../features/support/">
           Support
-          <img class="feature-preview feature-closeup" src="../assets/features/support.webp" alt="" loading="lazy" decoding="async">
+          <img class="feature-preview" src="../assets/features/support.webp" alt="" loading="lazy" decoding="async">
         </a></li>
         <li><a href="../features/sites/">
           Sites
-          <img class="feature-preview feature-closeup" src="../assets/features/sites.webp" alt="" loading="lazy" decoding="async">
+          <img class="feature-preview" src="../assets/features/sites.webp" alt="" loading="lazy" decoding="async">
         </a></li>
         <li><a href="../features/mapped-drives/">
           Mapped drives
-          <img class="feature-preview feature-closeup" src="../assets/features/mapped-drives.webp" alt="" loading="lazy" decoding="async">
+          <img class="feature-preview" src="../assets/features/mapped-drives.webp" alt="" loading="lazy" decoding="async">
         </a></li>
         <li><a href="../features/files/">
           Files
@@ -98,13 +99,13 @@
           Rooms
           <img class="feature-preview" src="../assets/features/rooms.webp" alt="" loading="lazy" decoding="async">
         </a></li>
-        <li><a href="../features/private-networking/">
-          Private networking
-          <img class="feature-preview" src="../assets/features/private-networking.webp" alt="" loading="lazy" decoding="async">
+        <li><a href="../features/agents/">
+          Agents
+          <img class="feature-preview" src="../assets/features/agents.webp" alt="" loading="lazy" decoding="async">
         </a></li>
         <li><a href="../features/hardware-kvm/">
           Hardware KVM
-          <img class="feature-preview feature-photo" src="../assets/kvm-angled.png" alt="" loading="lazy" decoding="async">
+          <img class="feature-preview" src="../assets/features/hardware-kvm.webp" alt="" loading="lazy" decoding="async">
         </a></li>
       </ul>
     </nav>
@@ -166,7 +167,7 @@
         </details>
         <details>
           <summary>How does a new device get claimed?</summary>
-          <p>It announces itself over mDNS on a claim channel that never leaves your LAN: no IPs to type, no cloud round-trip, and it works before the device even has the right time. On a computer, choose Make claimable first. It appears in your app's claim sheet, you tap Claim, and it joins your fleet. Claiming over the internet is off by default; turn it on for a device and you claim it with a one-time ID that's only shown while it's claimable, instead of an open door. <a href="../layers/">The same-room shortcut, explained →</a></p>
+          <p>It announces itself over mDNS on a claim channel that never leaves your LAN: no IPs to type, no cloud round-trip, and it works before the device even has the right time. On a computer, choose Make claimable first. On the owning computer, open <a href="../features/private-networking/#fleet-setup">Private networking → Fleet setup</a>, review the devices ready to claim, and select Claim this device. Claiming over the internet is off by default; turn it on for a device and you claim it with a one-time ID that's only shown while it's claimable, instead of an open door. <a href="../layers/">The same-room shortcut, explained →</a></p>
         </details>
         <details>
           <summary>Am I locked in?</summary>
@@ -247,7 +248,7 @@
             <ul>
               <li><a href="../download/">Download AllMyStuff</a></li>
               <li><a href="../#agent-skill">Install the agent skill</a></li>
-              <li><a href="../features/device-setup/">Connect a device</a></li>
+              <li><a href="../features/private-networking/#fleet-setup">Connect a device</a></li>
               <li><a href="../linux/">Linux compatibility</a></li>
             </ul>
           </div>

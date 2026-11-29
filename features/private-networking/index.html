@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Private networking · AllMyStuff</title>
-  <meta name="description" content="Connect your devices over encrypted meshes and choose where their connections are coordinated.">
+  <meta name="description" content="Claim a computer, manage the devices in your fleet, and choose the meshes and venues that connect them in AllMyStuff.">
   <link rel="canonical" href="https://allmystuff.works/features/private-networking/">
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
   <link rel="stylesheet" href="../../ds/cec/tokens/fonts.css">
@@ -33,13 +33,14 @@
     </nav>
     <nav class="feature-subnav" aria-label="All features">
       <ul class="wrap feature-jump-list" role="list">
+        <li><a class="features-home" href="../../#features">Features</a></li>
         <li><a href="../../features/remote-control/">
           Remote control
           <img class="feature-preview" src="../../assets/features/remote-control.webp" alt="" loading="lazy" decoding="async">
         </a></li>
-        <li><a href="../../features/device-setup/">
-          Device setup
-          <img class="feature-preview" src="../../assets/features/device-setup.webp" alt="" loading="lazy" decoding="async">
+        <li><a href="../../features/private-networking/" aria-current="page">
+          Private networking
+          <img class="feature-preview" src="../../assets/features/private-networking.webp" alt="" loading="lazy" decoding="async">
         </a></li>
         <li><a href="../../features/always-on/">
           Always On
@@ -47,15 +48,15 @@
         </a></li>
         <li><a href="../../features/support/">
           Support
-          <img class="feature-preview feature-closeup" src="../../assets/features/support.webp" alt="" loading="lazy" decoding="async">
+          <img class="feature-preview" src="../../assets/features/support.webp" alt="" loading="lazy" decoding="async">
         </a></li>
         <li><a href="../../features/sites/">
           Sites
-          <img class="feature-preview feature-closeup" src="../../assets/features/sites.webp" alt="" loading="lazy" decoding="async">
+          <img class="feature-preview" src="../../assets/features/sites.webp" alt="" loading="lazy" decoding="async">
         </a></li>
         <li><a href="../../features/mapped-drives/">
           Mapped drives
-          <img class="feature-preview feature-closeup" src="../../assets/features/mapped-drives.webp" alt="" loading="lazy" decoding="async">
+          <img class="feature-preview" src="../../assets/features/mapped-drives.webp" alt="" loading="lazy" decoding="async">
         </a></li>
         <li><a href="../../features/files/">
           Files
@@ -73,13 +74,13 @@
           Rooms
           <img class="feature-preview" src="../../assets/features/rooms.webp" alt="" loading="lazy" decoding="async">
         </a></li>
-        <li><a href="../../features/private-networking/" aria-current="page">
-          Private networking
-          <img class="feature-preview" src="../../assets/features/private-networking.webp" alt="" loading="lazy" decoding="async">
+        <li><a href="../../features/agents/">
+          Agents
+          <img class="feature-preview" src="../../assets/features/agents.webp" alt="" loading="lazy" decoding="async">
         </a></li>
         <li><a href="../../features/hardware-kvm/">
           Hardware KVM
-          <img class="feature-preview feature-photo" src="../../assets/kvm-angled.png" alt="" loading="lazy" decoding="async">
+          <img class="feature-preview" src="../../assets/features/hardware-kvm.webp" alt="" loading="lazy" decoding="async">
         </a></li>
       </ul>
     </nav>
@@ -88,52 +89,50 @@
 
   <main class="feature-story">
     <div class="wrap">
-      <a class="back-link" href="../../#features"><span aria-hidden="true">←</span> All features</a>
       <header class="feature-hero">
-        <div>
-          <h1 class="display-xl">Private networking</h1>
-          <p class="lede">Connect your devices over encrypted meshes and choose where their connections are coordinated.</p>
-        </div>
-        <figure>
-          <img src="../../assets/features/private-networking.webp" alt="AllMyStuff Meshes settings showing multiple networks and their controls" decoding="async">
-          <figcaption>The Meshes settings page shows which networks are active.</figcaption>
-        </figure>
+        <h1 class="display-xl">Private networking</h1>
+        <p class="lede">Claim the computers you own, connect them over encrypted meshes, and choose the venue that coordinates their connections.</p>
       </header>
-
-      <div class="feature-body">
-        <section aria-labelledby="uses-title">
-          <h2 class="display-s" id="uses-title">What you can do</h2>
-          <div class="feature-uses">
-            <div>
-              <h3>Use the mesh that fits</h3>
-              <p>Join an invited mesh, switch meshes on and off, or leave a mesh you no longer use.</p>
-            </div>
-            <div>
-              <h3>Keep access tied to ownership or shares</h3>
-              <p>A mesh gives devices a way to reach each other. Ownership, individual shares, and Rooms determine what another device can do.</p>
-            </div>
-            <div>
-              <h3>Choose your infrastructure</h3>
-              <p>Use the shared venue or run your own. The network guide explains signaling, direct connections, and encrypted traffic over relays.</p>
-            </div>
-          </div>
-        </section>
-
-        <section class="quick-start" aria-labelledby="start-title">
-          <h2 class="display-s" id="start-title">Get started</h2>
+      <div class="workspace-guide">
+        <figure class="workspace-shot">
+          <a href="../../assets/features/workspaces/private-networking.webp" aria-label="View full-size Private networking screenshot">
+            <img src="../../assets/features/workspaces/private-networking.webp" width="1525" height="823" alt="Fleet setup shows the devices you own and the ones ready to claim. Below it, the connections are grouped by venue, mesh, and fleet." decoding="async">
+          </a>
+          <figcaption><span>Fleet setup shows the devices you own and the ones ready to claim. Below it, the connections are grouped by venue, mesh, and fleet.</span> <a href="../../assets/features/workspaces/private-networking.webp">View full-size sample <span aria-hidden="true">↗</span></a></figcaption>
+        </figure>
+        <section class="quick-start" id="fleet-setup" aria-labelledby="start-title">
+          <h2 class="display-s" id="start-title">Connect a device</h2>
           <ol>
-            <li>Open Settings → Meshes.</li>
-            <li>Choose an existing mesh or join using the invitation you received.</li>
-            <li>Confirm the devices are reachable and check the permissions for the task.</li>
+            <li>On your first computer, open <strong>Private networking → Fleet setup</strong> and start or join a fleet. The first-run tour can walk you through this.</li>
+            <li>On the computer you want to add, choose <strong>Make claimable</strong>. On the owning computer, open <strong>Ready to claim → Review devices</strong> and choose <strong>Claim this device</strong>.</li>
+            <li>For a computer on another network, use its one-time remote claim ID. Once connected, find it under <strong>Your devices</strong>.</li>
           </ol>
           <a class="detail-link" href="../../layers/">See how connections work <span aria-hidden="true">→</span></a>
+          <a class="detail-link" href="https://github.com/mrjeeves/AllMyStuff/blob/main/docs/USING-ALLMYSTUFF.md#claim-a-remote-computer">Remote device claiming guide <span aria-hidden="true">→</span></a>
         </section>
       </div>
+      <section aria-labelledby="uses-title">
+        <h2 class="display-s" id="uses-title">What you can do</h2>
+        <div class="feature-uses">
+          <div>
+            <h3>Manage a fleet and its meshes</h3>
+            <p>Open Manage fleet to review your devices. Under Mesh, join an invited mesh, switch meshes on and off, or leave a mesh you no longer use.</p>
+          </div>
+          <div>
+            <h3>Keep access tied to ownership or shares</h3>
+            <p>A mesh gives devices a way to reach each other. Ownership, individual shares, and Rooms determine what another device can do.</p>
+          </div>
+          <div>
+            <h3>Choose your infrastructure</h3>
+            <p>Use the shared venue or run your own. The network guide explains signaling, direct connections, and encrypted traffic over relays.</p>
+          </div>
+        </div>
+      </section>
 
       <nav class="feature-related" aria-label="Related features">
         <h2 class="display-s">Related features</h2>
         <ul>
-          <li><a href="../device-setup/">Device setup <span aria-hidden="true">→</span></a></li>
+          <li><a href="../agents/">Agents <span aria-hidden="true">→</span></a></li>
           <li><a href="../sharing/">Sharing <span aria-hidden="true">→</span></a></li>
           <li><a href="../sites/">Sites <span aria-hidden="true">→</span></a></li>
         </ul>
@@ -167,7 +166,7 @@
             <ul>
               <li><a href="../../download/">Download AllMyStuff</a></li>
               <li><a href="../../#agent-skill">Install the agent skill</a></li>
-              <li><a href="../../features/device-setup/">Connect a device</a></li>
+              <li><a href="../../features/private-networking/#fleet-setup">Connect a device</a></li>
               <li><a href="../../linux/">Linux compatibility</a></li>
             </ul>
           </div>

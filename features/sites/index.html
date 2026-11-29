@@ -33,13 +33,14 @@
     </nav>
     <nav class="feature-subnav" aria-label="All features">
       <ul class="wrap feature-jump-list" role="list">
+        <li><a class="features-home" href="../../#features">Features</a></li>
         <li><a href="../../features/remote-control/">
           Remote control
           <img class="feature-preview" src="../../assets/features/remote-control.webp" alt="" loading="lazy" decoding="async">
         </a></li>
-        <li><a href="../../features/device-setup/">
-          Device setup
-          <img class="feature-preview" src="../../assets/features/device-setup.webp" alt="" loading="lazy" decoding="async">
+        <li><a href="../../features/private-networking/">
+          Private networking
+          <img class="feature-preview" src="../../assets/features/private-networking.webp" alt="" loading="lazy" decoding="async">
         </a></li>
         <li><a href="../../features/always-on/">
           Always On
@@ -47,15 +48,15 @@
         </a></li>
         <li><a href="../../features/support/">
           Support
-          <img class="feature-preview feature-closeup" src="../../assets/features/support.webp" alt="" loading="lazy" decoding="async">
+          <img class="feature-preview" src="../../assets/features/support.webp" alt="" loading="lazy" decoding="async">
         </a></li>
         <li><a href="../../features/sites/" aria-current="page">
           Sites
-          <img class="feature-preview feature-closeup" src="../../assets/features/sites.webp" alt="" loading="lazy" decoding="async">
+          <img class="feature-preview" src="../../assets/features/sites.webp" alt="" loading="lazy" decoding="async">
         </a></li>
         <li><a href="../../features/mapped-drives/">
           Mapped drives
-          <img class="feature-preview feature-closeup" src="../../assets/features/mapped-drives.webp" alt="" loading="lazy" decoding="async">
+          <img class="feature-preview" src="../../assets/features/mapped-drives.webp" alt="" loading="lazy" decoding="async">
         </a></li>
         <li><a href="../../features/files/">
           Files
@@ -73,13 +74,13 @@
           Rooms
           <img class="feature-preview" src="../../assets/features/rooms.webp" alt="" loading="lazy" decoding="async">
         </a></li>
-        <li><a href="../../features/private-networking/">
-          Private networking
-          <img class="feature-preview" src="../../assets/features/private-networking.webp" alt="" loading="lazy" decoding="async">
+        <li><a href="../../features/agents/">
+          Agents
+          <img class="feature-preview" src="../../assets/features/agents.webp" alt="" loading="lazy" decoding="async">
         </a></li>
         <li><a href="../../features/hardware-kvm/">
           Hardware KVM
-          <img class="feature-preview feature-photo" src="../../assets/kvm-angled.png" alt="" loading="lazy" decoding="async">
+          <img class="feature-preview" src="../../assets/features/hardware-kvm.webp" alt="" loading="lazy" decoding="async">
         </a></li>
       </ul>
     </nav>
@@ -88,46 +89,43 @@
 
   <main class="feature-story">
     <div class="wrap">
-      <a class="back-link" href="../../#features"><span aria-hidden="true">←</span> All features</a>
       <header class="feature-hero">
-        <div>
-          <h1 class="display-xl">Sites</h1>
-          <p class="lede">Make web apps, databases, and other TCP services running on your machines reachable through AllMyStuff.</p>
-        </div>
-        <figure>
-          <img src="../../assets/features/sites-workspace.webp" alt="The Sites sidebar beside the AllMyStuff device graph, with a localhost mapping and a PostgreSQL port listed" decoding="async">
-          <figcaption>Sites lists services and shows the local address assigned to a mapping.</figcaption>
-        </figure>
+        <h1 class="display-xl">Sites</h1>
+        <p class="lede">Make web apps, databases, and other TCP services running on your machines reachable through AllMyStuff.</p>
       </header>
-
-      <div class="feature-body">
-        <section aria-labelledby="uses-title">
-          <h2 class="display-s" id="uses-title">What you can do</h2>
-          <div class="feature-uses">
-            <div>
-              <h3>Reach the service locally</h3>
-              <p>Map an approved Site on a client device. A browser, database client, or other TCP client connects to the local address AllMyStuff displays. Saved mappings reconnect when the host and service are available after a restart.</p>
-            </div>
-            <div>
-              <h3>Expose a service by name</h3>
-              <p>Choose a listening port from Your ports on the service host. Give it a name and verify who has access. Any login required by the application still applies.</p>
-            </div>
-            <div id="shared-storage">
-              <h3>Use a mapped drive for service files</h3>
-              <p>Map the shared folder on the computer running the service. Check that the application supports network storage and that its account can open the path. Watch the service start with that path before testing the Site.</p>
-            </div>
-          </div>
-        </section>
-
+      <div class="workspace-guide">
+        <figure class="workspace-shot">
+          <a href="../../assets/features/workspaces/sites.webp" aria-label="View full-size Sites screenshot">
+            <img src="../../assets/features/workspaces/sites.webp" width="1525" height="584" alt="Local mappings shows the addresses clients use. Reachable services and Exposed from this device show the two sides of a Site." decoding="async">
+          </a>
+          <figcaption><span>Local mappings shows the addresses clients use. Reachable services and Exposed from this device show the two sides of a Site.</span> <a href="../../assets/features/workspaces/sites.webp">View full-size sample <span aria-hidden="true">↗</span></a></figcaption>
+        </figure>
         <section class="quick-start" aria-labelledby="start-title">
           <h2 class="display-s" id="start-title">Get started</h2>
           <ol>
-            <li>On the service host, start the app. In Sites → Your ports, find its listening port and choose Expose.</li>
-            <li>On the device that needs to connect, choose Map next to the Site.</li>
-            <li>Use the localhost address in the appropriate app. Check the assigned port if the client needs a fixed one.</li>
+            <li>On the host, start the service. Open the <strong>Sites</strong> sidebar, find its listening port under <strong>Your ports</strong>, and choose <strong>Expose</strong>.</li>
+            <li>On the client, open the Sites workspace. Under <strong>Reachable services</strong>, select the service marked <strong>Map Site</strong>.</li>
+            <li>Find the address in <strong>Local mappings</strong>. For example, a Resolve client can use <code>127.0.0.1:5432</code> when its Project Server maps to local port 5432.</li>
           </ol>
         </section>
       </div>
+      <section aria-labelledby="uses-title">
+        <h2 class="display-s" id="uses-title">What you can do</h2>
+        <div class="feature-uses">
+          <div>
+            <h3>Reach the service locally</h3>
+            <p>Map an approved Site on a client device. A browser, database client, or other TCP client connects to the local address AllMyStuff displays. Saved mappings reconnect when the host and service are available after a restart.</p>
+          </div>
+          <div>
+            <h3>Expose a service by name</h3>
+            <p>Choose a listening port from Your ports on the service host. Give it a name and verify who has access. Any login required by the application still applies.</p>
+          </div>
+          <div id="shared-storage">
+            <h3>Use a mapped drive for service files</h3>
+            <p>Map the shared folder on the computer running the service. Check that the application supports network storage and that its account can open the path. Watch the service start with that path before testing the Site.</p>
+          </div>
+        </div>
+      </section>
 
       <nav class="feature-related" aria-label="Related features">
         <h2 class="display-s">Related features</h2>
@@ -166,7 +164,7 @@
             <ul>
               <li><a href="../../download/">Download AllMyStuff</a></li>
               <li><a href="../../#agent-skill">Install the agent skill</a></li>
-              <li><a href="../../features/device-setup/">Connect a device</a></li>
+              <li><a href="../../features/private-networking/#fleet-setup">Connect a device</a></li>
               <li><a href="../../linux/">Linux compatibility</a></li>
             </ul>
           </div>

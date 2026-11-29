@@ -33,13 +33,14 @@
     </nav>
     <nav class="feature-subnav" aria-label="All features">
       <ul class="wrap feature-jump-list" role="list">
+        <li><a class="features-home" href="../../#features">Features</a></li>
         <li><a href="../../features/remote-control/">
           Remote control
           <img class="feature-preview" src="../../assets/features/remote-control.webp" alt="" loading="lazy" decoding="async">
         </a></li>
-        <li><a href="../../features/device-setup/">
-          Device setup
-          <img class="feature-preview" src="../../assets/features/device-setup.webp" alt="" loading="lazy" decoding="async">
+        <li><a href="../../features/private-networking/">
+          Private networking
+          <img class="feature-preview" src="../../assets/features/private-networking.webp" alt="" loading="lazy" decoding="async">
         </a></li>
         <li><a href="../../features/always-on/" aria-current="page">
           Always On
@@ -47,15 +48,15 @@
         </a></li>
         <li><a href="../../features/support/">
           Support
-          <img class="feature-preview feature-closeup" src="../../assets/features/support.webp" alt="" loading="lazy" decoding="async">
+          <img class="feature-preview" src="../../assets/features/support.webp" alt="" loading="lazy" decoding="async">
         </a></li>
         <li><a href="../../features/sites/">
           Sites
-          <img class="feature-preview feature-closeup" src="../../assets/features/sites.webp" alt="" loading="lazy" decoding="async">
+          <img class="feature-preview" src="../../assets/features/sites.webp" alt="" loading="lazy" decoding="async">
         </a></li>
         <li><a href="../../features/mapped-drives/">
           Mapped drives
-          <img class="feature-preview feature-closeup" src="../../assets/features/mapped-drives.webp" alt="" loading="lazy" decoding="async">
+          <img class="feature-preview" src="../../assets/features/mapped-drives.webp" alt="" loading="lazy" decoding="async">
         </a></li>
         <li><a href="../../features/files/">
           Files
@@ -73,13 +74,13 @@
           Rooms
           <img class="feature-preview" src="../../assets/features/rooms.webp" alt="" loading="lazy" decoding="async">
         </a></li>
-        <li><a href="../../features/private-networking/">
-          Private networking
-          <img class="feature-preview" src="../../assets/features/private-networking.webp" alt="" loading="lazy" decoding="async">
+        <li><a href="../../features/agents/">
+          Agents
+          <img class="feature-preview" src="../../assets/features/agents.webp" alt="" loading="lazy" decoding="async">
         </a></li>
         <li><a href="../../features/hardware-kvm/">
           Hardware KVM
-          <img class="feature-preview feature-photo" src="../../assets/kvm-angled.png" alt="" loading="lazy" decoding="async">
+          <img class="feature-preview" src="../../assets/features/hardware-kvm.webp" alt="" loading="lazy" decoding="async">
         </a></li>
       </ul>
     </nav>
@@ -88,55 +89,52 @@
 
   <main class="feature-story">
     <div class="wrap">
-      <a class="back-link" href="../../#features"><span aria-hidden="true">←</span> All features</a>
       <header class="feature-hero">
-        <div>
-          <h1 class="display-xl">Always On</h1>
-          <p class="lede">Run the AllMyStuff node as a background service so your devices can stay reachable when the desktop app is closed.</p>
-        </div>
-        <figure>
-          <img src="../../assets/features/always-on.webp" alt="AllMyStuff Settings with Always On selected and service controls visible" decoding="async">
-          <figcaption>Example Always On settings with the background service running.</figcaption>
-        </figure>
+        <h1 class="display-xl">Always On</h1>
+        <p class="lede">Run the AllMyStuff node as a background service so your devices can stay reachable when the desktop app is closed.</p>
       </header>
-
-      <div class="feature-body">
-        <section aria-labelledby="uses-title">
-          <h2 class="display-s" id="uses-title">What you can do</h2>
-          <div class="feature-uses">
-            <div>
-              <h3>Choose how it starts</h3>
-              <p>Windows uses a system service at boot. On macOS and Linux, a per-user service starts at login and a system service can start at boot.</p>
-            </div>
-            <div>
-              <h3>Run a headless computer</h3>
-              <p>Use the node without a graphical desktop. AMSTerm can use it for an authorized shell.</p>
-            </div>
-            <div>
-              <h3>Check the capability from the client</h3>
-              <p>Verify the device and the specific capability you need after a restart. Desktop capture and user mounts can still require a user session.</p>
-            </div>
-          </div>
-        </section>
-
+      <div class="workspace-guide">
+        <figure class="workspace-shot">
+          <a href="../../assets/features/workspaces/always-on.webp" aria-label="View full-size Always On screenshot">
+            <img src="../../assets/features/workspaces/always-on.webp" width="1525" height="355" alt="Startup, window behavior, background service status, and update settings appear together in Always On." decoding="async">
+          </a>
+          <figcaption><span>Startup, window behavior, background service status, and update settings appear together in Always On.</span> <a href="../../assets/features/workspaces/always-on.webp">View full-size sample <span aria-hidden="true">↗</span></a></figcaption>
+        </figure>
         <section class="quick-start" aria-labelledby="start-title">
           <h2 class="display-s" id="start-title">Get started</h2>
           <ol>
-            <li>Open Settings → Always On or use the CLI on the computer that should stay reachable.</li>
-            <li>Install or start the service with the appropriate OS permissions.</li>
-            <li>Check the service status and test access from your other device.</li>
+            <li>Open <strong>Always On</strong> on the computer you want to reach.</li>
+            <li>Under <strong>Run as a background service</strong>, install or start the service with the permissions your OS requests. Use Startup and Window to choose how the desktop app opens.</li>
+            <li>Check the service status and test the capability you need from your other computer after a restart.</li>
           </ol>
           <pre><code>allmystuff service install
 allmystuff service status</code></pre>
         </section>
       </div>
+      <section aria-labelledby="uses-title">
+        <h2 class="display-s" id="uses-title">What you can do</h2>
+        <div class="feature-uses">
+          <div>
+            <h3>Choose how it starts</h3>
+            <p>Windows uses a system service at boot. On macOS and Linux, a per-user service starts at login and a system service can start at boot.</p>
+          </div>
+          <div>
+            <h3>Run a headless computer</h3>
+            <p>Use the node without a graphical desktop. AMSTerm can use it for an authorized shell.</p>
+          </div>
+          <div>
+            <h3>Check the capability from the client</h3>
+            <p>Verify the device and the specific capability you need after a restart. Desktop capture and user mounts can still require a user session.</p>
+          </div>
+        </div>
+      </section>
 
       <nav class="feature-related" aria-label="Related features">
         <h2 class="display-s">Related features</h2>
         <ul>
           <li><a href="../terminal/">Terminal <span aria-hidden="true">→</span></a></li>
           <li><a href="../remote-control/">Remote control <span aria-hidden="true">→</span></a></li>
-          <li><a href="../device-setup/">Device setup <span aria-hidden="true">→</span></a></li>
+          <li><a href="../private-networking/">Private networking <span aria-hidden="true">→</span></a></li>
         </ul>
       </nav>
     </div>
@@ -168,7 +166,7 @@ allmystuff service status</code></pre>
             <ul>
               <li><a href="../../download/">Download AllMyStuff</a></li>
               <li><a href="../../#agent-skill">Install the agent skill</a></li>
-              <li><a href="../../features/device-setup/">Connect a device</a></li>
+              <li><a href="../../features/private-networking/#fleet-setup">Connect a device</a></li>
               <li><a href="../../linux/">Linux compatibility</a></li>
             </ul>
           </div>
