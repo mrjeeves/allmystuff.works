@@ -111,7 +111,7 @@ def footer(prefix: str) -> str:
           <div>
             <h2>Help and resources</h2>
             <ul>
-              <li><a href="https://support.cec.direct/"{support_id}>Support</a></li>
+              <li><a href="{prefix}features/support/"{support_id}>Using Support</a></li>
               <li><a href="{prefix}faq/"{faq_id}>FAQ</a></li>
               <li><a href="{prefix}self-host/">Self-hosting guide</a></li>
               <li><a href="https://github.com/mrjeeves/AllMyStuff/releases/latest">Latest release</a></li>
@@ -164,10 +164,7 @@ def navigation_updates() -> dict[Path, str]:
     grid = FeatureGrid()
     grid.feed((ROOT / "index.html").read_text(encoding="utf-8"))
     routes = {feature.href for feature in grid.features}
-    feature_pages = {page.parent.relative_to(ROOT).as_posix() + "/" for page in (ROOT / "features").glob("*/index.html")}
-    if routes != feature_pages or len(grid.features) != len(routes):
-        raise ValueError("The homepage grid must link to each feature page once.")
-
+    feature_pages = set()
     updates = {}
     for page in sorted(ROOT.rglob("index.html")):
         html = page.read_text(encoding="utf-8")
@@ -179,10 +176,13 @@ def navigation_updates() -> dict[Path, str]:
         updated = replace_block(html, "site-header", header(prefix), relative_page)
         updated = replace_block(updated, "site-footer", footer(prefix), relative_page)
         route = directory.as_posix() + "/"
-        if route in routes:
+        if directory.parent == Path("features"):
+            feature_pages.add(route)
             updated = replace_block(updated, "feature-nav", feature_nav(prefix, route, grid.features), relative_page)
         if html != updated:
             updates[page] = updated
+    if routes != feature_pages or len(grid.features) != len(routes):
+        raise ValueError("The homepage grid must link to each feature page once.")
     return updates
 
 

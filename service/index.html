@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The service: the Private Line, a server of your own · allmystuff.works</title>
-<meta name="description" content="One optional service, coming soon: the Private Line, a managed VPS we set up end to end, with its own cec.direct subdomain. TLS that renews itself, your own signaling/STUN/TURN venue, and it claims into your fleet like any device. $10/mo, $0 required ever. Need a human? That's support.cec.direct.">
+<meta name="description" content="One optional service, coming soon: the Private Line, a managed VPS we set up end to end, with its own cec.direct subdomain. TLS that renews itself, your own signaling/STUN/TURN venue, and it claims into your fleet like any device. $10/mo, $0 required ever.">
 <meta name="theme-color" content="#070711">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="icon" sizes="48x48 32x32 16x16" href="../favicon.ico">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The service: a server of your own">
-<meta property="og:description" content="The Private Line, coming soon: a managed VPS with its own cec.direct subdomain. Your venue, your node, your address on the internet. $10/mo. The app never needs it. Humans live at support.cec.direct.">
+<meta property="og:description" content="The Private Line, coming soon: a managed VPS with its own cec.direct subdomain. Your venue, your node, your address on the internet. $10/mo. The app never needs it.">
 <meta property="og:url" content="https://allmystuff.works/service/">
 <meta property="og:image" content="https://allmystuff.works/og.png">
 <link rel="stylesheet" href="../ds/cec/tokens/fonts.css">
@@ -67,26 +67,6 @@
   .net-row .v .cn { color: var(--c-name-ink); }
   .net-row .v .cv { color: var(--c-venue-ink); }
   .net-row .v .cf { color: var(--c-node-ink); }
-
-  /* ---- The support hand-off card (mirrors support.cec.direct) ---- */
-  .mock { background: linear-gradient(180deg, var(--surface), var(--bg-2)); border: 1px solid var(--border-bright); border-radius: 12px; padding: 24px 22px; width: min(380px, 100%); box-shadow: 0 30px 80px -30px oklch(0.64 0.255 350 / 0.4); }
-  .mock-badge { display: flex; align-items: center; justify-content: space-between; gap: 9px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
-  .mock-title { font-family: var(--font-display); font-size: 21px; font-weight: 600; line-height: 1.25; margin: 16px 0 6px; color: var(--text); }
-  .mock-sub { font-size: 13.5px; color: var(--dim); margin: 0 0 16px; }
-  .mock-verify { font-size: 12.5px; color: var(--dim); line-height: 1.5; background: var(--bg); border: 1px solid var(--border); border-radius: 5px; padding: 10px 14px; margin: 0 0 16px; }
-  .mock-verify strong { color: var(--text); }
-  .mock-btn { text-align: center; font-weight: 600; font-size: 13.5px; padding: 12px 10px; border-radius: 5px; border: 1px solid transparent; }
-  .mock-btn.primary { background: var(--accent); color: #fff; box-shadow: 0 8px 22px -8px oklch(0.64 0.255 350 / 0.6); }
-  .mock-btn.ghost { border-color: var(--border-bright); color: var(--text); }
-  .mock-deny { text-align: center; margin-top: 11px; font-size: 12.5px; color: var(--faint); }
-  .mock-idbar { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); display: flex; justify-content: center; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-  .mock-idbar .nm { font-size: 11.5px; font-weight: 600; color: var(--dim); }
-  .mock-idbar .num { font-family: var(--font-mono); font-size: 10.5px; color: var(--faint); }
-
-  .step-strip { display: flex; gap: 8px 26px; flex-wrap: wrap; align-items: baseline; margin-top: 22px; }
-  .step-strip .s { display: inline-flex; align-items: baseline; gap: 9px; font-size: 14.5px; color: var(--dim); }
-  .step-strip .n { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--accent); }
-  .step-strip .sep { color: var(--faint); }
 </style>
 </head>
 <body>
@@ -124,7 +104,6 @@
         <div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap;">
           <a class="btn btn-primary" href="https://www.criticalerrorcomputing.com/pages/contact">Coming soon · get in line</a>
           <a class="btn btn-ghost" href="../self-host/">Self-host it free, today</a>
-          <a href="#support" style="font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--label);">Looking for a human? <span aria-hidden="true">↓</span></a>
         </div>
         <div style="margin-top: 34px; display: flex; gap: 32px; flex-wrap: wrap; padding-top: 24px; border-top: 1px solid var(--border);">
           <div>
@@ -238,43 +217,6 @@
     </div>
   </section>
 
-  <!-- ════════ SUPPORT · A HUMAN WHEN YOU WANT ONE ════════ -->
-  <section id="support" class="section" style="background: var(--bg-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
-    <div class="wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: clamp(28px, 4vw, 56px); align-items: center;">
-      <div>
-        <span class="eyebrow">Remote help · asking is always free</span>
-        <h2 class="display-l" style="margin: 16px 0 18px;">Need a human? support.cec.direct.</h2>
-        <p class="lede" style="margin-bottom: 22px;">A real CEC technician, one click away. The app is free and asking is free; the work is priced by the job, or covered by your warranty. Press <b style="color: var(--text);">Ask for help</b>, approve your technician by name, watch every move, end it anytime.</p>
-        <div class="step-strip" style="margin: 0 0 26px;">
-          <span class="s"><span class="n">1</span> Ask for help</span>
-          <span class="sep" aria-hidden="true">→</span>
-          <span class="s"><span class="n">2</span> Approve by name</span>
-          <span class="sep" aria-hidden="true">→</span>
-          <span class="s"><span class="n">3</span> We fix it · you watch</span>
-        </div>
-        <div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap;">
-          <a class="btn btn-primary rep-cue" href="https://support.cec.direct">support.cec.direct <span aria-hidden="true">→</span></a>
-          <span style="font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--label);">free app · free to ask · runs on the AllMyStuff engine</span>
-        </div>
-        <p style="margin: 26px 0 0; font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--label);">Machine won't even boot? The <a href="../hardware/" style="color: var(--accent);">CEC KVM line</a> has a help button on the box itself.</p>
-      </div>
-      <div style="display: grid; place-items: center;">
-        <div class="mock" role="img" aria-label="The CEC Support approval prompt: Alex is trying to connect to your computer; nothing is shared until you approve them by name.">
-          <div class="mock-badge"><span>CEC Support</span><span style="color: var(--faint);">support.cec.direct</span></div>
-          <div class="mock-title">Alex is trying to connect to your computer.</div>
-          <p class="mock-sub">They want to see and control your screen so they can help you.</p>
-          <p class="mock-verify">Only continue if you're expecting <strong>Alex</strong>, the name your technician told you to look for.</p>
-          <div style="display: grid; gap: 9px;">
-            <div class="mock-btn primary">Approve once</div>
-            <div class="mock-btn ghost">Auto-approve for 3 hours</div>
-          </div>
-          <div class="mock-deny">No thanks, don't connect</div>
-          <div class="mock-idbar"><span class="nm">Kitchen PC (KITCHEN-01)</span><span class="num">CEC Support 418 552 903</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ════════ CTA ════════ -->
   <section class="section">
     <div class="wrap">
@@ -330,7 +272,7 @@
           <div>
             <h2>Help and resources</h2>
             <ul>
-              <li><a href="https://support.cec.direct/">Support</a></li>
+              <li><a href="../features/support/">Using Support</a></li>
               <li><a href="../faq/">FAQ</a></li>
               <li><a href="../self-host/">Self-hosting guide</a></li>
               <li><a href="https://github.com/mrjeeves/AllMyStuff/releases/latest">Latest release</a></li>

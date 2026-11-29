@@ -26,14 +26,14 @@ skill.
   copy buttons.
 - `features/`: one page per feature, with an image, capabilities, and the
   steps to get started. Images in `assets/features/` use the AllMyStuff GUI's
-  demo workspace. Files, Terminal, and Always On show sample data.
+  demo workspace. Files, Terminal, Always On, and Support show sample data.
 - `scripts/sync_navigation.py`: updates the shared header and footer in the
   checked-in HTML. The feature bar uses the titles, links, and thumbnails from
   the homepage grid. After changing the grid or shared navigation, run
   `python scripts/sync_navigation.py`. Site validation checks for drift.
 - `software/`: redirects for previous feature and console addresses.
 - `hardware/`: optional, the CEC KVM line: OS-down recovery demo, wiring diagram, full specs. Plain HTML + vanilla JS, no framework.
-- `service/`: optional, one service (coming soon): the Private Line, a managed VPS with its own cec.direct subdomain (auto-TLS, your own signaling/STUN/TURN venue set up by us, claimed into your fleet as a node), compared against the free shared layer. CTAs go to the CEC contact form; remote help hands off to support.cec.direct. Plain HTML.
+- `service/`: the upcoming Private Line, a managed VPS with its own cec.direct subdomain, automatic TLS, and signaling/STUN/TURN services. The page compares it with the free shared layer and links to the CEC contact form.
 - `linux/`: Linux in detail: remote control by desktop session (GNOME Wayland and X11 full control, other Wayland view-only via the portal, headless), rootless drive mapping, packages, Always On, the honest limits of unattended access, and a troubleshooting checklist. Mirrors `AllMyStuff/docs/linux-remote-desktop.md`; keep the two in step. Plain HTML.
 - `faq/`: every question, grouped by topic.
 - `download/`: downloads for every platform, with a "for this machine" suggestion sniffed from the user agent (hidden on phones / when unsure) and a tabbed one-liner picker (macOS/Linux · Windows · from source, auto-picked, with copy buttons, the same wiring myownmesh.net uses). Static links to `releases/latest`; a small script upgrades them to direct versioned asset URLs via the GitHub API when reachable.
