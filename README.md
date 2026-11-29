@@ -37,4 +37,4 @@ Notes:
 
 ## Agent skill
 
-The Terminal console page links to the [AllMyStuff Fleet skill](https://github.com/mrjeeves/AllMyStuff/tree/main/skills/allmystuff-fleet). Maintain the skill in the AllMyStuff app repository so installations and future updates use the same source.
+The Terminal console page links to the [AllMyStuff skill](https://github.com/mrjeeves/AllMyStuff/tree/main/skills/allmystuff). Maintain the skill in the AllMyStuff app repository so installations and future updates use the same source.
