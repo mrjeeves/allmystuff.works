@@ -4,6 +4,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+from sync_navigation import navigation_updates
+
 
 ROOT = Path(__file__).resolve().parents[1]
 SKIP_SCHEMES = {"data", "http", "https", "javascript", "mailto", "tel"}
@@ -35,6 +37,12 @@ def resolve_reference(page: Path, value: str) -> Path | None:
 
 def main() -> int:
     errors: list[str] = []
+    try:
+        for page in navigation_updates():
+            errors.append(f"{page.relative_to(ROOT)}: navigation out of sync. Run python scripts/sync_navigation.py.")
+    except (OSError, ValueError) as error:
+        errors.append(str(error))
+
     pages = sorted(ROOT.rglob("*.html"))
     for page in pages:
         parser = ReferenceParser()
