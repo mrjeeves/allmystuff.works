@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FAQ · reasonable questions · allmystuff.works</title>
-<meta name="description" content="Every reasonable question about allmystuff.works, answered plainly: how the app stays free, what the hardware is for, what the Private Line buys you, where to find a real human, and whether you're locked in. (No.)">
+<meta name="description" content="Answers to common questions about AllMyStuff, including how the app stays free, how remote support works, and what the hardware and Private Line offer.">
 <meta name="theme-color" content="#070711">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="icon" sizes="48x48 32x32 16x16" href="../favicon.ico">
@@ -93,6 +93,10 @@
           <p>Streams are encrypted end to end, and the keys stay on your devices. When a relay carries traffic, it can't decrypt the stream. For a new <a href="../features/support/">Support</a> connection, you can check the helper's name and verification code before approving the request.</p>
         </details>
         <details>
+          <summary>Can someone help me with my computer?</summary>
+          <p>Yes. Open Support for your device and give your nine-digit number to someone you trust. They enter it in AllMyStuff. Check the verification code together, then approve their request when you’re ready to share your screen. <a href="../features/support/">Using Support →</a></p>
+        </details>
+        <details>
           <summary>What does it run on?</summary>
           <p>Linux, macOS and Windows, with the same app on each. Linux is the reference platform, with .deb, .rpm and AppImage packages for x86_64 and arm64. On a Linux desktop, screen and control work on X11 and, since v0.2.122, on GNOME Wayland; other Wayland desktops can be viewed. <a href="../linux/">What works where, by session →</a></p>
         </details>
@@ -152,10 +156,6 @@
           <summary>Can I run those servers myself instead?</summary>
           <p>Yes, always. That's the Private Line's free, do-it-yourself twin. AllMyStuff already runs the open-source MyOwnMesh daemon under the hood; put that same daemon on a box you keep online, switch on its signaling / STUN / TURN roles, and point the app's <b>Settings → Networks → Servers</b> at it. Your introductions then run on hardware only you own. We wrote the whole thing down, step by step. <a href="../self-host/">Self-host it free →</a></p>
         </details>
-        <details>
-          <summary>What if I'd rather a human just fixed it?</summary>
-          <p>If someone you know can help, share your number from <a href="../features/support/">Support in AllMyStuff</a>. If you'd like a Critical Error Computing technician, <a href="https://support.cec.direct/">CEC Support</a> offers a simpler app for receiving help. The app and the request are free. CEC prices the work by the job or covers it under warranty.</p>
-        </details>
       </div>
 
       <!-- Still curious -->
@@ -202,7 +202,7 @@
           <div>
             <h2>Help and resources</h2>
             <ul>
-              <li><a href="https://support.cec.direct/">Get help from CEC</a></li>
+              <li><a href="../features/support/">Using Support</a></li>
               <li><a href="../faq/">FAQ</a></li>
               <li><a href="../self-host/">Self-hosting guide</a></li>
               <li><a href="https://github.com/mrjeeves/AllMyStuff/releases/latest">Latest release</a></li>
