@@ -34,3 +34,7 @@ optional add-ons), one teaser per page, download, and the top three FAQs with a
 Notes:
 - `support.js` loads React 18 from unpkg at runtime (pinned + SRI), so visitors need to be online, which they are; it's a website.
 - The design-system files live under `ds/cec/` (no underscore-prefixed folders, so it deploys with or without Jekyll).
+
+## Agent skill
+
+The [AllMyStuff Fleet skill](skills/allmystuff-fleet/SKILL.md) can be installed in an Agent Skills-compatible client. In Codex, use `$skill-installer` with the [skill folder on GitHub](https://github.com/mrjeeves/allmystuff.works/tree/main/skills/allmystuff-fleet).
