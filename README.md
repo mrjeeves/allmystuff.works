@@ -37,4 +37,4 @@ Notes:
 
 ## Agent skill
 
-The [AllMyStuff Fleet skill](skills/allmystuff-fleet/SKILL.md) can be installed in an Agent Skills-compatible client. In Codex, use `$skill-installer` with the [skill folder on GitHub](https://github.com/mrjeeves/allmystuff.works/tree/main/skills/allmystuff-fleet).
+The Terminal console page links to the [AllMyStuff Fleet skill](https://github.com/mrjeeves/AllMyStuff/tree/main/skills/allmystuff-fleet). Maintain the skill in the AllMyStuff app repository so installations and future updates use the same source.
