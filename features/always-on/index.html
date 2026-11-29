@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Always On · AllMyStuff</title>
+  <meta name="description" content="Run the AllMyStuff node as a background service so your devices can stay reachable when the desktop app is closed.">
+  <link rel="canonical" href="https://allmystuff.works/features/always-on/">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="../../ds/cec/tokens/fonts.css">
+  <link rel="stylesheet" href="../../ds/cec/tokens/colors.css">
+  <link rel="stylesheet" href="../../ds/cec/tokens/typography.css">
+  <link rel="stylesheet" href="../../ds/cec/tokens/spacing.css">
+  <link rel="stylesheet" href="../../ds/cec/tokens/base.css">
+  <link rel="stylesheet" href="../../assets/home.css">
+  <link rel="stylesheet" href="../../assets/feature.css">
+</head>
+<body class="feature-page">
+  <header class="site-header">
+    <nav class="wrap site-nav" aria-label="Main navigation">
+      <a class="site-brand" href="../../">
+        <img src="../../favicon.svg" alt="" width="28" height="28">
+        <span>allmystuff<span>.works</span></span>
+      </a>
+      <div class="site-links">
+        <a href="../../#features">All features</a>
+        <a href="../../download/">Download</a>
+        <a href="https://support.cec.direct/">Support</a>
+      </div>
+      <a class="btn btn-ghost btn-sm nav-install" href="../../#agent-skill">Install skill</a>
+    </nav>
+  </header>
+
+  <main class="feature-story">
+    <div class="wrap">
+      <a class="back-link" href="../../#features"><span aria-hidden="true">←</span> All features</a>
+      <header class="feature-hero">
+        <div>
+          <h1 class="display-xl">Always On</h1>
+          <p class="lede">Run the AllMyStuff node as a background service so your devices can stay reachable when the desktop app is closed.</p>
+        </div>
+        <figure>
+          <img src="../../assets/features/always-on.webp" alt="AllMyStuff Settings with Always On selected and service controls visible" decoding="async">
+          <figcaption>Example Always On settings with the background service running.</figcaption>
+        </figure>
+      </header>
+
+      <div class="feature-body">
+        <section aria-labelledby="uses-title">
+          <h2 class="display-s" id="uses-title">What you can do</h2>
+          <div class="feature-uses">
+            <div>
+              <h3>Choose how it starts</h3>
+              <p>Windows uses a system service at boot. On macOS and Linux, a per-user service starts at login and a system service can start at boot.</p>
+            </div>
+            <div>
+              <h3>Run a headless computer</h3>
+              <p>Use the node without a graphical desktop. AMSTerm can use it for an authorized shell.</p>
+            </div>
+            <div>
+              <h3>Check the capability from the client</h3>
+              <p>Verify the device and the specific capability you need after a restart. Desktop capture and user mounts can still require a user session.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="quick-start" aria-labelledby="start-title">
+          <h2 class="display-s" id="start-title">Get started</h2>
+          <ol>
+            <li>Open Settings → Always On or use the CLI on the computer that should stay reachable.</li>
+            <li>Install or start the service with the appropriate OS permissions.</li>
+            <li>Check the service status and test access from your other device.</li>
+          </ol>
+          <pre><code>allmystuff service install
+allmystuff service status</code></pre>
+        </section>
+      </div>
+
+      <nav class="feature-related" aria-label="Related features">
+        <h2 class="display-s">Related features</h2>
+        <ul>
+          <li><a href="../terminal/">Terminal <span aria-hidden="true">→</span></a></li>
+          <li><a href="../linux/">Linux <span aria-hidden="true">→</span></a></li>
+          <li><a href="../device-setup/">Device setup <span aria-hidden="true">→</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-content">
+      <a class="footer-company" href="https://www.criticalerrorcomputing.com/">A Critical Error Computing product</a>
+      <div class="footer-links">
+        <a href="../../download/">Download AllMyStuff</a>
+        <a href="../../#agent-skill">Install the skill</a>
+        <a href="https://github.com/mrjeeves/AllMyStuff">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

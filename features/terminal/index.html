@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terminal · AllMyStuff</title>
+  <meta name="description" content="Run a command on another computer or share an interactive shell from the app or AMSTerm.">
+  <link rel="canonical" href="https://allmystuff.works/features/terminal/">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="../../ds/cec/tokens/fonts.css">
+  <link rel="stylesheet" href="../../ds/cec/tokens/colors.css">
+  <link rel="stylesheet" href="../../ds/cec/tokens/typography.css">
+  <link rel="stylesheet" href="../../ds/cec/tokens/spacing.css">
+  <link rel="stylesheet" href="../../ds/cec/tokens/base.css">
+  <link rel="stylesheet" href="../../assets/home.css">
+  <link rel="stylesheet" href="../../assets/feature.css">
+</head>
+<body class="feature-page">
+  <header class="site-header">
+    <nav class="wrap site-nav" aria-label="Main navigation">
+      <a class="site-brand" href="../../">
+        <img src="../../favicon.svg" alt="" width="28" height="28">
+        <span>allmystuff<span>.works</span></span>
+      </a>
+      <div class="site-links">
+        <a href="../../#features">All features</a>
+        <a href="../../download/">Download</a>
+        <a href="https://support.cec.direct/">Support</a>
+      </div>
+      <a class="btn btn-ghost btn-sm nav-install" href="../../#agent-skill">Install skill</a>
+    </nav>
+  </header>
+
+  <main class="feature-story">
+    <div class="wrap">
+      <a class="back-link" href="../../#features"><span aria-hidden="true">←</span> All features</a>
+      <header class="feature-hero">
+        <div>
+          <h1 class="display-xl">Terminal</h1>
+          <p class="lede">Run a command on another computer or share an interactive shell from the app or AMSTerm.</p>
+        </div>
+        <figure>
+          <img src="../../assets/features/terminal.webp" alt="The AllMyStuff terminal window showing an example hostname check and directory listing" decoding="async">
+          <figcaption>AllMyStuff terminal window with sample shell output.</figcaption>
+        </figure>
+      </header>
+
+      <div class="feature-body">
+        <section aria-labelledby="uses-title">
+          <h2 class="display-s" id="uses-title">What you can do</h2>
+          <div class="feature-uses">
+            <div>
+              <h3>Work from either interface</h3>
+              <p>Open Terminal from the device or run AMSTerm from your own terminal. Both work with AllMyStuff’s device permissions.</p>
+            </div>
+            <div>
+              <h3>Join the same session</h3>
+              <p>Use Other Terminals in the app or list sessions with AMSTerm. Authorized viewers can attach to an existing shell.</p>
+            </div>
+            <div>
+              <h3>Check who is running the command</h3>
+              <p>Confirm the remote hostname and account when working with user folders or mounts. A Windows Always On terminal can run under LocalSystem.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="quick-start" aria-labelledby="start-title">
+          <h2 class="display-s" id="start-title">Get started</h2>
+          <ol>
+            <li>Find the device in the app or run amst --list.</li>
+            <li>Open Terminal from the device card or run amst with the device name.</li>
+            <li>For a shared shell, use Other Terminals in the app or run amst with --sessions and then --attach followed by the session ID.</li>
+          </ol>
+          <pre><code>amst --list
+amst &quot;Desk PC&quot;</code></pre>
+        </section>
+      </div>
+
+      <nav class="feature-related" aria-label="Related features">
+        <h2 class="display-s">Related features</h2>
+        <ul>
+          <li><a href="../always-on/">Always On <span aria-hidden="true">→</span></a></li>
+          <li><a href="../device-setup/">Device setup <span aria-hidden="true">→</span></a></li>
+          <li><a href="../remote-control/">Remote control <span aria-hidden="true">→</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-content">
+      <a class="footer-company" href="https://www.criticalerrorcomputing.com/">A Critical Error Computing product</a>
+      <div class="footer-links">
+        <a href="../../download/">Download AllMyStuff</a>
+        <a href="../../#agent-skill">Install the skill</a>
+        <a href="https://github.com/mrjeeves/AllMyStuff">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

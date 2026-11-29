@@ -17,13 +17,17 @@ Actions tab, or merge any commit to `main` to kick a fresh one.
 
 The site is organized around one free app and its optional add-ons: the
 software is the whole product; the hardware and the Private Line are extras you
-add only if you need them. Each has a page of its own. The homepage is the
-overview/connector: hero, the "what this is" overview (the free core, then the
-optional add-ons), one teaser per page, download, and the top three FAQs with a
-"More questions" link.
+add only if you need them. Each has a page of its own. The homepage gives
+visitors a feature directory and the option to install the AllMyStuff agent
+skill.
 
-- `index.html`: the homepage/overview (uses `support.js`, the x-dc runtime).
-- `software/`: the free app, the core: the four scenes (console, shell + files, sharing, fleet) and the graph/mesh explainer. Plain HTML.
+- `index.html`: the illustrated homepage feature directory and agent install
+  options. The plain HTML works independently of `assets/home.js`, which adds
+  copy buttons.
+- `features/`: one page per feature, with an image, capabilities, and the
+  steps to get started. Images in `assets/features/` use the AllMyStuff GUI's
+  demo workspace. Files, Terminal, and Always On show sample data.
+- `software/`: redirects for previous feature and console addresses.
 - `hardware/`: optional, the CEC KVM line: OS-down recovery demo, wiring diagram, full specs. Plain HTML + vanilla JS, no framework.
 - `service/`: optional, one service (coming soon): the Private Line, a managed VPS with its own cec.direct subdomain (auto-TLS, your own signaling/STUN/TURN venue set up by us, claimed into your fleet as a node), compared against the free shared layer. CTAs go to the CEC contact form; remote help hands off to support.cec.direct. Plain HTML.
 - `linux/`: Linux in detail: remote control by desktop session (GNOME Wayland and X11 full control, other Wayland view-only via the portal, headless), rootless drive mapping, packages, Always On, the honest limits of unattended access, and a troubleshooting checklist. Mirrors `AllMyStuff/docs/linux-remote-desktop.md`; keep the two in step. Plain HTML.
@@ -34,3 +38,7 @@ optional add-ons), one teaser per page, download, and the top three FAQs with a
 Notes:
 - `support.js` loads React 18 from unpkg at runtime (pinned + SRI), so visitors need to be online, which they are; it's a website.
 - The design-system files live under `ds/cec/` (no underscore-prefixed folders, so it deploys with or without Jekyll).
+
+## Agent skill
+
+The homepage links to the [AllMyStuff skill](https://github.com/mrjeeves/AllMyStuff/tree/main/skills/allmystuff) and provides a Codex install prompt and a terminal command. The Codex link opens the same prompt as a draft in the desktop app. Feature pages link back to these options. Maintain the skill in the app repository so installations and future updates use the same source.
