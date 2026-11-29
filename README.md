@@ -26,7 +26,7 @@ skill.
   copy buttons.
 - `features/`: one page per feature, with an image, capabilities, and the
   steps to get started. Images in `assets/features/` use the AllMyStuff GUI's
-  demo workspace. Files, Terminal, and Always On show sample data.
+  demo workspace. Files, Terminal, Always On, and Support show sample data.
 - `scripts/sync_navigation.py`: updates the shared header and footer in the
   checked-in HTML. The feature bar uses the titles, links, and thumbnails from
   the homepage grid. After changing the grid or shared navigation, run
