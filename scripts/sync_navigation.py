@@ -57,7 +57,7 @@ class FeatureGrid(HTMLParser):
             self.href = ""
 
 
-def header(prefix: str) -> str:
+def header(prefix: str, current: str, features: list[Feature]) -> str:
     return f"""  <header class="site-header">
     <nav class="wrap site-nav" aria-label="Main navigation">
       <a class="site-brand" href="{prefix or './'}">
@@ -66,12 +66,13 @@ def header(prefix: str) -> str:
       </a>
       <div class="site-links">
         <a href="{prefix}#features">Features</a>
-        <a href="{prefix}hardware/">Hardware</a>
         <a href="{prefix}layers/">How it works</a>
         <a href="{prefix}download/">Download</a>
+        <a href="{prefix}faq/">FAQ</a>
       </div>
       <a class="btn btn-ghost btn-sm nav-install" href="{prefix}#agent-skill">Install skill</a>
     </nav>
+{feature_nav(prefix, current, features)}
   </header>"""
 
 
@@ -136,18 +137,18 @@ def feature_nav(prefix: str, current: str, features: list[Feature]) -> str:
     for feature in features:
         active = ' aria-current="page"' if feature.href == current else ""
         items.append(
-            f'      <li><a href="{escape(prefix + feature.href)}"{active}>'
-            f'\n        {escape(feature.title)}'
-            f'\n        <img class="{escape(feature.image_class)}" src="{escape(prefix + feature.image)}"'
+            f'        <li><a href="{escape(prefix + feature.href)}"{active}>'
+            f'\n          {escape(feature.title)}'
+            f'\n          <img class="{escape(feature.image_class)}" src="{escape(prefix + feature.image)}"'
             ' alt="" loading="lazy" decoding="async">'
-            '\n      </a></li>'
+            '\n        </a></li>'
         )
     links = "\n".join(items)
-    return f"""  <nav class="feature-subnav" aria-label="All features">
-    <ul class="wrap feature-jump-list" role="list">
+    return f"""    <nav class="feature-subnav" aria-label="All features">
+      <ul class="wrap feature-jump-list" role="list">
 {links}
-    </ul>
-  </nav>"""
+      </ul>
+    </nav>"""
 
 
 def replace_block(html: str, name: str, body: str, page: Path) -> str:
@@ -173,12 +174,11 @@ def navigation_updates() -> dict[Path, str]:
         directory = page.parent.relative_to(ROOT)
         prefix = "../" * len(directory.parts)
         relative_page = page.relative_to(ROOT)
-        updated = replace_block(html, "site-header", header(prefix), relative_page)
-        updated = replace_block(updated, "site-footer", footer(prefix), relative_page)
         route = directory.as_posix() + "/"
+        updated = replace_block(html, "site-header", header(prefix, route, grid.features), relative_page)
+        updated = replace_block(updated, "site-footer", footer(prefix), relative_page)
         if directory.parent == Path("features"):
             feature_pages.add(route)
-            updated = replace_block(updated, "feature-nav", feature_nav(prefix, route, grid.features), relative_page)
         if html != updated:
             updates[page] = updated
     if routes != feature_pages or len(grid.features) != len(routes):
