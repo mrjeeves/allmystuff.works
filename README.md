@@ -37,4 +37,4 @@ Notes:
 
 ## Agent skill
 
-The Terminal console page links to the [AllMyStuff skill](https://github.com/mrjeeves/AllMyStuff/tree/main/skills/allmystuff). Maintain the skill in the AllMyStuff app repository so installations and future updates use the same source.
+The homepage and Terminal console page link to the [AllMyStuff skill](https://github.com/mrjeeves/AllMyStuff/tree/main/skills/allmystuff). Maintain the skill in the AllMyStuff app repository so installations and future updates use the same source.

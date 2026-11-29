@@ -56,15 +56,31 @@
   .copy-btn:hover { color: var(--text); border-color: var(--border-bright); }
   .copy-btn.copied { color: var(--ok); border-color: var(--ok); }
 
-  /* ---- "And everything around them": the compact feature grid ---- */
-  .ftiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 14px; }
-  .ftile { display: flex; flex-direction: column; gap: 7px; background: linear-gradient(180deg, var(--surface), var(--bg-2)); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px 20px; transition: border-color var(--dur-base) ease; }
-  a.ftile:hover { border-color: var(--accent-line); }
-  .ftile .k { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--label); }
-  .ftile .k.new { color: var(--accent); }
-  .ftile h4 { font-family: var(--font-display); font-size: 19px; font-weight: 600; line-height: 1.2; margin: 0; color: var(--text); }
-  .ftile p { font-size: 14px; color: var(--dim); line-height: 1.55; margin: 0; }
-  .ftile .go { margin-top: auto; padding-top: 6px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+  .feature-choices { display: grid; grid-template-columns: minmax(0, 2fr) auto minmax(0, 1fr); align-items: stretch; gap: 24px; }
+  .feature-browser { min-width: 0; }
+  .feature-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+  .feature-header h2 { margin: 0; }
+  .feature-controls { display: flex; gap: 8px; }
+  .feature-controls[hidden] { display: none; }
+  .feature-controls .btn { min-width: 44px; min-height: 44px; padding: 0 12px; font-size: 20px; }
+  .feature-controls [aria-disabled="true"] { opacity: 0.45; cursor: default; }
+  .feature-rail { display: grid; grid-auto-flow: column; grid-auto-columns: 44%; gap: 12px; margin: 0; padding: 3px 3px 12px; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 3px; scrollbar-width: thin; scrollbar-color: var(--border-bright) transparent; }
+  .feature-card { display: flex; flex-direction: column; gap: 12px; padding: clamp(16px, 2vw, 24px); border: 1px solid var(--border); border-radius: 8px; background: linear-gradient(180deg, var(--surface), var(--bg-2)); scroll-snap-align: start; }
+  .feature-card h3 { margin: 0; }
+  .feature-card p { color: var(--dim); line-height: 1.55; margin: 0; }
+  .feature-card a { align-self: start; margin-top: auto; color: var(--accent); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+  .feature-or { align-self: center; margin: 0; font-family: var(--font-mono); font-size: 13px; color: var(--label); letter-spacing: 0.1em; }
+  .feature-agent { display: flex; flex-direction: column; justify-content: center; align-items: start; gap: 18px; padding: clamp(22px, 3vw, 36px); border: 1px solid var(--accent-line); border-radius: 8px; background: linear-gradient(145deg, var(--surface), var(--bg-2)); scroll-margin-top: 86px; }
+  .feature-agent h2, .feature-agent p { margin: 0; }
+  .feature-agent p { color: var(--dim); line-height: 1.55; }
+  #features { scroll-margin-top: 66px; }
+  @media (max-width: 920px) {
+    .feature-choices { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .feature-or { justify-self: center; }
+  }
+  @media (max-width: 580px) {
+    .feature-rail { grid-auto-columns: 88%; }
+  }
 </style>
 </helmet>
 <div style="min-height: 100vh; background: var(--bg); color: var(--text); font-family: var(--font-body); overflow-x: clip;">
@@ -110,7 +126,7 @@
         <p class="lede" style="margin: 0 0 32px;">Yours can too. One free app, on the gear you already own.</p>
         <div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap;">
           <a class="btn btn-primary" href="#download">Download free</a>
-          <a class="btn btn-ghost" href="software/">See it work <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#features">Explore features <span aria-hidden="true">→</span></a>
           <span class="chip" title="Latest release"><span class="dot"></span>{{ appVersion }}</span>
         </div>
         <div style="margin-top: 34px; display: flex; gap: 32px; flex-wrap: wrap; padding-top: 24px; border-top: 1px solid var(--border);">
@@ -426,227 +442,75 @@
     </div>
   </section>
 
-  <!-- ════════ THE FEATURES · shown, back and forth ════════ -->
-  <section id="features" data-screen-label="The features" class="section">
-    <div class="wrap">
-      <div style="max-width: 860px; margin-bottom: clamp(44px, 5vw, 64px);">
-        <span class="eyebrow">The software &middot; shown, not described</span>
-        <h2 class="display-l" style="margin: 16px 0 18px;">Watch it do the big things.</h2>
+  <!-- FEATURES AND AGENT SKILL -->
+  <section id="features" data-screen-label="Features and agent skill" class="section">
+    <div class="wrap feature-choices">
+      <div class="feature-browser">
+        <div class="feature-header">
+          <h2 class="display-m" id="features-title">Explore what AllMyStuff can do</h2>
+          <div class="feature-controls" hidden>
+            <button class="btn btn-ghost" type="button" aria-controls="feature-rail" aria-label="Previous feature" aria-disabled="true">←</button>
+            <button class="btn btn-ghost" type="button" aria-controls="feature-rail" aria-label="Next feature" aria-disabled="false">→</button>
+          </div>
+        </div>
+        <ul class="feature-rail" id="feature-rail" tabindex="0" aria-labelledby="features-title">
+          <li class="feature-card">
+            <h3 class="display-s">Remote control</h3>
+            <p>Use your mouse and keyboard on another computer. Pop out its monitors, sync your clipboard, drop files onto its desktop, or use the Game preset.</p>
+            <a href="software/consoles/remote-control/">Remote control guide</a>
+          </li>
+          <li class="feature-card">
+            <h3 class="display-s">Sites</h3>
+            <p>Host a dashboard, media server, or database on your own machine. Give authorized devices access through Sites. The service can use files on a mapped drive.</p>
+            <a href="software/consoles/sites/">Sites guide</a>
+          </li>
+          <li class="feature-card">
+            <h3 class="display-s">Mapped drives</h3>
+            <p>Use a folder from another computer as a Windows drive letter, macOS volume, or Linux mount point. Open it from your own apps.</p>
+            <a href="software/consoles/files/#drives">Drive mapping guide</a>
+          </li>
+          <li class="feature-card">
+            <h3 class="display-s">Files</h3>
+            <p>Browse and transfer files between computers. Keep shared files together in Fleetfiles and restore earlier versions when you need them.</p>
+            <a href="software/consoles/files/">Files guide</a>
+          </li>
+          <li class="feature-card">
+            <h3 class="display-s">Terminal</h3>
+            <p>Run commands in the app or use AMSTerm from your own terminal. Join an existing shell or reach servers running without a desktop.</p>
+            <a href="software/consoles/terminal/">Terminal guide</a>
+          </li>
+          <li class="feature-card">
+            <h3 class="display-s">Rooms</h3>
+            <p>Bring people and devices into one call. Share screens, cameras, microphones, and files from the devices you choose.</p>
+            <a href="software/consoles/rooms/">Rooms guide</a>
+          </li>
+          <li class="feature-card">
+            <h3 class="display-s">Sharing</h3>
+            <p>Give someone access to a specific screen, folder, drive, or Site. Choose what they can use from that device.</p>
+            <a href="#sharing">How sharing works</a>
+          </li>
+          <li class="feature-card">
+            <h3 class="display-s">Hardware KVM</h3>
+            <p>Control a machine before its operating system starts. Use power controls, enter the BIOS, or boot from remote install media.</p>
+            <a href="hardware/">Explore KVM hardware</a>
+          </li>
+          <li class="feature-card">
+            <h3 class="display-s">Always On</h3>
+            <p>Run AllMyStuff as a background service to keep devices reachable across reboots.</p>
+            <a href="https://github.com/mrjeeves/AllMyStuff/blob/main/docs/USING-ALLMYSTUFF.md#headless-machines">Always On setup</a>
+          </li>
+          <li class="feature-card">
+            <h3 class="display-s">Linux</h3>
+            <p>Control GNOME Wayland and X11 desktops. Map drives from your Linux user session.</p>
+            <a href="linux/">Linux compatibility</a>
+          </li>
+        </ul>
       </div>
-
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: clamp(28px, 4vw, 56px); align-items: center; margin-bottom: clamp(56px, 7vw, 88px);">
-        <div>
-          <span style="font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--label);">[ 01 / remote control ]</span>
-          <h3 class="display-m" style="margin: 14px 0 14px;">Every screen. Every camera. One tab each.</h3>
-          <p style="color: var(--dim); line-height: 1.6; max-width: 50ch; margin-bottom: 18px;">A machine with three monitors gets three tabs. Turn on control and your keyboard and mouse are <em>its</em> keyboard and mouse, smooth enough to play your tower from a thin laptop.</p>
-          <div style="display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 20px;"><span style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 9px; border: 1px solid var(--border); border-radius: 2px; color: var(--dim);">multi-monitor</span><span style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 9px; border: 1px solid var(--border); border-radius: 2px; color: var(--dim);">cameras &amp; audio</span><span style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 9px; border: 1px solid var(--border); border-radius: 2px; color: var(--dim);">up to 4K</span><span style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 9px; border: 1px solid var(--border); border-radius: 2px; color: var(--dim);">take the wheel</span></div>
-          <a class="btn btn-ghost btn-sm" href="software/consoles/remote-control/">Its console <span aria-hidden="true">→</span></a>
-        </div>
-        <div style="background: linear-gradient(180deg, var(--surface), var(--bg-2)); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; box-shadow: 0 36px 80px -40px rgb(0 0 0 / 0.85);">
-          <div style="display: flex; align-items: center; justify-content: space-between; padding: 11px 15px; border-bottom: 1px solid var(--border);">
-            <span style="font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint);">console · den-tower</span>
-            <span style="display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent);"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); animation: amsPulse 1.8s ease-in-out infinite;"></span>live &middot; 23 ms</span>
-          </div>
-          <div style="display: flex; gap: 2px; padding: 0 10px; border-bottom: 1px solid var(--border);">
-            <span style="font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; padding: 9px 13px; color: var(--text); border-bottom: 2px solid var(--accent);">screen</span>
-            <span style="font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; padding: 9px 13px; color: var(--faint); border-bottom: 2px solid transparent;">screen:dp-2</span>
-            <span style="font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; padding: 9px 13px; color: var(--faint); border-bottom: 2px solid transparent;">camera · c920</span>
-          </div>
-          <div style="position: relative; aspect-ratio: 16 / 9; background: linear-gradient(135deg, oklch(0.22 0.06 290), oklch(0.16 0.04 250) 55%, oklch(0.19 0.07 330)); overflow: hidden;">
-            <div style="position: absolute; inset: 0; background: repeating-linear-gradient(to bottom, transparent 0 3px, rgb(0 0 0 / 0.07) 3px 4px);"></div>
-            <div style="position: absolute; inset: -100% 0 auto 0; height: 100%; background: linear-gradient(to bottom, transparent, rgb(255 255 255 / 0.03), transparent); animation: amsScan 7s linear infinite;"></div>
-            <div style="position: absolute; left: 7%; top: 12%; width: 56%; background: oklch(0.17 0.025 285 / 0.92); border: 1px solid var(--border-bright); border-radius: 4px; box-shadow: 0 18px 40px -16px rgb(0 0 0 / 0.8);">
-              <div style="display: flex; align-items: center; gap: 7px; padding: 7px 11px; border-bottom: 1px solid var(--border);">
-                <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--g-red); opacity: 0.8;"></span>
-                <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--warn); opacity: 0.8;"></span>
-                <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--ok); opacity: 0.8;"></span>
-                <span style="font-family: var(--font-mono); font-size: 9.5px; color: var(--faint); margin-left: 6px;">blender · final_render.blend</span>
-              </div>
-              <div style="padding: 13px 13px 15px;">
-                <div style="font-family: var(--font-mono); font-size: 11.5px; color: var(--dim); margin-bottom: 8px;">Rendering frame 1184 / 1400 &middot; sample 96</div>
-                <div style="height: 7px; background: var(--bg); border-radius: 2px; overflow: hidden;"><div style="width: 84%; height: 100%; background: linear-gradient(90deg, var(--violet), var(--accent));"></div></div>
-              </div>
-            </div>
-            <div style="position: absolute; right: 8%; bottom: 14%; width: 38%; background: oklch(0.12 0.02 285 / 0.94); border: 1px solid var(--border); border-radius: 4px; padding: 10px 12px;">
-              <div style="font-family: var(--font-mono); font-size: 10px; line-height: 1.8; color: var(--ok);">$ sensors | grep fan<br><span style="color: var(--dim);">fan1: &nbsp;612 RPM &middot; ok</span></div>
-            </div>
-            <svg viewBox="0 0 24 24" style="position: absolute; left: 58%; top: 52%; width: 18px; height: 18px; filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.8));" aria-hidden="true"><path d="M5 3 L19 12 L12 13.5 L8.5 20 Z" fill="white" stroke="black" stroke-width="1"></path></svg>
-          </div>
-          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-top: 1px solid var(--border); flex-wrap: wrap;">
-            <div style="display: flex; gap: 7px; flex-wrap: wrap;">
-              <span style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 9px; border: 1px solid var(--border); border-radius: 2px; color: var(--dim);">res &middot; auto</span>
-              <span style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 9px; border: 1px solid var(--border); border-radius: 2px; color: var(--dim);">fps &middot; auto</span>
-              <span style="font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 9px; border: 1px solid var(--accent-line); border-radius: 2px; color: var(--accent);">codec &middot; h264</span>
-            </div>
-            <span style="font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint);">control on &middot; audio listening</span>
-          </div>
-        </div>
-      </div>
-
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: clamp(28px, 4vw, 56px); align-items: center; margin-bottom: clamp(56px, 7vw, 88px);">
-        <div style="position: relative;">
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 12px;">
-            <div style="background: linear-gradient(180deg, var(--surface), var(--bg-2)); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; box-shadow: 0 36px 80px -40px rgb(0 0 0 / 0.85);">
-              <div style="display: flex; align-items: center; gap: 7px; padding: 9px 12px; border-bottom: 1px solid var(--border);">
-                <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--g-red); opacity: 0.8;"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--warn); opacity: 0.8;"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--ok); opacity: 0.8;"></span>
-                <span style="font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); margin-left: 4px;">your terminal</span>
-              </div>
-              <div style="padding: 12px 13px 14px; font-family: var(--font-mono); font-size: 10.5px; line-height: 1.9; background: oklch(0.10 0.015 285);">
-                <div><span style="color: var(--accent);">$</span> <span style="color: var(--text);">amst den-tower</span></div>
-                <div style="color: var(--ok);">den-tower:~ $ make test</div>
-                <div style="color: var(--dim);">[142/143] core::mesh &middot; ok</div>
-                <div style="color: var(--dim);">[143/143] core::graph &middot; ok</div>
-              </div>
-            </div>
-            <div style="background: linear-gradient(180deg, var(--surface), var(--bg-2)); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; box-shadow: 0 36px 80px -40px rgb(0 0 0 / 0.85);">
-              <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; border-bottom: 1px solid var(--border);">
-                <span style="font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint);">terminal console · den-tower</span>
-                <span style="font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent);">2 attached</span>
-              </div>
-              <div style="padding: 12px 13px 14px; font-family: var(--font-mono); font-size: 10.5px; line-height: 1.9; background: oklch(0.10 0.015 285);">
-                <div style="color: var(--ok);">den-tower:~ $ make test</div>
-                <div style="color: var(--dim);">[142/143] core::mesh &middot; ok</div>
-                <div style="color: var(--dim);">[143/143] core::graph &middot; ok</div>
-                <div style="color: var(--dim);"><span style="color: var(--ok);">&#9679;</span> you &nbsp;<span style="color: var(--violet);">&#9679;</span> kestrel · watching</div>
-              </div>
-            </div>
-          </div>
-          <span style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; background: var(--bg); border: 1px solid var(--accent-line); color: var(--accent); border-radius: 999px; padding: 5px 12px; white-space: nowrap; box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.8); z-index: 2;">one shell &middot; two windows</span>
-        </div>
-        <div>
-          <span style="font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--label);">[ 02 / terminals ]</span>
-          <h3 class="display-m" style="margin: 14px 0 14px;">A real shell that friends can join.</h3>
-          <p style="color: var(--dim); line-height: 1.6; max-width: 50ch; margin-bottom: 18px;">Use the app&#39;s terminal, or type <code style="font-family: var(--font-mono); font-size: 14px; color: var(--text);">amst den-tower</code> in your own. Both attach to the <em>same live shell</em>: watch a build together, four hands on one prompt.</p>
-          <div style="display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 20px;"><span style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 9px; border: 1px solid var(--border); border-radius: 2px; color: var(--dim);">amst &middot; your own terminal</span><span style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 9px; border: 1px solid var(--border); border-radius: 2px; color: var(--dim);">shared scrollback</span><span style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 9px; border: 1px solid var(--border); border-radius: 2px; color: var(--dim);">multi-attach</span></div>
-          <a class="btn btn-ghost btn-sm" href="software/consoles/terminal/">Its console <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: clamp(28px, 4vw, 56px); align-items: center; margin-bottom: clamp(56px, 7vw, 88px);">
-        <div>
-          <span style="font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--label);">[ 03 / sites ]</span>
-          <h3 class="display-m" style="margin: 14px 0 14px;">The web things your machines run, one click away.</h3>
-          <p style="color: var(--dim); line-height: 1.6; max-width: 50ch; margin-bottom: 18px;">Dashboards, media servers, little admin pages, even ones locked to the machine itself, open right in your browser, wherever you are.</p>
-          <div style="display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 20px;"><span style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 9px; border: 1px solid var(--border); border-radius: 2px; color: var(--dim);">loopback-safe</span><span style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 9px; border: 1px solid var(--border); border-radius: 2px; color: var(--dim);">no ports opened</span><span style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 9px; border: 1px solid var(--border); border-radius: 2px; color: var(--dim);">any browser</span></div>
-          <a class="btn btn-ghost btn-sm" href="software/consoles/sites/">Its console <span aria-hidden="true">→</span></a>
-        </div>
-        <div style="background: linear-gradient(180deg, var(--surface), var(--bg-2)); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; box-shadow: 0 36px 80px -40px rgb(0 0 0 / 0.85);">
-          <div style="display: flex; align-items: center; justify-content: space-between; padding: 11px 15px; border-bottom: 1px solid var(--border);">
-            <span style="font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint);">sites · nas-01</span>
-            <span style="font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint);">2 advertised</span>
-          </div>
-          <div style="padding: 14px 16px; display: grid; gap: 9px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 11px; padding: 10px 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 4px;">
-              <span style="color: var(--text);">grafana <span style="color: var(--faint);">&middot; :3000 &middot; loopback-only</span></span>
-              <span style="font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; background: var(--accent); border-radius: 3px; padding: 4px 10px;">open</span>
-            </div>
-            <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 11px; padding: 10px 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 4px;">
-              <span style="color: var(--text);">jellyfin <span style="color: var(--faint);">&middot; :8096</span></span>
-              <span style="font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent-line); border-radius: 3px; padding: 4px 10px;">open</span>
-            </div>
-          </div>
-          <div style="display: flex; align-items: center; gap: 9px; margin: 0 16px 16px; padding: 9px 12px; background: oklch(0.10 0.015 285); border: 1px solid var(--border-bright); border-radius: 999px;">
-            <svg viewBox="0 0 24 24" style="width: 13px; height: 13px; color: var(--ok); flex-shrink: 0;" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
-            <span style="font-family: var(--font-mono); font-size: 12px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">localhost:52341 <span style="color: var(--faint);">→ nas-01:3000 &middot; over the mesh</span></span>
-          </div>
-          <div style="padding: 10px 16px; border-top: 1px solid var(--border); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint);">opens in your browser &middot; no port forwarding &middot; loopback stays loopback</div>
-        </div>
-      </div>
-
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: clamp(28px, 4vw, 56px); align-items: center;">
-        <div style="background: linear-gradient(180deg, var(--surface), var(--bg-2)); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; box-shadow: 0 36px 80px -40px rgb(0 0 0 / 0.85);">
-          <div style="display: flex; align-items: center; justify-content: space-between; padding: 11px 15px; border-bottom: 1px solid var(--border);">
-            <span style="font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint);">room · movie night</span>
-            <span style="display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ok);"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--ok);"></span>3 in</span>
-          </div>
-          <div style="display: grid; grid-template-columns: 1.6fr 1fr; gap: 10px; padding: 14px 16px;">
-            <div style="position: relative; aspect-ratio: 16 / 10; border-radius: 5px; overflow: hidden; background: linear-gradient(135deg, oklch(0.22 0.06 290), oklch(0.16 0.04 250) 55%, oklch(0.19 0.07 330)); border: 1px solid var(--border-bright);">
-              <span style="position: absolute; left: 8px; bottom: 7px; font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; background: rgb(0 0 0 / 0.45); border-radius: 3px; padding: 2px 7px;">den-tower &middot; screen</span>
-            </div>
-            <div style="display: grid; gap: 10px;">
-              <div style="position: relative; border-radius: 5px; overflow: hidden; background: oklch(0.19 0.04 292); border: 1px solid oklch(0.68 0.18 292 / 0.55); display: grid; place-items: center; min-height: 44px;">
-                <span style="font-size: 20px;">&#129489;</span>
-                <span style="position: absolute; left: 6px; bottom: 5px; font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint);">alex &middot; cam</span>
-              </div>
-              <div style="position: relative; border-radius: 5px; background: var(--bg); border: 1px solid var(--border); display: grid; place-items: center; min-height: 44px;">
-                <span style="display: inline-flex; align-items: end; gap: 2px; height: 14px;"><span style="width: 3px; height: 6px; background: var(--ok); border-radius: 1px;"></span><span style="width: 3px; height: 12px; background: var(--ok); border-radius: 1px;"></span><span style="width: 3px; height: 8px; background: var(--ok); border-radius: 1px;"></span><span style="width: 3px; height: 13px; background: var(--ok); border-radius: 1px;"></span></span>
-                <span style="position: absolute; left: 6px; bottom: 5px; font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint);">puck &middot; mic</span>
-              </div>
-            </div>
-          </div>
-          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 16px 16px; padding: 9px 12px; background: var(--surface-2); border: 1px solid var(--border-bright); border-radius: 6px;">
-            <span style="font-family: var(--font-mono); font-size: 12px; color: var(--dim);"><span style="color: var(--text); font-weight: 600;">Jamie</span> knocks. Let them in?</span>
-            <span style="display: flex; gap: 6px;"><span style="font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; background: var(--accent); border-radius: 3px; padding: 4px 10px;">let in</span><span style="font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); border: 1px solid var(--border); border-radius: 3px; padding: 4px 10px;">not now</span></span>
-          </div>
-        </div>
-        <div>
-          <span style="font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--label);">[ 04 / rooms ]</span>
-          <h3 class="display-m" style="margin: 14px 0 14px;">Machines and people, in one call.</h3>
-          <p style="color: var(--dim); line-height: 1.6; max-width: 50ch; margin-bottom: 18px;">A room takes any mix: a screen from the tower, a camera from a friend, the good mic from the puck. Invite people, or let them knock.</p>
-          <div style="display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 20px;"><span style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 9px; border: 1px solid var(--border); border-radius: 2px; color: var(--dim);">multi-machine</span><span style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 9px; border: 1px solid var(--border); border-radius: 2px; color: var(--dim);">knock to join</span><span style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 9px; border: 1px solid var(--border); border-radius: 2px; color: var(--dim);">chat alongside</span></div>
-          <a class="btn btn-ghost btn-sm" href="software/consoles/rooms/">Its console <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-
-      <div style="margin-bottom: 22px;">
-        <span style="font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--label);">[ and everything around them ]</span>
-        <h3 class="display-m" style="margin: 14px 0 0;">The rest of the box.</h3>
-      </div>
-      <div class="ftiles">
-        <a class="ftile" href="software/consoles/files/">
-          <span class="k">Files</span>
-          <h4>Fleetfiles</h4>
-          <p>One filesystem for the whole fleet. Paths don't name a machine, changes keep their versions, and any version can be restored.</p>
-        </a>
-        <a class="ftile" href="software/consoles/files/#drives">
-          <span class="k">Files</span>
-          <h4>Native drives</h4>
-          <p>Map a folder from another machine as a real drive letter on Windows, a volume on macOS, or a mount point on Linux.</p>
-        </a>
-        <a class="ftile" href="software/consoles/remote-control/">
-          <span class="k">Remote control</span>
-          <h4>Monitors, popped out</h4>
-          <p>Pop several remote monitors into their own windows and spread them across your screens, so the whole remote desk stays in view.</p>
-        </a>
-        <a class="ftile" href="software/consoles/remote-control/">
-          <span class="k">Remote control</span>
-          <h4>Clipboard and drop</h4>
-          <p>Text, images and files ride a synchronized clipboard. Drag a file onto the remote desktop and it lands there.</p>
-        </a>
-        <a class="ftile" href="software/consoles/remote-control/">
-          <span class="k">Remote control</span>
-          <h4>Ready for games</h4>
-          <p>Relative mouse for games that grab the pointer, and a Game preset that aims for 4K at 60 frames a second.</p>
-        </a>
-        <a class="ftile" href="hardware/">
-          <span class="k">With a KVM</span>
-          <h4>Power, BIOS, install media</h4>
-          <p>Press the buttons, walk the BIOS, and hand a machine an ISO, IMG or USB stick to install from, before it has an OS at all.</p>
-        </a>
-        <div class="ftile">
-          <span class="k">Always On</span>
-          <h4>Reachable after reboot</h4>
-          <p>Runs as a system service, so a machine answers before anyone logs in and comes back on its own after every restart.</p>
-        </div>
-        <div class="ftile">
-          <span class="k">Command line</span>
-          <h4>amst and headless nodes</h4>
-          <p><code style="font-family: var(--font-mono); font-size: 12.5px; color: var(--text);">amst den-tower</code> opens a shell from your own terminal. <code style="font-family: var(--font-mono); font-size: 12.5px; color: var(--text);">allmystuff serve</code> puts servers on the graph with no desktop.</p>
-        </div>
-        <a class="ftile" href="linux/">
-          <span class="k new">Linux · fixed in v0.2.122</span>
-          <h4>Wayland control, rootless drives</h4>
-          <p>Keyboard and mouse now reach native apps on GNOME Wayland, and drive mapping runs as your own user, without root.</p>
-          <span class="go">What works where →</span>
-        </a>
-      </div>
-
-      <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--border);">
-        <p style="font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--label); margin: 0;">Every feature &middot; every machine &middot; $0 forever · this is the whole product</p>
-        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-          <a class="btn btn-ghost btn-sm" href="software/">All five consoles <span aria-hidden="true">→</span></a>
-          <a class="btn btn-primary btn-sm" href="software/">Everything it does <span aria-hidden="true">→</span></a>
-        </div>
+      <p class="feature-or">OR</p>
+      <div class="feature-agent" id="agent-skill">
+        <h2 class="display-s">Give this skill to your agent and just ask for what you want.</h2>
+        <p>“Help me host a media server using videos on my shared drive.”</p>
+        <a class="btn btn-primary btn-sm" href="https://github.com/mrjeeves/AllMyStuff/tree/main/skills/allmystuff">Get the AllMyStuff skill <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -935,6 +799,7 @@
 class Component extends DCLogic {
   componentDidMount() {
     this.wireInstall();
+    this.wireFeatures();
     // Live version stamp in the hero and the nav chip, same source as the
     // download page. The fallback in renderVals stands when the API is
     // unreachable.
@@ -945,6 +810,27 @@ class Component extends DCLogic {
         this.setState({ appVersion: rel.tag_name[0] === "v" ? rel.tag_name : "v" + rel.tag_name });
       })
       .catch(() => {});
+  }
+  wireFeatures() {
+    const rail = document.getElementById("feature-rail");
+    const controls = document.querySelector(".feature-controls");
+    const [previous, next] = controls.querySelectorAll("button");
+    const [first, second] = rail.children;
+    const update = () => {
+      previous.setAttribute("aria-disabled", rail.scrollLeft <= 1 ? "true" : "false");
+      next.setAttribute("aria-disabled", rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 1 ? "true" : "false");
+    };
+    const move = (button, direction) => {
+      if (button.getAttribute("aria-disabled") === "true") return;
+      rail.scrollLeft += direction * (second.offsetLeft - first.offsetLeft);
+      update();
+    };
+    previous.addEventListener("click", () => move(previous, -1));
+    next.addEventListener("click", () => move(next, 1));
+    rail.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    controls.hidden = false;
+    update();
   }
   // Install one-liner: OS tabs + per-snippet copy buttons, the same wiring the
   // download page uses. These snippet/tab/copy nodes carry no {{ }} bindings,
