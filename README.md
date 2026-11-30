@@ -27,9 +27,10 @@ skill.
 - `features/`: one page per feature, with an image, capabilities, and the
   steps to get started. The directory order and labels follow `gui/src/workspace-features.ts`
   in the app. The status previews in `assets/features/` and full screenshots in
-  `assets/features/workspaces/` were captured from [app PR #333](https://github.com/mrjeeves/AllMyStuff/pull/333)
-  using sample devices, permissions, and services. The old Device setup URL redirects
-  to Fleet setup in Private networking.
+  `assets/features/workspaces/` were captured from [AllMyStuff 0.3.3](https://github.com/mrjeeves/AllMyStuff/tree/5e1b5f8d72dcc93ff41a56b56daaada0ad861007)
+  using sample devices, permissions, services, and performance readings. The old Device setup
+  URL redirects to Fleet setup in Private networking. The Hardware KVM feature URL redirects
+  to its controls in Remote control. The hardware product guide remains at `/hardware/`.
 - `scripts/sync_navigation.py`: updates the shared header and footer in the
   checked-in HTML. Every content page includes the feature bar, with titles,
   links, and thumbnails from the homepage grid. After changing the grid or shared navigation, run

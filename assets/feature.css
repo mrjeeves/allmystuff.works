@@ -64,6 +64,8 @@
 }
 .detail-link { display: table; margin-top: 12px; color: var(--label); }
 .detail-link:hover { color: var(--text); }
+.feature-story section + section { margin-top: clamp(26px, 4vw, 45px); }
+.feature-story section > h2 + p { max-width: 76ch; margin-top: 8px; color: var(--dim); }
 .feature-related { margin-top: clamp(26px, 4vw, 45px); }
 .feature-related ul {
   display: flex;

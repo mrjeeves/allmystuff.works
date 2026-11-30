@@ -78,9 +78,9 @@
           Agents
           <img class="feature-preview" src="../../assets/features/agents.webp" alt="" loading="lazy" decoding="async">
         </a></li>
-        <li><a href="../../features/hardware-kvm/">
-          Hardware KVM
-          <img class="feature-preview" src="../../assets/features/hardware-kvm.webp" alt="" loading="lazy" decoding="async">
+        <li><a href="../../features/performance/">
+          Performance
+          <img class="feature-preview" src="../../assets/features/performance.webp" alt="" loading="lazy" decoding="async">
         </a></li>
       </ul>
     </nav>
@@ -96,16 +96,16 @@
       <div class="workspace-guide">
         <figure class="workspace-shot">
           <a href="../../assets/features/workspaces/sites.webp" aria-label="View full-size Sites screenshot">
-            <img src="../../assets/features/workspaces/sites.webp" width="1525" height="584" alt="Local mappings shows the addresses clients use. Reachable services and Exposed from this device show the two sides of a Site." decoding="async">
+            <img src="../../assets/features/workspaces/sites.webp" width="1278" height="589" alt="Around your fleet shows the local address of a mapped database. Exposed from this machine and Your ports show what this host offers." decoding="async">
           </a>
-          <figcaption><span>Local mappings shows the addresses clients use. Reachable services and Exposed from this device show the two sides of a Site.</span> <a href="../../assets/features/workspaces/sites.webp">View full-size sample <span aria-hidden="true">↗</span></a></figcaption>
+          <figcaption><span>Around your fleet shows the local address of a mapped database. Exposed from this machine and Your ports show what this host offers.</span> <a href="../../assets/features/workspaces/sites.webp">View full-size sample <span aria-hidden="true">↗</span></a></figcaption>
         </figure>
         <section class="quick-start" aria-labelledby="start-title">
           <h2 class="display-s" id="start-title">Get started</h2>
           <ol>
-            <li>On the host, start the service. Open the <strong>Sites</strong> sidebar, find its listening port under <strong>Your ports</strong>, and choose <strong>Expose</strong>.</li>
-            <li>On the client, open the Sites workspace. Under <strong>Reachable services</strong>, select the service marked <strong>Map Site</strong>.</li>
-            <li>Find the address in <strong>Local mappings</strong>. For example, a Resolve client can use <code>127.0.0.1:5432</code> when its Project Server maps to local port 5432.</li>
+            <li>On the host, start the service. Open <strong>Sites</strong>, find its listening port under <strong>Your ports</strong>, and choose <strong>Expose</strong>.</li>
+            <li>On the client, open the Sites workspace. Under <strong>Around your fleet</strong>, find the host and choose <strong>Map</strong> next to its service.</li>
+            <li>Choose <strong>Copy</strong> on the mapped service to get its local address. For example, a Resolve client can use <code>127.0.0.1:5432</code> when its Project Server maps to local port 5432.</li>
           </ol>
         </section>
       </div>
@@ -118,7 +118,7 @@
           </div>
           <div>
             <h3>Expose a service by name</h3>
-            <p>Choose a listening port from Your ports on the service host. Give it a name and verify who has access. Any login required by the application still applies.</p>
+            <p>Choose a listening port from Your ports on the service host. Give it a name. Check <strong>Exposed from this machine</strong> to see whether it is listening or offline. Any login required by the application still applies.</p>
           </div>
           <div id="shared-storage">
             <h3>Use a mapped drive for service files</h3>
