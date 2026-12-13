@@ -1,4 +1,4 @@
-import { b as s, a as o, e9 as a, eb as t, ea as w, f as B, j as i, ek as d, e7 as n, l as b, m as f, r as h, ej as m, ef as y } from "./index-CIFCPoGA.js";
+import { b as s, d as o, eb as a, ed as t, ec as w, f as B, j as d, em as i, e9 as n, l as h, m, r as b, el as l, eh as y } from "./index-BF_wYiru.js";
 export {
   s as browserMeshConfig,
   o as browserMeshKey,
@@ -6,12 +6,12 @@ export {
   t as describeBrowserIdentity,
   w as forgetBrowserMesh,
   B as forgetBrowserPeer,
-  i as joinBrowserMesh,
-  d as loadBrowserIdentity,
+  d as joinBrowserMesh,
+  i as loadBrowserIdentity,
   n as loadBrowserMeshHistory,
-  b as loadBrowserRoster,
-  f as mergeBrowserRoster,
-  h as rememberBrowserPeers,
-  m as renameBrowserIdentity,
+  h as loadBrowserRoster,
+  m as mergeBrowserRoster,
+  b as rememberBrowserPeers,
+  l as renameBrowserIdentity,
   y as saveBrowserMeshSelection
 };
