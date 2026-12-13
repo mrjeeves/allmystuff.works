@@ -10,7 +10,7 @@ the website and preview images. The browser stores device data by origin.
 
 ## Refresh the browser runtime
 
-The current browser build uses the [AllMyStuff v0.4.6](https://github.com/mrjeeves/AllMyStuff/releases/tag/v0.4.6)
+The current browser build uses the [AllMyStuff v0.4.7](https://github.com/mrjeeves/AllMyStuff/releases/tag/v0.4.7)
 desktop interface with the browser backend. Keep the GUI package version and
 Rust workspace version in sync. **This Device** displays the GUI version and
 the WebAssembly core sends the Rust version to peers.
@@ -67,11 +67,18 @@ and keeps members together through a rename. The browser remembers up to 256
 recent profiles for 30 days to group offline devices. These display details
 never grant access.
 
+The browser saves a first claim in one IndexedDB transaction. If a local
+rename, removal or leave fails to save, the previous fleet stays in place.
+A verified removal from another device takes effect even when storage
+is unavailable. Keep the tab open until the storage warning clears so the
+browser can finish saving the change.
+
 In **Sharing**, browser users can share selected files read-only while the
-tab is open. Expand a fleet to see incoming shares by device. **Forget on
-this browser** lets you remove one source locally without affecting the
-other devices or revoking permissions on the host. Connecting two fleets
-by number requires the desktop app.
+tab is open. When fleet names match, look for a distinctive device name or
+a short reference beside the fleet name. Expand a fleet to see incoming
+shares by device. **Forget on this browser** removes a source locally and
+leaves host permissions intact. Connecting two fleets by number requires
+the desktop app.
 
 The browser stores its identity, joined mesh addresses, and the last known
 verified devices for each mesh in IndexedDB. It reconnects to the last active
