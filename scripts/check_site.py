@@ -1,9 +1,11 @@
 from __future__ import annotations
 
+import json
 import re
+import struct
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import unquote, urljoin, urlsplit
 
 from sync_navigation import navigation_updates
 
@@ -18,8 +20,11 @@ class ReferenceParser(HTMLParser):
         self.references: list[tuple[str, str]] = []
         self.is_feature_story = False
         self.base = ""
+        self.manifest = ""
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag == "link" and dict(attrs).get("rel") == "manifest":
+            self.manifest = dict(attrs).get("href") or ""
         if tag == "base":
             self.base = dict(attrs).get("href") or ""
             return
@@ -63,8 +68,35 @@ def check_browser_runtime() -> list[str]:
     return errors
 
 
+def check_app_manifest() -> list[str]:
+    """An installed icon must launch the app, even though the page has a site-wide base URL."""
+    manifest = ROOT / "app/manifest.webmanifest"
+    try:
+        data = json.loads(manifest.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        return [f"Invalid app manifest: {error}"]
+    errors = []
+    for field in ("id", "start_url", "scope"):
+        if urljoin("/app/manifest.webmanifest", data.get(field, "")) != "/app/":
+            errors.append(f"App manifest {field} must resolve to /app/")
+    if data.get("display") != "standalone":
+        errors.append("App manifest must open in standalone mode")
+    icons = {icon.get("sizes"): icon.get("src") for icon in data.get("icons", [])}
+    for size in (192, 512):
+        label = f"{size}x{size}"
+        path = resolve_reference(manifest, icons.get(label) or "")
+        if not path or not path.is_file():
+            errors.append(f"Missing {label} app icon")
+            continue
+        with path.open("rb") as stream:
+            header = stream.read(24)
+        if header[:8] != b"\x89PNG\r\n\x1a\n" or header[16:24] != struct.pack(">II", size, size):
+            errors.append(f"{path.name} must be a {label} PNG")
+    return errors
+
+
 def main() -> int:
-    errors = check_browser_runtime()
+    errors = check_browser_runtime() + check_app_manifest()
     try:
         for page in navigation_updates():
             errors.append(f"{page.relative_to(ROOT)}: navigation out of sync. Run python scripts/sync_navigation.py.")
@@ -86,6 +118,10 @@ def main() -> int:
         mounts_app = ("src", loader) in parser.references
         if mounts_app != (page == ROOT / "app/index.html"):
             errors.append(f"{page.relative_to(ROOT)}: only /app/ should load the browser app.")
+        if mounts_app:
+            manifest = resolve_reference(base, parser.manifest)
+            if not manifest or manifest.resolve() != ROOT / "app/manifest.webmanifest":
+                errors.append("The browser app must link its installation manifest")
         if parser.is_feature_story:
             expected_image = ROOT / "assets" / "features" / "workspaces" / f"{page.parent.name}.webp"
             images = (resolve_reference(base, value) for name, value in parser.references if name == "src")
