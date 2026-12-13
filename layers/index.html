@@ -152,6 +152,19 @@
         </section>
       </div>
 
+      <section class="connection-details" id="post-quantum" aria-labelledby="pq-title">
+        <div>
+          <h2 id="pq-title">Hybrid post-quantum key exchange</h2>
+          <p class="fleet">Coming to the free desktop app</p>
+        </div>
+        <div class="questions">
+          <p>Your laptop and studio PC already encrypt the data they exchange. The next step is protecting that data against someone who saves a copy of the encrypted traffic today, hoping a future quantum computer can read it.</p>
+          <p><strong>How it works.</strong> With <a href="https://github.com/mrjeeves/MyOwnMesh/tree/v0.4.0">MyOwnMesh v0.4.0</a>, the two computers combine a traditional method (X25519) with a post-quantum one (ML-KEM-768). Both contribute to the keys they create in a single <a href="https://datatracker.ietf.org/doc/html/rfc10024">TLS 1.3 handshake</a>.</p>
+          <p><strong>What it covers.</strong> Both computers need a compatible desktop build. The upgrade applies to the ordered WebRTC data channel. Older peers can still connect with classical encryption. Browser sessions and the separate audio and screen video streams keep their existing encryption.</p>
+          <a class="guide-link" href="https://github.com/mrjeeves/MyOwnMesh/blob/v0.4.0/crates/myownmesh-core/src/transport/hybrid.rs">Read the handshake code <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
       <section class="connection-details" aria-labelledby="details-title">
         <h2 id="details-title">A closer look</h2>
         <div class="questions">
