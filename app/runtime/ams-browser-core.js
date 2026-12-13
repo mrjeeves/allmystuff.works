@@ -110,6 +110,31 @@ export class BrowserRouteSession {
         return ret === 0 ? undefined : BrowserAudioFrame.__wrap(ret);
     }
     /**
+     * @param {string} route
+     * @param {number} fps
+     * @param {number} fails
+     * @param {number} queued
+     * @returns {string | undefined}
+     */
+    feedback(route, fps, fails, queued) {
+        try {
+            const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
+            const ptr0 = passStringToWasm0(route, wasm.__wbindgen_export, wasm.__wbindgen_export3);
+            const len0 = WASM_VECTOR_LEN;
+            wasm.browserroutesession_feedback(retptr, this.__wbg_ptr, ptr0, len0, fps, fails, queued);
+            var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
+            var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
+            let v2;
+            if (r0 !== 0) {
+                v2 = getStringFromWasm0(r0, r1).slice();
+                wasm.__wbindgen_export2(r0, r1 * 1, 1);
+            }
+            return v2;
+        } finally {
+            wasm.__wbindgen_add_to_stack_pointer(16);
+        }
+    }
+    /**
      * @param {string} peer
      */
     forget_profile(peer) {
@@ -183,6 +208,39 @@ export class BrowserRouteSession {
                 wasm.__wbindgen_export2(r0, r1 * 1, 1);
             }
             return v6;
+        } finally {
+            wasm.__wbindgen_add_to_stack_pointer(16);
+        }
+    }
+    /**
+     * Only called when the authenticated link has a free negotiated RTP
+     * receiver. Host authorization and the route state machine are unchanged.
+     * @param {string} peer
+     * @param {string} from
+     * @param {string} to
+     * @param {string} media
+     * @returns {string | undefined}
+     */
+    offer_track(peer, from, to, media) {
+        try {
+            const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
+            const ptr0 = passStringToWasm0(peer, wasm.__wbindgen_export, wasm.__wbindgen_export3);
+            const len0 = WASM_VECTOR_LEN;
+            const ptr1 = passStringToWasm0(from, wasm.__wbindgen_export, wasm.__wbindgen_export3);
+            const len1 = WASM_VECTOR_LEN;
+            const ptr2 = passStringToWasm0(to, wasm.__wbindgen_export, wasm.__wbindgen_export3);
+            const len2 = WASM_VECTOR_LEN;
+            const ptr3 = passStringToWasm0(media, wasm.__wbindgen_export, wasm.__wbindgen_export3);
+            const len3 = WASM_VECTOR_LEN;
+            wasm.browserroutesession_offer_track(retptr, this.__wbg_ptr, ptr0, len0, ptr1, len1, ptr2, len2, ptr3, len3);
+            var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
+            var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
+            let v5;
+            if (r0 !== 0) {
+                v5 = getStringFromWasm0(r0, r1).slice();
+                wasm.__wbindgen_export2(r0, r1 * 1, 1);
+            }
+            return v5;
         } finally {
             wasm.__wbindgen_add_to_stack_pointer(16);
         }
@@ -296,24 +354,29 @@ export class BrowserRouteSession {
     }
     /**
      * @param {string} route
-     * @param {number | null} [max_edge]
-     * @param {number | null} [fps]
+     * @param {number | null | undefined} max_edge
+     * @param {number | null | undefined} fps
+     * @param {number | null | undefined} bitrate
+     * @param {boolean} game
+     * @param {string | null} [mode]
      * @returns {string | undefined}
      */
-    tune(route, max_edge, fps) {
+    tune(route, max_edge, fps, bitrate, game, mode) {
         try {
             const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
             const ptr0 = passStringToWasm0(route, wasm.__wbindgen_export, wasm.__wbindgen_export3);
             const len0 = WASM_VECTOR_LEN;
-            wasm.browserroutesession_tune(retptr, this.__wbg_ptr, ptr0, len0, isLikeNone(max_edge) ? Number.MAX_SAFE_INTEGER : (max_edge) >>> 0, isLikeNone(fps) ? Number.MAX_SAFE_INTEGER : (fps) >>> 0);
+            var ptr1 = isLikeNone(mode) ? 0 : passStringToWasm0(mode, wasm.__wbindgen_export, wasm.__wbindgen_export3);
+            var len1 = WASM_VECTOR_LEN;
+            wasm.browserroutesession_tune(retptr, this.__wbg_ptr, ptr0, len0, isLikeNone(max_edge) ? Number.MAX_SAFE_INTEGER : (max_edge) >>> 0, isLikeNone(fps) ? Number.MAX_SAFE_INTEGER : (fps) >>> 0, isLikeNone(bitrate) ? Number.MAX_SAFE_INTEGER : (bitrate) >>> 0, game, ptr1, len1);
             var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
             var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
-            let v2;
+            let v3;
             if (r0 !== 0) {
-                v2 = getStringFromWasm0(r0, r1).slice();
+                v3 = getStringFromWasm0(r0, r1).slice();
                 wasm.__wbindgen_export2(r0, r1 * 1, 1);
             }
-            return v2;
+            return v3;
         } finally {
             wasm.__wbindgen_add_to_stack_pointer(16);
         }
