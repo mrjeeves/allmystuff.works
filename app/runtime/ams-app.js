@@ -15627,10 +15627,10 @@ function ff(i, e) {
               var Ue = (Fe) => {
                 var Ie = Zs(), Se = De(Ie);
                 {
-                  var Ce = (Ye) => {
+                  var Me = (Ye) => {
                     var ct = _i();
                     R(() => S(ct, `Mapped to ${t(ee).machine ?? ""} as ${t(ee).mount ?? ""}`)), p(Ye, ct);
-                  }, Me = (Ye) => {
+                  }, Ce = (Ye) => {
                     var ct = _i();
                     R(() => S(ct, `To ${t(ee).machine ?? ""}${t(ee).mount ? ` · ${t(ee).mount}` : ""} · Unavailable`)), p(Ye, ct);
                   }, ze = (Ye) => {
@@ -15638,7 +15638,7 @@ function ff(i, e) {
                     R(() => S(ct, `Mapping to ${t(ee).machine ?? ""}…`)), p(Ye, ct);
                   };
                   M(Se, (Ye) => {
-                    t(ee).status === "mounted" ? Ye(Ce) : t(ee).status === "unavailable" ? Ye(Me, 1) : Ye(ze, -1);
+                    t(ee).status === "mounted" ? Ye(Me) : t(ee).status === "unavailable" ? Ye(Ce, 1) : Ye(ze, -1);
                   });
                 }
                 p(Fe, Ie);
@@ -15683,11 +15683,11 @@ function ff(i, e) {
       {
         var oe = (se) => {
           var he = bT(), ve = l(he), ee = l(ve), Re = h(ve, 2), ie = h(l(Re), 2), re = l(ie), V = h(Re, 2), Z = h(l(V)), fe = l(Z), me = l(fe), Ue = {}, Be = h(fe);
-          nt(Be, 17, () => t(E), (Fe) => Fe.id, (Fe, Ie, Se, Ce) => {
-            var Me = gT(), ze = l(Me), Ye = {};
+          nt(Be, 17, () => t(E), (Fe) => Fe.id, (Fe, Ie, Se, Me) => {
+            var Ce = gT(), ze = l(Ce), Ye = {};
             R(() => {
-              S(ze, t(Ie).label), Ye !== (Ye = t(Ie).id) && (Me.value = (Me.__value = t(Ie).id) ?? "");
-            }), p(Fe, Me);
+              S(ze, t(Ie).label), Ye !== (Ye = t(Ie).id) && (Ce.value = (Ce.__value = t(Ie).id) ?? "");
+            }), p(Fe, Ce);
           });
           var Ae = h(V, 2);
           r(Ae, () => t(u));
@@ -15750,9 +15750,9 @@ function ff(i, e) {
         }, Pe = (se) => {
           var he = RT(), ve = l(he);
           nt(ve, 17, () => t(L), (ue) => ue.id, (ue, be) => {
-            var Ne = kT(), He = h(l(Ne), 2), Fe = l(He), Ie = l(Fe), Se = h(Fe), Ce = l(Se);
+            var Ne = kT(), He = h(l(Ne), 2), Fe = l(He), Ie = l(Fe), Se = h(Fe), Me = l(Se);
             R(() => {
-              Ne.disabled = t(w), S(Ie, `Mount ${t(be).label ?? ""}`), S(Ce, `Shared by ${t(C) ?? ""} · source path private`);
+              Ne.disabled = t(w), S(Ie, `Mount ${t(be).label ?? ""}`), S(Me, `Shared by ${t(C) ?? ""} · source path private`);
             }), x("click", Ne, () => K(e.target, t(be))), p(ue, Ne);
           });
           var ee = h(ve, 2);
@@ -16021,8 +16021,8 @@ function hA(i, e) {
     var Os = l(Fs);
     {
       var Bi = (_t) => {
-        var $t = eL();
-        p(_t, $t);
+        var zt = eL();
+        p(_t, zt);
       };
       M(Os, (_t) => {
         t(Te).self && _t(Bi);
@@ -16031,25 +16031,25 @@ function hA(i, e) {
     var Er = h(Os, 2), Pi = l(Er), ji = l(Pi), Tr = h(Pi, 2), Ai = l(Tr);
     {
       var Hi = (_t) => {
-        var $t = tL();
-        xi($t, (js) => v(Ns, js), () => t(Ns)), R(() => {
-          ae($t, "maxlength", c.browserWorkspace ? 64 : void 0), $t.disabled = t(os);
-        }), x("click", $t, (js) => js.stopPropagation()), gs("blur", $t, () => void Ts(_e())), x("keydown", $t, (js) => {
+        var zt = tL();
+        xi(zt, (js) => v(Ns, js), () => t(Ns)), R(() => {
+          ae(zt, "maxlength", c.browserWorkspace ? 64 : void 0), zt.disabled = t(os);
+        }), x("click", zt, (js) => js.stopPropagation()), gs("blur", zt, () => void Ts(_e())), x("keydown", zt, (js) => {
           js.key === "Enter" ? (js.preventDefault(), Ts(_e())) : js.key === "Escape" && (js.preventDefault(), v(St, !1));
-        }), Vi($t, () => t(jt), (js) => v(jt, js)), p(_t, $t);
+        }), Vi(zt, () => t(jt), (js) => v(jt, js)), p(_t, zt);
       }, Br = (_t) => {
-        var $t = sL(), js = l($t);
-        R((pi) => S(js, pi), [() => Ps(_e())]), x("click", $t, (pi) => {
+        var zt = sL(), js = l(zt);
+        R((pi) => S(js, pi), [() => Ps(_e())]), x("click", zt, (pi) => {
           pi.stopPropagation(), Ds(_e());
-        }), p(_t, $t);
+        }), p(_t, zt);
       }, gr = (_t) => {
-        var $t = iL(), js = l($t);
+        var zt = iL(), js = l(zt);
         R(
           (pi, yr) => {
-            ae($t, "title", pi), S(js, yr);
+            ae(zt, "title", pi), S(js, yr);
           },
           [() => Ps(_e()), () => Ps(_e())]
-        ), p(_t, $t);
+        ), p(_t, zt);
       };
       M(Ai, (_t) => {
         t(Te).self && t(St) ? _t(Hi) : t(Te).self ? _t(Br, 1) : _t(gr, -1);
@@ -16058,17 +16058,17 @@ function hA(i, e) {
     var Or = h(Ai, 2), ir = l(Or);
     {
       var Vr = (_t) => {
-        var $t = _i("Shares Active");
-        p(_t, $t);
+        var zt = _i("Shares Active");
+        p(_t, zt);
       }, Ui = (_t) => {
-        var $t = _i("on the mesh · not running AllMyStuff");
-        p(_t, $t);
+        var zt = _i("on the mesh · not running AllMyStuff");
+        p(_t, zt);
       }, mr = (_t) => {
-        var $t = _i();
-        R(() => S($t, _e().summary.cpu)), p(_t, $t);
+        var zt = _i();
+        R(() => S(zt, _e().summary.cpu)), p(_t, zt);
       }, Gr = (_t) => {
-        var $t = _i("device");
-        p(_t, $t);
+        var zt = _i("device");
+        p(_t, zt);
       };
       M(ir, (_t) => {
         t(Te).shared ? _t(Vr) : t(Te).app ? _e().summary ? _t(mr, 2) : _t(Gr, -1) : _t(Ui, 1);
@@ -16077,23 +16077,23 @@ function hA(i, e) {
     var oi = h(Er, 2), Fi = l(oi), Yr = l(Fi);
     {
       var Xi = (_t) => {
-        var $t = rL();
-        p(_t, $t);
+        var zt = rL();
+        p(_t, zt);
       }, jr = (_t) => {
-        var $t = nL();
-        p(_t, $t);
+        var zt = nL();
+        p(_t, zt);
       }, eo = (_t) => {
-        var $t = aL(), js = l($t);
-        R(() => S(js, c.canClaimDevice ? "＋ claim" : "Claimable")), p(_t, $t);
+        var zt = aL(), js = l(zt);
+        R(() => S(js, c.canClaimDevice ? "＋ claim" : "Claimable")), p(_t, zt);
       }, co = (_t) => {
-        var $t = oL();
-        p(_t, $t);
+        var zt = oL();
+        p(_t, zt);
       }, Jl = (_t) => {
-        var $t = lL();
-        p(_t, $t);
+        var zt = lL();
+        p(_t, zt);
       }, gl = (_t) => {
-        var $t = cL();
-        p(_t, $t);
+        var zt = cL();
+        p(_t, zt);
       };
       M(Yr, (_t) => {
         t(Te).app ? t(Te).shared ? _t(jr, 1) : t(Te).kind === "claimable" ? _t(eo, 2) : t(Te).kind === "theirs" ? _t(co, 3) : t(Te).kind === "free" ? _t(Jl, 4) : t(Te).mine && !t(Te).inFleet && !t(Te).self && _t(gl, 5) : _t(Xi);
@@ -16102,18 +16102,18 @@ function hA(i, e) {
     var la = h(Yr, 2);
     {
       var Ao = (_t) => {
-        var $t = dL();
+        var zt = dL();
         let js;
-        var pi = l($t), yr = l(pi);
+        var pi = l(zt), yr = l(pi);
         R(
           (fr) => {
-            js = We($t, 1, "fleet-button fleet-trigger svelte-1mm88sa", null, js, {
+            js = We(zt, 1, "fleet-button fleet-trigger svelte-1mm88sa", null, js, {
               owner: t(Te).role === "owner",
               manager: t(Te).role === "manager"
-            }), ae($t, "title", `In your fleet · ${t(Te).role ?? ""} · manage fleet`), ae($t, "aria-label", fr), ae($t, "aria-expanded", t(Ls)?.id === _e().id), S(yr, t(Te).role === "owner" ? "★ Owner" : t(Te).role === "manager" ? "⚑ Manager" : "🔗 Fleet");
+            }), ae(zt, "title", `In your fleet · ${t(Te).role ?? ""} · manage fleet`), ae(zt, "aria-label", fr), ae(zt, "aria-expanded", t(Ls)?.id === _e().id), S(yr, t(Te).role === "owner" ? "★ Owner" : t(Te).role === "manager" ? "⚑ Manager" : "🔗 Fleet");
           },
           [() => `${Ps(_e())} fleet options`]
-        ), x("click", $t, (fr) => Lt(fr, _e().id)), p(_t, $t);
+        ), x("click", zt, (fr) => Lt(fr, _e().id)), p(_t, zt);
       };
       M(la, (_t) => {
         t(Te).inFleet && _t(Ao);
@@ -16122,8 +16122,8 @@ function hA(i, e) {
     var Xo = h(la, 2);
     {
       var vd = (_t) => {
-        var $t = Fw(), js = l($t);
-        R(() => S(js, `${_e().summary.device_count ?? ""} things`)), p(_t, $t);
+        var zt = Fw(), js = l(zt);
+        R(() => S(js, `${_e().summary.device_count ?? ""} things`)), p(_t, zt);
       };
       M(Xo, (_t) => {
         _e().summary && _t(vd);
@@ -16132,8 +16132,8 @@ function hA(i, e) {
     var Xl = h(Xo, 2);
     {
       var mh = (_t) => {
-        var $t = Fw(), js = l($t);
-        R((pi) => S(js, pi), [() => cr(_e().summary.ram_bytes)]), p(_t, $t);
+        var zt = Fw(), js = l(zt);
+        R((pi) => S(js, pi), [() => cr(_e().summary.ram_bytes)]), p(_t, zt);
       };
       M(Xl, (_t) => {
         _e().summary && _t(mh);
@@ -16142,8 +16142,8 @@ function hA(i, e) {
     var Yn = h(Xl, 2);
     {
       var bl = (_t) => {
-        var $t = hL();
-        p(_t, $t);
+        var zt = hL();
+        p(_t, zt);
       };
       M(Yn, (_t) => {
         _e().needsTurn && !_e().online && _t(bl);
@@ -16156,10 +16156,10 @@ function hA(i, e) {
     var Wn = h(oi, 2), Zo = l(Wn);
     {
       var gh = (_t) => {
-        var $t = uL(), js = l($t);
-        Ga(js, () => "remote"), R((pi) => ae($t, "aria-label", `Remote control ${pi ?? ""}`), [() => Ps(_e())]), x("click", $t, (pi) => {
+        var zt = uL(), js = l(zt);
+        Ga(js, () => "remote"), R((pi) => ae(zt, "aria-label", `Remote control ${pi ?? ""}`), [() => Ps(_e())]), x("click", zt, (pi) => {
           pi.stopPropagation(), c.openConsoleKind(_e().id, "remote");
-        }), p(_t, $t);
+        }), p(_t, zt);
       };
       M(Zo, (_t) => {
         t(Je).remote && _t(gh);
@@ -16168,10 +16168,10 @@ function hA(i, e) {
     var ho = h(Zo, 2);
     {
       var bh = (_t) => {
-        var $t = vL(), js = l($t);
-        Ga(js, () => "files"), R((pi) => ae($t, "aria-label", `Open files on ${pi ?? ""}`), [() => Ps(_e())]), x("click", $t, (pi) => {
+        var zt = vL(), js = l(zt);
+        Ga(js, () => "files"), R((pi) => ae(zt, "aria-label", `Open files on ${pi ?? ""}`), [() => Ps(_e())]), x("click", zt, (pi) => {
           pi.stopPropagation(), c.openConsoleKind(_e().id, "files");
-        }), p(_t, $t);
+        }), p(_t, zt);
       };
       M(ho, (_t) => {
         t(Je).files && _t(bh);
@@ -16180,16 +16180,16 @@ function hA(i, e) {
     var Do = h(ho, 2);
     {
       var Dc = (_t) => {
-        var $t = fL(), js = l($t);
+        var zt = fL(), js = l(zt);
         Ga(js, () => "drives"), R(
           (pi, yr) => {
-            ae($t, "data-tip", pi), ae($t, "aria-label", yr), ae($t, "aria-expanded", t(xt)?.anchorId === _e().id);
+            ae(zt, "data-tip", pi), ae(zt, "aria-label", yr), ae(zt, "aria-expanded", t(xt)?.anchorId === _e().id);
           },
           [
             () => c.isKvm(_e()) ? "Install media via KVM" : "Mapped drives",
             () => c.isKvm(_e()) ? `Present install media to ${t(ot) ? Ps(t(ot)) : "the attached computer"} through ${Ps(_e())}` : `Map drives with ${Ps(_e())}`
           ]
-        ), x("click", $t, (pi) => $s(pi, _e())), p(_t, $t);
+        ), x("click", zt, (pi) => $s(pi, _e())), p(_t, zt);
       }, wh = /* @__PURE__ */ D(() => Zi(_e()) && t(Ut));
       M(Do, (_t) => {
         t(wh) && _t(Dc);
@@ -16198,10 +16198,10 @@ function hA(i, e) {
     var pd = h(Do, 2);
     {
       var yh = (_t) => {
-        var $t = pL(), js = l($t);
-        Ga(js, () => "terminal"), R((pi) => ae($t, "aria-label", `Open terminal on ${pi ?? ""}`), [() => Ps(_e())]), x("click", $t, (pi) => {
+        var zt = pL(), js = l(zt);
+        Ga(js, () => "terminal"), R((pi) => ae(zt, "aria-label", `Open terminal on ${pi ?? ""}`), [() => Ps(_e())]), x("click", zt, (pi) => {
           pi.stopPropagation(), c.openConsoleKind(_e().id, "terminal");
-        }), p(_t, $t);
+        }), p(_t, zt);
       };
       M(pd, (_t) => {
         t(Je).terminal && _t(yh);
@@ -16210,10 +16210,10 @@ function hA(i, e) {
     var xs = h(pd, 2);
     {
       var Gs = (_t) => {
-        var $t = mL(), js = l($t);
-        Ga(js, () => "sites"), R((pi) => ae($t, "aria-label", `Open sites on ${pi ?? ""}`), [() => Ps(_e())]), x("click", $t, (pi) => {
+        var zt = mL(), js = l(zt);
+        Ga(js, () => "sites"), R((pi) => ae(zt, "aria-label", `Open sites on ${pi ?? ""}`), [() => Ps(_e())]), x("click", zt, (pi) => {
           pi.stopPropagation(), c.openConsoleKind(_e().id, "sites");
-        }), p(_t, $t);
+        }), p(_t, zt);
       }, Mi = /* @__PURE__ */ D(() => t(Je).sites && !c.isKvm(_e()));
       M(xs, (_t) => {
         t(Mi) && _t(Gs);
@@ -16223,7 +16223,7 @@ function hA(i, e) {
     {
       var Mn = (_t) => {
         {
-          const $t = (pi, yr = yi) => {
+          const zt = (pi, yr = yi) => {
             var fr = Iw();
             let pr;
             var En = l(fr);
@@ -16245,7 +16245,7 @@ function hA(i, e) {
             get suppressed() {
               return t(js);
             },
-            children: $t,
+            children: zt,
             $$slots: { default: !0 }
           });
         }
@@ -16257,10 +16257,10 @@ function hA(i, e) {
     var $r = h(an, 2);
     {
       var br = (_t) => {
-        var $t = _L(), js = l($t);
-        Ga(js, () => "update"), R((pi) => ae($t, "aria-label", `Update AllMyStuff on ${pi ?? ""}`), [() => Ps(_e())]), x("click", $t, (pi) => {
+        var zt = _L(), js = l(zt);
+        Ga(js, () => "update"), R((pi) => ae(zt, "aria-label", `Update AllMyStuff on ${pi ?? ""}`), [() => Ps(_e())]), x("click", zt, (pi) => {
           pi.stopPropagation(), c.updateAllMyStuff(_e().id);
-        }), p(_t, $t);
+        }), p(_t, zt);
       }, dn = /* @__PURE__ */ D(() => c.canUpdateAllMyStuff(_e()));
       M($r, (_t) => {
         t(dn) && _t(br);
@@ -16269,7 +16269,7 @@ function hA(i, e) {
     var gn = h($r, 2);
     {
       var Qo = (_t) => {
-        var $t = gL(), js = De($t), pi = l(js);
+        var zt = gL(), js = De(zt), pi = l(js);
         Ga(pi, () => "share");
         var yr = h(js, 2), fr = l(yr);
         Ga(fr, () => "room"), R(
@@ -16281,7 +16281,7 @@ function hA(i, e) {
           pr.stopPropagation(), c.openShareFlow(c.localId, _e().id, c.existingShareCaps(c.localId, _e().id));
         }), x("click", yr, (pr) => {
           pr.stopPropagation(), c.openDirectRoom(_e().id);
-        }), p(_t, $t);
+        }), p(_t, zt);
       };
       M(gn, (_t) => {
         t(ms) && !c.browserWorkspace && _t(Qo);
@@ -16290,10 +16290,10 @@ function hA(i, e) {
     var Po = h(gn, 2);
     {
       var bi = (_t) => {
-        var $t = bL();
-        R((js) => ae($t, "aria-label", `Support for ${js ?? ""}`), [() => Ps(_e())]), x("click", $t, (js) => {
+        var zt = bL();
+        R((js) => ae(zt, "aria-label", `Support for ${js ?? ""}`), [() => Ps(_e())]), x("click", zt, (js) => {
           js.stopPropagation(), c.openSupport(_e().id);
-        }), p(_t, $t);
+        }), p(_t, zt);
       }, Di = /* @__PURE__ */ D(() => c.supportAllowed(_e()));
       M(Po, (_t) => {
         t(Di) && _t(bi);
@@ -16302,7 +16302,7 @@ function hA(i, e) {
     var ur = h(Po, 2);
     {
       var hn = (_t) => {
-        var $t = wL(), js = De($t), pi = l(js);
+        var zt = wL(), js = De(zt), pi = l(js);
         Ga(pi, () => "wifi");
         var yr = h(js, 2), fr = l(yr);
         Ga(fr, () => "update");
@@ -16325,7 +16325,7 @@ function hA(i, e) {
           Tn.stopPropagation(), c.updateKvm(_e().id);
         }), x("click", pr, (Tn) => {
           Tn.stopPropagation(), kt(_e().id);
-        }), p(_t, $t);
+        }), p(_t, zt);
       }, Rn = /* @__PURE__ */ D(() => c.kvmAllowed(_e()));
       M(ur, (_t) => {
         t(Rn) && _t(hn);
@@ -16334,7 +16334,7 @@ function hA(i, e) {
     var bn = h(ur, 2);
     {
       var wr = (_t) => {
-        const $t = /* @__PURE__ */ D(() => c.kvmAttachedTo(_e().id));
+        const zt = /* @__PURE__ */ D(() => c.kvmAttachedTo(_e().id));
         var js = Zs(), pi = De(js);
         {
           var yr = (pr) => {
@@ -16345,18 +16345,18 @@ function hA(i, e) {
                 var da = l(Yi);
                 Ga(da, () => "power"), R(
                   (ki, _r) => {
-                    Ar = We(Yi, 1, "cbtn kvm-power-trigger svelte-1mm88sa", null, Ar, ki), ae(Yi, "aria-label", `Power menu for ${_r ?? ""} via KVM`), ae(Yi, "aria-describedby", un()), ae(Yi, "aria-expanded", t(qs)?.kvmId === t($t).id);
+                    Ar = We(Yi, 1, "cbtn kvm-power-trigger svelte-1mm88sa", null, Ar, ki), ae(Yi, "aria-label", `Power menu for ${_r ?? ""} via KVM`), ae(Yi, "aria-describedby", un()), ae(Yi, "aria-expanded", t(qs)?.kvmId === t(zt).id);
                   },
                   [
-                    () => ({ "power-on": c.kvmPowerIndicatorOn(t($t).id) }),
+                    () => ({ "power-on": c.kvmPowerIndicatorOn(t(zt).id) }),
                     () => Ps(_e())
                   ]
-                ), x("click", Yi, (ki) => Zt(ki, t($t).id)), p(Tn, Yi);
+                ), x("click", Yi, (ki) => Zt(ki, t(zt).id)), p(Tn, Yi);
               };
-              let qn = /* @__PURE__ */ D(() => t(qs)?.kvmId === t($t).id);
+              let qn = /* @__PURE__ */ D(() => t(qs)?.kvmId === t(zt).id);
               Mu(pr, {
                 get nodeId() {
-                  return t($t).id;
+                  return t(zt).id;
                 },
                 get suppressed() {
                   return t(qn);
@@ -16365,7 +16365,7 @@ function hA(i, e) {
                 $$slots: { default: !0 }
               });
             }
-          }, fr = /* @__PURE__ */ D(() => t($t) && c.kvmPassthroughDoors(t($t), _e()));
+          }, fr = /* @__PURE__ */ D(() => t(zt) && c.kvmPassthroughDoors(t(zt), _e()));
           M(pi, (pr) => {
             t(fr) && pr(yr);
           });
@@ -16379,17 +16379,17 @@ function hA(i, e) {
     var Lr = h(bn, 4), Jr = h(Wn, 2);
     {
       var or = (_t) => {
-        var $t = yL();
-        x("click", $t, (js) => {
+        var zt = yL();
+        x("click", zt, (js) => {
           js.stopPropagation(), c.setLocalClaimable(!0);
-        }), p(_t, $t);
+        }), p(_t, zt);
       }, zr = (_t) => {
-        var $t = kL();
-        x("click", $t, (js) => {
+        var zt = kL();
+        x("click", zt, (js) => {
           js.stopPropagation(), c.claim(_e().id), v(ts, null);
-        }), p(_t, $t);
+        }), p(_t, zt);
       }, ca = (_t) => {
-        const $t = /* @__PURE__ */ D(() => c.kvmAttachTargets(_e().id));
+        const zt = /* @__PURE__ */ D(() => c.kvmAttachTargets(_e().id));
         var js = ML(), pi = l(js);
         {
           var yr = (pr) => {
@@ -16397,7 +16397,7 @@ function hA(i, e) {
             p(pr, En);
           }, fr = (pr) => {
             var En = CL(), qn = l(En);
-            nt(qn, 21, () => t($t), (un) => un.id, (un, Yi) => {
+            nt(qn, 21, () => t(zt), (un) => un.id, (un, Yi) => {
               var Ar = xL(), da = l(Ar), ki = {};
               R(
                 (_r) => {
@@ -16412,7 +16412,7 @@ function hA(i, e) {
             }), p(pr, En);
           };
           M(pi, (pr) => {
-            t($t).length === 0 ? pr(yr) : pr(fr, -1);
+            t(zt).length === 0 ? pr(yr) : pr(fr, -1);
           });
         }
         x("click", js, (pr) => pr.stopPropagation()), p(_t, js);
@@ -16422,8 +16422,8 @@ function hA(i, e) {
       });
     }
     R(
-      (_t, $t, js, pi, yr, fr, pr) => {
-        vi = We(Fs, 1, "node svelte-1mm88sa", null, vi, _t), ae(Fs, "data-node-id", _e().id), ei(Fs, ne() ? `left: ${ne().x - t(g) / 2}px; top: ${ne().y - t(w) / 2}px; width: ${t(g)}px; min-height: ${t(w)}px;` : null), ae(Fs, "aria-label", $t), S(ji, js), fd = We(Jn, 1, "cbtn status-refresh svelte-1mm88sa", null, fd, pi), ae(Jn, "aria-label", yr), Jn.disabled = fr, Zl = We(_h, 1, "dot svelte-1mm88sa", null, Zl, { on: _e().online }), ae(Lr, "aria-label", pr), ae(Lr, "aria-expanded", t(ks)?.id === _e().id);
+      (_t, zt, js, pi, yr, fr, pr) => {
+        vi = We(Fs, 1, "node svelte-1mm88sa", null, vi, _t), ae(Fs, "data-node-id", _e().id), ei(Fs, ne() ? `left: ${ne().x - t(g) / 2}px; top: ${ne().y - t(w) / 2}px; width: ${t(g)}px; min-height: ${t(w)}px;` : null), ae(Fs, "aria-label", zt), S(ji, js), fd = We(Jn, 1, "cbtn status-refresh svelte-1mm88sa", null, fd, pi), ae(Jn, "aria-label", yr), Jn.disabled = fr, Zl = We(_h, 1, "dot svelte-1mm88sa", null, Zl, { on: _e().online }), ae(Lr, "aria-label", pr), ae(Lr, "aria-expanded", t(ks)?.id === _e().id);
       },
       [
         () => ({
@@ -16661,11 +16661,11 @@ function hA(i, e) {
   }
   let Ue = /* @__PURE__ */ I(0), Be = /* @__PURE__ */ I(0), Ae = /* @__PURE__ */ I(1);
   const ue = 0.4, be = 2.2, Ne = (Ee) => Math.max(ue, Math.min(be, Ee)), He = /* @__PURE__ */ D(() => t(F) === "grid");
-  let Fe = /* @__PURE__ */ I(null), Ie = /* @__PURE__ */ I(0), Se = /* @__PURE__ */ I(0), Ce = /* @__PURE__ */ I(!1);
-  function Me() {
+  let Fe = /* @__PURE__ */ I(null), Ie = /* @__PURE__ */ I(0), Se = /* @__PURE__ */ I(0), Me = /* @__PURE__ */ I(!1);
+  function Ce() {
     t(Fe) && (v(Ie, t(Fe).scrollLeft, !0), v(Se, t(Fe).scrollTop, !0));
   }
-  const ze = /* @__PURE__ */ D(() => t(He) ? t(ce).height : t(a)), Ye = /* @__PURE__ */ D(() => t(He) ? Math.max(0, (t(n) - t(n) * t(Ae)) / 2) : 0), ct = /* @__PURE__ */ D(() => t(He) ? Math.max(t(n), t(n) * t(Ae)) : t(n)), zt = /* @__PURE__ */ D(() => t(He) ? t(ze) * t(Ae) : t(a)), gt = /* @__PURE__ */ D(() => t(He) ? t(Ye) - t(Ie) : t(Ue)), vt = /* @__PURE__ */ D(() => t(He) ? -t(Se) : t(Be)), Kt = /* @__PURE__ */ D(() => t(He) ? `translate(${t(Ye)}px, 0px) scale(${t(Ae)})` : `translate(${t(Ue)}px, ${t(Be)}px) scale(${t(Ae)})`), ds = /* @__PURE__ */ D(() => t(He) ? `translate(${t(Ye)} 0) scale(${t(Ae)})` : `translate(${t(Ue)} ${t(Be)}) scale(${t(Ae)})`), as = (Ee, _e) => Math.max(0, Math.min(Ee, Math.max(0, _e)));
+  const ze = /* @__PURE__ */ D(() => t(He) ? t(ce).height : t(a)), Ye = /* @__PURE__ */ D(() => t(He) ? Math.max(0, (t(n) - t(n) * t(Ae)) / 2) : 0), ct = /* @__PURE__ */ D(() => t(He) ? Math.max(t(n), t(n) * t(Ae)) : t(n)), $t = /* @__PURE__ */ D(() => t(He) ? t(ze) * t(Ae) : t(a)), gt = /* @__PURE__ */ D(() => t(He) ? t(Ye) - t(Ie) : t(Ue)), vt = /* @__PURE__ */ D(() => t(He) ? -t(Se) : t(Be)), Kt = /* @__PURE__ */ D(() => t(He) ? `translate(${t(Ye)}px, 0px) scale(${t(Ae)})` : `translate(${t(Ue)}px, ${t(Be)}px) scale(${t(Ae)})`), ds = /* @__PURE__ */ D(() => t(He) ? `translate(${t(Ye)} 0) scale(${t(Ae)})` : `translate(${t(Ue)} ${t(Be)}) scale(${t(Ae)})`), as = (Ee, _e) => Math.max(0, Math.min(Ee, Math.max(0, _e)));
   async function Wt(Ee, _e, ne) {
     const Te = Ne(ne);
     if (Te !== t(Ae))
@@ -16673,7 +16673,7 @@ function hA(i, e) {
         const Je = t(Fe), ot = Je?.scrollLeft ?? 0, Ut = Je?.scrollTop ?? 0, ms = Math.max(0, (t(n) - t(n) * t(Ae)) / 2), Fs = (Ee - ms + ot) / t(Ae), vi = (_e + Ut) / t(Ae);
         if (v(Ae, Te, !0), await Nn(), Je) {
           const Os = Math.max(0, (t(n) - t(n) * Te) / 2);
-          Je.scrollLeft = as(Fs * Te + Os - Ee, Je.scrollWidth - Je.clientWidth), Je.scrollTop = as(vi * Te - _e, Je.scrollHeight - Je.clientHeight), Me();
+          Je.scrollLeft = as(Fs * Te + Os - Ee, Je.scrollWidth - Je.clientWidth), Je.scrollTop = as(vi * Te - _e, Je.scrollHeight - Je.clientHeight), Ce();
         }
       } else {
         const Je = Te / t(Ae);
@@ -16681,7 +16681,7 @@ function hA(i, e) {
       }
   }
   async function bs() {
-    v(Ae, 1), v(Ue, 0), v(Be, 0), await Nn(), t(Fe) && (t(Fe).scrollLeft = 0, t(Fe).scrollTop = 0, Me());
+    v(Ae, 1), v(Ue, 0), v(Be, 0), await Nn(), t(Fe) && (t(Fe).scrollLeft = 0, t(Fe).scrollTop = 0, Ce());
   }
   let we = 0;
   cs(() => {
@@ -16694,10 +16694,10 @@ function hA(i, e) {
       return;
     }
     const _e = t(Q).find((ne) => ne.node.id === Ee.id);
-    _e && (t(He) && t(Fe) ? (t(Fe).scrollLeft = as(_e.x * t(Ae) + t(Ye) - t(n) / 2, t(Fe).scrollWidth - t(Fe).clientWidth), t(Fe).scrollTop = as(_e.y * t(Ae) - t(a) / 2, t(Fe).scrollHeight - t(Fe).clientHeight), Me()) : (v(Ue, t(n) / 2 - _e.x * t(Ae)), v(Be, t(a) / 2 - _e.y * t(Ae))));
+    _e && (t(He) && t(Fe) ? (t(Fe).scrollLeft = as(_e.x * t(Ae) + t(Ye) - t(n) / 2, t(Fe).scrollWidth - t(Fe).clientWidth), t(Fe).scrollTop = as(_e.y * t(Ae) - t(a) / 2, t(Fe).scrollHeight - t(Fe).clientHeight), Ce()) : (v(Ue, t(n) / 2 - _e.x * t(Ae)), v(Be, t(a) / 2 - _e.y * t(Ae))));
   }), cs(() => {
     function Ee(_e) {
-      !t(Ce) || t($) || !(_e.ctrlKey || _e.metaKey) || _e.altKey || (_e.key === "-" || _e.key === "_" ? (_e.preventDefault(), Wt(t(n) / 2, t(a) / 2, t(Ae) / 1.2)) : _e.key === "=" || _e.key === "+" ? (_e.preventDefault(), Wt(t(n) / 2, t(a) / 2, t(Ae) * 1.2)) : _e.key === "0" && (_e.preventDefault(), bs()));
+      !t(Me) || t($) || !(_e.ctrlKey || _e.metaKey) || _e.altKey || (_e.key === "-" || _e.key === "_" ? (_e.preventDefault(), Wt(t(n) / 2, t(a) / 2, t(Ae) / 1.2)) : _e.key === "=" || _e.key === "+" ? (_e.preventDefault(), Wt(t(n) / 2, t(a) / 2, t(Ae) * 1.2)) : _e.key === "0" && (_e.preventDefault(), bs()));
     }
     return window.addEventListener("keydown", Ee), () => window.removeEventListener("keydown", Ee);
   });
@@ -17440,10 +17440,10 @@ function hA(i, e) {
       armed: t(Ct)
     }), Ss = ei(At, "", Ss, {
       "touch-action": t($) ? "pan-y" : r && t(He) ? t(Ae) > 1 ? "pan-x pan-y" : "pan-y" : null
-    }), ae(ws, "width", t(n)), ae(ws, "height", t(a)), ae(Et, "width", t(n)), ae(Et, "height", t(a)), Tt = We(at, 1, "scroller svelte-1mm88sa", null, Tt, { scroll: t(He), hidden: t($) }), ei(es, `width: ${t(ct) ?? ""}px; height: ${t(zt) ?? ""}px;`), ae(Ms, "width", t(ct)), ae(Ms, "height", t(zt)), ae(Is, "transform", t(ds)), ei(ci, `transform: ${t(Kt) ?? ""};`);
-  }), gs("wheel", At, tt), x("pointerdown", At, rt), x("pointermove", At, ht), x("pointerup", At, yt), gs("pointercancel", At, yt), gs("pointerenter", At, () => v(Ce, !0)), gs("pointerleave", At, (Ee) => {
-    v(Ce, !1), r && (pt.delete(Ee.pointerId), v(ye, null));
-  }), x("contextmenu", At, Vt), gs("scroll", at, Me), p(i, ps), Es();
+    }), ae(ws, "width", t(n)), ae(ws, "height", t(a)), ae(Et, "width", t(n)), ae(Et, "height", t(a)), Tt = We(at, 1, "scroller svelte-1mm88sa", null, Tt, { scroll: t(He), hidden: t($) }), ei(es, `width: ${t(ct) ?? ""}px; height: ${t($t) ?? ""}px;`), ae(Ms, "width", t(ct)), ae(Ms, "height", t($t)), ae(Is, "transform", t(ds)), ei(ci, `transform: ${t(Kt) ?? ""};`);
+  }), gs("wheel", At, tt), x("pointerdown", At, rt), x("pointermove", At, ht), x("pointerup", At, yt), gs("pointercancel", At, yt), gs("pointerenter", At, () => v(Me, !0)), gs("pointerleave", At, (Ee) => {
+    v(Me, !1), r && (pt.delete(Ee.pointerId), v(ye, null));
+  }), x("contextmenu", At, Vt), gs("scroll", at, Ce), p(i, ps), Es();
 }
 Ws([
   "click",
@@ -17739,19 +17739,19 @@ function tD(i, e) {
       var Be = l(me);
       {
         var Ae = (Ie) => {
-          var Se = SA(), Ce = l(Se), Me = h(Ce, 2), ze = h(Me, 2), Ye = l(ze), ct = h(ze, 2);
+          var Se = SA(), Me = l(Se), Ce = h(Me, 2), ze = h(Ce, 2), Ye = l(ze), ct = h(ze, 2);
           {
-            var zt = (gt) => {
+            var $t = (gt) => {
               var vt = kA();
               x("click", vt, () => c.selectNode(null)), p(gt, vt);
             };
             M(ct, (gt) => {
-              t(r) || gt(zt);
+              t(r) || gt($t);
             });
           }
-          R(() => S(Ye, t(d) ? "📡" : t(o) ? "🧑" : t(s).kind === "this" ? "💻" : "🖥")), x("click", Ce, () => v(Q, !1)), x("click", Me, () => v(Q, !1)), p(Ie, Se);
+          R(() => S(Ye, t(d) ? "📡" : t(o) ? "🧑" : t(s).kind === "this" ? "💻" : "🖥")), x("click", Me, () => v(Q, !1)), x("click", Ce, () => v(Q, !1)), p(Ie, Se);
         }, ue = (Ie) => {
-          var Se = X9(), Ce = De(Se), Me = h(Ce, 2), ze = l(Me), Ye = l(ze), ct = l(Ye), zt = h(Ye, 2), gt = l(zt), vt = l(gt), Kt = h(gt, 2), ds = l(Kt);
+          var Se = X9(), Me = De(Se), Ce = h(Me, 2), ze = l(Ce), Ye = l(ze), ct = l(Ye), $t = h(Ye, 2), gt = l($t), vt = l(gt), Kt = h(gt, 2), ds = l(Kt);
           {
             var as = (Ve) => {
               var it = AA(), dt = De(it);
@@ -17822,7 +17822,7 @@ function tD(i, e) {
               t(s).networks && t(s).networks.length && Ve(et);
             });
           }
-          var pt = h(zt, 2), Jt = h(pt, 2);
+          var pt = h($t, 2), Jt = h(pt, 2);
           {
             var Xt = (Ve) => {
               var it = FA();
@@ -18507,7 +18507,7 @@ function tD(i, e) {
               S(ct, !t(a) || !t(a).app ? "📡" : t(a).shared ? "🧑" : t(a).self ? "💻" : "🖥"), S(vt, Ve), bs = We(Wt, 1, "state svelte-1k0s7ex", null, bs, { on: t(s).online }), S(we, t(s).online ? "online" : "offline");
             },
             [() => Ps(t(s))]
-          ), x("pointerdown", Ce, Oe), x("pointermove", Ce, se), x("pointerup", Ce, he), gs("pointercancel", Ce, he), x("click", pt, () => v(Q, !0)), p(Ie, Se);
+          ), x("pointerdown", Me, Oe), x("pointermove", Me, se), x("pointerup", Me, he), gs("pointercancel", Me, he), x("click", pt, () => v(Q, !0)), p(Ie, Se);
         };
         M(Be, (Ie) => {
           t(Q) ? Ie(Ae) : Ie(ue, -1);
@@ -18521,8 +18521,8 @@ function tD(i, e) {
       var be = h(me, 2);
       {
         var Ne = (Ie) => {
-          var Se = Z9(), Ce = l(Se), Me = h(Ce, 2), ze = l(Me), Ye = h(l(ze), 2), ct = h(l(Ye), 2), zt = l(ct), gt = h(ze, 4), vt = l(gt), Kt = h(vt, 2);
-          R((ds) => S(zt, ds), [() => Ps(t(s))]), x("click", Ce, () => v(Y, !1)), x("click", vt, () => v(Y, !1)), x("click", Kt, q), p(Ie, Se);
+          var Se = Z9(), Me = l(Se), Ce = h(Me, 2), ze = l(Ce), Ye = h(l(ze), 2), ct = h(l(Ye), 2), $t = l(ct), gt = h(ze, 4), vt = l(gt), Kt = h(vt, 2);
+          R((ds) => S($t, ds), [() => Ps(t(s))]), x("click", Me, () => v(Y, !1)), x("click", vt, () => v(Y, !1)), x("click", Kt, q), p(Ie, Se);
         };
         M(be, (Ie) => {
           t(Y) && t(s) && Ie(Ne);
@@ -18531,15 +18531,15 @@ function tD(i, e) {
       var He = h(be, 2);
       {
         var Fe = (Ie) => {
-          var Se = Q9(), Ce = l(Se), Me = h(Ce, 2), ze = l(Me), Ye = h(l(ze), 2), ct = h(l(Ye), 2), zt = l(ct), gt = h(ze, 2), vt = l(gt), Kt = h(gt, 2), ds = l(Kt), as = h(ds, 2);
+          var Se = Q9(), Me = l(Se), Ce = h(Me, 2), ze = l(Ce), Ye = h(l(ze), 2), ct = h(l(Ye), 2), $t = l(ct), gt = h(ze, 2), vt = l(gt), Kt = h(gt, 2), ds = l(Kt), as = h(ds, 2);
           R(
             (Wt) => {
-              S(zt, Wt), S(vt, `It leaves your fleet and every mesh, forgets its owner and attachment,
+              S($t, Wt), S(vt, `It leaves your fleet and every mesh, forgets its owner and attachment,
           and goes back into claim mode on its own joining mesh${t(s).kvm?.joiningMesh ? ` (${t(s).kvm.joiningMesh}: also shown on the device's screen)` : ""}. To use it again, join that mesh and claim it like a new
           device.`);
             },
             [() => Ps(t(s))]
-          ), x("click", Ce, () => v(U, !1)), x("click", ds, () => v(U, !1)), x("click", as, A), p(Ie, Se);
+          ), x("click", Me, () => v(U, !1)), x("click", ds, () => v(U, !1)), x("click", as, A), p(Ie, Se);
         };
         M(He, (Ie) => {
           t(U) && t(s) && Ie(Fe);
@@ -18804,8 +18804,8 @@ function uD(i, e) {
           var ue = rD(), be = l(ue), Ne = l(be), He = h(Ne);
           {
             var Fe = (Ie) => {
-              var Se = iD(), Ce = h(De(Se)), Me = l(Ce);
-              R(() => S(Me, `· ${t(f).machine ?? ""}`)), p(Ie, Se);
+              var Se = iD(), Me = h(De(Se)), Ce = l(Me);
+              R(() => S(Ce, `· ${t(f).machine ?? ""}`)), p(Ie, Se);
             };
             M(He, (Ie) => {
               t(f).machine && Ie(Fe);
@@ -18815,22 +18815,22 @@ function uD(i, e) {
         }, Re = (Ae) => {
           var ue = oD(), be = l(ue), Ne = h(be), He = l(Ne), Fe = h(Ne);
           {
-            var Ie = (Me) => {
+            var Ie = (Ce) => {
               var ze = nD(), Ye = l(ze);
-              R(() => S(Ye, `· ${t(f).machine ?? ""}`)), p(Me, ze);
+              R(() => S(Ye, `· ${t(f).machine ?? ""}`)), p(Ce, ze);
             };
-            M(Fe, (Me) => {
-              t(f).machine && Me(Ie);
+            M(Fe, (Ce) => {
+              t(f).machine && Ce(Ie);
             });
           }
           var Se = h(Fe, 2);
           {
-            var Ce = (Me) => {
+            var Me = (Ce) => {
               var ze = aD();
-              p(Me, ze);
+              p(Ce, ze);
             };
-            M(Se, (Me) => {
-              t(b) && Me(Ce);
+            M(Se, (Ce) => {
+              t(b) && Ce(Me);
             });
           }
           R(() => {
@@ -18931,14 +18931,14 @@ function WS(i, e) {
             ge().control && ze(Se);
           });
         }
-        var Ce = h(Ie, 2);
+        var Me = h(Ie, 2);
         {
-          var Me = (ze) => {
+          var Ce = (ze) => {
             var Ye = mD();
             p(ze, Ye);
           };
-          M(Ce, (ze) => {
-            ge().cam && ze(Me);
+          M(Me, (ze) => {
+            ge().cam && ze(Ce);
           });
         }
         p(Ae, ue);
@@ -19200,7 +19200,7 @@ function WS(i, e) {
           c.roomScreen && Le(Se);
         });
       }
-      var Ce = h(Ie, 2), Me = l(Ce), ze = l(Me);
+      var Me = h(Ie, 2), Ce = l(Me), ze = l(Ce);
       {
         var Ye = (Le) => {
           var Ge = DD(), tt = De(Ge);
@@ -19233,7 +19233,7 @@ function WS(i, e) {
           c.roomInboundShares.length > 0 ? Le(Ye) : Le(ct, -1);
         });
       }
-      var zt = h(Me, 2);
+      var $t = h(Ce, 2);
       {
         var gt = (Le) => {
           var Ge = BD(), tt = l(Ge), rt = h(l(tt), 2), ht = h(tt, 2);
@@ -19285,11 +19285,11 @@ function WS(i, e) {
           var yt = h(ht, 2), Vt = l(yt), ns = h(Vt, 2);
           x("click", rt, q), x("keydown", Vt, (Pt) => Pt.key === "Enter" && z()), Vi(Vt, () => t(a), (Pt) => v(a, Pt)), x("click", ns, z), p(Le, Ge);
         };
-        M(zt, (Le) => {
+        M($t, (Le) => {
           c.roomChatOpen && Le(gt);
         });
       }
-      var vt = h(zt, 2);
+      var vt = h($t, 2);
       {
         var Kt = (Le) => {
           var Ge = JD(), tt = l(Ge), rt = l(tt), ht = l(rt), yt = h(rt, 2), Vt = h(tt, 2), ns = l(Vt);
@@ -19541,7 +19541,7 @@ function WS(i, e) {
           c.roomFilesOpen && Le(as);
         });
       }
-      var Wt = h(Ce, 2), bs = l(Wt);
+      var Wt = h(Me, 2), bs = l(Wt);
       {
         var we = (Le) => {
           var Ge = lP(), tt = De(Ge), rt = l(tt);
@@ -19936,16 +19936,16 @@ function qS(i, e) {
                 t(T) && gt(Se);
               });
             }
-            var Ce = h(Ie, 4), Me = h(l(Ce), 2), ze = l(Me), Ye = l(ze), ct = h(ze, 2), zt = l(ct);
+            var Me = h(Ie, 4), Ce = h(l(Me), 2), ze = l(Ce), Ye = l(ze), ct = h(ze, 2), $t = l(ct);
             R(
               (gt, vt) => {
-                Ue = We(me, 1, "r-menu-item svelte-1qomzxr", null, Ue, { copied: t(b) === t(q).id }), S(Ae, t(b) === t(q).id ? "✓" : "📋"), S(Ne, t(b) === t(q).id ? "Copied" : "Copy Join ID"), S(Fe, t(b) === t(q).id ? "join id on your clipboard" : "share it so a machine can ask in"), S(Ye, gt), S(zt, vt);
+                Ue = We(me, 1, "r-menu-item svelte-1qomzxr", null, Ue, { copied: t(b) === t(q).id }), S(Ae, t(b) === t(q).id ? "✓" : "📋"), S(Ne, t(b) === t(q).id ? "Copied" : "Copy Join ID"), S(Fe, t(b) === t(q).id ? "join id on your clipboard" : "share it so a machine can ask in"), S(Ye, gt), S($t, vt);
               },
               [
                 () => c.isRoomHost(t(q)) ? "Close room" : "Leave room",
                 () => c.isRoomHost(t(q)) ? "ends it for everyone" : "removes it from this device"
               ]
-            ), x("click", me, () => C(t(q).id)), x("click", Ce, () => {
+            ), x("click", me, () => C(t(q).id)), x("click", Me, () => {
               c.deleteRoom(t(q).id), v(k, null);
             }), p(Z, fe);
           };
@@ -20237,12 +20237,12 @@ function hF(i, e) {
           var Ue = h(Re, 2), Be = h(l(Ue), 2), Ae = l(Be), ue = h(xe, 2);
           {
             var be = (Ye) => {
-              var ct = aF(), zt = l(ct), gt = l(zt), vt = l(gt), Kt = l(vt), ds = h(zt, 2), as = l(ds);
+              var ct = aF(), $t = l(ct), gt = l($t), vt = l(gt), Kt = l(vt), ds = h($t, 2), as = l(ds);
               R(() => {
                 S(Kt, c.updateApplied), ds.disabled = c.updateBusy, S(as, c.updateBusy ? "Relaunching…" : "Relaunch now");
               }), x("click", ds, () => c.relaunchUpdate()), p(Ye, ct);
             }, Ne = (Ye) => {
-              var ct = oF(), zt = l(ct), gt = l(zt), vt = l(gt), Kt = l(vt), ds = h(zt, 2), as = l(ds), Wt = h(as, 2), bs = l(Wt);
+              var ct = oF(), $t = l(ct), gt = l($t), vt = l(gt), Kt = l(vt), ds = h($t, 2), as = l(ds), Wt = h(as, 2), bs = l(Wt);
               R(() => {
                 S(Kt, t(s).staged_version), as.disabled = c.updateBusy, Wt.disabled = c.updateBusy, S(bs, c.updateBusy ? "Relaunching…" : "Relaunch & update");
               }), x("click", as, () => c.applyUpdate()), x("click", Wt, () => c.relaunchUpdate()), p(Ye, ct);
@@ -20251,10 +20251,10 @@ function hF(i, e) {
               c.updateApplied ? Ye(be) : t(s).staged_version && Ye(Ne, 1);
             });
           }
-          var He = h(ue, 2), Fe = l(He), Ie = h(l(Fe)), Se = l(Ie), Ce = h(Fe, 2), Me = h(l(Ce), 2), ze = l(Me);
+          var He = h(ue, 2), Fe = l(He), Ie = h(l(Fe)), Se = l(Ie), Me = h(Fe, 2), Ce = h(l(Me), 2), ze = l(Ce);
           R(
             (Ye) => {
-              ra(je, t(s).enabled), ee !== (ee = t(s).channel) && (se.value = (se.__value = t(s).channel) ?? "", Eo(se, t(s).channel)), me !== (me = t(s).auto_apply) && (ie.value = (ie.__value = t(s).auto_apply) ?? "", Eo(ie, t(s).auto_apply)), na(Ae, t(s).check_interval_hours), S(Se, Ye), ae(Me, "title", t(s).release_url), S(ze, t(s).release_url_overridden ? "custom" : "default");
+              ra(je, t(s).enabled), ee !== (ee = t(s).channel) && (se.value = (se.__value = t(s).channel) ?? "", Eo(se, t(s).channel)), me !== (me = t(s).auto_apply) && (ie.value = (ie.__value = t(s).auto_apply) ?? "", Eo(ie, t(s).auto_apply)), na(Ae, t(s).check_interval_hours), S(Se, Ye), ae(Ce, "title", t(s).release_url), S(ze, t(s).release_url_overridden ? "custom" : "default");
             },
             [() => u(t(s).last_check_at)]
           ), x("change", je, (Ye) => c.setUpdatePrefs({ enabled: Ye.currentTarget.checked })), x("change", se, (Ye) => c.setUpdatePrefs({ channel: Ye.currentTarget.value })), x("change", ie, (Ye) => c.setUpdatePrefs({ auto_apply: Ye.currentTarget.value })), x("change", Ae, (Ye) => c.setUpdatePrefs({
@@ -20589,15 +20589,15 @@ function vI(i, e) {
     const be = (Ne) => {
       var He = LF(), Fe = h(l(He), 2), Ie = l(Fe), Se = h(Fe, 4);
       {
-        var Ce = (we) => {
+        var Me = (we) => {
           var ye = xF(), et = h(l(ye), 4);
           x("click", et, () => void c.setLocalClaimable(!1)), p(we, ye);
-        }, Me = (we) => {
+        }, Ce = (we) => {
           var ye = CF();
           x("click", ye, () => c.publicReview = "once"), p(we, ye);
         };
         M(Se, (we) => {
-          c.publicOffer ? we(Ce) : !t(d) && !c.publicClaims && c.backendConnected && we(Me, 1);
+          c.publicOffer ? we(Me) : !t(d) && !c.publicClaims && c.backendConnected && we(Ce, 1);
         });
       }
       var ze = h(Se, 2);
@@ -20624,7 +20624,7 @@ function vI(i, e) {
           c.publicClaims && we(Ye);
         });
       }
-      var ct = h(ze, 2), zt = h(l(ct), 2), gt = l(zt), vt = h(gt, 2), Kt = l(vt), ds = h(zt, 2);
+      var ct = h(ze, 2), $t = h(l(ct), 2), gt = l($t), vt = h(gt, 2), Kt = l(vt), ds = h($t, 2);
       {
         var as = (we) => {
           var ye = TF(), et = h(De(ye), 2), pt = l(et), Jt = h(pt, 2);
@@ -20672,10 +20672,10 @@ function vI(i, e) {
       var Ae = (Ne) => {
         var He = dI(), Fe = De(He), Ie = l(Fe), Se = h(l(Ie), 2);
         {
-          var Ce = (tt) => {
+          var Me = (tt) => {
             var rt = DF();
             x("input", rt, () => v(k, !0)), x("keydown", rt, (ht) => ht.key === "Enter" && b()), gs("blur", rt, b), Vi(rt, () => t(w), (ht) => v(w, ht)), p(tt, rt);
-          }, Me = (tt) => {
+          }, Ce = (tt) => {
             var rt = PF();
             let ht;
             var yt = l(rt);
@@ -20684,7 +20684,7 @@ function vI(i, e) {
             }), p(tt, rt);
           };
           M(Se, (tt) => {
-            c.isFleetOwner ? tt(Ce) : tt(Me, -1);
+            c.isFleetOwner ? tt(Me) : tt(Ce, -1);
           });
         }
         var ze = h(Ie, 2), Ye = h(l(ze));
@@ -20697,7 +20697,7 @@ function vI(i, e) {
             c.isFleetOwner || tt(ct);
           });
         }
-        var zt = h(Fe, 2);
+        var $t = h(Fe, 2);
         {
           var gt = (tt) => {
             var rt = FF(), ht = h(l(rt), 2);
@@ -20711,11 +20711,11 @@ function vI(i, e) {
               yt.currentTarget.open && c.loadNetworkConfigs();
             }), p(tt, rt);
           };
-          M(zt, (tt) => {
+          M($t, (tt) => {
             c.isFleetOwner && t(r) && tt(gt);
           });
         }
-        var vt = h(zt, 2);
+        var vt = h($t, 2);
         {
           var Kt = (tt) => {
             var rt = IF(), ht = l(rt), yt = h(l(ht), 2), Vt = l(yt), ns = h(ht, 2), Pt = l(ns);
@@ -21038,10 +21038,10 @@ function vI(i, e) {
         }
         R(() => S(bs, `${t(o).length ?? ""} device${t(o).length === 1 ? "" : "s"} in your fleet`)), p(Ne, He);
       }, ue = (Ne) => {
-        var He = hI(), Fe = De(He), Ie = h(l(Fe), 4), Se = h(l(Ie), 2), Ce = h(Se, 2), Me = h(Fe, 2);
-        be(Me), R(
+        var He = hI(), Fe = De(He), Ie = h(l(Fe), 4), Se = h(l(Ie), 2), Me = h(Se, 2), Ce = h(Fe, 2);
+        be(Ce), R(
           (ze) => {
-            Se.disabled = t(n), Ce.disabled = ze;
+            Se.disabled = t(n), Me.disabled = ze;
           },
           [() => t(n) || !t(w).trim()]
         ), gs("submit", Ie, (ze) => {
@@ -21679,14 +21679,14 @@ function _N(i, e) {
       var me = h(V, 2), Ue = l(me), Be = h(ee, 2), Ae = h(l(Be), 2);
       nt(Ae, 17, () => t(d), (ue) => ue.id, (ue, be) => {
         const Ne = /* @__PURE__ */ D(() => b(t(be))), He = /* @__PURE__ */ D(() => F(t(be)));
-        var Fe = vN(), Ie = l(Fe), Se = l(Ie), Ce = l(Se), Me = l(Ce), ze = h(Ce), Ye = l(ze), ct = h(Se, 2), zt = h(l(ct), 2), gt = l(zt);
+        var Fe = vN(), Ie = l(Fe), Se = l(Ie), Me = l(Se), Ce = l(Me), ze = h(Me), Ye = l(ze), ct = h(Se, 2), $t = h(l(ct), 2), gt = l($t);
         gt.value = gt.__value = "automatic";
         var vt = h(gt);
         vt.value = vt.__value = "alwaysOn";
         var Kt = h(vt);
         Kt.value = Kt.__value = "personal";
         var ds;
-        Go(zt);
+        Go($t);
         var as = h(Ie, 2), Wt = l(as), bs = h(as, 2);
         {
           var we = (et) => {
@@ -21737,13 +21737,13 @@ function _N(i, e) {
         }
         R(
           (et, pt) => {
-            S(Me, t(be).label), S(Ye, et), zt.disabled = t(o) === "role:" + t(be).id, ds !== (ds = t(He)) && (zt.value = (zt.__value = t(He)) ?? "", Eo(zt, t(He))), S(Wt, pt);
+            S(Ce, t(be).label), S(Ye, et), $t.disabled = t(o) === "role:" + t(be).id, ds !== (ds = t(He)) && ($t.value = ($t.__value = t(He)) ?? "", Eo($t, t(He))), S(Wt, pt);
           },
           [
             () => c.isMe(t(be).id) ? "This device" : t(be).online ? "Online" : "Offline",
             () => $(t(He))
           ]
-        ), x("change", zt, (et) => void O(t(be), et.currentTarget.value)), p(ue, Fe);
+        ), x("change", $t, (et) => void O(t(be), et.currentTarget.value)), p(ue, Fe);
       }), R(
         (ue, be) => {
           S(ce, ue), S(Q, `after ${t(u).replicas ?? ""} copies and ${t(u).reservePercent ?? ""}% reserve`), S(ge, be), S(je, `${t(w) ?? ""} active resource${t(w) === 1 ? "" : "s"}`), S(se, t(w) >= t(u).replicas ? "Ready" : "Needs capacity"), S(ve, `${t(w) ?? ""}/${t(u).replicas ?? ""} targets`), ie.disabled = t(o) === "policy", re !== (re = t(u).replicas) && (ie.value = (ie.__value = t(u).replicas) ?? "", Eo(ie, t(u).replicas)), Z.disabled = t(o) === "policy", fe !== (fe = t(u).reservePercent) && (Z.value = (Z.__value = t(u).reservePercent) ?? "", Eo(Z, t(u).reservePercent)), ra(Ue, t(u).pauseOnMetered), Ue.disabled = t(o) === "policy";
@@ -22118,37 +22118,37 @@ function nB(i, e) {
       });
       var P = h(A, 2), T = l(P);
       {
-        var W = (Me) => {
+        var W = (Ce) => {
           var ze = jN(), Ye = h(De(ze), 2), ct = l(Ye);
-          R(() => S(ct, t(d).warning ?? "Authorized devices can still connect while this PC is awake and online.")), p(Me, ze);
-        }, H = (Me) => {
+          R(() => S(ct, t(d).warning ?? "Authorized devices can still connect while this PC is awake and online.")), p(Ce, ze);
+        }, H = (Ce) => {
           var ze = HN(), Ye = h(De(ze), 2), ct = l(Ye);
-          R(() => S(ct, `${t(d).state === "missing" ? "Install" : t(d).manual ? "Reinstall" : "Start"} the service to keep files, shared services and remote control available while this PC is awake and online.`)), p(Me, ze);
-        }, G = (Me) => {
+          R(() => S(ct, `${t(d).state === "missing" ? "Install" : t(d).manual ? "Reinstall" : "Start"} the service to keep files, shared services and remote control available while this PC is awake and online.`)), p(Ce, ze);
+        }, G = (Ce) => {
           var ze = UN(), Ye = De(ze), ct = l(Ye);
-          R(() => S(ct, t(_) ? "Checking this computer…" : "Service status unavailable")), p(Me, ze);
+          R(() => S(ct, t(_) ? "Checking this computer…" : "Service status unavailable")), p(Ce, ze);
         };
-        M(T, (Me) => {
-          t(d).running ? Me(W) : t(d).offline ? Me(H, 1) : Me(G, -1);
+        M(T, (Ce) => {
+          t(d).running ? Ce(W) : t(d).offline ? Ce(H, 1) : Ce(G, -1);
         });
       }
       var X = h(q, 2), ce = l(X), pe = l(ce), Q = h(l(pe), 2);
       let le;
       var oe = l(Q), ge = h(pe, 2);
       {
-        var Pe = (Me) => {
+        var Pe = (Ce) => {
           var ze = KN();
-          p(Me, ze);
-        }, je = (Me) => {
+          p(Ce, ze);
+        }, je = (Ce) => {
           var ze = Gw(), Ye = l(ze);
-          R(() => S(Ye, t(_) ? "Reading the system service settings…" : "Choose Refresh to check the service again.")), p(Me, ze);
-        }, xe = (Me) => {
+          R(() => S(Ye, t(_) ? "Reading the system service settings…" : "Choose Refresh to check the service again.")), p(Ce, ze);
+        }, xe = (Ce) => {
           var ze = tB(), Ye = De(ze);
           {
             var ct = (we) => {
               var ye = VN(), et = l(ye);
               R(() => S(et, `Automatic service startup is off. Reinstall to enable it at ${t(d).automatic ?? ""}. This may briefly interrupt connections.`)), p(we, ye);
-            }, zt = (we) => {
+            }, $t = (we) => {
               var ye = Gw(), et = l(ye);
               R(() => S(et, `The service ${t(r)?.enabled === !0 ? "starts" : "can start"} when Windows boots, before anyone signs in.`)), p(we, ye);
             }, gt = (we) => {
@@ -22159,7 +22159,7 @@ function nB(i, e) {
               p(we, ye);
             };
             M(Ye, (we) => {
-              t(d).manual ? we(ct) : t(r)?.scope === "system" ? we(zt, 1) : t(r)?.platform === "macos" ? we(gt, 2) : we(vt, -1);
+              t(d).manual ? we(ct) : t(r)?.scope === "system" ? we($t, 1) : t(r)?.platform === "macos" ? we(gt, 2) : we(vt, -1);
             });
           }
           var Kt = h(Ye, 2), ds = l(Kt);
@@ -22216,10 +22216,10 @@ function nB(i, e) {
               t(r)?.installed && we(bs);
             });
           }
-          p(Me, ze);
+          p(Ce, ze);
         };
-        M(ge, (Me) => {
-          t(d).state === "unsupported" ? Me(Pe) : t(d).state === "unknown" ? Me(je, 1) : Me(xe, -1);
+        M(ge, (Ce) => {
+          t(d).state === "unsupported" ? Ce(Pe) : t(d).state === "unknown" ? Ce(je, 1) : Ce(xe, -1);
         });
       }
       var Oe = h(ce, 2), se = h(l(Oe), 2), he = l(se);
@@ -22228,14 +22228,14 @@ function nB(i, e) {
       let V;
       var Z = l(re), fe = h(l(Z)), me = l(fe), Ue = h(Z, 2), Be = h(re, 2), Ae = l(Be), ue = h(l(Ae)), be = l(ue), Ne = h(Ae, 2), He = h(Be, 2), Fe = l(He), Ie = h(Fe), Se = h(He, 2);
       {
-        var Ce = (Me) => {
+        var Me = (Ce) => {
           var ze = sB(), Ye = h(l(ze), 2);
           R(() => {
             ra(Ye, t(a)?.system_title_bars ?? !1), Ye.disabled = !t(a);
-          }), x("change", Ye, (ct) => c.setWindowBehavior({ system_title_bars: ct.currentTarget.checked })), p(Me, ze);
+          }), x("change", Ye, (ct) => c.setWindowBehavior({ system_title_bars: ct.currentTarget.checked })), p(Ce, ze);
         };
-        M(Se, (Me) => {
-          ar.available && Me(Ce);
+        M(Se, (Ce) => {
+          ar.available && Ce(Me);
         });
       }
       R(() => {
@@ -22243,7 +22243,7 @@ function nB(i, e) {
           on: t(d).running && !t(g),
           warn: t(d).offline && !t(g)
         }), S(oe, t(g) || (t(_) && !t(r) ? "Checking…" : f[t(d).state])), ve = We(he, 1, "svelte-27dan1", null, ve, { on: t(n), warn: t(n) === !1 }), S(ee, c.autostartBusy || t(_) && t(n) == null ? "…" : t(n) == null ? "Unknown" : t(n) ? "On" : "Off"), ra(Re, t(n) === !0), Re.disabled = c.autostartBusy || t(n) == null || t(_), V = We(re, 1, "row svelte-27dan1", null, V, { disabled: !t(n) }), S(me, t(n) ? "Open quietly in the " + t(u) + "." : "Turn on Start with computer to use this."), ra(Ue, t(a)?.start_minimized ?? !1), Ue.disabled = !t(a) || !t(n), S(be, `Hide the app in the ${t(u) ?? ""}. Choose Quit there to exit.`), ra(Ne, t(a)?.close_to_tray ?? !1), Ne.disabled = !t(a), S(Fe, `Minimize to the ${t(u) ?? ""} `), ae(Ie, "aria-label", "Minimize to the " + t(u)), ra(Ie, t(a)?.minimize_to_tray ?? !1), Ie.disabled = !t(a);
-      }), x("change", Re, (Me) => L(Me.currentTarget)), x("change", Ue, (Me) => c.setWindowBehavior({ start_minimized: Me.currentTarget.checked })), x("change", Ne, (Me) => c.setWindowBehavior({ close_to_tray: Me.currentTarget.checked })), x("change", Ie, (Me) => c.setWindowBehavior({ minimize_to_tray: Me.currentTarget.checked })), p(K, z);
+      }), x("change", Re, (Ce) => L(Ce.currentTarget)), x("change", Ue, (Ce) => c.setWindowBehavior({ start_minimized: Ce.currentTarget.checked })), x("change", Ne, (Ce) => c.setWindowBehavior({ close_to_tray: Ce.currentTarget.checked })), x("change", Ie, (Ce) => c.setWindowBehavior({ minimize_to_tray: Ce.currentTarget.checked })), p(K, z);
     };
     M(J, (K) => {
       s ? K(U, -1) : K(Y);
@@ -22945,14 +22945,14 @@ function fO(i, e) {
               var Se = (ze) => {
                 var Ye = nO();
                 p(ze, Ye);
-              }, Ce = /* @__PURE__ */ D(() => u(t(fe)));
+              }, Me = /* @__PURE__ */ D(() => u(t(fe)));
               M(Ie, (ze) => {
-                t(Ce) && ze(Se);
+                t(Me) && ze(Se);
               });
             }
-            var Me = h(Ie, 2);
+            var Ce = h(Ie, 2);
             R(() => {
-              Ae = We(Be, 1, "net svelte-w1ki5w", null, Ae, { sel: t(s) === t(fe).ssid }), Be.disabled = c.wifiBusy, S(be, `${t(fe).ssid ?? ""} `), ae(Me, "data-strength", t(me));
+              Ae = We(Be, 1, "net svelte-w1ki5w", null, Ae, { sel: t(s) === t(fe).ssid }), Be.disabled = c.wifiBusy, S(be, `${t(fe).ssid ?? ""} `), ae(Ce, "data-strength", t(me));
             }), x("click", Be, () => _(t(fe))), p(Z, Ue);
           }), R(() => {
             S(Re, c.wifiScanSource === "host" ? "Networks this computer can see" : "Networks nearby"), ie.disabled = c.wifiScanning || c.wifiBusy, S(re, c.wifiScanning ? "Scanning…" : "Rescan");
@@ -23189,7 +23189,7 @@ function LO(i, e) {
           },
           size: 19
         });
-        var Se = h(Ie, 2), Ce = l(Se), Me = l(Ce), ze = h(Ce, 2), Ye = l(ze), ct = h(Se, 2), zt = l(ct), gt = h(Fe, 2);
+        var Se = h(Ie, 2), Me = l(Se), Ce = l(Me), ze = h(Me, 2), Ye = l(ze), ct = h(Se, 2), $t = l(ct), gt = h(Fe, 2);
         {
           var vt = (ds) => {
             var as = kO(), Wt = l(as);
@@ -23243,7 +23243,7 @@ function LO(i, e) {
         }
         R(
           (ds) => {
-            He = We(Ne, 1, "option svelte-1bgtzp5", null, He, { selected: t(ue) }), ae(Fe, "aria-pressed", t(ue)), Fe.disabled = !t(be) || !t(g) || t(C) || c.shareFlowFolderPending, S(Me, t(Ae).label), S(Ye, ds), S(zt, t(ue) ? "✓" : "");
+            He = We(Ne, 1, "option svelte-1bgtzp5", null, He, { selected: t(ue) }), ae(Fe, "aria-pressed", t(ue)), Fe.disabled = !t(be) || !t(g) || t(C) || c.shareFlowFolderPending, S(Ce, t(Ae).label), S(Ye, ds), S($t, t(ue) ? "✓" : "");
           },
           [
             () => t(be) ? t(Ae).note : c.shareCapReason(t(r), t(Ae).key) || "Unavailable on this device"
@@ -24011,7 +24011,7 @@ function ex(i, e) {
     } catch {
     }
   }
-  const Ce = /* @__PURE__ */ D(() => Fe.find((ne) => ne.value === t(Ie))?.label ?? "Auto"), Me = /* @__PURE__ */ D(() => c.consoleCodec === "mjpeg" ? "mjpeg" : c.consoleCodec === "auto" ? "auto" : t(Be) ? "native" : "h264");
+  const Me = /* @__PURE__ */ D(() => Fe.find((ne) => ne.value === t(Ie))?.label ?? "Auto"), Ce = /* @__PURE__ */ D(() => c.consoleCodec === "mjpeg" ? "mjpeg" : c.consoleCodec === "auto" ? "auto" : t(Be) ? "native" : "h264");
   function ze(ne, Te) {
     c.setConsoleTune({ mode: ne, game: Te });
   }
@@ -24019,7 +24019,7 @@ function ex(i, e) {
   function ct(ne) {
     c.setConsoleTune({ maxEdge: ne ?? void 0 }), v(bs, null);
   }
-  function zt(ne) {
+  function $t(ne) {
     c.setConsoleTune({ fps: ne ?? void 0 }), v(bs, null);
   }
   function gt(ne) {
@@ -25268,13 +25268,13 @@ function ex(i, e) {
               }
               var _t = h(ca, 2);
               {
-                var $t = (ki) => {
+                var zt = (ki) => {
                   var _r = I$(), jn = h(l(_r), 2);
                   let ha;
                   R(() => ha = We(jn, 1, "pip svelte-1oe9zjv", null, ha, { lit: c.consoleAudio })), x("click", _r, () => c.toggleConsoleAudio()), p(ki, _r);
                 };
                 M(_t, (ki) => {
-                  t(_).audio && ki($t);
+                  t(_).audio && ki(zt);
                 });
               }
               var js = h(_t, 2);
@@ -25387,7 +25387,7 @@ function ex(i, e) {
             }, gn = (bi) => {
               var Di = U$(), ur = De(Di), hn = h(l(ur), 2), Rn = l(hn), bn = l(Rn), wr = h(Rn, 2), Hr = l(wr), Lr = h(ur, 4);
               nt(Lr, 17, () => Og(t(f)?.kvm?.powerControl), (Jr) => Jr.action, (Jr, or) => {
-                var zr = H$(), ca = l(zr), Xr = l(ca), _t = h(ca, 2), $t = l(_t), js = l($t), pi = h($t), yr = l(pi);
+                var zr = H$(), ca = l(zr), Xr = l(ca), _t = h(ca, 2), zt = l(_t), js = l(zt), pi = h(zt), yr = l(pi);
                 R(() => {
                   S(Xr, t(or).icon), S(js, t(or).label), S(yr, t(or).detail);
                 }), x("click", zr, () => {
@@ -25408,17 +25408,17 @@ function ex(i, e) {
                 const Hr = /* @__PURE__ */ D(() => c.isVideoPopped(`cap:${t(wr).id}`));
                 var Lr = J$(), Jr = l(Lr);
                 let or;
-                var zr = l(Jr), ca = l(zr), Xr = h(zr, 2), _t = l(Xr), $t = h(Xr, 2);
+                var zr = l(Jr), ca = l(zr), Xr = h(zr, 2), _t = l(Xr), zt = h(Xr, 2);
                 {
                   var js = (Yi) => {
                     var Ar = K$();
                     p(Yi, Ar);
                   };
-                  M($t, (Yi) => {
+                  M(zt, (Yi) => {
                     t(wr).default && Yi(js);
                   });
                 }
-                var pi = h($t, 2);
+                var pi = h(zt, 2);
                 {
                   var yr = (Yi) => {
                     var Ar = V$();
@@ -25469,7 +25469,7 @@ function ex(i, e) {
               var Di = nz(), ur = De(Di);
               {
                 var hn = (Xr) => {
-                  var _t = sz(), $t = De(_t);
+                  var _t = sz(), zt = De(_t);
                   {
                     var js = (un) => {
                       var Yi = Z$(), Ar = h(l(Yi), 2);
@@ -25491,11 +25491,11 @@ function ex(i, e) {
                       }
                       p(un, Yi);
                     };
-                    M($t, (un) => {
+                    M(zt, (un) => {
                       o() || un(js);
                     });
                   }
-                  var pi = h($t, 2), yr = l(pi);
+                  var pi = h(zt, 2), yr = l(pi);
                   QS(yr, {
                     get routeId() {
                       return c.consoleVideoLive;
@@ -25552,7 +25552,7 @@ function ex(i, e) {
                       var Ar = ey(), da = De(Ar);
                       Yi(da, () => "res", () => "Resolution", () => ue, () => c.consoleTune.maxEdge, () => ct);
                       var ki = h(da, 2);
-                      Yi(ki, () => "fps", () => "Frame rate", () => be, () => c.consoleTune.fps, () => zt);
+                      Yi(ki, () => "fps", () => "Frame rate", () => be, () => c.consoleTune.fps, () => $t);
                       var _r = h(ki, 2);
                       {
                         var jn = (vn) => {
@@ -25569,7 +25569,7 @@ function ex(i, e) {
                                 let Io;
                                 var sl = l(Va);
                                 R(() => {
-                                  Io = We(Va, 1, "vopt svelte-1oe9zjv", null, Io, { sel: t(Me) === t(Na).value }), ae(Va, "title", t(Na).hint), S(sl, t(Na).label);
+                                  Io = We(Va, 1, "vopt svelte-1oe9zjv", null, Io, { sel: t(Ce) === t(Na).value }), ae(Va, "title", t(Na).hint), S(sl, t(Na).label);
                                 }), x("click", Va, () => vt(t(Na).value)), p(Ka, Va);
                               }), p(La, Fo);
                             };
@@ -25579,10 +25579,10 @@ function ex(i, e) {
                           }
                           R(
                             (La) => {
-                              Hn = We(wn, 1, "vrow svelte-1oe9zjv", null, Hn, { tuned: t(Me) !== "auto" }), S(yl, La), S(tl, t(bs) === "codec" ? "▾" : "▸");
+                              Hn = We(wn, 1, "vrow svelte-1oe9zjv", null, Hn, { tuned: t(Ce) !== "auto" }), S(yl, La), S(tl, t(bs) === "codec" ? "▾" : "▸");
                             },
                             [
-                              () => He.find((La) => La.value === t(Me))?.label ?? "Auto"
+                              () => He.find((La) => La.value === t(Ce))?.label ?? "Auto"
                             ]
                           ), x("click", wn, () => v(bs, t(bs) === "codec" ? null : "codec", !0)), p(vn, Ln);
                         };
@@ -25613,7 +25613,7 @@ function ex(i, e) {
                             });
                           }
                           R(() => {
-                            wn = We(Si, 1, "vrow svelte-1oe9zjv", null, wn, { tuned: t(Ie) !== "auto" }), S(wl, t(Ce)), S(el, t(bs) === "aspect" ? "▾" : "▸");
+                            wn = We(Si, 1, "vrow svelte-1oe9zjv", null, wn, { tuned: t(Ie) !== "auto" }), S(wl, t(Me)), S(el, t(bs) === "aspect" ? "▾" : "▸");
                           }), x("click", Si, () => v(bs, t(bs) === "aspect" ? null : "aspect", !0)), p(vn, Ln);
                         };
                         M(ha, (vn) => {
@@ -25645,8 +25645,8 @@ function ex(i, e) {
               var zr = h(Rn, 2);
               {
                 var ca = (Xr) => {
-                  var _t = rz(), $t = l(_t);
-                  R(() => S($t, `${t(ge) ?? ""}×${t(Pe) ?? ""} · ${t(he) ?? ""} · ${t(se) ?? ""}
+                  var _t = rz(), zt = l(_t);
+                  R(() => S(zt, `${t(ge) ?? ""}×${t(Pe) ?? ""} · ${t(he) ?? ""} · ${t(se) ?? ""}
                   · in ${t(Oe) ?? ""} → dec ${t(xe) ?? ""} → paint ${t(je) ?? ""}/s${t(ee) ? ` · ⚠ ${t(ee)}` : ""}`)), p(Xr, _t);
                 };
                 M(zr, (Xr) => {
@@ -26121,7 +26121,7 @@ function ty(i, e) {
                 {
                   var ue = (Fe) => {
                     var Ie = Dz(), Se = l(Ie);
-                    R((Ce) => S(Se, Ce), [() => c.supportChatUnread(W().node)]), p(Fe, Ie);
+                    R((Me) => S(Se, Me), [() => c.supportChatUnread(W().node)]), p(Fe, Ie);
                   }, be = /* @__PURE__ */ D(() => c.supportChatUnread(W().node));
                   M(Ae, (Fe) => {
                     t(be) && Fe(ue);
@@ -26664,16 +26664,16 @@ function tx(i, e) {
           var be = CW(), Ne = h(l(be), 2);
           {
             var He = (Se) => {
-              var Ce = kW(), Me = De(Ce), ze = l(Me), Ye = h(Me, 2);
+              var Me = kW(), Ce = De(Me), ze = l(Ce), Ye = h(Ce, 2);
               R(() => S(ze, t(d))), x("click", Ye, function(...ct) {
                 a.retry?.apply(this, ct);
-              }), p(Se, Ce);
+              }), p(Se, Me);
             }, Fe = (Se) => {
-              var Ce = SW(), Me = l(Ce);
-              R(() => S(Me, c.backendConnected ? "Getting your support number…" : "Waiting for AllMyStuff to connect…")), p(Se, Ce);
+              var Me = SW(), Ce = l(Me);
+              R(() => S(Ce, c.backendConnected ? "Getting your support number…" : "Waiting for AllMyStuff to connect…")), p(Se, Me);
             }, Ie = (Se) => {
-              var Ce = xW();
-              p(Se, Ce);
+              var Me = xW();
+              p(Se, Me);
             };
             M(Ne, (Se) => {
               t(d) ? Se(He) : u ? Se(Fe, 1) : Se(Ie, -1);
@@ -26689,17 +26689,17 @@ function tx(i, e) {
       let T;
       var W = h(l(P), 2);
       nt(W, 17, () => c.cecRequests, (ue) => ue.session_id, (ue, be) => {
-        var Ne = MW(), He = l(Ne), Fe = l(He), Ie = h(He, 2), Se = l(Ie), Ce = h(Ie, 2), Me = l(Ce), ze = h(Me, 2), Ye = h(ze, 2), ct = h(Ye, 2);
+        var Ne = MW(), He = l(Ne), Fe = l(He), Ie = h(He, 2), Se = l(Ie), Me = h(Ie, 2), Ce = l(Me), ze = h(Ce, 2), Ye = h(ze, 2), ct = h(Ye, 2);
         R(() => {
           S(Fe, t(be).agent_name || "Someone"), S(Se, `${t(be).want_control ? "Wants to view and control" : "Wants to view"} · Code ${t(be).verification_code ?? ""}`);
-        }), x("click", Me, () => void c.approveCecRequest(t(be), "three_hours")), x("click", ze, () => void c.approveCecRequest(t(be), "once")), x("click", Ye, () => void c.approveCecRequest(t(be), "forever")), x("click", ct, () => void c.denyCecRequest(t(be))), p(ue, Ne);
+        }), x("click", Ce, () => void c.approveCecRequest(t(be), "three_hours")), x("click", ze, () => void c.approveCecRequest(t(be), "once")), x("click", Ye, () => void c.approveCecRequest(t(be), "forever")), x("click", ct, () => void c.denyCecRequest(t(be))), p(ue, Ne);
       });
       var H = h(W, 2);
       nt(H, 17, () => c.cecGrantList, (ue) => ue.technician, (ue, be) => {
-        var Ne = RW(), He = l(Ne), Fe = l(He), Ie = l(Fe), Se = h(Fe, 2), Ce = l(Se), Me = h(He, 2);
+        var Ne = RW(), He = l(Ne), Fe = l(He), Ie = l(Fe), Se = h(Fe, 2), Me = l(Se), Ce = h(He, 2);
         R(() => {
-          S(Ie, t(be).agent_name || "Support user"), S(Ce, `${C[t(be).scope] ?? ""} · ${t(be).control ? "View and control" : "View only"}`);
-        }), x("click", Me, () => void c.revokeCecTech(t(be).technician, t(be).agent_name)), p(ue, Ne);
+          S(Ie, t(be).agent_name || "Support user"), S(Me, `${C[t(be).scope] ?? ""} · ${t(be).control ? "View and control" : "View only"}`);
+        }), x("click", Ce, () => void c.revokeCecTech(t(be).technician, t(be).agent_name)), p(ue, Ne);
       });
       var G = h(H, 2);
       {
@@ -26748,10 +26748,10 @@ function tx(i, e) {
       }
       var ee = h(se, 2);
       nt(ee, 17, () => t(r)?.gpus ?? [], Ji, (ue, be, Ne) => {
-        var He = LW(), Fe = De(He), Ie = l(Fe), Se = h(Fe, 2), Ce = l(Se);
+        var He = LW(), Fe = De(He), Ie = l(Fe), Se = h(Fe, 2), Me = l(Se);
         R(
-          (Me) => {
-            S(Ie, t(r) && t(r).gpus.length > 1 ? `GPU ${Ne + 1}` : "GPU"), S(Ce, `${t(be).name ?? ""}${Me ?? ""}`);
+          (Ce) => {
+            S(Ie, t(r) && t(r).gpus.length > 1 ? `GPU ${Ne + 1}` : "GPU"), S(Me, `${t(be).name ?? ""}${Ce ?? ""}`);
           },
           [
             () => t(be).vram_bytes ? ` · ${cr(t(be).vram_bytes)}` : ""
@@ -26784,7 +26784,7 @@ function tx(i, e) {
           var be = NW(), Ne = h(l(be), 2);
           nt(Ne, 17, () => t(w), Ji, (He, Fe) => {
             const Ie = /* @__PURE__ */ D(() => t(Fe).mount || t(Fe).name || "Drive"), Se = /* @__PURE__ */ D(() => Math.max(0, t(Fe).total_bytes - t(Fe).available_bytes));
-            var Ce = IW(), Me = l(Ce), ze = l(Me), Ye = h(Me, 2);
+            var Me = IW(), Ce = l(Me), ze = l(Ce), Ye = h(Ce, 2);
             {
               var ct = (gt) => {
                 var vt = PW(), Kt = De(vt), ds = l(Kt), as = h(Kt, 2), Wt = l(as);
@@ -26806,17 +26806,17 @@ function tx(i, e) {
                   () => cr(t(Se)),
                   () => cr(t(Fe).total_bytes)
                 ]), p(gt, vt);
-              }, zt = (gt) => {
+              }, $t = (gt) => {
                 var vt = FW();
                 p(gt, vt);
               };
               M(Ye, (gt) => {
-                t(Fe).total_bytes > 0 ? gt(ct) : gt(zt, -1);
+                t(Fe).total_bytes > 0 ? gt(ct) : gt($t, -1);
               });
             }
             R(() => {
-              ae(Me, "title", t(Fe).name || t(Ie)), S(ze, `${t(Ie) ?? ""}${t(Fe).removable ? " (removable)" : ""}`);
-            }), p(He, Ce);
+              ae(Ce, "title", t(Fe).name || t(Ie)), S(ze, `${t(Ie) ?? ""}${t(Fe).removable ? " (removable)" : ""}`);
+            }), p(He, Me);
           }), p(ue, be);
         };
         M(Z, (ue) => {
@@ -26829,8 +26829,8 @@ function tx(i, e) {
           var be = BW(), Ne = l(be);
           {
             var He = (Se) => {
-              var Ce = iy(), Me = l(Ce);
-              R(() => S(Me, t(k))), p(Se, Ce);
+              var Me = iy(), Ce = l(Me);
+              R(() => S(Ce, t(k))), p(Se, Me);
             };
             M(Ne, (Se) => {
               t(k) && Se(He);
@@ -26839,8 +26839,8 @@ function tx(i, e) {
           var Fe = h(Ne, 2);
           {
             var Ie = (Se) => {
-              var Ce = iy(), Me = l(Ce);
-              R(() => S(Me, `AllMyStuff ${t(g).version ?? ""}`)), p(Se, Ce);
+              var Me = iy(), Ce = l(Me);
+              R(() => S(Ce, `AllMyStuff ${t(g).version ?? ""}`)), p(Se, Me);
             };
             M(Fe, (Se) => {
               t(g)?.version && Se(Ie);
@@ -27476,21 +27476,21 @@ function r_(i, e) {
         }
         setTimeout(
           () => {
-            t(Fe) && !t(ue) && !t(be) && Me(Ge);
+            t(Fe) && !t(ue) && !t(be) && Ce(Ge);
           },
           150
         );
       } catch (rt) {
-        console.warn("pointer lock request failed:", rt), await Me(Ge);
+        console.warn("pointer lock request failed:", rt), await Ce(Ge);
       } finally {
         Ie = !1;
       }
     }
   }
-  let Ce = !1;
-  async function Me(Le = t(T)) {
-    if (!(!t(Fe) || !Le || Le !== t(T) || !Le.isConnected || t(ue) || t(be) || Ce)) {
-      Ce = !0;
+  let Me = !1;
+  async function Ce(Le = t(T)) {
+    if (!(!t(Fe) || !Le || Le !== t(T) || !Le.isConnected || t(ue) || t(be) || Me)) {
+      Me = !0;
       try {
         const Ge = Le.getBoundingClientRect();
         if (!await xo(!0, { x: Ge.left + Ge.width / 2, y: Ge.top + Ge.height / 2 })) return;
@@ -27500,7 +27500,7 @@ function r_(i, e) {
         }
         v(be, !0), gt.reset(), sa("[relative-mouse] macOS native pointer capture active in video popout");
       } finally {
-        Ce = !1;
+        Me = !1;
       }
     }
   }
@@ -27518,14 +27518,14 @@ function r_(i, e) {
   cs(() => {
     const Le = t(a).document;
     Le.addEventListener("pointerlockchange", He);
-    const Ge = () => void Me();
+    const Ge = () => void Ce();
     return Le.addEventListener("pointerlockerror", Ge), () => {
       Le.removeEventListener("pointerlockchange", He), Le.removeEventListener("pointerlockerror", Ge), t(be) && xo(!1);
     };
   }), cs(() => {
     t(Fe) || (t(ue) && t(a).document.exitPointerLock(), t(be) && ze());
   });
-  let zt = 0;
+  let $t = 0;
   const gt = zg(
     (Le, Ge) => {
       Be({ kind: "mouse_move_rel", dx: Le, dy: Ge });
@@ -27544,9 +27544,9 @@ function r_(i, e) {
     }
     Le.buttons !== 0 && Ae();
     const tt = performance.now();
-    if (tt - zt < 16) return;
+    if (tt - $t < 16) return;
     const rt = Ue(Le);
-    rt && (zt = tt, Be({ kind: "mouse_move", ...rt, screen: t(O) }));
+    rt && ($t = tt, Be({ kind: "mouse_move", ...rt, screen: t(O) }));
   }
   function ds(Le, Ge) {
     if (Ge && Le.target?.closest?.("button, input, select") || !t($)) return;
@@ -28208,25 +28208,25 @@ function hy(i, e) {
   }
   var ue = h(Be, 2), be = l(ue), Ne = l(be), He = h(l(Ne)), Fe = l(He), Ie = h(Ne, 2), Se = l(Ie);
   {
-    var Ce = (we) => {
+    var Me = (we) => {
       var ye = bq();
       x("click", ye, () => c.webToolbox = null), p(we, ye);
     };
     M(Se, (we) => {
-      c.browserWorkspace && we(Ce);
+      c.browserWorkspace && we(Me);
     });
   }
-  var Me = h(Se, 2);
+  var Ce = h(Se, 2);
   {
     var ze = (we) => {
       var ye = wq();
       x("click", ye, () => c.openConsole(t(r).id)), p(we, ye);
     };
-    M(Me, (we) => {
+    M(Ce, (we) => {
       !e.support && t(s) && t(r) && we(ze);
     });
   }
-  var Ye = h(Me, 2);
+  var Ye = h(Ce, 2);
   {
     var ct = (we) => {
       var ye = yq();
@@ -28240,7 +28240,7 @@ function hy(i, e) {
       t(f).length && we(ct);
     });
   }
-  var zt = h(be, 2);
+  var $t = h(be, 2);
   {
     var gt = (we) => {
       var ye = kq(), et = l(ye), pt = h(et);
@@ -28248,11 +28248,11 @@ function hy(i, e) {
         Pe().then(re);
       }), p(we, ye);
     };
-    M(zt, (we) => {
+    M($t, (we) => {
       t(L) && we(gt);
     });
   }
-  var vt = h(zt, 2);
+  var vt = h($t, 2);
   {
     var Kt = (we) => {
       var ye = Sq();
@@ -29230,7 +29230,7 @@ function ix(i, e) {
     });
   }
   let Se = /* @__PURE__ */ I(null);
-  function Ce(we) {
+  function Me(we) {
     if (t(Se) !== we.name) {
       v(Se, we.name, !0), setTimeout(
         () => {
@@ -29244,7 +29244,7 @@ function ix(i, e) {
     const ye = Y++;
     B.set(ye, { label: `Deleted ${we.name}`, refresh: !0 }), se({ kind: "delete", req: ye, path: le(we.name) });
   }
-  function Me(we) {
+  function Ce(we) {
     v(G, t(G).filter((ye) => ye.req !== we), !0);
   }
   async function ze() {
@@ -29275,7 +29275,7 @@ function ix(i, e) {
     const ye = we[t(k)];
     ye?.state === "active" ? (t(g) === "connecting" && v(g, "live"), t(g) === "live" && !C && ze()) : ye?.state === "rejected" ? t(g) !== "rejected" && (v(g, "rejected"), v(w, ye.reason || "the far side refused the session", !0), Ye(t(w))) : ye?.state === "torn_down" && (t(g) === "live" || t(g) === "connecting") && (v(g, "ended"), v(w, "session ended by the far side"), Ye(t(w)));
   });
-  let ct = !1, zt = null, gt = null, vt = null;
+  let ct = !1, $t = null, gt = null, vt = null;
   async function Kt() {
     if (ct) return;
     ct = !0, q.abort();
@@ -29318,8 +29318,8 @@ function ix(i, e) {
       if (et.route !== t(k)) return;
       const pt = t(G).find((Jt) => Jt.req === et.req && Jt.kind === "down");
       pt && (pt.done = et.written, et.total > 0 && (pt.total = et.total));
-    }).then((et) => vt = et), a() && Au(() => void Kt()).then((et) => zt = et), () => {
-      window.removeEventListener("popstate", ye), we && history.state?.amsFiles === we && history.back(), q.abort(), Ye("The file window closed"), b?.(), gt?.(), vt?.(), zt?.(), t(Q)?.url && URL.revokeObjectURL(t(Q).url), t(k) && !o() && c.filesDisconnect(t(k));
+    }).then((et) => vt = et), a() && Au(() => void Kt()).then((et) => $t = et), () => {
+      window.removeEventListener("popstate", ye), we && history.state?.amsFiles === we && history.back(), q.abort(), Ye("The file window closed"), b?.(), gt?.(), vt?.(), $t?.(), t(Q)?.url && URL.revokeObjectURL(t(Q).url), t(k) && !o() && c.filesDisconnect(t(k));
     };
   });
   const ds = /* @__PURE__ */ D(() => t(G).filter((we) => we.state === "moving"));
@@ -29477,7 +29477,7 @@ function ix(i, e) {
                 }), x("click", Li, (ti) => {
                   ti.stopPropagation(), Fe(t(at));
                 }), x("click", hr, (ti) => {
-                  ti.stopPropagation(), Ce(t(at));
+                  ti.stopPropagation(), Me(t(at));
                 }), p(di, hi);
               };
               M(zi, (di) => {
@@ -29675,12 +29675,12 @@ function ix(i, e) {
                 var Ms = Kj(), Is = De(Ms), As = l(Is), Vs = h(Is, 2);
                 R(() => {
                   ae(Is, "title", t(Lt).note), S(As, `${t(Lt).kind === "down" ? c.browserFiles ? "downloaded" : "saved to Downloads" : "uploaded"} ✓`);
-                }), x("click", Vs, () => Me(t(Lt).req)), p(es, Ms);
+                }), x("click", Vs, () => Ce(t(Lt).req)), p(es, Ms);
               }, Tt = (es) => {
                 var Ms = Vj(), Is = De(Ms), As = l(Is), Vs = h(Is, 2);
                 R(() => {
                   ae(Is, "title", t(Lt).note), S(As, `failed: ${t(Lt).note ?? ""}`);
-                }), x("click", Vs, () => Me(t(Lt).req)), p(es, Ms);
+                }), x("click", Vs, () => Ce(t(Lt).req)), p(es, Ms);
               };
               M(ws, (es) => {
                 t(Lt).state === "moving" ? es(Et) : t(Lt).state === "done" ? es(at, 1) : es(Tt, -1);
@@ -30307,7 +30307,7 @@ function nx(i, e) {
   }), u = fi(e, "active", 3, !0), f = /* @__PURE__ */ I(mt([]));
   const _ = /* @__PURE__ */ D(() => e.task?.places ?? t(f)), g = nn(() => e.task?.drives) ?? rx(), w = /* @__PURE__ */ D(() => g.groups), k = /* @__PURE__ */ D(() => g.ready);
   let b = mt({}), C = /* @__PURE__ */ I(void 0), L = () => {
-  }, E = null, F = /* @__PURE__ */ I(""), $ = /* @__PURE__ */ I(""), O = /* @__PURE__ */ I("windows"), j = /* @__PURE__ */ I(mt([])), J = /* @__PURE__ */ I(!0), Y = /* @__PURE__ */ I(mt(c.filesSettings.showHidden)), U = /* @__PURE__ */ I(""), K = /* @__PURE__ */ I(null), z = /* @__PURE__ */ I(mt(/* @__PURE__ */ new Set())), q = /* @__PURE__ */ I(null), A = /* @__PURE__ */ I(null), B = /* @__PURE__ */ I(null), P = null, T = /* @__PURE__ */ I(null), W = /* @__PURE__ */ I(null), H = /* @__PURE__ */ I("files"), G = /* @__PURE__ */ I(mt(c.filesSettings.defaultView)), X = /* @__PURE__ */ I(mt(c.filesSettings.thumbnailSize)), ce = /* @__PURE__ */ I(mt({ x: 24, y: 24 })), pe = /* @__PURE__ */ I(1), Q = /* @__PURE__ */ I(!1), le = /* @__PURE__ */ I("folder"), oe = /* @__PURE__ */ I(!1), ge = /* @__PURE__ */ I(mt([])), Pe = /* @__PURE__ */ I(null), je = /* @__PURE__ */ I(!0), xe = /* @__PURE__ */ I(!1), Oe = 0, se = /* @__PURE__ */ I(null), he = /* @__PURE__ */ I(mt([])), ve = /* @__PURE__ */ I(null), ee = /* @__PURE__ */ I(null), Re = 0, ie = null, re = Promise.resolve(), V = /* @__PURE__ */ I(!1), Z = /* @__PURE__ */ I(!1), fe = /* @__PURE__ */ I(!1), me = /* @__PURE__ */ I(null), Ue = /* @__PURE__ */ I(!1), Be = null, Ae = !1, ue = /* @__PURE__ */ I(mt({})), be = /* @__PURE__ */ I(mt({})), Ne = /* @__PURE__ */ I(mt([])), He = /* @__PURE__ */ I(-1), Fe = /* @__PURE__ */ I(null), Ie = /* @__PURE__ */ I(!0), Se = /* @__PURE__ */ I(!0), Ce = /* @__PURE__ */ I(!1), Me = /* @__PURE__ */ I(null), ze = /* @__PURE__ */ I(null), Ye = /* @__PURE__ */ I(""), ct = /* @__PURE__ */ I(""), zt = "";
+  }, E = null, F = /* @__PURE__ */ I(""), $ = /* @__PURE__ */ I(""), O = /* @__PURE__ */ I("windows"), j = /* @__PURE__ */ I(mt([])), J = /* @__PURE__ */ I(!0), Y = /* @__PURE__ */ I(mt(c.filesSettings.showHidden)), U = /* @__PURE__ */ I(""), K = /* @__PURE__ */ I(null), z = /* @__PURE__ */ I(mt(/* @__PURE__ */ new Set())), q = /* @__PURE__ */ I(null), A = /* @__PURE__ */ I(null), B = /* @__PURE__ */ I(null), P = null, T = /* @__PURE__ */ I(null), W = /* @__PURE__ */ I(null), H = /* @__PURE__ */ I("files"), G = /* @__PURE__ */ I(mt(c.filesSettings.defaultView)), X = /* @__PURE__ */ I(mt(c.filesSettings.thumbnailSize)), ce = /* @__PURE__ */ I(mt({ x: 24, y: 24 })), pe = /* @__PURE__ */ I(1), Q = /* @__PURE__ */ I(!1), le = /* @__PURE__ */ I("folder"), oe = /* @__PURE__ */ I(!1), ge = /* @__PURE__ */ I(mt([])), Pe = /* @__PURE__ */ I(null), je = /* @__PURE__ */ I(!0), xe = /* @__PURE__ */ I(!1), Oe = 0, se = /* @__PURE__ */ I(null), he = /* @__PURE__ */ I(mt([])), ve = /* @__PURE__ */ I(null), ee = /* @__PURE__ */ I(null), Re = 0, ie = null, re = Promise.resolve(), V = /* @__PURE__ */ I(!1), Z = /* @__PURE__ */ I(!1), fe = /* @__PURE__ */ I(!1), me = /* @__PURE__ */ I(null), Ue = /* @__PURE__ */ I(!1), Be = null, Ae = !1, ue = /* @__PURE__ */ I(mt({})), be = /* @__PURE__ */ I(mt({})), Ne = /* @__PURE__ */ I(mt([])), He = /* @__PURE__ */ I(-1), Fe = /* @__PURE__ */ I(null), Ie = /* @__PURE__ */ I(!0), Se = /* @__PURE__ */ I(!0), Me = /* @__PURE__ */ I(!1), Ce = /* @__PURE__ */ I(null), ze = /* @__PURE__ */ I(null), Ye = /* @__PURE__ */ I(""), ct = /* @__PURE__ */ I(""), $t = "";
   const gt = /* @__PURE__ */ new Map(), vt = /* @__PURE__ */ new Map(), Kt = /* @__PURE__ */ new Map();
   let ds = /* @__PURE__ */ I(""), as = /* @__PURE__ */ I(null), Wt = /* @__PURE__ */ I(mt([])), bs = /* @__PURE__ */ I(null), we = /* @__PURE__ */ I(mt([])), ye = /* @__PURE__ */ I(!1), et = /* @__PURE__ */ I(!0), pt = /* @__PURE__ */ I(!1), Jt = /* @__PURE__ */ I(mt([])), Xt = /* @__PURE__ */ I(mt([]));
   const is = /* @__PURE__ */ new Map();
@@ -30398,10 +30398,10 @@ function nx(i, e) {
     c.filesSettings.iconSizeModel !== 2 && c.updateFilesSettings({ thumbnailSize: 48, iconSizeModel: 2 }), v(Y, c.filesSettings.showHidden, !0), v(G, c.filesSettings.defaultView, !0), v(X, c.filesSettings.thumbnailSize, !0);
   });
   const Us = /* @__PURE__ */ D(() => t(j).find((y) => y.id === t(K)) ?? null), ci = /* @__PURE__ */ D(() => t(ze) !== null), Qs = /* @__PURE__ */ D(() => t(rt) || t(ci)), Ei = /* @__PURE__ */ D(() => t(Jt).some((y) => !y.complete)), Ri = /* @__PURE__ */ D(() => ms(t(Xt))), $i = /* @__PURE__ */ D(() => {
-    if (!t(ci) || t(Ce) || !t(ze)) return [];
+    if (!t(ci) || t(Me) || !t(ze)) return [];
     const y = Mg(t(lt)?.path ?? t(F), t(lt) ? "" : t(O)), N = y.findIndex((te) => ki(te.path, t(ze).rootPath));
     return zo(N < 0 ? [] : y.slice(N + 1), (te) => te.path);
-  }), Ti = /* @__PURE__ */ D(() => t(ci) ? `local-copies:${ti(t(ze)?.deviceId ?? c.localId)}:${t($) || t(F)}` : t(Se) ? "fleet:home" : t(Ce) ? "computer:" + ti(t(Me)?.deviceId ?? c.localId) : `fleet-directory:${t($) || t(F)}`), ai = /* @__PURE__ */ D(() => t(H) === "files" ? `frame:${t(H)}:${t(Ti)}:` : `frame:${t(H)}:`), ri = /* @__PURE__ */ D(() => cR(t(he).filter((y) => !y.deleted && y.kind === "frame" && y.id.startsWith(t(ai))).map((y) => y.value))), zi = /* @__PURE__ */ D(() => `item:${t(H)}:${t(Ti)}:`), qi = /* @__PURE__ */ D(() => `preference:layout-v2:${t(H)}:${t(Ti)}`), di = /* @__PURE__ */ D(() => t(he).some((y) => !y.deleted && y.kind === "preference" && y.id === t(qi) && Number(y.value?.version) >= 2)), hi = /* @__PURE__ */ D(() => {
+  }), Ti = /* @__PURE__ */ D(() => t(ci) ? `local-copies:${ti(t(ze)?.deviceId ?? c.localId)}:${t($) || t(F)}` : t(Se) ? "fleet:home" : t(Me) ? "computer:" + ti(t(Ce)?.deviceId ?? c.localId) : `fleet-directory:${t($) || t(F)}`), ai = /* @__PURE__ */ D(() => t(H) === "files" ? `frame:${t(H)}:${t(Ti)}:` : `frame:${t(H)}:`), ri = /* @__PURE__ */ D(() => cR(t(he).filter((y) => !y.deleted && y.kind === "frame" && y.id.startsWith(t(ai))).map((y) => y.value))), zi = /* @__PURE__ */ D(() => `item:${t(H)}:${t(Ti)}:`), qi = /* @__PURE__ */ D(() => `preference:layout-v2:${t(H)}:${t(Ti)}`), di = /* @__PURE__ */ D(() => t(he).some((y) => !y.deleted && y.kind === "preference" && y.id === t(qi) && Number(y.value?.version) >= 2)), hi = /* @__PURE__ */ D(() => {
     if (t(di) || t(H) !== "files") return [];
     const y = t(he).filter((N) => !N.deleted && N.kind === "item" && N.id.startsWith(t(zi)) && nR(N.value));
     return y.length >= 2 ? y.map((N) => N.id) : [];
@@ -30530,7 +30530,7 @@ function nx(i, e) {
       logicalPath: y.path,
       logicalMaterialized: y.materialized,
       namespaceIdentity: {
-        sourceDevice: zt,
+        sourceDevice: $t,
         nativeId: "path:" + y.path,
         nativePath: y.path
       },
@@ -30592,12 +30592,12 @@ function nx(i, e) {
     try {
       for (let Ke = 0; Ke < N.length; Ke += 256) {
         const ft = N.slice(Ke, Ke + 256).map((Nt) => {
-          if (y !== "fleet:home" || !zt || !t(ct)) return Nt;
+          if (y !== "fleet:home" || !$t || !t(ct)) return Nt;
           const Js = Nt.binding.kind === "remote" ? Kt.get(ti(Nt.binding.deviceId)) ?? "" : t(ct), Xe = sR(Js, Nt.path, t(O));
           return Xe === null || Xe === "" ? Nt : {
             ...Nt,
             namespaceIdentity: {
-              sourceDevice: zt,
+              sourceDevice: $t,
               nativeId: "path:" + Xe,
               nativePath: Xe
             }
@@ -31072,7 +31072,7 @@ function nx(i, e) {
   });
   let Xl = /* @__PURE__ */ I(void 0);
   async function mh(y) {
-    if (!c.browserWorkspace || !y.length || t(lt) || t(Ce)) return;
+    if (!c.browserWorkspace || !y.length || t(lt) || t(Me)) return;
     const N = t(F);
     try {
       const te = await c.browserWorkspace.importFiles(N, y);
@@ -31092,14 +31092,14 @@ function nx(i, e) {
     }
     la();
     const y = ++Le;
-    v(J, !0), v(Ce, !1), v(Me, null), v(ze, null), v(lt, null), v(ds, ""), vt.clear(), Kt.clear(), v(Jt, [], !0), ne();
+    v(J, !0), v(Me, !1), v(Ce, null), v(ze, null), v(lt, null), v(ds, ""), vt.clear(), Kt.clear(), v(Jt, [], !0), ne();
     try {
       const [N, te] = await Promise.all([
         k1(),
         $d().catch(() => null)
       ]), de = await Sd(N.path);
       if (y !== Le) return;
-      v(Ye, de.path, !0), v(ct, de.path, !0), zt = N.namespace || "fleetfiles:" + (c.fleetNetworkId || "local:" + ti(c.localId));
+      v(Ye, de.path, !0), v(ct, de.path, !0), $t = N.namespace || "fleetfiles:" + (c.fleetNetworkId || "local:" + ti(c.localId));
       const ke = new Set((te?.plan.allocations ?? []).filter((Ke) => Ke.enabled).map((Ke) => ti(Ke.device)));
       v(
         Wt,
@@ -31137,7 +31137,7 @@ function nx(i, e) {
     try {
       const de = await kd(y);
       if (te !== Le) return;
-      if (v(as, y, !0), v(Se, y === "Desktop"), v(Ce, !1), v(Me, null), v(lt, null), v(ze, null), v(
+      if (v(as, y, !0), v(Se, y === "Desktop"), v(Me, !1), v(Ce, null), v(lt, null), v(ze, null), v(
         $,
         t(Se) ? "fleet:home" : "fleet:logical:" + sn(y),
         !0
@@ -31180,7 +31180,7 @@ function nx(i, e) {
     try {
       if (ke) {
         const Ke = await k1();
-        v(ze, { deviceId: y, deviceLabel: N, rootPath: Ke.path }, !0), v(Me, { deviceId: y, deviceLabel: N }, !0), await Wn(Ke.path, te);
+        v(ze, { deviceId: y, deviceLabel: N, rootPath: Ke.path }, !0), v(Ce, { deviceId: y, deviceLabel: N }, !0), await Wn(Ke.path, te);
         return;
       }
       const qe = await gr(y, N);
@@ -31193,7 +31193,7 @@ function nx(i, e) {
           routeId: qe.routeId
         },
         !0
-      ), v(Me, { deviceId: y, deviceLabel: N, routeId: qe.routeId }, !0), await Do(qe, "Fleetfiles/Desktop", "Fleetfiles"), t(lt) && v(
+      ), v(Ce, { deviceId: y, deviceLabel: N, routeId: qe.routeId }, !0), await Do(qe, "Fleetfiles/Desktop", "Fleetfiles"), t(lt) && v(
         ze,
         {
           deviceId: y,
@@ -31219,10 +31219,10 @@ function nx(i, e) {
       deviceLabel: N.binding.deviceLabel,
       path: N.path,
       nativeId: N.binding.nativeId
-    } : N?.binding.kind === "local" ? { kind: "local-directory", path: N.path } : t(Se) ? { kind: "fleet-home" } : t(Ce) && t(Me) ? {
+    } : N?.binding.kind === "local" ? { kind: "local-directory", path: N.path } : t(Se) ? { kind: "fleet-home" } : t(Me) && t(Ce) ? {
       kind: "computer",
-      deviceId: t(Me).deviceId,
-      deviceLabel: t(Me).deviceLabel
+      deviceId: t(Ce).deviceId,
+      deviceLabel: t(Ce).deviceLabel
     } : t(lt) ? {
       kind: "remote-directory",
       deviceId: t(lt).deviceId,
@@ -31232,7 +31232,7 @@ function nx(i, e) {
     } : { kind: "local-directory", path: t(F) };
   }
   function Ac(y = !0) {
-    const N = fd(y), te = y && t(Us)?.dir ? t(Us) : null, de = te ? Si(te) : t(Se) ? "Fleetfiles" : t(Me)?.deviceLabel || t(lt)?.deviceLabel || t(Ge);
+    const N = fd(y), te = y && t(Us)?.dir ? t(Us) : null, de = te ? Si(te) : t(Se) ? "Fleetfiles" : t(Ce)?.deviceLabel || t(lt)?.deviceLabel || t(Ge);
     o6("workspace:" + JSON.stringify(N), de).catch((ke) => c.toast("warn", "Couldn't open a new Files window: " + String(ke)));
   }
   async function _h(y) {
@@ -31410,7 +31410,7 @@ function nx(i, e) {
     try {
       const de = await Sd(y);
       if (te !== Le) return;
-      if (v($, de.id, !0), v(H, "files"), v(Ce, !1), v(Me, null), v(lt, null), t(ze) && !_r(de.path, t(ze).rootPath) && v(ze, null), v(Se, !1), v(as, null), v(Ye, de.path, !0), N && de.path !== t(F)) {
+      if (v($, de.id, !0), v(H, "files"), v(Me, !1), v(Ce, null), v(lt, null), t(ze) && !_r(de.path, t(ze).rootPath) && v(ze, null), v(Se, !1), v(as, null), v(Ye, de.path, !0), N && de.path !== t(F)) {
         const ke = t(Ne).slice(0, t(He) + 1);
         ke.at(-1) !== de.path && ke.push(de.path), v(Ne, ke, !0), v(He, ke.length - 1);
       }
@@ -31429,7 +31429,7 @@ function nx(i, e) {
     try {
       const $e = await Ui(y, N);
       if (ke !== Le) return;
-      v(Se, !1), v(as, null), v(Ye, ""), us.set(ho(y.deviceId, $e.path), de), v(Ce, !1), v(Me, null), v(
+      v(Se, !1), v(as, null), v(Ye, ""), us.set(ho(y.deviceId, $e.path), de), v(Me, !1), v(Ce, null), v(
         lt,
         {
           deviceId: y.deviceId,
@@ -31599,19 +31599,19 @@ function nx(i, e) {
       }
       if (!t(ci) && !t(lt)) {
         const te = t(Se) ? t(ct) : t(F), de = N.startsWith("/") || /^[A-Za-z]:[\\/]/.test(N) || N.startsWith("\\\\"), ke = te.includes("\\") ? "\\" : "/", $e = de ? N : te.replace(/[\\/]+$/, "") + ke + N.replace(/^[\\/]+/, "");
-        if (!(e.task && !t(Se) && !t(Ce) && !t(lt) && /^(?:[A-Za-z]:[\\/]|\/(?!\/))/.test($e) && !$e.includes("\0")) && !_r($e, t(ct))) {
+        if (!(e.task && !t(Se) && !t(Me) && !t(lt) && /^(?:[A-Za-z]:[\\/]|\/(?!\/))/.test($e) && !$e.includes("\0")) && !_r($e, t(ct))) {
           c.toast("warn", "Fleetfiles paths stay inside Fleetfiles. Use Local copies to inspect a device directly.");
           return;
         }
         Wn($e);
         return;
       }
-      if (t(Ce) && t(Me)) {
-        if (ti(t(Me).deviceId) === ti(c.localId)) {
+      if (t(Me) && t(Ce)) {
+        if (ti(t(Ce).deviceId) === ti(c.localId)) {
           Wn(N);
           return;
         }
-        const te = ir(t(Me).deviceId);
+        const te = ir(t(Ce).deviceId);
         if (!te) {
           c.toast("warn", "That device's Files connection is no longer active");
           return;
@@ -31764,7 +31764,7 @@ function nx(i, e) {
         t(lt) ? ki(t(lt).path, t(ze)?.rootPath ?? "") ? Yn() : Dc() : ki(t(F), t(ze)?.rootPath ?? "") ? Yn() : Wn(Di(t(F)));
         return;
       }
-      if (t(Ce))
+      if (t(Me))
         Yn();
       else if (t(lt))
         Dc();
@@ -31780,8 +31780,8 @@ function nx(i, e) {
         Yn();
         return;
       }
-      if (t(Ce) && t(Me)) {
-        Jn(t(Me).deviceId, t(Me).deviceLabel, !1);
+      if (t(Me) && t(Ce)) {
+        Jn(t(Ce).deviceId, t(Ce).deviceLabel, !1);
         return;
       }
       if (t(lt)) {
@@ -31938,7 +31938,7 @@ function nx(i, e) {
     }
     v(be, te, !0);
   }
-  function $t(y, N) {
+  function zt(y, N) {
     if (N.computerNode || N.binding.kind !== "local" || t(O) !== "windows" || zr(N)) return {};
     let te = !1;
     const de = new IntersectionObserver(
@@ -32197,7 +32197,7 @@ function nx(i, e) {
     return y.length === N.length && y.every((te) => N.some((de) => ki(te, de)));
   }
   function tl(y) {
-    return y ? y.dir && y.binding.kind === "local" && !y.computerNode ? y.path : null : t(lt) || t(Ce) ? null : t(as) ? t(ct) ? Cn(t(as)) : null : (t(Se) ? t(Ye) : t(F)) || null;
+    return y ? y.dir && y.binding.kind === "local" && !y.computerNode ? y.path : null : t(lt) || t(Me) ? null : t(as) ? t(ct) ? Cn(t(as)) : null : (t(Se) ? t(Ye) : t(F)) || null;
   }
   function uo(y) {
     const N = Be;
@@ -32654,7 +32654,7 @@ function nx(i, e) {
     if (e.task && !te?.closest(".task-browser .browser")) return null;
     if (t(lt))
       return qr(t(lt).deviceId, t(lt).deviceLabel, t(lt).path, t(Ge) || t(lt).path);
-    if (t(Ce)) return null;
+    if (t(Me)) return null;
     const ke = tl();
     return ke ? qr(c.localId, c.localNode?.label || "This device", ke, t(Se) ? "Fleetfiles" : t(Ge) || ke) : null;
   }
@@ -32676,7 +32676,7 @@ function nx(i, e) {
     if (y.type !== "drop") return;
     const te = y.paths.length > 0 ? y.paths : ss;
     if (Yf(), !N) {
-      c.toast("warn", t(Ce) ? "Drop onto a drive or device destination" : "Drop onto the Files canvas or a folder");
+      c.toast("warn", t(Me) ? "Drop onto a drive or device destination" : "Drop onto the Files canvas or a folder");
       return;
     }
     ZC(N, te).catch((de) => c.toast("warn", String(de)));
@@ -33005,7 +33005,7 @@ function nx(i, e) {
     v(pe, 1), v(ce, { x: 24, y: 24 }, !0), v(Q, !1);
   }
   async function wb() {
-    if (t(Ce)) return;
+    if (t(Me)) return;
     const y = t($);
     try {
       let N;
@@ -33267,7 +33267,7 @@ function nx(i, e) {
       {
         var Nt = (st) => {
           var Ft = WH(), Rt = l(Ft);
-          hs(Rt, { name: "newFolder", size: 18 }), R(() => Ft.disabled = t(Ce) || t(at) || !t(F)), x("click", Ft, () => void wb()), p(st, Ft);
+          hs(Rt, { name: "newFolder", size: 18 }), R(() => Ft.disabled = t(Me) || t(at) || !t(F)), x("click", Ft, () => void wb()), p(st, Ft);
         };
         M(_s, (st) => {
           (e.task && !e.task.compact || c.browserWorkspace) && st(Nt);
@@ -33487,7 +33487,7 @@ function nx(i, e) {
             t(Rt) ? Ks(Ft) : Ks(Hs, -1);
           });
         }
-        ta(Xe, (Ks, ui) => $t?.(Ks, ui), () => t(Dt));
+        ta(Xe, (Ks, ui) => zt?.(Ks, ui), () => t(Dt));
         var li = h(Xe, 2);
         {
           var gi = (Ks) => {
@@ -33617,7 +33617,7 @@ function nx(i, e) {
             t(ue)[t(st).id] ? Ks(mi) : t(Qi) ? Ks(Ki, 1) : Ks(wi, -1);
           });
         }
-        ta(li, (Ks, ui) => jC?.(Ks, ui), () => t(st)), ta(li, (Ks, ui) => $t?.(Ks, ui), () => t(st));
+        ta(li, (Ks, ui) => jC?.(Ks, ui), () => t(st)), ta(li, (Ks, ui) => zt?.(Ks, ui), () => t(st));
         var nr = h(li, 2);
         {
           var rr = (Ks) => {
@@ -33778,7 +33778,7 @@ function nx(i, e) {
               t(W)?.kind === "image" ? er(ys) : t(_s) ? er(Dt, 1) : er(Nt, -1);
             });
           }
-          ta(Ke, (er, Mr) => $t?.(er, Mr), () => t(Us));
+          ta(Ke, (er, Mr) => zt?.(er, Mr), () => t(Us));
           var Js = h(Ke, 2), Xe = l(Js), st = h(Js, 2), Ft = l(st), Rt = h(st, 2);
           {
             var Hs = (er) => {
@@ -34079,7 +34079,7 @@ function nx(i, e) {
       }
       var qe = h(ke, 4), Ke = h(qe, 2), ft = h(Ke, 2), ys = h(ft, 4), Dt = l(ys);
       R(() => {
-        ei(N, `left:${t(ee).x}px;top:${t(ee).y}px`), te.disabled = t(H) !== "files" || t(Ce), de.disabled = t(H) !== "files", qe.disabled = t(fe), Ke.disabled = !t(V) || t(fe), ft.disabled = !t(Z) || t(fe), S(Dt, t(Y) ? "Hide hidden files" : "Show hidden files");
+        ei(N, `left:${t(ee).x}px;top:${t(ee).y}px`), te.disabled = t(H) !== "files" || t(Me), de.disabled = t(H) !== "files", qe.disabled = t(fe), Ke.disabled = !t(V) || t(fe), ft.disabled = !t(Z) || t(fe), S(Dt, t(Y) ? "Hide hidden files" : "Show hidden files");
       }), x("click", te, () => {
         v(ee, null), wb();
       }), x("click", de, t5), x("click", qe, () => {
@@ -34265,7 +34265,7 @@ function nx(i, e) {
         "storage-attention": o() !== null,
         "places-hidden": !t(Vt),
         "preview-hidden": !t(ns)
-      }), ei(bd, `--places-width:${t(St)}px;--preview-width:${t(jt)}px`), Hu.disabled = !t(lt) && t(He) <= 0, Uu.disabled = t(lt) !== null || t(He) < 0 || t(He) >= t(Ne).length - 1, Ku.disabled = t(Se) || !!c.browserWorkspace && t(F) === "/", ae(Vu, "placeholder", t(Ce) ? "Device roots (not a filesystem directory)" : "Filesystem path"), wd.disabled = t(H) !== "files", ae(wd, "placeholder", t(le) === "fleetfiles" ? "Search Fleetfiles" : "Search this folder"), ae(wd, "aria-label", t(le) === "fleetfiles" ? "Search Fleetfiles" : "Search this folder"), ae(xh, "hidden", !!c.browserWorkspace), xh.disabled = t(H) !== "files", ae(xh, "aria-expanded", t(oe)), Ib = We(Gu, 1, "places svelte-1gpotvu", null, Ib, { collapsed: !t(Vt) }), Ob = We(Ch, 1, "browser svelte-1gpotvu", null, Ob, { "local-copies": t(ci) }), ei(Ch, y), qb = We(Qf, 1, "preview svelte-1gpotvu", null, qb, { collapsed: !t(ns) }), ae(Yu, "title", e.task ? "Close preview" : "Show or hide Preview"), ae(Yu, "aria-label", e.task ? "Close preview" : "Show or hide Preview"), S(B5, e.task ? "×" : t(ht) && c.filesSettings.showPreview ? "›" : "‹");
+      }), ei(bd, `--places-width:${t(St)}px;--preview-width:${t(jt)}px`), Hu.disabled = !t(lt) && t(He) <= 0, Uu.disabled = t(lt) !== null || t(He) < 0 || t(He) >= t(Ne).length - 1, Ku.disabled = t(Se) || !!c.browserWorkspace && t(F) === "/", ae(Vu, "placeholder", t(Me) ? "Device roots (not a filesystem directory)" : "Filesystem path"), wd.disabled = t(H) !== "files", ae(wd, "placeholder", t(le) === "fleetfiles" ? "Search Fleetfiles" : "Search this folder"), ae(wd, "aria-label", t(le) === "fleetfiles" ? "Search Fleetfiles" : "Search this folder"), ae(xh, "hidden", !!c.browserWorkspace), xh.disabled = t(H) !== "files", ae(xh, "aria-expanded", t(oe)), Ib = We(Gu, 1, "places svelte-1gpotvu", null, Ib, { collapsed: !t(Vt) }), Ob = We(Ch, 1, "browser svelte-1gpotvu", null, Ob, { "local-copies": t(ci) }), ei(Ch, y), qb = We(Qf, 1, "preview svelte-1gpotvu", null, qb, { collapsed: !t(ns) }), ae(Yu, "title", e.task ? "Close preview" : "Show or hide Preview"), ae(Yu, "aria-label", e.task ? "Close preview" : "Show or hide Preview"), S(B5, e.task ? "×" : t(ht) && c.filesSettings.showPreview ? "›" : "‹");
     },
     [
       () => t(Ns) ? `--files-wallpaper:url("${t(Ns).replaceAll('"', "%22")}")` : ""
@@ -34539,15 +34539,15 @@ function $K(i, e) {
     ],
     ["AllMyStuff", t(o) || t(_)?.version]
   ].filter(([, Ie]) => !!Ie)), C = /* @__PURE__ */ D(() => c.identity?.device_id), L = /* @__PURE__ */ D(() => c.catalog.nodes.filter((Ie) => !c.isMe(Ie.id) && Ie.online && !c.isCecOnlyNode(Ie))), E = /* @__PURE__ */ D(() => t(_) ? c.catalog.routes.flatMap((Ie) => {
-    const Se = c.capabilityForDisplay(Ie.from), Ce = c.capabilityForDisplay(Ie.to);
-    if (!Se || !Ce) return [];
-    const Me = c.isMe(Se.node), ze = c.isMe(Ce.node);
-    if (!Me && !ze) return [];
-    const Ye = Me ? Ce.node : Se.node, ct = c.machineByAnyId(Ye);
+    const Se = c.capabilityForDisplay(Ie.from), Me = c.capabilityForDisplay(Ie.to);
+    if (!Se || !Me) return [];
+    const Ce = c.isMe(Se.node), ze = c.isMe(Me.node);
+    if (!Ce && !ze) return [];
+    const Ye = Ce ? Me.node : Se.node, ct = c.machineByAnyId(Ye);
     return ct && c.isCecOnlyNode(ct) ? [] : [
       {
         id: Ie.id,
-        direction: Me ? "To" : "From",
+        direction: Ce ? "To" : "From",
         peer: ct ? Ps(ct) : Ye,
         kind: Mo[Ie.media]?.label ?? Ie.media
       }
@@ -34591,23 +34591,23 @@ function $K(i, e) {
   var q = h(l(K), 1, !0), A = h(K, 2);
   {
     var B = (Ie) => {
-      var Se = EK(), Ce = De(Se), Me = l(Ce);
-      xi(Me, (vt) => v(r, vt), () => t(r));
-      var ze = h(Me, 2), Ye = l(ze), ct = h(ze, 2), zt = h(Ce, 2), gt = l(zt);
+      var Se = EK(), Me = De(Se), Ce = l(Me);
+      xi(Ce, (vt) => v(r, vt), () => t(r));
+      var ze = h(Ce, 2), Ye = l(ze), ct = h(ze, 2), $t = h(Me, 2), gt = l($t);
       R(() => {
-        ae(Me, "placeholder", t(g) || "Device name"), ae(Me, "maxlength", c.browserWorkspace ? 64 : void 0), Me.required = !!c.browserWorkspace, Me.disabled = t(n), ze.disabled = t(n), S(Ye, t(n) ? "Saving…" : "Save"), ct.disabled = t(n), S(gt, t(g) ? "Leave blank to use " + t(g) + "." : "This name appears on your other devices.");
-      }), gs("submit", Ce, (vt) => {
+        ae(Ce, "placeholder", t(g) || "Device name"), ae(Ce, "maxlength", c.browserWorkspace ? 64 : void 0), Ce.required = !!c.browserWorkspace, Ce.disabled = t(n), ze.disabled = t(n), S(Ye, t(n) ? "Saving…" : "Save"), ct.disabled = t(n), S(gt, t(g) ? "Leave blank to use " + t(g) + "." : "This name appears on your other devices.");
+      }), gs("submit", Me, (vt) => {
         vt.preventDefault(), $();
-      }), x("keydown", Me, (vt) => {
+      }), x("keydown", Ce, (vt) => {
         vt.key === "Escape" && v(s, null);
-      }), Vi(Me, () => t(s), (vt) => v(s, vt)), x("click", ct, () => v(s, null)), p(Ie, Se);
+      }), Vi(Ce, () => t(s), (vt) => v(s, vt)), x("click", ct, () => v(s, null)), p(Ie, Se);
     }, P = (Ie) => {
-      var Se = TK(), Ce = De(Se), Me = l(Ce), ze = l(Me), Ye = h(Me);
+      var Se = TK(), Me = De(Se), Ce = l(Me), ze = l(Ce), Ye = h(Ce);
       hs(Ye, { name: "edit", size: 16 });
-      var ct = h(Ce, 2), zt = l(ct);
+      var ct = h(Me, 2), $t = l(ct);
       R(
         (gt) => {
-          ae(Ce, "aria-label", "Rename " + t(w)), S(ze, t(w)), S(zt, gt);
+          ae(Me, "aria-label", "Rename " + t(w)), S(ze, t(w)), S($t, gt);
         },
         [
           () => [
@@ -34615,7 +34615,7 @@ function $K(i, e) {
             t(k)?.os
           ].filter(Boolean).join(" · ")
         ]
-      ), x("click", Ce, F), p(Ie, Se);
+      ), x("click", Me, F), p(Ie, Se);
     };
     M(A, (Ie) => {
       t(s) !== null ? Ie(B) : Ie(P, -1);
@@ -34624,18 +34624,18 @@ function $K(i, e) {
   var T = h(U, 2);
   {
     var W = (Ie) => {
-      var Se = LK(), Ce = l(Se), Me = l(Ce);
-      hs(Me, { name: "refresh", size: 16 });
-      var ze = h(Me, 1, !0), Ye = h(Ce, 2), ct = l(Ye);
+      var Se = LK(), Me = l(Se), Ce = l(Me);
+      hs(Ce, { name: "refresh", size: 16 });
+      var ze = h(Ce, 1, !0), Ye = h(Me, 2), ct = l(Ye);
       hs(ct, { name: "terminal", size: 16 }), R(
-        (zt, gt) => {
-          Ce.disabled = zt, S(ze, gt), Ye.disabled = !c.localTerminalAllowed;
+        ($t, gt) => {
+          Me.disabled = $t, S(ze, gt), Ye.disabled = !c.localTerminalAllowed;
         },
         [
           () => !c.backendConnected || c.isRefreshing(t(_).id),
           () => c.isRefreshing(t(_).id) ? "Rescanning…" : "Rescan"
         ]
-      ), x("click", Ce, () => void c.refreshNode(t(_).id)), x("click", Ye, () => c.openTerminal(t(_).id)), p(Ie, Se);
+      ), x("click", Me, () => void c.refreshNode(t(_).id)), x("click", Ye, () => c.openTerminal(t(_).id)), p(Ie, Se);
     };
     M(T, (Ie) => {
       t(_) && !c.browserWorkspace && t(s) === null && Ie(W);
@@ -34645,19 +34645,19 @@ function $K(i, e) {
   hs(ce, { name: "device", size: 20 });
   var pe = h(X, 2), Q = l(pe);
   nt(Q, 17, () => t(b), Ji, (Ie, Se) => {
-    var Ce = /* @__PURE__ */ D(() => If(t(Se), 2));
-    let Me = () => t(Ce)[0], ze = () => t(Ce)[1];
-    var Ye = AK(), ct = l(Ye), zt = l(ct), gt = h(ct), vt = l(gt);
+    var Me = /* @__PURE__ */ D(() => If(t(Se), 2));
+    let Ce = () => t(Me)[0], ze = () => t(Me)[1];
+    var Ye = AK(), ct = l(Ye), $t = l(ct), gt = h(ct), vt = l(gt);
     R(() => {
-      S(zt, Me()), S(vt, ze());
+      S($t, Ce()), S(vt, ze());
     }), p(Ie, Ye);
   });
   var le = h(Q, 2);
   {
     var oe = (Ie) => {
-      var Se = DK(), Ce = h(l(Se)), Me = l(Ce), ze = l(Me), Ye = h(Me, 2), ct = l(Ye);
+      var Se = DK(), Me = h(l(Se)), Ce = l(Me), ze = l(Ce), Ye = h(Ce, 2), ct = l(Ye);
       R(() => {
-        ae(Me, "title", t(C)), S(ze, t(C)), S(ct, t(a) ? "Copied ✓" : "Copy");
+        ae(Ce, "title", t(C)), S(ze, t(C)), S(ct, t(a) ? "Copied ✓" : "Copy");
       }), x("click", Ye, O), p(Ie, Se);
     };
     M(le, (Ie) => {
@@ -34688,10 +34688,10 @@ function $K(i, e) {
     () => t(E),
     (Ie) => Ie.id,
     (Ie, Se) => {
-      var Ce = IK(), Me = l(Ce), ze = l(Me), Ye = h(Me), ct = l(Ye);
+      var Me = IK(), Ce = l(Me), ze = l(Ce), Ye = h(Ce), ct = l(Ye);
       R(() => {
         S(ze, t(Se).kind), S(ct, `${t(Se).direction ?? ""} ${t(Se).peer ?? ""}`);
-      }), p(Ie, Ce);
+      }), p(Ie, Me);
     },
     (Ie) => {
       var Se = NK();
@@ -34701,12 +34701,12 @@ function $K(i, e) {
   var He = h(H, 2);
   {
     var Fe = (Ie) => {
-      var Se = BK(), Ce = h(l(Se), 2), Me = l(Ce), ze = h(Me, 2), Ye = l(ze);
+      var Se = BK(), Me = h(l(Se), 2), Ce = l(Me), ze = h(Ce, 2), Ye = l(ze);
       R(() => {
-        Me.disabled = !c.backendConnected, ze.disabled = !c.backendConnected, S(Ye, t(d) ? "Confirm restart" : "Restart device");
+        Ce.disabled = !c.backendConnected, ze.disabled = !c.backendConnected, S(Ye, t(d) ? "Confirm restart" : "Restart device");
       }), gs("toggle", Se, (ct) => {
         ct.currentTarget.open || v(d, !1);
-      }), x("click", Me, () => c.restartNodeApp(t(_).id)), x("click", ze, j), p(Ie, Se);
+      }), x("click", Ce, () => c.restartNodeApp(t(_).id)), x("click", ze, j), p(Ie, Se);
     };
     M(He, (Ie) => {
       t(_) && !c.browserWorkspace && Ie(Fe);
@@ -34956,17 +34956,17 @@ function fV(i, e) {
       var be = (He) => {
         var Fe = sV(), Ie = l(Fe);
         let Se;
-        var Ce = l(Ie);
+        var Me = l(Ie);
         R(() => {
-          ae(Fe, "aria-checked", me()), ae(Fe, "aria-label", fe() + " " + V()), Fe.disabled = t(d) || !t(w), Se = We(Ie, 1, "svelte-yjaumq", null, Se, { on: me() }), S(Ce, me() ? "On" : "Off");
+          ae(Fe, "aria-checked", me()), ae(Fe, "aria-label", fe() + " " + V()), Fe.disabled = t(d) || !t(w), Se = We(Ie, 1, "svelte-yjaumq", null, Se, { on: me() }), S(Me, me() ? "On" : "Off");
         }), x("click", Fe, () => C(Ue())), p(He, Fe);
       }, Ne = (He) => {
         var Fe = aV(), Ie = De(Fe);
         let Se;
-        var Ce = l(Ie), Me = h(Ie, 2);
+        var Me = l(Ie), Ce = h(Ie, 2);
         {
           var ze = (Ye) => {
-            var ct = nV(), zt = De(ct);
+            var ct = nV(), $t = De(ct);
             {
               var gt = (ds) => {
                 var as = iV();
@@ -34974,11 +34974,11 @@ function fV(i, e) {
                   ae(as, "title", "Remove " + fe()), ae(as, "aria-label", "Remove " + fe() + " " + V()), as.disabled = t(d) || !t(w);
                 }), x("click", as, () => b(V(), Z(), !0)), p(ds, as);
               };
-              M(zt, (ds) => {
+              M($t, (ds) => {
                 Be() || ds(gt);
               });
             }
-            var vt = h(zt, 2);
+            var vt = h($t, 2);
             {
               var Kt = (ds) => {
                 const as = /* @__PURE__ */ D(() => Be() === "fleet" ? "Open Fleet settings" : fe() + " " + V() + " settings");
@@ -34993,12 +34993,12 @@ function fV(i, e) {
             }
             p(Ye, ct);
           };
-          M(Me, (Ye) => {
+          M(Ce, (Ye) => {
             a[V()] && Ye(ze);
           });
         }
         R(() => {
-          Se = We(Ie, 1, "svelte-yjaumq", null, Se, { on: me() }), S(Ce, Be() === "fleet" && me() ? "Joined" : me() ? "On" : "Off");
+          Se = We(Ie, 1, "svelte-yjaumq", null, Se, { on: me() }), S(Me, Be() === "fleet" && me() ? "Joined" : me() ? "On" : "Off");
         }), p(He, Fe);
       };
       M(ue, (He) => {
@@ -35092,12 +35092,12 @@ function fV(i, e) {
       }
       var be = h(Be, 2), Ne = l(be), He = l(Ne), Fe = h(Ne), Ie = l(Fe), Se = h(be, 2);
       r(Se, () => "mesh", () => t(V).configId, () => t(V).label, () => t(V).on, () => () => c.toggleNetworkEnabled(t(V).configId, !t(V).on), () => t(V).local ? "local" : t(V).fleet ? "fleet" : null);
-      var Ce = h(Ue, 2);
+      var Me = h(Ue, 2);
       {
-        var Me = (ze) => {
+        var Ce = (ze) => {
           var Ye = Np(), ct = l(Ye);
           {
-            var zt = (vt) => {
+            var $t = (vt) => {
               n(vt, () => "mesh", () => t(V).label, () => "This device will forget the mesh. You’ll need its name or invite to rejoin.", () => () => c.leaveNetwork(t(V).configId));
             }, gt = (vt) => {
               var Kt = Zs(), ds = De(Kt);
@@ -35110,13 +35110,13 @@ function fV(i, e) {
               }), p(vt, Kt);
             };
             M(ct, (vt) => {
-              o.mesh.remove ? vt(zt) : vt(gt, -1);
+              o.mesh.remove ? vt($t) : vt(gt, -1);
             });
           }
           p(ze, Ye);
         };
-        M(Ce, (ze) => {
-          t(w) && !t(V).local && !t(V).fleet && o.mesh?.id === t(V).configId && ze(Me);
+        M(Me, (ze) => {
+          t(w) && !t(V).local && !t(V).fleet && o.mesh?.id === t(V).configId && ze(Ce);
         });
       }
       R(() => {
@@ -35155,12 +35155,12 @@ function fV(i, e) {
     let Be;
     var Ae = l(Ue), ue = l(Ae), be = l(ue);
     hs(be, { name: "sites" });
-    var Ne = h(ue, 2), He = l(Ne), Fe = l(He), Ie = h(He), Se = l(Ie), Ce = h(Ne, 2);
-    r(Ce, () => "venue", () => t(V).id, () => t(V).label, () => t(fe), () => () => c.toggleVenue(t(V).id, !t(fe)), () => t(Z) ? "builtin" : null);
-    var Me = h(Ae, 2);
+    var Ne = h(ue, 2), He = l(Ne), Fe = l(He), Ie = h(He), Se = l(Ie), Me = h(Ne, 2);
+    r(Me, () => "venue", () => t(V).id, () => t(V).label, () => t(fe), () => () => c.toggleVenue(t(V).id, !t(fe)), () => t(Z) ? "builtin" : null);
+    var Ce = h(Ae, 2);
     {
       var ze = (Ye) => {
-        var ct = Np(), zt = l(ct);
+        var ct = Np(), $t = l(ct);
         {
           var gt = (Kt) => {
             n(Kt, () => "venue", () => t(V).label, () => "Meshes using only this venue will reconnect through Public (MyOwnMesh).", () => async () => {
@@ -35174,13 +35174,13 @@ function fV(i, e) {
               onClose: () => o.venue = null
             });
           };
-          M(zt, (Kt) => {
+          M($t, (Kt) => {
             o.venue.remove && !t(Z) ? Kt(gt) : Kt(vt, -1);
           });
         }
         p(Ye, ct);
       };
-      M(Me, (Ye) => {
+      M(Ce, (Ye) => {
         o.venue?.id === t(V).id && Ye(ze);
       });
     }
@@ -35258,30 +35258,30 @@ function KV(i, e) {
   let _ = /* @__PURE__ */ D(() => t(f));
   const g = /* @__PURE__ */ D(() => !t(_).trim() || t(_).trim() === t(f));
   let w = /* @__PURE__ */ I(mt(yu()));
-  const k = /* @__PURE__ */ D(() => t(n).step === "connect" ? t(n).mesh : ""), b = /* @__PURE__ */ D(() => c.networks.find((Ce) => Ce.network_id === t(k))), C = /* @__PURE__ */ D(() => {
+  const k = /* @__PURE__ */ D(() => t(n).step === "connect" ? t(n).mesh : ""), b = /* @__PURE__ */ D(() => c.networks.find((Me) => Me.network_id === t(k))), C = /* @__PURE__ */ D(() => {
     if (!t(b)?.config_id) return !1;
-    const Ce = c.venuesForNetwork(t(b).config_id);
-    return Ce.length === 1 && Ce[0].id === ya;
+    const Me = c.venuesForNetwork(t(b).config_id);
+    return Me.length === 1 && Me[0].id === ya;
   }), L = /* @__PURE__ */ D(() => t(C) && t(b)?.phase === "active"), E = /* @__PURE__ */ D(() => t(u).meshOffer);
   let F, $ = /* @__PURE__ */ I(!1), O = /* @__PURE__ */ I(""), j = /* @__PURE__ */ I(!1), J = /* @__PURE__ */ I(0);
   cs(() => {
-    const Ce = t(E);
-    if (!Ce) return;
-    const Me = () => {
-      v(J, Math.max(0, Math.ceil((Ce.until - Date.now()) / 1e3)), !0);
+    const Me = t(E);
+    if (!Me) return;
+    const Ce = () => {
+      v(J, Math.max(0, Math.ceil((Me.until - Date.now()) / 1e3)), !0);
     };
-    Me();
-    const ze = setInterval(Me, 1e3);
+    Ce();
+    const ze = setInterval(Ce, 1e3);
     return () => clearInterval(ze);
   });
-  function Y(Ce) {
-    v(O, ""), v(j, !1), e.workspace.setSetup(Ce), Ce.step !== "done" && Nn().then(() => F?.focus({ preventScroll: !0 }));
+  function Y(Me) {
+    v(O, ""), v(j, !1), e.workspace.setSetup(Me), Me.step !== "done" && Nn().then(() => F?.focus({ preventScroll: !0 }));
   }
   function U() {
     t(E) && c.browserFleet?.cancelClaim(), Y({ step: "done" });
   }
-  async function K(Ce) {
-    if (Ce.preventDefault(), !t($)) {
+  async function K(Me) {
+    if (Me.preventDefault(), !t($)) {
       v($, !0);
       try {
         await c.setIdentityLabel(t(_).trim() || t(f)) ? Y({ step: "mesh" }) : v(O, "Couldn’t save this name. Try again or skip setup.");
@@ -35290,20 +35290,20 @@ function KV(i, e) {
       }
     }
   }
-  async function z(Ce) {
-    if (Ce.preventDefault(), t($)) return;
-    const Me = Wk(t(w));
-    if (Me.length < 3 || Me.length > 64 || t(w).includes("#")) {
+  async function z(Me) {
+    if (Me.preventDefault(), t($)) return;
+    const Ce = Wk(t(w));
+    if (Ce.length < 3 || Ce.length > 64 || t(w).includes("#")) {
       v(O, "Use 3–64 letters, digits or hyphens for your new mesh.");
       return;
     }
-    if (c.networkConfigs.some((ze) => ze.network_id === Me)) {
+    if (c.networkConfigs.some((ze) => ze.network_id === Ce)) {
       v(O, "You already have that mesh. Pick a new name just for your devices.");
       return;
     }
     v($, !0);
     try {
-      await c.joinNetwork(Me, [ya]) ? Y({ step: "connect", mesh: Me }) : v(O, "Couldn’t create this mesh. Check your connection and try again.");
+      await c.joinNetwork(Ce, [ya]) ? Y({ step: "connect", mesh: Ce }) : v(O, "Couldn’t create this mesh. Check your connection and try again.");
     } finally {
       v($, !1);
     }
@@ -35320,134 +35320,134 @@ function KV(i, e) {
       v(O, "");
       try {
         e.workspace.publishForClaim(t(b).config_id);
-      } catch (Ce) {
-        v(O, Ce instanceof Error ? Ce.message : String(Ce), !0);
+      } catch (Me) {
+        v(O, Me instanceof Error ? Me.message : String(Me), !0);
       }
     }
   }
   var B = UV(), P = l(B), T = h(l(P), 2);
   {
-    var W = (Ce) => {
-      var Me = SV(), ze = De(Me);
-      nt(ze, 21, () => t(o), Ji, (zt, gt, vt) => {
+    var W = (Me) => {
+      var Ce = SV(), ze = De(Ce);
+      nt(ze, 21, () => t(o), Ji, ($t, gt, vt) => {
         var Kt = yV();
         let ds;
         R(() => ds = We(Kt, 1, "svelte-1gly6v8", null, ds, {
           current: t(gt) === t(a),
           complete: vt < t(d)
-        })), p(zt, Kt);
+        })), p($t, Kt);
       });
       var Ye = h(ze, 2);
       {
-        var ct = (zt) => {
+        var ct = ($t) => {
           var gt = kV();
-          R(() => gt.disabled = t($)), x("click", gt, U), p(zt, gt);
+          R(() => gt.disabled = t($)), x("click", gt, U), p($t, gt);
         };
-        M(Ye, (zt) => {
-          !t(E) && !t(u).joining && zt(ct);
+        M(Ye, ($t) => {
+          !t(E) && !t(u).joining && $t(ct);
         });
       }
       R(() => {
         ae(ze, "aria-valuenow", t(d) + 1), ae(ze, "aria-valuemax", t(o).length);
-      }), p(Ce, Me);
+      }), p(Me, Ce);
     };
-    M(T, (Ce) => {
-      c.inFleet || Ce(W);
+    M(T, (Me) => {
+      c.inFleet || Me(W);
     });
   }
   var H = h(P, 2), G = l(H), X = l(G), ce = l(X);
   {
-    var pe = (Ce) => {
-      var Me = xV();
-      p(Ce, Me);
-    }, Q = (Ce) => {
-      var Me = _i("Verifying your membership…");
-      p(Ce, Me);
-    }, le = (Ce) => {
-      var Me = _i("Waiting for a claim");
-      p(Ce, Me);
-    }, oe = (Ce) => {
-      var Me = _i();
-      R(() => S(Me, s ? "Open AMS in one tap" : "Open AMS in its own window")), p(Ce, Me);
-    }, ge = (Ce) => {
-      var Me = _i();
-      R(() => S(Me, e.workspace.installed ? "Name this device" : "Name this browser")), p(Ce, Me);
-    }, Pe = (Ce) => {
-      var Me = _i("Create a mesh for your devices");
-      p(Ce, Me);
-    }, je = (Ce) => {
-      var Me = _i("Ready to claim on your PC");
-      p(Ce, Me);
-    }, xe = (Ce) => {
-      var Me = _i("Join your PC’s fleet");
-      p(Ce, Me);
+    var pe = (Me) => {
+      var Ce = xV();
+      p(Me, Ce);
+    }, Q = (Me) => {
+      var Ce = _i("Verifying your membership…");
+      p(Me, Ce);
+    }, le = (Me) => {
+      var Ce = _i("Waiting for a claim");
+      p(Me, Ce);
+    }, oe = (Me) => {
+      var Ce = _i();
+      R(() => S(Ce, s ? "Open AMS in one tap" : "Open AMS in its own window")), p(Me, Ce);
+    }, ge = (Me) => {
+      var Ce = _i();
+      R(() => S(Ce, e.workspace.installed ? "Name this device" : "Name this browser")), p(Me, Ce);
+    }, Pe = (Me) => {
+      var Ce = _i("Create a mesh for your devices");
+      p(Me, Ce);
+    }, je = (Me) => {
+      var Ce = _i("Ready to claim on your PC");
+      p(Me, Ce);
+    }, xe = (Me) => {
+      var Ce = _i("Join your PC’s fleet");
+      p(Me, Ce);
     };
-    M(ce, (Ce) => {
-      c.inFleet ? Ce(pe) : t(u).joining ? Ce(Q, 1) : t(u).offering && !t(E) ? Ce(le, 2) : t(a) === "install" ? Ce(oe, 3) : t(a) === "name" ? Ce(ge, 4) : t(a) === "mesh" ? Ce(Pe, 5) : t(E) ? Ce(je, 6) : Ce(xe, -1);
+    M(ce, (Me) => {
+      c.inFleet ? Me(pe) : t(u).joining ? Me(Q, 1) : t(u).offering && !t(E) ? Me(le, 2) : t(a) === "install" ? Me(oe, 3) : t(a) === "name" ? Me(ge, 4) : t(a) === "mesh" ? Me(Pe, 5) : t(E) ? Me(je, 6) : Me(xe, -1);
     });
   }
-  xi(X, (Ce) => F = Ce, () => F);
+  xi(X, (Me) => F = Me, () => F);
   var Oe = h(X, 2);
   {
-    var se = (Ce) => {
-      var Me = CV(), ze = l(Me), Ye = l(ze), ct = h(ze);
+    var se = (Me) => {
+      var Ce = CV(), ze = l(Ce), Ye = l(ze), ct = h(ze);
       R(() => {
         S(Ye, t(f)), S(ct, ` is now in ${c.fleetName ? c.fleetName + "’s fleet" : "your fleet"}.`);
-      }), p(Ce, Me);
-    }, he = (Ce) => {
-      var Me = MV();
-      p(Ce, Me);
-    }, ve = (Ce) => {
-      var Me = RV();
-      p(Ce, Me);
-    }, ee = (Ce) => {
-      var Me = EV();
-      p(Ce, Me);
-    }, Re = (Ce) => {
-      var Me = TV();
-      p(Ce, Me);
-    }, ie = (Ce) => {
-      var Me = LV();
-      p(Ce, Me);
-    }, re = (Ce) => {
-      var Me = AV(), ze = De(Me), Ye = h(l(ze), 5), ct = l(Ye), zt = h(ze, 2), gt = h(l(zt)), vt = l(gt);
+      }), p(Me, Ce);
+    }, he = (Me) => {
+      var Ce = MV();
+      p(Me, Ce);
+    }, ve = (Me) => {
+      var Ce = RV();
+      p(Me, Ce);
+    }, ee = (Me) => {
+      var Ce = EV();
+      p(Me, Ce);
+    }, Re = (Me) => {
+      var Ce = TV();
+      p(Me, Ce);
+    }, ie = (Me) => {
+      var Ce = LV();
+      p(Me, Ce);
+    }, re = (Me) => {
+      var Ce = AV(), ze = De(Ce), Ye = h(l(ze), 5), ct = l(Ye), $t = h(ze, 2), gt = h(l($t)), vt = l(gt);
       R(() => {
         S(ct, t(f)), S(vt, t(k));
-      }), p(Ce, Me);
-    }, V = (Ce) => {
-      var Me = DV();
-      p(Ce, Me);
+      }), p(Me, Ce);
+    }, V = (Me) => {
+      var Ce = DV();
+      p(Me, Ce);
     };
-    M(Oe, (Ce) => {
-      c.inFleet ? Ce(se) : t(u).joining ? Ce(he, 1) : t(u).offering && !t(E) ? Ce(ve, 2) : t(a) === "name" ? Ce(ee, 3) : t(a) === "install" ? Ce(Re, 4) : t(a) === "mesh" ? Ce(ie, 5) : t(E) ? Ce(re, 6) : Ce(V, -1);
+    M(Oe, (Me) => {
+      c.inFleet ? Me(se) : t(u).joining ? Me(he, 1) : t(u).offering && !t(E) ? Me(ve, 2) : t(a) === "name" ? Me(ee, 3) : t(a) === "install" ? Me(Re, 4) : t(a) === "mesh" ? Me(ie, 5) : t(E) ? Me(re, 6) : Me(V, -1);
     });
   }
   var Z = h(G, 2);
   {
-    var fe = (Ce) => {
-      var Me = PV();
-      x("click", Me, U), p(Ce, Me);
-    }, me = (Ce) => {
-      var Me = FV();
-      x("click", Me, () => c.openSettings("fleet")), p(Ce, Me);
-    }, Ue = (Ce) => {
-      var Me = IV(), ze = l(Me);
+    var fe = (Me) => {
+      var Ce = PV();
+      x("click", Ce, U), p(Me, Ce);
+    }, me = (Me) => {
+      var Ce = FV();
+      x("click", Ce, () => c.openSettings("fleet")), p(Me, Ce);
+    }, Ue = (Me) => {
+      var Ce = IV(), ze = l(Ce);
       let Ye;
-      var ct = h(ze, 2), zt = l(ct), gt = h(zt);
+      var ct = h(ze, 2), $t = l(ct), gt = h($t);
       hs(gt, { name: "next", size: 14 }), R(() => {
-        ae(ze, "placeholder", t(f)), ze.disabled = t($), Ye = We(ze, 1, "svelte-1gly6v8", null, Ye, { suggested: t(g) && !!e.workspace.suggestedName }), ct.disabled = t($), S(zt, `${t(g) ? "Keep name" : "Save name"} `);
-      }), gs("submit", Me, K), gs("focus", ze, (vt) => {
+        ae(ze, "placeholder", t(f)), ze.disabled = t($), Ye = We(ze, 1, "svelte-1gly6v8", null, Ye, { suggested: t(g) && !!e.workspace.suggestedName }), ct.disabled = t($), S($t, `${t(g) ? "Keep name" : "Save name"} `);
+      }), gs("submit", Ce, K), gs("focus", ze, (vt) => {
         t(g) && vt.currentTarget.select();
-      }), Vi(ze, () => t(_), (vt) => v(_, vt)), p(Ce, Me);
-    }, Be = (Ce) => {
-      const Me = /* @__PURE__ */ D(() => t(n).next);
+      }), Vi(ze, () => t(_), (vt) => v(_, vt)), p(Me, Ce);
+    }, Be = (Me) => {
+      const Ce = /* @__PURE__ */ D(() => t(n).next);
       var ze = NV(), Ye = De(ze);
       wV(Ye, {
         get mobile() {
           return s;
         }
       });
-      var ct = h(Ye, 2), zt = l(ct), gt = l(zt);
+      var ct = h(Ye, 2), $t = l(ct), gt = l($t);
       {
         let as = /* @__PURE__ */ D(() => s ? "add" : "download");
         hs(gt, {
@@ -35457,32 +35457,32 @@ function KV(i, e) {
           size: 16
         });
       }
-      var vt = h(gt, 1, !0), Kt = h(zt, 2), ds = h(l(Kt));
-      hs(ds, { name: "next", size: 14 }), R(() => S(vt, s ? "Add to Home Screen" : "Install web app")), x("click", zt, function(...as) {
+      var vt = h(gt, 1, !0), Kt = h($t, 2), ds = h(l(Kt));
+      hs(ds, { name: "next", size: 14 }), R(() => S(vt, s ? "Add to Home Screen" : "Install web app")), x("click", $t, function(...as) {
         t(r)?.apply(this, as);
-      }), x("click", Kt, () => Y({ step: t(Me) })), p(Ce, ze);
-    }, Ae = (Ce) => {
-      var Me = BV(), ze = l(Me), Ye = l(ze), ct = h(Ye, 2), zt = l(ct);
-      hs(zt, { name: "refresh", size: 17 });
+      }), x("click", Kt, () => Y({ step: t(Ce) })), p(Me, ze);
+    }, Ae = (Me) => {
+      var Ce = BV(), ze = l(Ce), Ye = l(ze), ct = h(Ye, 2), $t = l(ct);
+      hs($t, { name: "refresh", size: 17 });
       var gt = h(ze, 2), vt = h(l(gt));
       hs(vt, { name: "next", size: 14 }), R(
         (Kt) => {
           Ye.disabled = t($), ct.disabled = t($), gt.disabled = Kt;
         },
         [() => t($) || !c.isVenueActive(ya)]
-      ), gs("submit", Me, z), x("input", Ye, () => v(O, "")), x("keydown", Ye, (Kt) => {
+      ), gs("submit", Ce, z), x("input", Ye, () => v(O, "")), x("keydown", Ye, (Kt) => {
         Kt.key === "Enter" && !Kt.isComposing && (Kt.preventDefault(), Kt.currentTarget.form?.requestSubmit());
       }), Vi(Ye, () => t(w), (Kt) => v(w, Kt)), x("click", ct, () => {
         v(w, yu(), !0), v(O, "");
-      }), p(Ce, Me);
-    }, ue = (Ce) => {
-      var Me = OV(), ze = l(Me), Ye = l(ze), ct = h(ze, 2);
-      R((zt, gt) => S(Ye, `${zt ?? ""}:${gt ?? ""} remaining`), [
+      }), p(Me, Ce);
+    }, ue = (Me) => {
+      var Ce = OV(), ze = l(Ce), Ye = l(ze), ct = h(ze, 2);
+      R(($t, gt) => S(Ye, `${$t ?? ""}:${gt ?? ""} remaining`), [
         () => Math.floor(t(J) / 60),
         () => String(t(J) % 60).padStart(2, "0")
-      ]), x("click", ct, () => c.browserFleet?.cancelClaim()), p(Ce, Me);
-    }, be = (Ce) => {
-      var Me = qV(), ze = l(Me), Ye = l(ze), ct = l(Ye), zt = h(Ye), gt = l(zt), vt = h(ze, 2);
+      ]), x("click", ct, () => c.browserFleet?.cancelClaim()), p(Me, Ce);
+    }, be = (Me) => {
+      var Ce = qV(), ze = l(Ce), Ye = l(ze), ct = l(Ye), $t = h(Ye), gt = l($t), vt = h(ze, 2);
       {
         var Kt = (Wt) => {
           var bs = $V(), we = De(bs), ye = h(l(we)), et = l(ye), pt = h(we, 2);
@@ -35502,30 +35502,30 @@ function KV(i, e) {
       }
       R(() => {
         S(ct, t(k)), S(gt, t(j) ? "Copied" : "Copy");
-      }), x("click", zt, q), p(Ce, Me);
+      }), x("click", $t, q), p(Me, Ce);
     };
-    M(Z, (Ce) => {
-      c.inFleet ? Ce(fe) : t(u).joining || t(u).offering && !t(E) ? Ce(me, 1) : t(a) === "name" ? Ce(Ue, 2) : t(n).step === "install" && t(r) ? Ce(Be, 3) : t(a) === "mesh" ? Ce(Ae, 4) : t(E) ? Ce(ue, 5) : Ce(be, -1);
+    M(Z, (Me) => {
+      c.inFleet ? Me(fe) : t(u).joining || t(u).offering && !t(E) ? Me(me, 1) : t(a) === "name" ? Me(Ue, 2) : t(n).step === "install" && t(r) ? Me(Be, 3) : t(a) === "mesh" ? Me(Ae, 4) : t(E) ? Me(ue, 5) : Me(be, -1);
     });
   }
   var Ne = h(H, 2);
   {
-    var He = (Ce) => {
-      var Me = jV(), ze = h(l(Me));
-      x("click", ze, () => c.openTask("networking")), p(Ce, Me);
+    var He = (Me) => {
+      var Ce = jV(), ze = h(l(Ce));
+      x("click", ze, () => c.openTask("networking")), p(Me, Ce);
     }, Fe = /* @__PURE__ */ D(() => !c.inFleet && (t(a) === "mesh" || t(a) === "connect") && !c.isVenueActive(ya));
-    M(Ne, (Ce) => {
-      t(Fe) && Ce(He);
+    M(Ne, (Me) => {
+      t(Fe) && Me(He);
     });
   }
   var Ie = h(Ne, 2);
   {
-    var Se = (Ce) => {
-      var Me = HV(), ze = l(Me);
-      R(() => S(ze, t(O) || t(u).error)), p(Ce, Me);
+    var Se = (Me) => {
+      var Ce = HV(), ze = l(Ce);
+      R(() => S(ze, t(O) || t(u).error)), p(Me, Ce);
     };
-    M(Ie, (Ce) => {
-      (t(O) || t(u).error) && Ce(Se);
+    M(Ie, (Me) => {
+      (t(O) || t(u).error) && Me(Se);
     });
   }
   p(i, B), Es();
@@ -35814,7 +35814,7 @@ function FG(i, e) {
         t(re).inbound && !t(re).accepting && vt(Se);
       });
     }
-    var Ce = h(Ie, 2), Me = l(Ce), ze = l(Me), Ye = h(Me, 2), ct = l(Ye), zt = h(Ye, 2);
+    var Me = h(Ie, 2), Ce = l(Me), ze = l(Ce), Ye = h(Ce, 2), ct = l(Ye), $t = h(Ye, 2);
     {
       var gt = (vt) => {
         var Kt = oG(), ds = l(Kt);
@@ -35822,7 +35822,7 @@ function FG(i, e) {
           Kt.disabled = t(f) || t(re).accepting || !t(n), S(ds, t(re).accepting ? "Connecting…" : "Connect fleets");
         }), x("click", Kt, () => Y({ action: "accept", ticket: t(re).ticket })), p(vt, Kt);
       };
-      M(zt, (vt) => {
+      M($t, (vt) => {
         t(re).inbound && vt(gt);
       });
     }
@@ -35852,31 +35852,31 @@ function FG(i, e) {
     const Z = /* @__PURE__ */ D(() => t(re).outgoing.length + t(re).incoming.length);
     var fe = hG(), me = De(fe);
     {
-      var Ue = (Me) => {
-        var ze = dG(), Ye = l(ze), ct = h(Ye), zt = l(ct);
+      var Ue = (Ce) => {
+        var ze = dG(), Ye = l(ze), ct = h(Ye), $t = l(ct);
         R(
           (gt) => {
-            S(Ye, `${t(re).link ? "Connected fleets" : "Existing shares"} `), S(zt, gt);
+            S(Ye, `${t(re).link ? "Connected fleets" : "Existing shares"} `), S($t, gt);
           },
           [
             () => t(F).filter((gt) => !!gt.link == !!t(re).link).length
           ]
-        ), p(Me, ze);
+        ), p(Ce, ze);
       };
-      M(me, (Me) => {
-        (!t(V) || !!t(F)[t(V) - 1].link != !!t(re).link) && Me(Ue);
+      M(me, (Ce) => {
+        (!t(V) || !!t(F)[t(V) - 1].link != !!t(re).link) && Ce(Ue);
       });
     }
     var Be = h(me, 2), Ae = l(Be), ue = l(Ae), be = h(Ae, 2), Ne = l(be), He = l(Ne), Fe = h(Ne), Ie = l(Fe), Se = h(be, 2);
-    let Ce;
+    let Me;
     R(
-      (Me, ze, Ye) => {
-        ae(Be, "aria-current", t(re) === t($) ? "true" : void 0), ae(Ae, "data-tint", t(V) % 4), S(ue, Me), S(He, t(re).name), S(Ie, `${ze ?? ""} · ${t(Z) ? t(Z) + (t(Z) === 1 ? " share" : " shares") : "No shares"}`), Ce = We(Se, 1, "svelte-blhtry", null, Ce, Ye);
+      (Ce, ze, Ye) => {
+        ae(Be, "aria-current", t(re) === t($) ? "true" : void 0), ae(Ae, "data-tint", t(V) % 4), S(ue, Ce), S(He, t(re).name), S(Ie, `${ze ?? ""} · ${t(Z) ? t(Z) + (t(Z) === 1 ? " share" : " shares") : "No shares"}`), Me = We(Se, 1, "svelte-blhtry", null, Me, Ye);
       },
       [
         () => L(t(re).name),
         () => C(t(re).devices.length),
-        () => ({ live: t(re).devices.some((Me) => Me.online) })
+        () => ({ live: t(re).devices.some((Ce) => Ce.online) })
       ]
     ), x("click", Be, () => J(t(re).id)), p(ie, fe);
   });
@@ -35896,9 +35896,9 @@ function FG(i, e) {
       const re = /* @__PURE__ */ D(() => t($)), V = /* @__PURE__ */ D(() => t(re).link), Z = /* @__PURE__ */ D(() => t(re).devices.find((Ue) => Ue.online) ?? t(re).devices[0]);
       var fe = Zs(), me = De(fe);
       Pa(me, () => t(re).id, (Ue) => {
-        var Be = EG(), Ae = l(Be), ue = l(Ae), be = l(ue), Ne = l(be), He = h(be, 2), Fe = l(He), Ie = l(Fe), Se = h(Fe, 2), Ce = l(Se);
-        let Me;
-        var ze = l(Ce), Ye = h(Ce);
+        var Be = EG(), Ae = l(Be), ue = l(Ae), be = l(ue), Ne = l(be), He = h(be, 2), Fe = l(He), Ie = l(Fe), Se = h(Fe, 2), Me = l(Se);
+        let Ce;
+        var ze = l(Me), Ye = h(Me);
         {
           var ct = (Qt) => {
             var us = _i();
@@ -35908,7 +35908,7 @@ function FG(i, e) {
             t(V) && Qt(ct);
           });
         }
-        var zt = h(He, 2);
+        var $t = h(He, 2);
         {
           var gt = (Qt) => {
             var us = vG(), lt = l(us);
@@ -35916,7 +35916,7 @@ function FG(i, e) {
             var Cs = h(lt);
             R(() => S(Cs, ` Share with ${t(re).name ?? ""}`)), x("click", us, () => K(t(Z))), p(Qt, us);
           };
-          M(zt, (Qt) => {
+          M($t, (Qt) => {
             t(Z) && !c.browserWorkspace && Qt(gt);
           });
         }
@@ -36082,7 +36082,7 @@ function FG(i, e) {
         }
         xi(Be, (Qt) => v(w, Qt), () => t(w)), R(
           (Qt, us, lt, Cs) => {
-            ae(be, "data-tint", Qt), S(Ne, us), S(Ie, t(re).audience), Me = We(Ce, 1, "svelte-blhtry", null, Me, { up: t(Z)?.online }), S(ze, `${lt ?? ""} of ${Cs ?? ""} online`), S(as, t(V) ? "Devices and connection" : "Devices and access"), S(ye, t(V) ? "Both fleets can see each other’s devices." : "Existing share");
+            ae(be, "data-tint", Qt), S(Ne, us), S(Ie, t(re).audience), Ce = We(Me, 1, "svelte-blhtry", null, Ce, { up: t(Z)?.online }), S(ze, `${lt ?? ""} of ${Cs ?? ""} online`), S(as, t(V) ? "Devices and connection" : "Devices and access"), S(ye, t(V) ? "Both fleets can see each other’s devices." : "Existing share");
           },
           [
             () => t(F).indexOf(t(re)) % 4,
@@ -36869,8 +36869,8 @@ function LY(i, e) {
             var be = MY(), Ne = h(l(be));
             nt(Ne, 21, xe, (He) => He.id, (He, Fe) => {
               var Ie = CY(), Se = De(Ie);
-              let Ce;
-              var Me = l(Se), ze = l(Me);
+              let Me;
+              var Ce = l(Se), ze = l(Ce);
               {
                 var Ye = (we) => {
                   var ye = yY(), et = h(l(ye), 1, !0);
@@ -36885,7 +36885,7 @@ function LY(i, e) {
                   t(Fe).id === "app" ? we(Ye) : we(ct, -1);
                 });
               }
-              var zt = h(Me), gt = l(zt), vt = h(zt), Kt = l(vt), ds = h(vt), as = l(ds), Wt = h(Se, 2);
+              var $t = h(Ce), gt = l($t), vt = h($t), Kt = l(vt), ds = h(vt), as = l(ds), Wt = h(Se, 2);
               {
                 var bs = (we) => {
                   var ye = xY(), et = l(ye), pt = h(l(et), 2);
@@ -36913,7 +36913,7 @@ function LY(i, e) {
               }
               R(
                 (we, ye, et) => {
-                  Ce = We(Se, 1, "svelte-1m7p8wj", null, Ce, { expandable: t(Fe).id === "app" }), S(gt, we), S(Kt, ye), S(as, et);
+                  Me = We(Se, 1, "svelte-1m7p8wj", null, Me, { expandable: t(Fe).id === "app" }), S(gt, we), S(Kt, ye), S(as, et);
                 },
                 [
                   () => Hd(100 * t(Fe).bytes / Oe()),
@@ -36968,10 +36968,10 @@ var AY = /* @__PURE__ */ m('<tr class="svelte-1e7phbf"><th scope="row" class="sv
 function cx(i, e) {
   Rs(e, !0);
   const s = (ue, be = yi, Ne = yi) => {
-    var He = AY(), Fe = l(He), Ie = l(Fe), Se = h(Fe), Ce = l(Se), Me = h(Se), ze = l(Me);
+    var He = AY(), Fe = l(He), Ie = l(Fe), Se = h(Fe), Me = l(Se), Ce = h(Se), ze = l(Ce);
     R(
       (Ye, ct) => {
-        S(Ie, be()), S(Ce, Ye), S(ze, ct);
+        S(Ie, be()), S(Me, Ye), S(ze, ct);
       },
       [() => Z(Ne().received), () => Z(Ne().sent)]
     ), p(ue, He);
@@ -37123,8 +37123,8 @@ function cx(i, e) {
       var He = l(be);
       let Fe;
       var Ie = l(He), Se = h(l(Ie), 2);
-      let Ce;
-      var Me = h(l(Se), 1, !0), ze = h(Ie, 2);
+      let Me;
+      var Ce = h(l(Se), 1, !0), ze = h(Ie, 2);
       {
         var Ye = (dt) => {
           lx(dt, {
@@ -37140,7 +37140,7 @@ function cx(i, e) {
           a && dt(Ye);
         });
       }
-      var ct = h(ze, 2), zt = l(ct);
+      var ct = h(ze, 2), $t = l(ct);
       {
         var gt = (dt) => {
           var Gt = DY(), Zt = l(Gt);
@@ -37154,11 +37154,11 @@ function cx(i, e) {
             ]
           ), p(dt, Gt);
         };
-        M(zt, (dt) => {
+        M($t, (dt) => {
           t(G) && dt(gt);
         });
       }
-      var vt = h(zt, 2), Kt = l(vt), ds = h(vt, 2);
+      var vt = h($t, 2), Kt = l(vt), ds = h(vt, 2);
       {
         var as = (dt) => {
           var Gt = NY(), Zt = De(Gt);
@@ -37645,7 +37645,7 @@ function cx(i, e) {
         });
       }
       R(() => {
-        Ne = We(be, 1, "dashboard svelte-1e7phbf", null, Ne, { browser: !!c.browserWorkspace }), Fe = We(He, 1, "toolbar svelte-1e7phbf", null, Fe, { framed: !!e.onCompact && ar.visible }), ae(He, "data-tauri-drag-region", e.onCompact ? ar.drag : void 0), ae(Ie, "data-tauri-drag-region", e.onCompact ? ar.deepDrag : void 0), Ce = We(Se, 1, "sample-state svelte-1e7phbf", null, Ce, { live: e.monitor.foreground }), S(Me, t(L) ? "Paused" : `${e.monitor.interval / 1e3} s refresh`), ae(ct, "data-tauri-drag-region", e.onCompact ? ar.drag : void 0), S(Kt, t(L) ? "Resume" : "Pause"), ae(pt, "aria-label", t(pe) + (n() === "fleetfiles" ? " capacity" : " history")), S(Bt, t(pe)), S(Qt, t(Q)), Le = We(Cs, 1, "plot-layout svelte-1e7phbf", null, Le, {
+        Ne = We(be, 1, "dashboard svelte-1e7phbf", null, Ne, { browser: !!c.browserWorkspace }), Fe = We(He, 1, "toolbar svelte-1e7phbf", null, Fe, { framed: !!e.onCompact && ar.visible }), ae(He, "data-tauri-drag-region", e.onCompact ? ar.drag : void 0), ae(Ie, "data-tauri-drag-region", e.onCompact ? ar.deepDrag : void 0), Me = We(Se, 1, "sample-state svelte-1e7phbf", null, Me, { live: e.monitor.foreground }), S(Ce, t(L) ? "Paused" : `${e.monitor.interval / 1e3} s refresh`), ae(ct, "data-tauri-drag-region", e.onCompact ? ar.drag : void 0), S(Kt, t(L) ? "Resume" : "Pause"), ae(pt, "aria-label", t(pe) + (n() === "fleetfiles" ? " capacity" : " history")), S(Bt, t(pe)), S(Qt, t(Q)), Le = We(Cs, 1, "plot-layout svelte-1e7phbf", null, Le, {
           "capacity-view": n() === "fleetfiles",
           "with-temperature": t($)
         }), S(ts, t(b) ? "App network traffic" : "Network traffic");
@@ -38618,18 +38618,18 @@ function fX(i, e) {
         var me = l(Z);
         {
           var Ue = (Fe) => {
-            var Ie = tX(), Se = De(Ie), Ce = l(Se);
-            Ce.nodeValue = `Slot ${Re + 1} `;
-            var Me = h(Ce);
-            ae(Me, "aria-label", "Swap slot " + (Re + 1));
-            var ze = h(Me, 2);
+            var Ie = tX(), Se = De(Ie), Me = l(Se);
+            Me.nodeValue = `Slot ${Re + 1} `;
+            var Ce = h(Me);
+            ae(Ce, "aria-label", "Swap slot " + (Re + 1));
+            var ze = h(Ce, 2);
             ae(ze, "aria-label", "Clear slot " + (Re + 1));
             var Ye = h(Se, 2);
             ae(Ye, "aria-label", "Change slot " + (Re + 1));
-            var ct = l(Ye), zt = l(ct);
+            var ct = l(Ye), $t = l(ct);
             {
               let bs = /* @__PURE__ */ D(() => t(ie)?.icon ?? t(ie)?.kind ?? "add");
-              hs(zt, {
+              hs($t, {
                 get name() {
                   return t(bs);
                 },
@@ -38638,8 +38638,8 @@ function fX(i, e) {
             }
             var gt = h(ct, 2), vt = l(gt), Kt = l(vt), ds = h(vt, 2), as = l(ds), Wt = h(gt);
             hs(Wt, { name: "next" }), R(() => {
-              ae(Me, "aria-pressed", t(u) === Re), ze.disabled = !t(ee), S(Kt, t(ie)?.title ?? t(ee)?.title ?? "Add shortcut"), S(as, t(ie)?.kind ?? (t(ee) ? "Unavailable" : ""));
-            }), x("click", Me, () => {
+              ae(Ce, "aria-pressed", t(u) === Re), ze.disabled = !t(ee), S(Kt, t(ie)?.title ?? t(ee)?.title ?? "Add shortcut"), S(as, t(ie)?.kind ?? (t(ee) ? "Unavailable" : ""));
+            }), x("click", Ce, () => {
               t(u) === null ? v(u, Re, !0) : P(Re);
             }), x("click", ze, () => {
               t(o) && (t(o).slots[Re] = null), v(u, null);
@@ -38654,29 +38654,29 @@ function fX(i, e) {
                 }
               });
             }
-            var Ce = h(Se, 2), Me = l(Ce), ze = h(Ce, 2);
+            var Me = h(Se, 2), Ce = l(Me), ze = h(Me, 2);
             {
               var Ye = (ct) => {
-                var zt = sX();
-                p(ct, zt);
+                var $t = sX();
+                p(ct, $t);
               };
               M(ze, (ct) => {
                 t(ee) && ct(Ye);
               });
             }
-            R(() => S(Me, t(ee) ? t(ee).title : "Add shortcut")), x("click", Ie, () => P(Re)), p(Fe, Ie);
+            R(() => S(Ce, t(ee) ? t(ee).title : "Add shortcut")), x("click", Ie, () => P(Re)), p(Fe, Ie);
           }, Ae = (Fe) => {
             var Ie = nX();
             let Se;
-            var Ce = l(Ie), Me = l(Ce);
-            VS(Me, {
+            var Me = l(Ie), Ce = l(Me);
+            VS(Ce, {
               get severity() {
                 return t(E).severity;
               }
             });
-            var ze = h(Ce, 2), Ye = l(ze), ct = h(l(Ye));
+            var ze = h(Me, 2), Ye = l(ze), ct = h(l(Ye));
             {
-              var zt = (we) => {
+              var $t = (we) => {
                 var ye = rX();
                 p(we, ye);
               }, gt = (we) => {
@@ -38687,7 +38687,7 @@ function fX(i, e) {
                 p(we, ye);
               };
               M(ct, (we) => {
-                t(E).severity === "off" ? we(zt) : t(E).severity === "partial" ? we(gt, 1) : we(vt, -1);
+                t(E).severity === "off" ? we($t) : t(E).severity === "partial" ? we(gt, 1) : we(vt, -1);
               });
             }
             var Kt = h(Ye, 2), ds = l(Kt), as = h(Kt, 2), Wt = l(as), bs = h(Wt);
@@ -38714,10 +38714,10 @@ function fX(i, e) {
               });
             }
           }, be = (Fe) => {
-            var Ie = aX(), Se = l(Ie), Ce = l(Se);
-            hs(Ce, { name: "performance", size: 18 });
-            var Me = h(Ce, 2);
-            hs(Me, { name: "next", size: 15 });
+            var Ie = aX(), Se = l(Ie), Me = l(Se);
+            hs(Me, { name: "performance", size: 18 });
+            var Ce = h(Me, 2);
+            hs(Ce, { name: "next", size: 15 });
             var ze = h(Se, 2);
             vx(ze, {
               get history() {
@@ -38732,17 +38732,17 @@ function fX(i, e) {
             }), x("click", Ie, () => e.go(t(ie), !0)), p(Fe, Ie);
           }, Ne = (Fe) => {
             const Ie = /* @__PURE__ */ D(() => t(ie).node), Se = /* @__PURE__ */ D(() => c.consoleAccess(t(Ie)));
-            var Ce = lX(), Me = l(Ce), ze = l(Me), Ye = l(ze);
+            var Me = lX(), Ce = l(Me), ze = l(Ce), Ye = l(ze);
             hs(Ye, {
               get name() {
                 return t(ie).kind;
               }
             });
-            var ct = h(ze), zt = l(ct), gt = h(ct);
+            var ct = h(ze), $t = l(ct), gt = h(ct);
             hs(gt, { name: "next", size: 13 });
             var vt = h(gt, 2);
             let Kt;
-            var ds = l(vt), as = h(Me, 2);
+            var ds = l(vt), as = h(Ce, 2);
             let Wt;
             var bs = l(as);
             {
@@ -38772,13 +38772,13 @@ function fX(i, e) {
             }
             var et = h(bs, 2), pt = l(et);
             R(() => {
-              S(zt, t(ie).title), Kt = We(vt, 1, "svelte-n7bgz6", null, Kt, { live: t(Ie).online }), S(ds, `● ${t(ie).status ?? ""}`), Wt = We(as, 1, "screen-line svelte-n7bgz6", null, Wt, { large: t(V) || t(b).layout === "Grid" }), et.disabled = !t(Ie).online, S(pt, `${t(Se).remote ? "Connect" : "Open"} ↗`);
-            }), x("click", Me, () => e.go(t(ie), !1)), x("click", et, () => e.go(t(ie), !0, t(ee).source)), p(Fe, Ce);
+              S($t, t(ie).title), Kt = We(vt, 1, "svelte-n7bgz6", null, Kt, { live: t(Ie).online }), S(ds, `● ${t(ie).status ?? ""}`), Wt = We(as, 1, "screen-line svelte-n7bgz6", null, Wt, { large: t(V) || t(b).layout === "Grid" }), et.disabled = !t(Ie).online, S(pt, `${t(Se).remote ? "Connect" : "Open"} ↗`);
+            }), x("click", Ce, () => e.go(t(ie), !1)), x("click", et, () => e.go(t(ie), !0, t(ee).source)), p(Fe, Me);
           }, He = (Fe) => {
-            var Ie = hX(), Se = l(Ie), Ce = l(Se);
+            var Ie = hX(), Se = l(Ie), Me = l(Se);
             {
               let we = /* @__PURE__ */ D(() => t(ie).icon ?? t(ie).action ?? t(ie).kind), ye = /* @__PURE__ */ D(() => t(V) ? 65 : 43);
-              hs(Ce, {
+              hs(Me, {
                 get name() {
                   return t(we);
                 },
@@ -38787,9 +38787,9 @@ function fX(i, e) {
                 }
               });
             }
-            var Me = h(Se, 2), ze = l(Me), Ye = l(ze), ct = h(Ye);
+            var Ce = h(Se, 2), ze = l(Ce), Ye = l(ze), ct = h(Ye);
             {
-              var zt = (we) => {
+              var $t = (we) => {
                 var ye = cX();
                 let et;
                 var pt = l(ye);
@@ -38798,7 +38798,7 @@ function fX(i, e) {
                 }), p(we, ye);
               };
               M(ct, (we) => {
-                t(ie).status && we(zt);
+                t(ie).status && we($t);
               });
             }
             var gt = h(ze, 2), vt = l(gt), Kt = h(gt), ds = l(Kt), as = h(Kt, 2);
@@ -38823,7 +38823,7 @@ function fX(i, e) {
                 t(ie).capacity && we(Wt);
               });
             }
-            var bs = h(Me);
+            var bs = h(Ce);
             hs(bs, { name: "next", size: 16 }), R(
               (we, ye) => {
                 ae(Ie, "title", t(ie).detail), S(Ye, `${we ?? ""} `), S(vt, t(ie).title), S(ds, ye);
@@ -39482,11 +39482,11 @@ function pZ(i, e) {
         var Z = hZ(), fe = l(Z);
         {
           var me = (Se) => {
-            var Ce = nZ(), Me = l(Ce);
-            R((ze) => S(Me, `▱ ${ze ?? ""}`), [() => t(V).path.split("/").pop()]), x("click", Ce, () => C(t(V).path)), p(Se, Ce);
+            var Me = nZ(), Ce = l(Me);
+            R((ze) => S(Ce, `▱ ${ze ?? ""}`), [() => t(V).path.split("/").pop()]), x("click", Me, () => C(t(V).path)), p(Se, Me);
           }, Ue = (Se) => {
-            var Ce = aZ(), Me = l(Ce);
-            R(() => S(Me, t(V).path)), p(Se, Ce);
+            var Me = aZ(), Ce = l(Me);
+            R(() => S(Ce, t(V).path)), p(Se, Me);
           };
           M(fe, (Se) => {
             t(V).kind === "directory" && !t(u) ? Se(me) : Se(Ue, -1);
@@ -39495,8 +39495,8 @@ function pZ(i, e) {
         var Be = h(fe, 2), Ae = l(Be), ue = h(Be, 2);
         {
           var be = (Se) => {
-            var Ce = oZ(), Me = l(Ce);
-            R((ze) => S(Me, `v${t(V).version.counter ?? ""} · ${ze ?? ""}`), [() => t(V).version.actor.slice(0, 9)]), p(Se, Ce);
+            var Me = oZ(), Ce = l(Me);
+            R((ze) => S(Ce, `v${t(V).version.counter ?? ""} · ${ze ?? ""}`), [() => t(V).version.actor.slice(0, 9)]), p(Se, Me);
           };
           M(ue, (Se) => {
             t(u) && Se(be);
@@ -39505,19 +39505,19 @@ function pZ(i, e) {
         var Ne = h(ue, 2);
         {
           var He = (Se) => {
-            var Ce = cZ(), Me = De(Ce), ze = h(Me, 2), Ye = h(ze, 2);
+            var Me = cZ(), Ce = De(Me), ze = h(Ce, 2), Ye = h(ze, 2);
             {
-              var ct = (zt) => {
+              var ct = ($t) => {
                 var gt = lZ();
-                R(() => gt.disabled = !!t(n) || !t(_)), x("click", gt, () => K(t(V))), p(zt, gt);
+                R(() => gt.disabled = !!t(n) || !t(_)), x("click", gt, () => K(t(V))), p($t, gt);
               };
-              M(Ye, (zt) => {
-                t(u) && zt(ct);
+              M(Ye, ($t) => {
+                t(u) && $t(ct);
               });
             }
             R(() => {
-              Me.disabled = !!t(n), ze.disabled = !!t(n);
-            }), x("click", Me, () => U(t(V))), x("click", ze, () => U(t(V), !0)), p(Se, Ce);
+              Ce.disabled = !!t(n), ze.disabled = !!t(n);
+            }), x("click", Ce, () => U(t(V))), x("click", ze, () => U(t(V), !0)), p(Se, Me);
           };
           M(Ne, (Se) => {
             t(V).kind === "file" && !t(V).tombstone && Se(He);
@@ -39526,10 +39526,10 @@ function pZ(i, e) {
         var Fe = h(Ne, 2);
         {
           var Ie = (Se) => {
-            var Ce = dZ();
-            x("click", Ce, () => {
+            var Me = dZ();
+            x("click", Me, () => {
               v(u, t(V).path, !0), v(b, 100);
-            }), p(Se, Ce);
+            }), p(Se, Me);
           };
           M(Fe, (Se) => {
             !t(u) && t(V).kind === "file" && Se(Ie);
@@ -39716,9 +39716,9 @@ function NZ(i, e) {
               var be = h(Ae, 2);
               {
                 var Ne = (Fe) => {
-                  var Ie = yZ(), Se = l(Ie), Ce = l(Se);
-                  hs(Ce, { name: "Drives", size: 23 });
-                  var Me = h(Se, 2), ze = l(Me), Ye = l(ze), ct = h(ze), zt = l(ct), gt = h(Me, 2);
+                  var Ie = yZ(), Se = l(Ie), Me = l(Se);
+                  hs(Me, { name: "Drives", size: 23 });
+                  var Ce = h(Se, 2), ze = l(Ce), Ye = l(ze), ct = h(ze), $t = l(ct), gt = h(Ce, 2);
                   hs(gt, { name: "next", size: 16 });
                   var vt = h(gt, 2);
                   {
@@ -39740,12 +39740,12 @@ function NZ(i, e) {
                     });
                   }
                   R(() => {
-                    ae(Ie, "title", t(V).detail), S(Ye, t(V).title), S(zt, t(V).capacity?.summary || t(V).detail);
+                    ae(Ie, "title", t(V).detail), S(Ye, t(V).title), S($t, t(V).capacity?.summary || t(V).detail);
                   }), x("click", Ie, () => F(t(V))), p(Fe, Ie);
                 }, He = (Fe) => {
                   var Ie = DZ();
                   let Se;
-                  var Ce = l(Ie), Me = l(Ce), ze = l(Me);
+                  var Me = l(Ie), Ce = l(Me), ze = l(Ce);
                   let Ye;
                   var ct = l(ze);
                   {
@@ -39757,7 +39757,7 @@ function NZ(i, e) {
                       size: 20
                     });
                   }
-                  var zt = h(ze, 2), gt = l(zt), vt = l(gt), Kt = h(gt), ds = l(Kt), as = h(zt, 2);
+                  var $t = h(ze, 2), gt = l($t), vt = l(gt), Kt = h(gt), ds = l(Kt), as = h($t, 2);
                   {
                     var Wt = (Bt) => {
                       var Ot = kZ();
@@ -39781,7 +39781,7 @@ function NZ(i, e) {
                       (t(V).directory || t(V).partner || t(Ue)) && Bt(we);
                     });
                   }
-                  var ye = h(Me, 2);
+                  var ye = h(Ce, 2);
                   {
                     var et = (Bt) => {
                       var Ot = xZ(), Qt = l(Ot);
@@ -39817,7 +39817,7 @@ function NZ(i, e) {
                       t(fe)?.direction === "in" && Bt(Jt);
                     });
                   }
-                  var Xt = h(Ce, 2);
+                  var Xt = h(Me, 2);
                   {
                     var is = (Bt) => {
                       var Ot = AZ(), Qt = l(Ot);
@@ -39887,11 +39887,11 @@ function NZ(i, e) {
                     });
                   }
                   R(() => {
-                    Se = We(Ie, 1, "svelte-1wcqeji", null, Se, { expanded: t(me) }), ae(Me, "title", t(V).detail), Me.disabled = !t(V).directory && !t(V).partner && !t(Ue), ae(Me, "aria-expanded", t(Ue) && !t(V).directory ? t(me) : void 0), Ye = We(ze, 1, "symbol svelte-1wcqeji", null, Ye, {
+                    Se = We(Ie, 1, "svelte-1wcqeji", null, Se, { expanded: t(me) }), ae(Ce, "title", t(V).detail), Ce.disabled = !t(V).directory && !t(V).partner && !t(Ue), ae(Ce, "aria-expanded", t(Ue) && !t(V).directory ? t(me) : void 0), Ye = We(ze, 1, "symbol svelte-1wcqeji", null, Ye, {
                       source: !!t(V).node,
                       shared: t(oe).key === "Shared"
                     }), S(vt, t(V).title), S(ds, t(V).detail);
-                  }), x("click", Me, (Bt) => t(V).directory || t(V).partner ? F(t(V)) : E(t(V), Bt.currentTarget.closest("article"))), p(Fe, Ie);
+                  }), x("click", Ce, (Bt) => t(V).directory || t(V).partner ? F(t(V)) : E(t(V), Bt.currentTarget.closest("article"))), p(Fe, Ie);
                 };
                 M(be, (Fe) => {
                   t(oe).key === "Local" ? Fe(Ne) : Fe(He, -1);
@@ -40097,17 +40097,17 @@ const Td = (i, e = yi, s = yi, r = yi, n) => {
 var qZ = /* @__PURE__ */ m('<label class="search svelte-1plmctq"><!> <input type="search" class="svelte-1plmctq"/> <kbd class="svelte-1plmctq">/</kbd></label>'), jZ = /* @__PURE__ */ m('<button><!> <span class="description svelte-1plmctq"><strong class="svelte-1plmctq"> </strong><small class="svelte-1plmctq"> </small></span><!></button>'), HZ = /* @__PURE__ */ m('<strong class="incoming svelte-1plmctq" aria-label="New connection request">●</strong>'), UZ = /* @__PURE__ */ m('<button class="svelte-1plmctq"><!><span class="svelte-1plmctq"> </span> <!></button>'), KZ = /* @__PURE__ */ m('<button class="online svelte-1plmctq"><span>●</span> <!></button>'), VZ = /* @__PURE__ */ m('<label class="auto-hide svelte-1plmctq" title="Capture the mouse on click in any fullscreen remote display"><input type="checkbox"/> Auto-Hide Mouse</label>'), GZ = /* @__PURE__ */ m('<button class="action svelte-1plmctq" data-tour-target="add-device"><!>Add device</button>'), YZ = /* @__PURE__ */ m('<div class="room-actions svelte-1plmctq"><button class="btn small">Join with an ID</button> <button class="action svelte-1plmctq"><!>Create room</button></div>'), JZ = /* @__PURE__ */ m('<button class="btn small">Rescan</button> <button class="action svelte-1plmctq"><!>Host a service</button>', 1), XZ = /* @__PURE__ */ m('<div class="head svelte-1plmctq"><div class="svelte-1plmctq"><h1 class="svelte-1plmctq"> </h1> <!></div> <!> <!> <!></div>'), ZZ = /* @__PURE__ */ m('<button class="clear svelte-1plmctq" aria-label="Clear recent tasks">Clear</button>'), QZ = /* @__PURE__ */ m('<button class="svelte-1plmctq"><span class="symbol svelte-1plmctq"><!></span> <span class="description svelte-1plmctq"><strong class="svelte-1plmctq"> </strong> <small class="svelte-1plmctq"> </small></span></button>'), eQ = /* @__PURE__ */ m('<p class="svelte-1plmctq">Devices, files and other tasks you open will appear here.</p>'), tQ = /* @__PURE__ */ m('<b class="svelte-1plmctq"> </b>'), sQ = /* @__PURE__ */ m('<p class="svelte-1plmctq"><span class="live svelte-1plmctq">✓</span> No current alerts</p>'), iQ = /* @__PURE__ */ m('<!> <div class="below svelte-1plmctq"><section aria-label="Recent"><div class="recent-head svelte-1plmctq"><h2 class="svelte-1plmctq">Recent</h2> <!></div> <div class="recent svelte-1plmctq"></div></section> <section><h2 class="svelte-1plmctq">Needs attention <!></h2> <div class="alerts svelte-1plmctq"><!> <!> <!> <!> <!> <!></div></section></div>', 1), rQ = /* @__PURE__ */ m('<p class="svelte-1plmctq">Invite devices and chat here. Group calls and shared room files are available in the desktop app.</p>'), nQ = /* @__PURE__ */ m("<!> <!>", 1), Ny = /* @__PURE__ */ m('<h3 class="svelte-1plmctq"> </h3>'), aQ = /* @__PURE__ */ m('<span class="open-terminal svelte-1plmctq">Open ↗</span>'), oQ = /* @__PURE__ */ m('<!> <button class="row svelte-1plmctq"><span class="svelte-1plmctq"><!></span> <span class="description svelte-1plmctq"><strong class="svelte-1plmctq"> </strong><small class="svelte-1plmctq"> </small></span> <small> </small> <!></button>', 1), lQ = /* @__PURE__ */ m('<p class="svelte-1plmctq"> </p>'), By = /* @__PURE__ */ m('<button class="btn small">Show more</button>'), cQ = /* @__PURE__ */ m('<div class="terminals svelte-1plmctq"><!> <!></div>'), dQ = /* @__PURE__ */ m("<button> <span> </span></button>"), hQ = /* @__PURE__ */ m("<small> </small>"), uQ = /* @__PURE__ */ m('<!> <button><span class="svelte-1plmctq"><!></span> <span class="description svelte-1plmctq"><strong class="svelte-1plmctq"> </strong><small class="svelte-1plmctq"> </small></span> <!></button>', 1), vQ = /* @__PURE__ */ m('<button class="btn small">Show all</button>'), fQ = /* @__PURE__ */ m('<button class="btn small">Add device</button>'), pQ = /* @__PURE__ */ m('<p class="svelte-1plmctq"> </p> <!>', 1), mQ = /* @__PURE__ */ m('<div class="split svelte-1plmctq"><section class="index"><!> <div class="task-filters"></div> <div class="rows svelte-1plmctq"><!> <!></div></section> <div class="details svelte-1plmctq"><!></div></div>'), _Q = /* @__PURE__ */ m('<div class="body svelte-1plmctq"><!> <!> <!> <!></div>'), gQ = /* @__PURE__ */ m('<div class="tasks svelte-1plmctq"><div><!></div></div>'), bQ = /* @__PURE__ */ m('<aside class="svelte-1plmctq"><nav aria-label="Tasks" class="svelte-1plmctq"></nav> <div class="meshes svelte-1plmctq"><button class="chip net svelte-1plmctq" aria-label="Meshes" title="Meshes" aria-haspopup="menu"><!><span class="svelte-1plmctq">Meshes<small class="svelte-1plmctq"> </small></span> <!></button> <!></div> <button class="local svelte-1plmctq" data-tour-target="this-device"><!><span class="svelte-1plmctq"> <small> </small></span></button></aside> <!>', 1);
 function wQ(i, e) {
   Rs(e, !0);
-  const s = () => cg(qg, "$autoHideMouse", r), [r, n] = dg(), a = (Se, Ce = yi) => {
-    var Me = qZ(), ze = l(Me);
+  const s = () => cg(qg, "$autoHideMouse", r), [r, n] = dg(), a = (Se, Me = yi) => {
+    var Ce = qZ(), ze = l(Ce);
     hs(ze, { name: "search", size: 16 });
     var Ye = h(ze, 2);
     xi(Ye, (ct) => v(b, ct), () => t(b)), R(() => {
-      ae(Ye, "aria-label", Ce()), ae(Ye, "placeholder", Ce());
+      ae(Ye, "aria-label", Me()), ae(Ye, "placeholder", Me());
     }), x("input", Ye, () => {
       v(w, 50), v(_, "");
     }), x("keydown", Ye, (ct) => {
       ct.key === "Enter" && t(u) === "home" && t(E)?.firstResult();
-    }), Vi(Ye, () => t(g), (ct) => v(g, ct)), p(Se, Me);
+    }), Vi(Ye, () => t(g), (ct) => v(g, ct)), p(Se, Ce);
   }, o = /* @__PURE__ */ D(() => e.storageAttention?.message), d = c.browserWorkspace ? iS : {
     remote: ["Computers", "KVMs"],
     sites: ["Mapped", "Available", "Hosted", "Local ports"],
@@ -40123,8 +40123,8 @@ function wQ(i, e) {
   let P = 0;
   function T() {
     const Se = ++P;
-    j2().then((Ce) => {
-      P === Se && v(k, Ce, !0);
+    j2().then((Me) => {
+      P === Se && v(k, Me, !0);
     }).catch(() => {
     });
   }
@@ -40142,12 +40142,12 @@ function wQ(i, e) {
   function H(Se) {
     c.browserWorkspace && c.openTask(t(u), Se), v(f, Se), v(_, ""), v(w, 50);
   }
-  function G(Se, Ce = "All", Me = "") {
-    if (t(E)?.cancel(), v(g, ""), v(w, 50), c.openTask(Se, Ce, Me), Me) {
-      const ze = t(K).findIndex((Ye) => Ye.key === Me);
+  function G(Se, Me = "All", Ce = "") {
+    if (t(E)?.cancel(), v(g, ""), v(w, 50), c.openTask(Se, Me, Ce), Ce) {
+      const ze = t(K).findIndex((Ye) => Ye.key === Ce);
       ze >= 50 && v(w, 50 * Math.ceil((ze + 1) / 50));
     }
-    t(C) && (t(C).scrollTop = 0), Me && Se !== "files" && Nn().then(() => t(C)?.querySelector(".selected")?.scrollIntoView({ block: "nearest" }));
+    t(C) && (t(C).scrollTop = 0), Ce && Se !== "files" && Nn().then(() => t(C)?.querySelector(".selected")?.scrollIntoView({ block: "nearest" }));
   }
   function X(Se) {
     return Se.startsWith("directory:") && Ys() && !Ci() ? ux(Se.slice(10)) : t(O).get(Se);
@@ -40183,16 +40183,16 @@ function wQ(i, e) {
         break;
     }
   }
-  function le(Se, Ce, Me) {
+  function le(Se, Me, Ce) {
     if (Se.action) return Q(Se.action);
     if (ce(Se.key), Se.shortcut) {
       const ze = Se.shortcut;
       return "settings" in ze ? c.openSettings(ze.settings) : G(ze.task);
     }
-    if ((Ce || Se.page === "home" || Se.page === "support" || Se.page === "terminal") && Se.open) return Se.open();
-    if (Ce && Se.page === "remote" && Se.node && Se.node.online) {
+    if ((Me || Se.page === "home" || Se.page === "support" || Se.page === "terminal") && Se.open) return Se.open();
+    if (Me && Se.page === "remote" && Se.node && Se.node.online) {
       const ze = c.consoleAccess(Se.node);
-      if (ze.remote) return hx(Se.node, Me);
+      if (ze.remote) return hx(Se.node, Ce);
       if (ze.sites) return c.openConsoleKind(Se.node.id, "sites");
     }
     G(Se.page, "All", Se.key);
@@ -40216,32 +40216,32 @@ function wQ(i, e) {
   var xe = bQ();
   gs("keydown", Dr, je);
   var Oe = De(xe), se = l(Oe);
-  nt(se, 21, () => AR, Ji, (Se, Ce) => {
-    var Me = UZ(), ze = l(Me);
+  nt(se, 21, () => AR, Ji, (Se, Me) => {
+    var Ce = UZ(), ze = l(Ce);
     hs(ze, {
       get name() {
-        return t(Ce);
+        return t(Me);
       }
     });
-    var Ye = h(ze), ct = l(Ye), zt = h(Ye, 2);
+    var Ye = h(ze), ct = l(Ye), $t = h(Ye, 2);
     {
       var gt = (Kt) => {
         var ds = HZ();
         p(Kt, ds);
-      }, vt = /* @__PURE__ */ D(() => t(Ce) === "sharing" && c.direct.requests.some((Kt) => Kt.inbound));
-      M(zt, (Kt) => {
+      }, vt = /* @__PURE__ */ D(() => t(Me) === "sharing" && c.direct.requests.some((Kt) => Kt.inbound));
+      M($t, (Kt) => {
         t(vt) && Kt(gt);
       });
     }
     R(() => {
-      ae(Me, "aria-current", t(u) === t(Ce) ? "page" : void 0), ae(Me, "aria-label", on[t(Ce)]), ae(Me, "title", on[t(Ce)]), S(ct, on[t(Ce)]);
-    }), x("click", Me, () => {
-      if ((t(Ce) === "performance" || t(Ce) === "terminal") && ce("feature:" + t(Ce)), t(Ce) === "files") {
+      ae(Ce, "aria-current", t(u) === t(Me) ? "page" : void 0), ae(Ce, "aria-label", on[t(Me)]), ae(Ce, "title", on[t(Me)]), S(ct, on[t(Me)]);
+    }), x("click", Ce, () => {
+      if ((t(Me) === "performance" || t(Me) === "terminal") && ce("feature:" + t(Me)), t(Me) === "files") {
         if (t(u) === "files") return;
         ce("files");
       }
-      G(t(Ce));
-    }), p(Se, Me);
+      G(t(Me));
+    }), p(Se, Ce);
   });
   var he = h(se, 2), ve = l(he), ee = l(ve);
   hs(ee, { name: "mesh" });
@@ -40263,9 +40263,9 @@ function wQ(i, e) {
   var Ne = l(ue), He = h(Oe, 2);
   {
     var Fe = (Se) => {
-      var Ce = gQ(), Me = l(Ce);
+      var Me = gQ(), Ce = l(Me);
       let ze;
-      var Ye = l(Me);
+      var Ye = l(Ce);
       {
         var ct = (gt) => {
           {
@@ -40294,7 +40294,7 @@ function wQ(i, e) {
               onShare: (Kt) => G("sharing", "By you", Kt)
             });
           }
-        }, zt = (gt) => {
+        }, $t = (gt) => {
           var vt = _Q(), Kt = l(vt);
           {
             var ds = (lt) => {
@@ -40742,13 +40742,13 @@ function wQ(i, e) {
           p(gt, vt);
         };
         M(Ye, (gt) => {
-          t(u) === "files" ? gt(ct) : gt(zt, -1);
+          t(u) === "files" ? gt(ct) : gt($t, -1);
         });
       }
-      xi(Me, (gt) => v(C, gt), () => t(C)), R(() => ze = We(Me, 1, "viewport svelte-1plmctq", null, ze, { filing: t(u) === "files" })), p(Se, Ce);
+      xi(Ce, (gt) => v(C, gt), () => t(C)), R(() => ze = We(Ce, 1, "viewport svelte-1plmctq", null, ze, { filing: t(u) === "files" })), p(Se, Me);
     }, Ie = (Se) => {
-      var Ce = Zs(), Me = De(Ce);
-      yg(Me, () => e.devices), p(Se, Ce);
+      var Me = Zs(), Ce = De(Me);
+      yg(Ce, () => e.devices), p(Se, Me);
     };
     M(He, (Se) => {
       t(u) !== "devices" ? Se(Fe) : Se(Ie, -1);
@@ -52855,9 +52855,9 @@ function zC(i, e) {
       let Ae;
       var ue = l(Be);
       let be;
-      var Ne = l(ue), He = h(l(Ne), 2), Fe = l(He), Ie = l(Fe), Se = h(Fe, 2), Ce = l(Se);
-      let Me;
-      var ze = h(Ce), Ye = h(Ne, 2), ct = l(Ye);
+      var Ne = l(ue), He = h(l(Ne), 2), Fe = l(He), Ie = l(Fe), Se = h(Fe, 2), Me = l(Se);
+      let Ce;
+      var ze = h(Me), Ye = h(Ne, 2), ct = l(Ye);
       nt(ct, 17, () => t(a), (Bt) => Bt.id, (Bt, Ot) => {
         const Qt = /* @__PURE__ */ D(() => G(t(Ot)));
         var us = fne();
@@ -52889,7 +52889,7 @@ function zC(i, e) {
           lt = We(us, 1, "tab svelte-e045rq", null, lt, { active: t(Ot).id === t(o) }), ae(Cs, "aria-selected", t(Ot).id === t(o)), ae(Cs, "title", t(Qt) > 1 ? `${t(Ot).title} · shared with ${t(Qt) - 1} other` : t(Ot).title), We(Le, 1, `tab-state ${t(Ot).status ?? ""}`, "svelte-e045rq"), S(tt, t(Ot).title);
         }), x("click", Cs, () => xe(t(Ot).id)), x("click", ns, () => void je(t(Ot).id)), p(Bt, us);
       });
-      var zt = h(ct, 2), gt = h(zt, 2), vt = l(gt);
+      var $t = h(ct, 2), gt = h($t, 2), vt = l(gt);
       let Kt;
       var ds = h(l(vt));
       {
@@ -53044,7 +53044,7 @@ function zC(i, e) {
       }
       R(
         (Bt, Ot, Qt, us) => {
-          fe = We(Z, 1, "scrim svelte-e045rq", null, fe, { windowed: s() }), Ae = We(Be, 1, "terminal svelte-e045rq", null, Ae, { bell: t(d) }), ae(Be, "aria-modal", !s()), ae(Be, "aria-label", `Terminal on ${Bt ?? ""}`), be = We(ue, 1, "head svelte-e045rq", null, be, { framed: s() && ar.visible }), ae(ue, "data-tauri-drag-region", s() ? ar.drag : void 0), ae(Ne, "data-tauri-drag-region", s() ? ar.deepDrag : void 0), S(Ie, Ot), Me = We(Ce, 1, "dot svelte-e045rq", null, Me, { on: t(n).online }), S(ze, ` ${t(n).online ? "online" : "offline"} · terminal`), ae(Ye, "data-tauri-drag-region", s() ? ar.drag : void 0), Kt = We(vt, 1, "tab-attach svelte-e045rq", null, Kt, { open: t(J) }), ae(vt, "title", `Join a shell already open on ${Qt ?? ""} (shared, tmux-style)`), ae(vt, "aria-expanded", t(J)), ae(pt, "aria-label", `Shell on ${us ?? ""}`), Jt = ei(pt, "", Jt, {
+          fe = We(Z, 1, "scrim svelte-e045rq", null, fe, { windowed: s() }), Ae = We(Be, 1, "terminal svelte-e045rq", null, Ae, { bell: t(d) }), ae(Be, "aria-modal", !s()), ae(Be, "aria-label", `Terminal on ${Bt ?? ""}`), be = We(ue, 1, "head svelte-e045rq", null, be, { framed: s() && ar.visible }), ae(ue, "data-tauri-drag-region", s() ? ar.drag : void 0), ae(Ne, "data-tauri-drag-region", s() ? ar.deepDrag : void 0), S(Ie, Ot), Ce = We(Me, 1, "dot svelte-e045rq", null, Ce, { on: t(n).online }), S(ze, ` ${t(n).online ? "online" : "offline"} · terminal`), ae(Ye, "data-tauri-drag-region", s() ? ar.drag : void 0), Kt = We(vt, 1, "tab-attach svelte-e045rq", null, Kt, { open: t(J) }), ae(vt, "title", `Join a shell already open on ${Qt ?? ""} (shared, tmux-style)`), ae(vt, "aria-expanded", t(J)), ae(pt, "aria-label", `Shell on ${us ?? ""}`), Jt = ei(pt, "", Jt, {
             "padding-bottom": f ? `calc(2.9rem + ${t(g)}px)` : null
           });
         },
@@ -53054,7 +53054,7 @@ function zC(i, e) {
           () => Ps(t(n)),
           () => Ps(t(n))
         ]
-      ), x("click", zt, () => pe()), x("click", vt, () => void T()), x("contextmenu", pt, ee), p(V, Z);
+      ), x("click", $t, () => pe()), x("click", vt, () => void T()), x("contextmenu", pt, ee), p(V, Z);
     };
     M(ie, (V) => {
       t(n) && V(re);
@@ -53211,7 +53211,7 @@ function $ne(i, e) {
   }), x("click", g, () => r.close()), x("click", C, d), Y1(s, [], $, () => t(a), (oe) => v(a, oe)), Y1(s, [], j, () => t(a), (oe) => v(a, oe)), x("click", X, d), x("click", Q, u), x("click", le, u), p(i, f), Es();
 }
 Ws(["pointerdown", "click"]);
-var pm = /* @__PURE__ */ m("<!> <!>", 1), zne = /* @__PURE__ */ m('<span class="ver svelte-1ocnzw1" title="Running version"> </span>'), l2 = /* @__PURE__ */ m('<button class="btn svelte-1ocnzw1">Stop sharing</button>'), Wne = /* @__PURE__ */ m('<button class="nudge svelte-1ocnzw1" aria-label="Clock out of sync"><span class="nudge-mark svelte-1ocnzw1" aria-hidden="true">🕑</span> <span class="skew-label svelte-1ocnzw1">clock out of sync</span></button>'), qne = /* @__PURE__ */ m('<button class="nudge claim svelte-1ocnzw1" title="A device is ready to claim"><span class="nudge-mark claim-mark svelte-1ocnzw1" aria-hidden="true">＋</span> <span class="svelte-1ocnzw1"> <span class="claim-label svelte-1ocnzw1">&nbsp;to claim</span></span></button>'), jne = /* @__PURE__ */ m('<button class="btn primary desktop-download svelte-1ocnzw1" title="Add to Home Screen" aria-label="Add to Home Screen" aria-haspopup="dialog"><!><span class="svelte-1ocnzw1">Add to Home Screen</span></button>'), Hne = /* @__PURE__ */ m('<a class="btn primary desktop-download svelte-1ocnzw1" target="_blank" rel="noopener noreferrer" title="Get Desktop App" aria-label="Get Desktop App (opens in a new tab)"><!><span class="svelte-1ocnzw1">Get Desktop App</span></a>'), Une = /* @__PURE__ */ m('<div class="caption svelte-1ocnzw1" data-tauri-drag-region=""><!></div>'), Kne = /* @__PURE__ */ m('<div class="workspace svelte-1ocnzw1"><!> <!></div>'), Vne = /* @__PURE__ */ m('<div class="scrim room-manager svelte-1ocnzw1"><button class="room-backdrop svelte-1ocnzw1" aria-label="Close room dialog"></button> <div class="room-manager-panel svelte-1ocnzw1" role="dialog" aria-modal="true"><header class="svelte-1ocnzw1"><strong class="svelte-1ocnzw1"> </strong><button class="btn small svelte-1ocnzw1">Close</button></header> <!></div></div>'), Gne = /* @__PURE__ */ m('<div class="mobile-support-chat svelte-1ocnzw1" role="dialog" aria-label="Remote Toolbox"><!></div>'), Yne = /* @__PURE__ */ m('<div class="mobile-support-chat svelte-1ocnzw1" role="dialog" aria-modal="true" aria-label="Support chat"><!></div>'), Jne = /* @__PURE__ */ m('<div class="update-curtain svelte-1ocnzw1" role="alert" aria-live="assertive"><section class="update-card svelte-1ocnzw1"><div aria-hidden="true"> </div> <h2 class="svelte-1ocnzw1"> </h2> <p class="svelte-1ocnzw1"> </p> <div class="update-progress svelte-1ocnzw1" role="progressbar" aria-label="Update repair progress" aria-valuemin="0" aria-valuemax="100"><span class="svelte-1ocnzw1"></span></div> <div class="update-attempt svelte-1ocnzw1"><span class="svelte-1ocnzw1"> </span> <span class="svelte-1ocnzw1"> </span></div></section></div>'), Xne = /* @__PURE__ */ m('<div><header><div class="brand svelte-1ocnzw1"><svg class="logo svelte-1ocnzw1" viewBox="0 0 256 256" aria-hidden="true"><g stroke="currentColor" stroke-width="13" fill="none" stroke-linecap="round" class="svelte-1ocnzw1"><path d="M128 74 L77 165 M128 74 L181 160 M77 165 L181 160" class="svelte-1ocnzw1"></path></g><circle cx="128" cy="72" r="27" fill="currentColor" class="svelte-1ocnzw1"></circle><circle cx="76" cy="166" r="22" fill="currentColor" class="svelte-1ocnzw1"></circle><circle cx="182" cy="160" r="22" fill="currentColor" class="svelte-1ocnzw1"></circle></svg> <div class="brandtext svelte-1ocnzw1"><div class="name svelte-1ocnzw1">AllMyStuff<!></div> <div class="tag svelte-1ocnzw1">everything you own, wired together</div></div></div> <div class="actions svelte-1ocnzw1"><div class="notices svelte-1ocnzw1"><!> <!> <!> <!></div> <div class="tools svelte-1ocnzw1"><!> <button class="btn help svelte-1ocnzw1" title="How your devices connect" aria-label="How it works" aria-haspopup="dialog"><span aria-hidden="true" class="svelte-1ocnzw1">?</span></button> <button aria-label="Refresh">↻</button> <button class="btn gear svelte-1ocnzw1" title="Settings" aria-label="Settings">⚙</button></div> <!></div></header> <main class="stage svelte-1ocnzw1"><!> <!> <!></main> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!></div>');
+var pm = /* @__PURE__ */ m("<!> <!>", 1), zne = /* @__PURE__ */ m('<span class="ver svelte-1ocnzw1" title="Running version"> </span>'), Wne = /* @__PURE__ */ m('<button class="btn primary desktop-download svelte-1ocnzw1" title="Add to Home Screen" aria-label="Add to Home Screen" aria-haspopup="dialog"><!><span class="svelte-1ocnzw1">Add to Home Screen</span></button>'), qne = /* @__PURE__ */ m('<a class="btn primary desktop-download svelte-1ocnzw1" target="_blank" rel="noopener noreferrer" title="Get Desktop App" aria-label="Get Desktop App (opens in a new tab)"><!><span class="svelte-1ocnzw1">Get Desktop App</span></a>'), l2 = /* @__PURE__ */ m('<button class="btn svelte-1ocnzw1">Stop sharing</button>'), jne = /* @__PURE__ */ m('<button class="nudge svelte-1ocnzw1" aria-label="Clock out of sync"><span class="nudge-mark svelte-1ocnzw1" aria-hidden="true">🕑</span> <span class="skew-label svelte-1ocnzw1">clock out of sync</span></button>'), Hne = /* @__PURE__ */ m('<button class="nudge claim svelte-1ocnzw1" title="A device is ready to claim"><span class="nudge-mark claim-mark svelte-1ocnzw1" aria-hidden="true">＋</span> <span class="svelte-1ocnzw1"> <span class="claim-label svelte-1ocnzw1">&nbsp;to claim</span></span></button>'), Une = /* @__PURE__ */ m('<div class="caption svelte-1ocnzw1" data-tauri-drag-region=""><!></div>'), Kne = /* @__PURE__ */ m('<div class="workspace svelte-1ocnzw1"><!> <!></div>'), Vne = /* @__PURE__ */ m('<div class="scrim room-manager svelte-1ocnzw1"><button class="room-backdrop svelte-1ocnzw1" aria-label="Close room dialog"></button> <div class="room-manager-panel svelte-1ocnzw1" role="dialog" aria-modal="true"><header class="svelte-1ocnzw1"><strong class="svelte-1ocnzw1"> </strong><button class="btn small svelte-1ocnzw1">Close</button></header> <!></div></div>'), Gne = /* @__PURE__ */ m('<div class="mobile-support-chat svelte-1ocnzw1" role="dialog" aria-label="Remote Toolbox"><!></div>'), Yne = /* @__PURE__ */ m('<div class="mobile-support-chat svelte-1ocnzw1" role="dialog" aria-modal="true" aria-label="Support chat"><!></div>'), Jne = /* @__PURE__ */ m('<div class="update-curtain svelte-1ocnzw1" role="alert" aria-live="assertive"><section class="update-card svelte-1ocnzw1"><div aria-hidden="true"> </div> <h2 class="svelte-1ocnzw1"> </h2> <p class="svelte-1ocnzw1"> </p> <div class="update-progress svelte-1ocnzw1" role="progressbar" aria-label="Update repair progress" aria-valuemin="0" aria-valuemax="100"><span class="svelte-1ocnzw1"></span></div> <div class="update-attempt svelte-1ocnzw1"><span class="svelte-1ocnzw1"> </span> <span class="svelte-1ocnzw1"> </span></div></section></div>'), Xne = /* @__PURE__ */ m('<div><header><div class="brand svelte-1ocnzw1"><svg class="logo svelte-1ocnzw1" viewBox="0 0 256 256" aria-hidden="true"><g stroke="currentColor" stroke-width="13" fill="none" stroke-linecap="round" class="svelte-1ocnzw1"><path d="M128 74 L77 165 M128 74 L181 160 M77 165 L181 160" class="svelte-1ocnzw1"></path></g><circle cx="128" cy="72" r="27" fill="currentColor" class="svelte-1ocnzw1"></circle><circle cx="76" cy="166" r="22" fill="currentColor" class="svelte-1ocnzw1"></circle><circle cx="182" cy="160" r="22" fill="currentColor" class="svelte-1ocnzw1"></circle></svg> <div class="brandtext svelte-1ocnzw1"><div class="name svelte-1ocnzw1">AllMyStuff<!></div> <div class="tag svelte-1ocnzw1">everything you own, wired together</div></div></div> <!> <div class="actions svelte-1ocnzw1"><div class="notices svelte-1ocnzw1"><!> <!> <!> <!></div> <div class="tools svelte-1ocnzw1"><button class="btn help svelte-1ocnzw1" title="How your devices connect" aria-label="How it works" aria-haspopup="dialog"><span aria-hidden="true" class="svelte-1ocnzw1">?</span></button> <button aria-label="Refresh">↻</button> <button class="btn gear svelte-1ocnzw1" title="Settings" aria-label="Settings">⚙</button></div> <!></div></header> <main class="stage svelte-1ocnzw1"><!> <!> <!></main> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!></div>');
 function Zne(i, e) {
   Rs(e, !0), typeof document < "u" && Ci() && (document.documentElement.classList.add("is-mobile"), document.documentElement.classList.toggle("is-native-mobile", Ys()));
   const s = m2(), r = _2(), n = g2(), a = b2(), o = Tv(), d = w2(), u = y2(), f = k2(), _ = new URLSearchParams(window.location.search), g = Ys() ? _.get("toolbox") : null, w = Ys() && new URLSearchParams(window.location.search).has("performance"), k = !(s || r || n || a || o || d || u || f || g || w);
@@ -53404,9 +53404,31 @@ function Zne(i, e) {
           t(L) && Ze(Be);
         });
       }
-      var Ae = h(Z, 2), ue = l(Ae), be = l(ue);
+      var Ae = h(Z, 2);
       {
-        var Ne = (Ze) => {
+        var ue = (Ze) => {
+          var Mt = Zs(), ss = De(Mt);
+          {
+            var vs = (qt) => {
+              var Ve = Wne(), it = l(Ve);
+              hs(it, { name: "download", size: 17 }), x("click", Ve, b), p(qt, Ve);
+            };
+            M(ss, (qt) => {
+              c.browserWorkspace?.installed || qt(vs);
+            });
+          }
+          p(Ze, Mt);
+        }, be = (Ze) => {
+          var Mt = qne(), ss = l(Mt);
+          hs(ss, { name: "download", size: 17 }), R(() => ae(Mt, "href", c.browserWorkspace.downloadUrl)), p(Ze, Mt);
+        };
+        M(Ae, (Ze) => {
+          b ? Ze(ue) : c.browserWorkspace && Ze(be, 1);
+        });
+      }
+      var Ne = h(Ae, 2), He = l(Ne), Fe = l(He);
+      {
+        var Ie = (Ze) => {
           const Mt = /* @__PURE__ */ D(() => c.browserScreen);
           var ss = l2();
           R((vs) => ae(ss, "title", vs), [
@@ -53415,67 +53437,45 @@ function Zne(i, e) {
             t(Mt).stop?.apply(this, vs);
           }), p(Ze, ss);
         };
-        M(be, (Ze) => {
-          c.browserScreen?.state === "sharing" && Ze(Ne);
+        M(Fe, (Ze) => {
+          c.browserScreen?.state === "sharing" && Ze(Ie);
         });
       }
-      var He = h(be, 2);
+      var Se = h(Fe, 2);
       {
-        var Fe = (Ze) => {
+        var Me = (Ze) => {
           var Mt = l2();
           x("click", Mt, () => c.browserSupportReceiver?.stopSharing()), p(Ze, Mt);
         };
-        M(He, (Ze) => {
-          c.browserReceivingSupport.screen === "sharing" && c.taskLocation.page !== "support" && Ze(Fe);
+        M(Se, (Ze) => {
+          c.browserReceivingSupport.screen === "sharing" && c.taskLocation.page !== "support" && Ze(Me);
         });
       }
-      var Ie = h(He, 2);
+      var Ce = h(Se, 2);
       {
-        var Se = (Ze) => {
-          var Mt = Wne();
+        var ze = (Ze) => {
+          var Mt = jne();
           R(() => ae(Mt, "title", c.clockSkew.message)), x("click", Mt, () => c.toast("warn", c.clockSkew?.message ?? "")), p(Ze, Mt);
         };
-        M(Ie, (Ze) => {
-          c.clockSkew && Ze(Se);
+        M(Ce, (Ze) => {
+          c.clockSkew && Ze(ze);
         });
       }
-      var Ce = h(Ie, 2);
+      var Ye = h(Ce, 2);
       {
-        var Me = (Ze) => {
-          var Mt = qne(), ss = h(l(Mt), 2), vs = l(ss);
+        var ct = (Ze) => {
+          var Mt = Hne(), ss = h(l(Mt), 2), vs = l(ss);
           R(() => {
             ae(Mt, "aria-label", c.claimables.length + " to claim"), S(vs, c.claimables.length);
           }), x("click", Mt, () => c.openClaim()), p(Ze, Mt);
         };
-        M(Ce, (Ze) => {
-          c.claimables.length > 0 && Ze(Me);
-        });
-      }
-      var ze = h(ue, 2), Ye = l(ze);
-      {
-        var ct = (Ze) => {
-          var Mt = Zs(), ss = De(Mt);
-          {
-            var vs = (qt) => {
-              var Ve = jne(), it = l(Ve);
-              hs(it, { name: "download", size: 17 }), x("click", Ve, b), p(qt, Ve);
-            };
-            M(ss, (qt) => {
-              c.browserWorkspace?.installed || qt(vs);
-            });
-          }
-          p(Ze, Mt);
-        }, zt = (Ze) => {
-          var Mt = Hne(), ss = l(Mt);
-          hs(ss, { name: "download", size: 17 }), R(() => ae(Mt, "href", c.browserWorkspace.downloadUrl)), p(Ze, Mt);
-        };
         M(Ye, (Ze) => {
-          b ? Ze(ct) : c.browserWorkspace && Ze(zt, 1);
+          c.claimables.length > 0 && Ze(ct);
         });
       }
-      var gt = h(Ye, 2), vt = h(gt, 2);
+      var $t = h(He, 2), gt = l($t), vt = h(gt, 2);
       let Kt;
-      var ds = h(vt, 2), as = h(ze, 2);
+      var ds = h(vt, 2), as = h($t, 2);
       {
         var Wt = (Ze) => {
           var Mt = Une(), ss = l(Mt);
@@ -53790,7 +53790,7 @@ function Zne(i, e) {
         ie = We(Re, 1, "shell svelte-1ocnzw1", null, ie, { "with-frame": ar.visible }), V = We(re, 1, "topbar svelte-1ocnzw1", null, V, {
           "browser-topbar": !!c.browserWorkspace,
           framed: ar.visible
-        }), ae(re, "data-tauri-drag-region", ar.drag), ae(Z, "data-tauri-drag-region", ar.deepDrag), ae(Ae, "data-tauri-drag-region", ar.drag), ae(ze, "data-tauri-drag-region", ar.drag), Kt = We(vt, 1, "btn refresh svelte-1ocnzw1", null, Kt, { spinning: c.refreshing }), vt.disabled = c.refreshing, ae(vt, "title", c.browserWorkspace ? "Refresh this browser and reconnect meshes" : "Rescan this device and refresh connections");
+        }), ae(re, "data-tauri-drag-region", ar.drag), ae(Z, "data-tauri-drag-region", ar.deepDrag), ae(Ne, "data-tauri-drag-region", ar.drag), ae($t, "data-tauri-drag-region", ar.drag), Kt = We(vt, 1, "btn refresh svelte-1ocnzw1", null, Kt, { spinning: c.refreshing }), vt.disabled = c.refreshing, ae(vt, "title", c.browserWorkspace ? "Refresh this browser and reconnect meshes" : "Rescan this device and refresh connections");
       }), x("click", gt, () => v(E, !0)), x("click", vt, H), x("click", ds, () => c.openSettings()), p(ee, Re);
     };
     M(pe, (ee) => {
