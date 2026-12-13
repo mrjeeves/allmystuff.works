@@ -1,4 +1,4 @@
-import { Resource as o, invoke as e } from "./core-QuRYvMt8.js";
+import { R as o, i as e } from "./core-BGGCaPHL.js";
 class s extends o {
   /**
    * Creates an Image from a resource ID. For internal use only.

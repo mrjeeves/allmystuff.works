@@ -1,5 +1,5 @@
-import { invoke as t, addPluginListener as e } from "./core-QuRYvMt8.js";
-import { I as p } from "./image-JYQ6eFl-.js";
+import { i as t, a as e } from "./core-BGGCaPHL.js";
+import { I as p } from "./image-DqqtM_a-.js";
 var i;
 (function(n) {
   n.Nsis = "nsis", n.Msi = "msi", n.Deb = "deb", n.Rpm = "rpm", n.AppImage = "appimage", n.App = "app";
@@ -7,10 +7,10 @@ var i;
 async function u() {
   return t("plugin:app|version");
 }
-async function o() {
+async function s() {
   return t("plugin:app|name");
 }
-async function s() {
+async function o() {
   return t("plugin:app|tauri_version");
 }
 async function c() {
@@ -52,8 +52,8 @@ export {
   l as fetchDataStoreIdentifiers,
   h as getBundleType,
   c as getIdentifier,
-  o as getName,
-  s as getTauriVersion,
+  s as getName,
+  o as getTauriVersion,
   u as getVersion,
   g as hide,
   w as onBackButtonPress,

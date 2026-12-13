@@ -1,5 +1,5 @@
-import { invoke as a } from "./core-QuRYvMt8.js";
-async function i(e, t) {
+import { i as a } from "./core-BGGCaPHL.js";
+async function r(e, t) {
   await a("plugin:clipboard-manager|write_text", {
     label: t?.label,
     text: e
@@ -10,5 +10,5 @@ async function n() {
 }
 export {
   n as readText,
-  i as writeText
+  r as writeText
 };
