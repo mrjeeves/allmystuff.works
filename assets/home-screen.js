@@ -4,12 +4,15 @@ const help = document.getElementById("home-screen");
 const install = document.getElementById("install-now");
 const apple = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
   (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 2);
+const mobile = apple || navigator.userAgentData?.mobile || /Android/i.test(navigator.userAgent);
+const desktopInstall = "onbeforeinstallprompt" in window || /Macintosh.*Version.*Safari/.test(navigator.userAgent);
+export const canInstall = !!help && (mobile || desktopInstall);
 let pending;
 
-if (help && (navigator.userAgentData?.mobile || /Android/i.test(navigator.userAgent))) {
+if (canInstall) {
   window.addEventListener("beforeinstallprompt", event => {
     if (typeof event.prompt !== "function") return;
-    event.preventDefault();
+    if (mobile) event.preventDefault();
     pending = event;
     // Some browsers only make the offer after that first tap.
     if (help.open) install.hidden = false;
@@ -36,6 +39,7 @@ export async function addToHomeScreen() {
       // The browser may have withdrawn the offer since the page opened.
     }
   }
-  document.getElementById(apple ? "apple-steps" : "browser-steps").hidden = false;
+  if (!mobile) document.getElementById("home-screen-title").textContent = "Install the web app";
+  document.getElementById(apple ? "apple-steps" : mobile ? "browser-steps" : "desktop-steps").hidden = false;
   help.showModal();
 }

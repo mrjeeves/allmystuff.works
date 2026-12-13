@@ -32,9 +32,22 @@ must come from the same build. No separate build runs on the Pages server.
    device ID. Include the runtime files in the site change.
 
 On first opening `/app/`, the browser creates a device identity with a
-random name. You can use it immediately. Choose **Keep name** to dismiss
-the suggestion, type a different name and choose **Save name**, or rename
-it later in **This Device**. Renaming keeps the same device ID and grants.
+random name. You can use it immediately. In Overview, keep or change that
+name, optionally install the web app, then create a mesh to meet your PC.
+You can skip setup or reopen it from **Settings → Fleet** before joining a
+fleet. Renaming in **This Device** keeps the device ID and grants.
+
+The Home Screen icon opens `/app/` in standalone mode. On iPhone and iPad,
+leave **Open as Web App** on for a window without browser tabs. Open the
+icon before claiming. The installed app can have its own browser storage
+and identity. Installing does not transfer a private key or fleet membership.
+
+On the PC that will claim this browser, join the same mesh at **Public
+(MyOwnMesh)** and enable **Settings → Fleet → Allow claiming over the public
+mesh**. Only publish when ready. Anyone on that mesh can claim the browser
+for up to five minutes. Select the browser in **Ready to claim** on the PC,
+then turn off public claiming if no longer needed. The guide saves its
+progress, but reloading the page never republishes a claim offer.
 
 The browser stores its identity, joined mesh addresses, and the last known
 verified devices for each mesh in IndexedDB. It reconnects to the last active

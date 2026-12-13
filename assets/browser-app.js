@@ -1,4 +1,4 @@
-import { addToHomeScreen } from "./home-screen.js";
+import { addToHomeScreen, canInstall } from "./home-screen.js";
 
 async function start() {
   const { mountBrowserApp } = await import("../app/runtime/ams-app.js");
@@ -18,7 +18,7 @@ async function start() {
     await stylesReady;
     await mountBrowserApp(root, {
       downloadUrl: new URL("../download/", import.meta.url).href,
-      addToHomeScreen: document.getElementById("home-screen") ? addToHomeScreen : undefined,
+      addToHomeScreen: canInstall ? addToHomeScreen : undefined,
     });
     startupStyle.remove();
     document.getElementById("startup").remove();
