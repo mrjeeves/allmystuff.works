@@ -32,8 +32,10 @@ must come from the same build. No separate build runs on the Pages server.
    device ID. Include the runtime files in the site change.
 
 On first opening `/app/`, the browser creates a device identity with a
-random name. You can use it immediately. In Overview, keep or change that
-name, optionally install the web app, then create a mesh to meet your PC.
+random name. You can use it immediately. Overview first shows the extra
+screen space you get by installing the web app. Open the new icon or choose
+**Continue in browser**, then keep or change the name and create a mesh
+to meet your PC. Installed web apps start with the name step.
 You can skip setup or reopen it from **Settings → Fleet** before joining a
 fleet. Renaming in **This Device** keeps the device ID and grants.
 
