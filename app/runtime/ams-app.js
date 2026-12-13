@@ -1,4 +1,4 @@
-import { M as mo, u as Ul, b as Ql, a as $n, f as O5, L as kc, j as Cc, l as $5, m as z5, r as W5, c as q5, d as j5, e as H5, g as U5, h as Lc, i as t2, k as ei, n as s2, t as i2, o as r2, p as n2, q as kv, v as a2, s as o2, w as l2, x as z1, y as Yi, z as c2, A as K5, B as V5, C as G5, D as Y5, E as J5, F as X5, G as Z5, H as Q5, I as Ei, J as e3, K as t3, N as d2, O as X_, P as s3, Q as i3, R as r3, S as n3, T as a3, U as o3, V as kf, W as l3, X as c3, Y as W1, Z as d3, _ as u3, $ as h3, a0 as v3, a1 as f3, a2 as p3, a3 as m3, a4 as _3, a5 as g3, a6 as b3, a7 as w3, a8 as y3, a9 as q1, aa as j1, ab as k3, ac as S3, ad as fm, ae as pm, af as u2, ag as h2, ah as v2, ai as Yf, aj as f2, ak as mm, al as Mu, am as Hh, an as Sv, ao as As, ap as x3, aq as Fa, ar as ea, as as p2, at as C3, au as M3, av as R3, aw as T3, ax as H1, ay as Ru, az as cu, aA as U1, aB as E3, aC as L3, aD as A3, aE as D3, aF as P3, aG as F3, aH as I3, aI as N3, aJ as B3, aK as O3, aL as $3, aM as z3, aN as $d, aO as od, aP as W3, aQ as q3, aR as j3, aS as H3, aT as U3, aU as K1, aV as V1, aW as K3, aX as V3, aY as _m, aZ as G1, a_ as G3, a$ as Y3, b0 as J3, b1 as X3, b2 as Z3, b3 as Jf, b4 as Y1, b5 as J1, b6 as Q3, b7 as X1, b8 as e4, b9 as t4, ba as lc, bb as s4, bc as cc, bd as i4, be as r4, bf as n4, bg as a4, bh as Xf, bi as m2, bj as tl, bk as Z_, bl as o4, bm as l4, bn as Z1, bo as Q1, bp as eb, bq as c4, br as d4, bs as tb, bt as u4, bu as Uh, bv as h4, bw as v4, bx as f4, by as p4, bz as m4, bA as _4, bB as g4, bC as b4, bD as w4, bE as sb, bF as y4, bG as k4, bH as ib, bI as Zf, bJ as S4, bK as x4, bL as C4, bM as M4, bN as rb, bO as Kh, bP as R4, bQ as T4, bR as Qf, bS as nb, bT as ep, bU as E4, bV as L4, bW as A4, bX as D4, bY as P4, bZ as F4, b_ as I4, b$ as N4, c0 as B4, c1 as O4, c2 as $4, c3 as z4, c4 as W4, c5 as q4, c6 as j4, c7 as H4, c8 as U4, c9 as K4, ca as tp, cb as V4, cc as G4, cd as ab, ce as Y4, cf as J4, cg as X4, ch as Z4, ci as Q4, cj as eM, ck as tM, cl as _2, cm as sM, cn as iM, co as rM, cp as nM, cq as aM, cr as oM, cs as lM, ct as g2, cu as b2, cv as Sf, cw as _l, cx as ur, cy as cM, cz as Q_, cA as Io, cB as eg, cC as xf, cD as Mc, cE as tu, cF as Mh, cG as Cl, cH as ob, cI as dM, cJ as tg, cK as uM, cL as hM, cM as w2, cN as zd, cO as vM, cP as fM, cQ as pM, cR as mM, cS as y2, cT as _M, cU as gM, cV as k2, cW as bM, cX as S2, cY as x2, cZ as wM, c_ as C2, c$ as yM, d0 as kM, d1 as SM, d2 as xM, d3 as CM, d4 as MM, d5 as RM, d6 as lb, d7 as TM, d8 as EM, d9 as LM, da as AM, db as DM, dc as PM, dd as FM, de as IM, df as NM, dg as sp, dh as BM, di as OM, dj as M2, dk as cb, dl as db, dm as $M, dn as zM, dp as kd, dq as ip, dr as ub, ds as WM, dt as Sd, du as hb, dv as xd, dw as qM, dx as jM, dy as HM, dz as UM, dA as vb, dB as fb, dC as KM, dD as VM, dE as GM, dF as YM, dG as JM, dH as XM, dI as ZM, dJ as QM, dK as e6, dL as t6, dM as s6, dN as i6, dO as r6, dP as n6, dQ as a6, dR as pb, dS as mb, dT as o6, dU as _b, dV as l6, dW as c6, dX as d6, dY as u6, dZ as h6, d_ as Vh, d$ as gb, e0 as v6, e1 as f6, e2 as p6, e3 as m6, e4 as _6, e5 as g6, e6 as b6, e7 as w6, e8 as y6, e9 as k6, ea as S6, eb as x6, ec as rp, ed as C6, ee as M6, ef as R6, eg as T6, eh as E6 } from "./index-DC90S0JT.js";
+import { M as mo, u as Ul, b as Ql, a as $n, f as O5, L as kc, j as Cc, l as $5, m as z5, r as W5, c as q5, d as j5, e as H5, g as U5, h as Lc, i as t2, k as Qs, n as s2, t as i2, o as r2, p as n2, q as kv, v as a2, s as o2, w as l2, x as z1, y as Yi, z as c2, A as K5, B as V5, C as G5, D as Y5, E as J5, F as X5, G as Z5, H as Q5, I as Ei, J as e3, K as t3, N as d2, O as X_, P as s3, Q as i3, R as r3, S as n3, T as a3, U as o3, V as kf, W as l3, X as c3, Y as W1, Z as d3, _ as u3, $ as h3, a0 as v3, a1 as f3, a2 as p3, a3 as m3, a4 as _3, a5 as g3, a6 as b3, a7 as w3, a8 as y3, a9 as q1, aa as j1, ab as k3, ac as S3, ad as fm, ae as pm, af as u2, ag as h2, ah as v2, ai as Yf, aj as f2, ak as mm, al as Mu, am as Hh, an as Sv, ao as As, ap as x3, aq as Fa, ar as ea, as as p2, at as C3, au as M3, av as R3, aw as T3, ax as H1, ay as Ru, az as cu, aA as U1, aB as E3, aC as L3, aD as A3, aE as D3, aF as P3, aG as F3, aH as I3, aI as N3, aJ as B3, aK as O3, aL as $3, aM as z3, aN as $d, aO as od, aP as W3, aQ as q3, aR as j3, aS as H3, aT as U3, aU as K1, aV as V1, aW as K3, aX as V3, aY as _m, aZ as G1, a_ as G3, a$ as Y3, b0 as J3, b1 as X3, b2 as Z3, b3 as Jf, b4 as Y1, b5 as J1, b6 as Q3, b7 as X1, b8 as e4, b9 as t4, ba as lc, bb as s4, bc as cc, bd as i4, be as r4, bf as n4, bg as a4, bh as Xf, bi as m2, bj as tl, bk as Z_, bl as o4, bm as l4, bn as Z1, bo as Q1, bp as eb, bq as c4, br as d4, bs as tb, bt as u4, bu as Uh, bv as h4, bw as v4, bx as f4, by as p4, bz as m4, bA as _4, bB as g4, bC as b4, bD as w4, bE as sb, bF as y4, bG as k4, bH as ib, bI as Zf, bJ as S4, bK as x4, bL as C4, bM as M4, bN as rb, bO as Kh, bP as R4, bQ as T4, bR as Qf, bS as nb, bT as ep, bU as E4, bV as L4, bW as A4, bX as D4, bY as P4, bZ as F4, b_ as I4, b$ as N4, c0 as B4, c1 as O4, c2 as $4, c3 as z4, c4 as W4, c5 as q4, c6 as j4, c7 as H4, c8 as U4, c9 as K4, ca as tp, cb as V4, cc as G4, cd as ab, ce as Y4, cf as J4, cg as X4, ch as Z4, ci as Q4, cj as eM, ck as tM, cl as _2, cm as sM, cn as iM, co as rM, cp as nM, cq as aM, cr as oM, cs as lM, ct as g2, cu as b2, cv as Sf, cw as _l, cx as ur, cy as cM, cz as Q_, cA as Io, cB as eg, cC as xf, cD as Mc, cE as tu, cF as Mh, cG as Cl, cH as ob, cI as dM, cJ as tg, cK as uM, cL as hM, cM as w2, cN as zd, cO as vM, cP as fM, cQ as pM, cR as mM, cS as y2, cT as _M, cU as gM, cV as k2, cW as bM, cX as S2, cY as x2, cZ as wM, c_ as C2, c$ as yM, d0 as kM, d1 as SM, d2 as xM, d3 as CM, d4 as MM, d5 as RM, d6 as lb, d7 as TM, d8 as EM, d9 as LM, da as AM, db as DM, dc as PM, dd as FM, de as IM, df as NM, dg as sp, dh as BM, di as OM, dj as M2, dk as cb, dl as db, dm as $M, dn as zM, dp as kd, dq as ip, dr as ub, ds as WM, dt as Sd, du as hb, dv as xd, dw as qM, dx as jM, dy as HM, dz as UM, dA as vb, dB as fb, dC as KM, dD as VM, dE as GM, dF as YM, dG as JM, dH as XM, dI as ZM, dJ as QM, dK as e6, dL as t6, dM as s6, dN as i6, dO as r6, dP as n6, dQ as a6, dR as pb, dS as mb, dT as o6, dU as _b, dV as l6, dW as c6, dX as d6, dY as u6, dZ as h6, d_ as Vh, d$ as gb, e0 as v6, e1 as f6, e2 as p6, e3 as m6, e4 as _6, e5 as g6, e6 as b6, e7 as w6, e8 as y6, e9 as k6, ea as S6, eb as x6, ec as rp, ed as C6, ee as M6, ef as R6, eg as T6, eh as E6 } from "./index-DC90S0JT.js";
 const L6 = 1, A6 = 2, R2 = 4, D6 = 8, P6 = 16, F6 = 1, I6 = 4, N6 = 8, B6 = 16, T2 = 1, O6 = 2, Qn = Symbol("uninitialized"), $6 = Symbol("filename"), E2 = "http://www.w3.org/1999/xhtml", z6 = "http://www.w3.org/2000/svg", bb = globalThis.process?.env?.NODE_ENV, Ps = bb && !bb.toLowerCase().startsWith("prod");
 var Cf = Array.isArray, W6 = Array.prototype.indexOf, uh = Array.prototype.includes, Mf = Array.from, Ac = Object.defineProperty, ed = Object.getOwnPropertyDescriptor, L2 = Object.getOwnPropertyDescriptors, A2 = Object.prototype, q6 = Array.prototype, Rf = Object.getPrototypeOf, wb = Object.isExtensible;
 const pi = () => {
@@ -5975,7 +5975,7 @@ class XR {
     // presence, so it starts empty and fills with *your* stuff. The demo
     // catalog is only a stand-in for the browser/preview build (no Tauri
     // backend) so the marketing page is never blank.
-    /* @__PURE__ */ O(mt(ei() ? HR() : bR()))
+    /* @__PURE__ */ O(mt(Qs() ? HR() : bR()))
   );
   get catalog() {
     return t(this.#t);
@@ -7152,7 +7152,7 @@ class XR {
     v(this.#Bt, e, !0);
   }
   async loadFleetMfa() {
-    if (ei())
+    if (Qs())
       try {
         this.fleetMfaEnrolled = (await c2()).enrolled;
       } catch {
@@ -7213,7 +7213,7 @@ class XR {
     }), !0);
   }
   async startFleet(e) {
-    if (!ei() && !this.browserWorkspace) {
+    if (!Qs() && !this.browserWorkspace) {
       if (!this.inFleet) {
         const s = this.localNode;
         if (!s) throw new Error("This device is still connecting");
@@ -7498,7 +7498,7 @@ class XR {
       (s.key === null || s.key.startsWith(kp)) && (this.displayChoices = {});
     }), window.addEventListener("storage", (s) => {
       (s.key === Yv || s.key === null) && (this.offlineDriveAlerts = nw());
-    }), await X5((s) => this.applyCecSession(s)), await Z5((s) => this.applyCecChat(s)), this.loadRooms(), ei() || (this.seedDemoFleet(), this.seedDemoNetworks(), this.seedDemoRoom()), this.loadCec(), await Q5((s) => this.applyUpdateChecked(s)), ei() && !Ei() && this.checkUpdates(), await e3(({ from: s, message: r }) => this.handleRoomMessage(s, r)), await t3((s) => this.handleRoomLocal(s)), await d2((s) => this.onSharedProgress(s)), await X_((s) => this.onSharedSaved(s)), await s3((s) => {
+    }), await X5((s) => this.applyCecSession(s)), await Z5((s) => this.applyCecChat(s)), this.loadRooms(), Qs() || (this.seedDemoFleet(), this.seedDemoNetworks(), this.seedDemoRoom()), this.loadCec(), await Q5((s) => this.applyUpdateChecked(s)), Qs() && !Ei() && this.checkUpdates(), await e3(({ from: s, message: r }) => this.handleRoomMessage(s, r)), await t3((s) => this.handleRoomLocal(s)), await d2((s) => this.onSharedProgress(s)), await X_((s) => this.onSharedSaved(s)), await s3((s) => {
       const r = this.node(s.from)?.label ?? qn(s.from);
       this.toast("warn", `Refused ${s.plane} from ${r}: ${s.reason}`);
     }), await i3((s) => {
@@ -7563,7 +7563,7 @@ class XR {
   /** Poll the daemon's mesh membership as a safety net (peer/roster changes
    *  don't all arrive as session snapshots). Mirrors the MyOwnMesh client. */
   startMeshPolling() {
-    !ei() || this.meshPoll || (this.meshPoll = setInterval(
+    !Qs() || this.meshPoll || (this.meshPoll = setInterval(
       () => {
         this.syncMeshGraph(), this.cecSurfaceWatchers > 0 && this.refreshCecPresence(), this.backendConnected || this.recoverBackendConnection();
       },
@@ -7614,7 +7614,7 @@ class XR {
    *  capabilities, routes and grace stamps of machines that left the
    *  catalog — a support box runs for days while customers come and go. */
   async syncMeshGraph() {
-    if (!ei()) return;
+    if (!Qs()) return;
     const e = /* @__PURE__ */ new Map(), s = [], r = [], n = /* @__PURE__ */ new Map(), a = (F, H) => {
       const A = gs(F);
       (n.get(A) ?? n.set(A, /* @__PURE__ */ new Set()).get(A)).add(H);
@@ -8430,7 +8430,7 @@ class XR {
    *  relationship — which is upstream of this method, not inside it. */
   openConsoleResolved(e, s, r, n = !1) {
     if (this.consoleAllowed(s, e)) {
-      if (ei() && !Ei()) {
+      if (Qs() && !Ei()) {
         x3(e, r, n).catch((a) => {
           this.toast("warn", `Couldn't open Remote Control: ${String(a)}`);
         });
@@ -8460,7 +8460,7 @@ class XR {
    *  still ends with control on. The toggles inside are the off-switches. */
   openConsoleHere(e, s, r = !1) {
     const n = this.machineByAnyId(e);
-    n && (e = n.id), this.consoleAllowed(n, e) && (this.consoleNodeId = e, this.consoleAudio = !1, this.consoleControl = !1, this.consoleClipboard = !1, this.consoleVideoRouteId = null, this.consoleAudioRouteId = null, this.consoleControlRouteId = null, this.consoleClipboardRouteId = null, this.consoleVideoLive = null, this.consoleControlLive = null, this.consoleClipboardLive = null, this.consoleUserOff.clear(), r && this.startViewingOnly(), this.consoleLaunchSource = s, this.consoleInput = this.launchInput(e), this.consoleCodecBySource = {}, this.consoleTuneBySource = {}, ei() && !Ei() ? (this.helloVideoLane(), setTimeout(
+    n && (e = n.id), this.consoleAllowed(n, e) && (this.consoleNodeId = e, this.consoleAudio = !1, this.consoleControl = !1, this.consoleClipboard = !1, this.consoleVideoRouteId = null, this.consoleAudioRouteId = null, this.consoleControlRouteId = null, this.consoleClipboardRouteId = null, this.consoleVideoLive = null, this.consoleControlLive = null, this.consoleClipboardLive = null, this.consoleUserOff.clear(), r && this.startViewingOnly(), this.consoleLaunchSource = s, this.consoleInput = this.launchInput(e), this.consoleCodecBySource = {}, this.consoleTuneBySource = {}, Qs() && !Ei() ? (this.helloVideoLane(), setTimeout(
       () => {
         this.consoleNodeId === e && this.wireConsoleFirstVideo();
       },
@@ -8958,7 +8958,7 @@ class XR {
   async popOutConsoleInput(e, s = "automatic", r = !1) {
     const n = this.capability(e);
     if (this.browserWorkspace && n) return this.openWebVideo(n);
-    if (!ei() || Ei()) return;
+    if (!Qs() || Ei()) return;
     const a = this.consoleNodeId;
     if (!n || !a) return;
     const o = `cap:${e}`;
@@ -8973,7 +8973,7 @@ class XR {
    *  *watches* the route (the sender owns it), so nothing re-negotiates —
    *  the frames simply land in the new window instead of the tile. */
   popOutRoomShare(e, s) {
-    if (!ei() || Ei()) return;
+    if (!Qs() || Ei()) return;
     const r = `share:${e.id}`;
     this.poppedVideos = { ...this.poppedVideos, [r]: !0 };
     const n = this.roomWho(s.id), a = e.media === "video" ? "camera" : "screen";
@@ -9135,7 +9135,7 @@ class XR {
           return;
         }
       }
-      if (ei() && !Ei()) {
+      if (Qs() && !Ei()) {
         U1(e).catch((r) => {
           this.toast("warn", `Couldn't open the terminal: ${String(r)}`);
         });
@@ -9157,7 +9157,7 @@ class XR {
    *  scrollback) carries straight on in the new window. Desktop only — a
    *  popped-out window is an OS window, which the web preview can't open. */
   popOutTerminal(e, s) {
-    !ei() || Ei() || U1(e, s).catch((r) => {
+    !Qs() || Ei() || U1(e, s).catch((r) => {
       this.toast("warn", `Couldn't open the terminal: ${String(r)}`);
     });
   }
@@ -9227,7 +9227,7 @@ class XR {
         this.toast("warn", `Files are owner/fleet only: ${s.label} isn't yours`);
         return;
       }
-      if (ei() && !Ei()) {
+      if (Qs() && !Ei()) {
         L3(e);
         return;
       }
@@ -9740,7 +9740,7 @@ class XR {
    *  believable demo data so the Sites tab is alive in the preview. */
   async loadSites() {
     if (this.browserWorkspace) return;
-    if (!ei()) {
+    if (!Qs()) {
       this.seedDemoSites();
       return;
     }
@@ -11279,7 +11279,7 @@ class XR {
    *  [`AppStore.joinRoomHere`]) keep the call in-page. */
   joinRoom(e) {
     if (this.rooms.some((s) => s.id === e)) {
-      if (ei() && !Ei() && !kv()) {
+      if (Qs() && !Ei() && !kv()) {
         s4(e);
         return;
       }
@@ -12131,7 +12131,7 @@ class XR {
   }
   // ---- networks / identity / roster -------------------------------
   async loadIdentity() {
-    if (ei())
+    if (Qs())
       try {
         this.identity = await l4(), this.applyLocalLabel();
       } catch {
@@ -12145,7 +12145,7 @@ class XR {
     e.label = this.identity?.label?.trim() || s;
   }
   async refreshNetworks() {
-    if (ei())
+    if (Qs())
       try {
         this.networks = await Z1() ?? [], this.rosterNetwork && await this.refreshRoster(this.rosterNetwork);
       } catch (e) {
@@ -12157,7 +12157,7 @@ class XR {
    *  button; only a failure toasts. */
   async setIdentityLabel(e) {
     try {
-      return this.browserWorkspace ? (await Q1(e), !0) : (ei() && await Q1(e), this.identity = { device_id: this.identity?.device_id ?? "", label: e }, this.applyLocalLabel(), !0);
+      return this.browserWorkspace ? (await Q1(e), !0) : (Qs() && await Q1(e), this.identity = { device_id: this.identity?.device_id ?? "", label: e }, this.applyLocalLabel(), !0);
     } catch (s) {
       return this.toast("warn", `Couldn't set name: ${Bi(s)}`), !1;
     }
@@ -12268,7 +12268,7 @@ class XR {
   }
   async leaveNetwork(e) {
     const s = this.networks.find((r) => r.config_id === e || r.network_id === e) ?? this.disabledNets.find((r) => r.id === e || r.network_id === e) ?? { network_id: e };
-    if (this.isFleetMesh(s) || this.isManagedCecMesh(s) || ei() && !this.ownedFleet) {
+    if (this.isFleetMesh(s) || this.isManagedCecMesh(s) || Qs() && !this.ownedFleet) {
       this.toast("warn", "This mesh cannot be removed from Networking.");
       return;
     }
@@ -12284,7 +12284,7 @@ class XR {
   }
   /** Pull the parked (disabled) network configs from the backend. */
   async loadDisabledNetworks() {
-    if (ei())
+    if (Qs())
       try {
         this.disabledNets = await tb();
       } catch {
@@ -12299,7 +12299,7 @@ class XR {
    *  meshes menu sees it twice under the same network_id and throws
    *  `each_key_duplicate`. Fetch both, then assign back-to-back. */
   async refreshNetworkLists() {
-    if (ei()) {
+    if (Qs()) {
       try {
         const [e, s] = await Promise.all([Z1(), tb()]);
         this.networks = e ?? [], this.disabledNets = s ?? [];
@@ -12410,7 +12410,7 @@ class XR {
   /** Pull every network's full config (servers) from the daemon for the
    *  Servers pane. Safe to call often; no-op in web mode. */
   async loadNetworkConfigs() {
-    if (!(!ei() && !this.browserWorkspace))
+    if (!(!Qs() && !this.browserWorkspace))
       try {
         this.networkConfigs = await h4() ?? [];
       } catch (e) {
@@ -12840,7 +12840,7 @@ class XR {
       this.supportChatNode = null, this.webToolbox = { peer: gs(e), support: r === "support" };
       return;
     }
-    !ei() || Ei() || g4(e, s).catch((r) => this.toast("warn", String(r)));
+    !Qs() || Ei() || g4(e, s).catch((r) => this.toast("warn", String(r)));
   }
   /** Refresh support grants, pending requests, and saved devices. */
   async loadCec() {
@@ -13105,7 +13105,7 @@ class XR {
     this.dismissedJoins.includes(s) || (this.dismissedJoins = [...this.dismissedJoins, s]), this.freshJoins.length === 0 && (this.approvalsOpen = !1);
   }
   async loadOwnedFleet() {
-    if (ei())
+    if (Qs())
       try {
         const e = await M4();
         e && (Hl(this.ownedFleet, e) || (this.ownedFleet = e), this.reconcileFleetRelationships());
@@ -13184,7 +13184,7 @@ class XR {
     };
   }
   async loadUpdateStatus() {
-    if (!(!ei() || Ei()))
+    if (!(!Qs() || Ei()))
       try {
         this.updateInfo = await Qf(), this.componentVersions = (await nb())?.rows ?? [];
       } catch (e) {
@@ -13210,7 +13210,7 @@ class XR {
    *  pass re-detects reality, so a component that recovered is not touched
    *  again. `forceComponent` is the Updates-tab Repair button's first pass. */
   async repairInstalledComponents(e = "Finishing the AllMyStuff update", s = null) {
-    if (!ei() || Ei()) return !0;
+    if (!Qs() || Ei()) return !0;
     if (this.updateRepairPromise) return this.updateRepairPromise;
     const r = async () => {
       const n = [0, 1e3, 3e3, 5e3], a = n.length;
@@ -13341,7 +13341,7 @@ class XR {
   }
   /** Check the release feed now and stage anything permitted. */
   async checkUpdates() {
-    if (!ei()) {
+    if (!Qs()) {
       this.toast("info", "Updates need the desktop app");
       return;
     }
@@ -13359,7 +13359,7 @@ class XR {
    *  running process keeps the old build until it relaunches — so we surface a
    *  "Relaunch now" prompt rather than claiming it's already live. */
   async applyUpdate() {
-    if (ei()) {
+    if (Qs()) {
       this.updateBusy = !0;
       try {
         const e = await L4();
@@ -13375,7 +13375,7 @@ class XR {
    *  finish for both the "Relaunch & update" and "Relaunch now" buttons. The
    *  app restarts on success, so control only returns here on failure. */
   async relaunchUpdate() {
-    if (!ei()) {
+    if (!Qs()) {
       this.toast("info", "Updates need the desktop app");
       return;
     }
@@ -13387,7 +13387,7 @@ class XR {
     }
   }
   async setUpdatePrefs(e) {
-    if (ei())
+    if (Qs())
       try {
         const s = await D4(e);
         s && (this.updateInfo = s);
@@ -13399,12 +13399,12 @@ class XR {
   // Both probes are local OS queries. Recheck on demand, but avoid spawning
   // service tools on every focus change or trip back to Overview.
   async loadAlwaysOn(e = !0) {
-    if (!ei() || Ei()) return;
+    if (!Qs() || Ei()) return;
     const s = Date.now();
     !e && s - this.lastAlwaysOnRead < 6e4 || (this.lastAlwaysOnRead = s, await Promise.all([this.loadServiceStatus(), this.loadAutostart()]));
   }
   async loadServiceStatus() {
-    !ei() || this.serviceBusy || await this.readServiceStatus();
+    !Qs() || this.serviceBusy || await this.readServiceStatus();
   }
   async readServiceStatus() {
     const e = ++this.serviceRead;
@@ -13421,7 +13421,7 @@ class XR {
    *  the pane reflects reality (important on Windows, where the elevated child
    *  reports only by exit code). */
   async runServiceAction(e, s) {
-    if (!ei()) {
+    if (!Qs()) {
       this.toast("info", "The background service needs the desktop app");
       return;
     }
@@ -13458,7 +13458,7 @@ class XR {
   }
   // ---- "Always On": development diagnostics -------------------------
   async loadDebugLogging() {
-    if (ei())
+    if (Qs())
       try {
         this.debugLoggingEnabled = await $4();
       } catch (e) {
@@ -13466,7 +13466,7 @@ class XR {
       }
   }
   async setDebugLogging(e) {
-    if (!ei()) return;
+    if (!Qs()) return;
     const s = this.debugLoggingEnabled;
     this.debugLoggingEnabled = e;
     try {
@@ -13478,7 +13478,7 @@ class XR {
   // ---- "Always On": window behaviour --------------------------------
   /** Read the persisted close/minimize-to-tray preference (backend-owned). */
   async loadWindowBehavior() {
-    if (ei())
+    if (Qs())
       try {
         this.windowBehavior = await W4();
       } catch (e) {
@@ -13487,7 +13487,7 @@ class XR {
   }
   /** Update one window-behaviour toggle and persist it via the backend. */
   async setWindowBehavior(e) {
-    if (!ei()) return;
+    if (!Qs()) return;
     const r = { ...this.windowBehavior ?? {
       close_to_tray: !1,
       minimize_to_tray: !1,
@@ -13504,7 +13504,7 @@ class XR {
   // ---- "Always On": start with computer -----------------------------
   /** Read whether the OS login item ("Start with computer") is registered. */
   async loadAutostart() {
-    if (!ei() || this.autostartBusy) return;
+    if (!Qs() || this.autostartBusy) return;
     const e = ++this.startupRead;
     try {
       const s = await j4();
@@ -13515,7 +13515,7 @@ class XR {
   }
   /** Register / unregister the login item and reflect the resulting state. */
   async setAutostart(e) {
-    if (!(!ei() || this.autostartBusy)) {
+    if (!(!Qs() || this.autostartBusy)) {
       this.startupRead++, this.autostartBusy = !0;
       try {
         this.autostartEnabled = await H4(e);
@@ -13531,7 +13531,7 @@ class XR {
    *  release feed when there's a reason to. Best-effort: a failure just
    *  leaves `latestRelease` unset and the upgrade affordance hidden. */
   async loadLatestRelease(e = !1) {
-    if (ei() && !this.latestReleaseLoading && !(this.latestRelease && !e)) {
+    if (Qs() && !this.latestReleaseLoading && !(this.latestRelease && !e)) {
       this.latestReleaseLoading = !0;
       try {
         const s = await U4();
@@ -14313,7 +14313,7 @@ function hT(i, e) {
     sampledAt: s || i.networks ? new Date(i.sampledAt) : void 0
   };
 }
-const jm = "ams.performanceSettings", Hm = () => ei() && !Ei(), { foregroundMs: mS, backgroundMs: _S, ...gS } = cS;
+const jm = "ams.performanceSettings", Hm = () => Qs() && !Ei(), { foregroundMs: mS, backgroundMs: _S, ...gS } = cS;
 let Xo = /* @__PURE__ */ O(gS), Jd = /* @__PURE__ */ O({ foregroundMs: mS, backgroundMs: _S }), ef = /* @__PURE__ */ O(!1), tf = /* @__PURE__ */ O(!1), sf = /* @__PURE__ */ O(""), rf = /* @__PURE__ */ O(""), bh = /* @__PURE__ */ O(""), Um = gS, Vu, Km = !1, wh = { foregroundMs: mS, backgroundMs: _S, revision: -1 }, Xd, nf;
 async function vT() {
   for (Km = !0; Vu; ) {
@@ -14454,7 +14454,7 @@ function pT(i) {
   };
 }
 function bS(i, e, { popout: s = !1 } = {}) {
-  const r = (i || s) && ei() && !Ei();
+  const r = (i || s) && Qs() && !Ei();
   let n = /* @__PURE__ */ O(!1), a = /* @__PURE__ */ O(!1), o = /* @__PURE__ */ O("allmystuff"), d = /* @__PURE__ */ O(void 0), h = /* @__PURE__ */ O([]), f = /* @__PURE__ */ O(void 0), g = /* @__PURE__ */ O([]), b = /* @__PURE__ */ O([]), y = /* @__PURE__ */ O(void 0), k;
   function _($) {
     const j = [];
@@ -14633,7 +14633,7 @@ function _T(i) {
 }
 let Zd = /* @__PURE__ */ O(void 0);
 function gT(i) {
-  if (!i || !ei() || Ei()) return;
+  if (!i || !Qs() || Ei()) return;
   v(Zd, wS());
   let e = !0, s = !1, r = 0;
   function n(d) {
@@ -17005,7 +17005,7 @@ function cA(i, e) {
       t(ts) && fe(di);
     });
   }
-  var Qs = u(ps, 2);
+  var ei = u(ps, 2);
   {
     var Li = (fe) => {
       const re = /* @__PURE__ */ P(() => t(Yt).id), Ze = /* @__PURE__ */ P(() => c.node(t(re))), lt = /* @__PURE__ */ P(() => t(Ze) ? c.consoleAccess(t(Ze)) : null);
@@ -17167,7 +17167,7 @@ function cA(i, e) {
         c.refreshNode(t(re)), v(Yt, null);
       }), p(fe, $t);
     };
-    M(Qs, (fe) => {
+    M(ei, (fe) => {
       t(Yt) && fe(Li);
     });
   }
@@ -18013,16 +18013,16 @@ function X9(i, e) {
                                 t(Fr).default && Li(di);
                               });
                             }
-                            var Qs = u(Ce, 2);
+                            var ei = u(Ce, 2);
                             C(
                               (Li, fe) => {
-                                Va = Ne(go, 1, "cap svelte-1k0s7ex", null, Va, { "is-default": t(Fr).default }), S(Bn, Li), S(Qt, `${t(Fr).label ?? ""} `), Zs(Qs, `--mc: ${fe ?? ""}`), ne(Qs, "aria-label", `Connect ${t(Fr).label ?? ""}`);
+                                Va = Ne(go, 1, "cap svelte-1k0s7ex", null, Va, { "is-default": t(Fr).default }), S(Bn, Li), S(Qt, `${t(Fr).label ?? ""} `), Zs(ei, `--mc: ${fe ?? ""}`), ne(ei, "aria-label", `Connect ${t(Fr).label ?? ""}`);
                               },
                               [
                                 () => Q_(t(Fr).origin, t(Fr).media),
                                 () => _l(t(Fr).media)
                               ]
-                            ), x("click", Qs, () => c.startCapConnect(t(Fr).id)), p(Dn, go);
+                            ), x("click", ei, () => c.startCapConnect(t(Fr).id)), p(Dn, go);
                           }), C(() => {
                             ii = Ne(sn, 1, "flow-cluster svelte-1k0s7ex", null, ii, { receives: t(Cn).key === "receives" }), S(Mn, t(Cn).arrow), S(Ur, ` ${t(Cn).label ?? ""}`);
                           }), p(Lr, sn);
@@ -18153,17 +18153,17 @@ function X9(i, e) {
                                 var di = N9();
                                 p(ps, di);
                               }, ct = /* @__PURE__ */ P(() => c.kvmMeshIsFleet(Fr)), Qt = (ps) => {
-                                var di = O9(), Qs = Le(di);
+                                var di = O9(), ei = Le(di);
                                 {
                                   var Li = (re) => {
                                     var Ze = B9();
                                     p(re, Ze);
                                   };
-                                  M(Qs, (re) => {
+                                  M(ei, (re) => {
                                     Fr === t(s).kvm?.joiningMesh && re(Li);
                                   });
                                 }
-                                var fe = u(Qs, 2);
+                                var fe = u(ei, 2);
                                 C(
                                   (re) => {
                                     ne(fe, "title", `Take this KVM off ${Fr ?? ""}`), ne(fe, "aria-label", `Remove ${re ?? ""} from ${Fr ?? ""}`);
@@ -18589,7 +18589,7 @@ function lD(i, e) {
           x("pointerdown", ce, (ye) => ye.stopPropagation()), x("pointerup", ce, (ye) => ye.stopPropagation()), x("click", ce, (ye) => {
             ye.stopPropagation(), c.popOutRoomShare(e.route, e.member);
           }), p(qe, ce);
-        }, $e = /* @__PURE__ */ P(() => ei() && !t(h));
+        }, $e = /* @__PURE__ */ P(() => Qs() && !t(h));
         M(ie, (qe) => {
           t($e) && qe(oe);
         });
@@ -19421,7 +19421,7 @@ var vP = /* @__PURE__ */ m('<p class="svelte-u2exyt">Joining <b class="svelte-u2
 function _P(i, e) {
   Rs(e, !0);
   let s = /* @__PURE__ */ O(!1), r = !1;
-  const n = /* @__PURE__ */ P(() => c.rooms.find((y) => y.id === e.target)), a = /* @__PURE__ */ P(() => !ei() || c.localId !== "this");
+  const n = /* @__PURE__ */ P(() => c.rooms.find((y) => y.id === e.target)), a = /* @__PURE__ */ P(() => !Qs() || c.localId !== "this");
   async function o() {
     r || (r = !0, c.leaveRoom(e.target), await new Promise((y) => setTimeout(y, 250)), cu());
   }
@@ -19709,7 +19709,7 @@ const IP = [
 var NP = /* @__PURE__ */ m('<button class="btn small"> </button>'), BP = /* @__PURE__ */ m('<p class="notice svelte-yvfgat" role="status"> </p>'), OP = /* @__PURE__ */ m('<p class="error svelte-yvfgat" role="alert"> </p>'), $P = /* @__PURE__ */ m("<span> </span>"), zP = /* @__PURE__ */ m('<code class="path svelte-yvfgat"> </code>'), WP = /* @__PURE__ */ m('<p class="svelte-yvfgat"> </p>'), qP = /* @__PURE__ */ m('<button class="btn primary small"> </button>'), jP = /* @__PURE__ */ m('<section class="harness svelte-yvfgat"><header class="svelte-yvfgat"><h3 class="svelte-yvfgat"> </h3> <!></header> <!> <!> <div class="actions svelte-yvfgat"><!> <button class="btn small">Setup guide</button></div></section>'), HP = /* @__PURE__ */ m('<div class="agents svelte-yvfgat" aria-label="Agents workspace"><h2 class="title svelte-yvfgat">Agents</h2> <section class="setup svelte-yvfgat"><header class="svelte-yvfgat"><div><h2 class="svelte-yvfgat">AllMyStuff skill</h2> <p class="svelte-yvfgat">Install it for an agent on this device, or copy the prompt to set up an agent elsewhere.</p></div> <div class="actions svelte-yvfgat"><button class="btn small">View skill</button> <button class="btn primary small">Copy setup prompt</button></div></header> <code class="prompt svelte-yvfgat"> </code></section> <div class="harness-heading svelte-yvfgat"><h2 class="svelte-yvfgat"> </h2> <!></div> <!> <!> <div class="harnesses svelte-yvfgat"></div></div>');
 function UP(i, e) {
   Rs(e, !0);
-  const s = ei() && !Ei();
+  const s = Qs() && !Ei();
   let r = /* @__PURE__ */ O(mt([])), n = /* @__PURE__ */ O(!1), a = /* @__PURE__ */ O(null), o = /* @__PURE__ */ O(""), d = /* @__PURE__ */ O(""), h = 0;
   const f = /* @__PURE__ */ P(() => new Map(t(r).map((T) => [T.id, T])));
   async function g() {
@@ -19844,7 +19844,7 @@ Hs(["click"]);
 var KP = /* @__PURE__ */ m("<b> </b>"), VP = /* @__PURE__ */ m('<section class="block head svelte-16tiuq9"><div><div class="ver svelte-16tiuq9">AllMyStuff <!></div> <div class="hint svelte-16tiuq9">Updates are delivered through the App Store.</div></div></section>'), GP = /* @__PURE__ */ m('<p class="hint svelte-16tiuq9">Update controls are available in the desktop app.</p>'), YP = /* @__PURE__ */ m('<p class="hint svelte-16tiuq9">Reading update status…</p>'), JP = /* @__PURE__ */ m('<p class="check-result svelte-16tiuq9"> </p>'), XP = /* @__PURE__ */ m('<p class="hint svelte-16tiuq9">Reading component versions…</p>'), ZP = /* @__PURE__ */ m('<div class="component-disk svelte-16tiuq9"> </div>'), QP = /* @__PURE__ */ m('<div><div class="component-copy svelte-16tiuq9"><div class="component-name svelte-16tiuq9"> </div> <div class="component-detail svelte-16tiuq9"> </div> <!></div> <div class="versions svelte-16tiuq9"><span class="svelte-16tiuq9"><small class="svelte-16tiuq9">Current</small><b class="svelte-16tiuq9"> </b></span> <span class="svelte-16tiuq9"><small class="svelte-16tiuq9">Pinned</small><b class="svelte-16tiuq9"> </b></span></div> <button class="btn small repair svelte-16tiuq9"> </button></div>'), eF = /* @__PURE__ */ m('<div class="component-list svelte-16tiuq9"></div>'), tF = /* @__PURE__ */ m('<section class="block svelte-16tiuq9"><p class="notice svelte-16tiuq9">Update this copy with its package manager or original installer.</p></section>'), sF = /* @__PURE__ */ m('<section class="block staged svelte-16tiuq9"><div><div class="ver svelte-16tiuq9"><b> </b> is ready</div> <div class="hint svelte-16tiuq9">Relaunch AllMyStuff to start running the new version.</div></div> <button class="btn small primary"> </button></section>'), iF = /* @__PURE__ */ m('<section class="block staged svelte-16tiuq9"><div><div class="ver svelte-16tiuq9"><b> </b> is downloaded</div> <div class="hint svelte-16tiuq9">Relaunch to update now, or it applies on its own next launch.</div></div> <div class="staged-actions svelte-16tiuq9"><button class="btn small">Apply only</button> <button class="btn small primary"> </button></div></section>'), rF = /* @__PURE__ */ m(`<section class="block svelte-16tiuq9"><label class="toggle svelte-16tiuq9"><input type="checkbox" class="svelte-16tiuq9"/> <span><b>Automatic updates</b> <span class="hint svelte-16tiuq9">Check the release feed in the background and stage what's permitted.</span></span></label></section> <section class="block grid svelte-16tiuq9"><label class="opt svelte-16tiuq9"><span class="opt-label svelte-16tiuq9">Channel</span> <select class="svelte-16tiuq9"><option>Stable</option><option>Beta (pre-releases)</option></select></label> <label class="opt svelte-16tiuq9"><span class="opt-label svelte-16tiuq9">Auto-apply</span> <select class="svelte-16tiuq9"><option>Patch only (0.1.5 → 0.1.6)</option><option>Up to minor (0.1 → 0.2)</option><option>Any version</option><option>None (stage, I apply)</option></select></label> <label class="opt svelte-16tiuq9"><span class="opt-label svelte-16tiuq9">Check every</span> <div class="interval svelte-16tiuq9"><input type="number" min="1" max="720" class="svelte-16tiuq9"/> <span class="unit svelte-16tiuq9">hours</span></div></label></section> <!> <section class="block info svelte-16tiuq9"><div class="info-row svelte-16tiuq9"><span>Last checked</span><b> </b></div> <div class="info-row svelte-16tiuq9"><span>Release feed</span> <b class="feed svelte-16tiuq9"> </b></div></section>`, 1), nF = /* @__PURE__ */ m('<section class="block head svelte-16tiuq9"><div><div class="ver svelte-16tiuq9">Version <b> </b></div> <div class="hint svelte-16tiuq9"> </div></div> <button class="btn small"> </button></section> <!> <section class="block components svelte-16tiuq9"><div class="component-intro svelte-16tiuq9"><b>Installed components</b> <span class="hint svelte-16tiuq9">Current and pinned versions for each running component.</span></div> <!></section> <!>', 1), aF = /* @__PURE__ */ m('<div class="section svelte-16tiuq9"><h3 class="svelte-16tiuq9"> </h3> <!></div>');
 function oF(i, e) {
   Rs(e, !0);
-  const s = /* @__PURE__ */ P(() => c.updateInfo), r = /* @__PURE__ */ P(() => t(s)?.install_kind === "package_manager"), n = !ei(), a = Ei();
+  const s = /* @__PURE__ */ P(() => c.updateInfo), r = /* @__PURE__ */ P(() => t(s)?.install_kind === "package_manager"), n = !Qs(), a = Ei();
   let o = /* @__PURE__ */ O(null);
   const d = /* @__PURE__ */ P(() => c.checkOutcomeText(c.updateOutcome));
   qi(() => {
@@ -20921,7 +20921,7 @@ var CI = /* @__PURE__ */ m('<button class="btn small primary" type="submit"> </b
 function AI(i, e) {
   Rs(e, !0);
   let s = ci(e, "id", 3, "workspace-fleet-owner"), r = /* @__PURE__ */ O(""), n = /* @__PURE__ */ O(!1), a = /* @__PURE__ */ O(!1), o = /* @__PURE__ */ O("");
-  const d = /* @__PURE__ */ P(() => !c.inFleet), h = /* @__PURE__ */ P(() => t(d) || c.isFleetOwner), f = /* @__PURE__ */ P(() => t(r).trim() !== c.fleetName), g = /* @__PURE__ */ P(() => !ei() || c.backendConnected);
+  const d = /* @__PURE__ */ P(() => !c.inFleet), h = /* @__PURE__ */ P(() => t(d) || c.isFleetOwner), f = /* @__PURE__ */ P(() => t(r).trim() !== c.fleetName), g = /* @__PURE__ */ P(() => !Qs() || c.backendConnected);
   os(() => {
     const E = c.fleetName;
     t(n) || v(r, E, !0);
@@ -21708,7 +21708,7 @@ function zs(i, e) {
 var PN = /* @__PURE__ */ m('<button class="btn small"><!> </button>'), FN = /* @__PURE__ */ m('<p class="svelte-27dan1">Open Settings → Always On in the desktop app to manage startup and the background service.</p>'), IN = /* @__PURE__ */ m('<h4 class="svelte-27dan1">Reachable after you quit</h4> <p class="svelte-27dan1"> </p>', 1), NN = /* @__PURE__ */ m('<h4 class="svelte-27dan1">Other devices lose access when you quit</h4> <p class="svelte-27dan1"> </p>', 1), BN = /* @__PURE__ */ m('<h4 class="svelte-27dan1"> </h4> <p class="svelte-27dan1">Keep AllMyStuff open until you can confirm the service is running.</p>', 1), ON = /* @__PURE__ */ m('<p class="svelte-27dan1">AllMyStuff can’t manage a background service on this system.</p>'), Iw = /* @__PURE__ */ m('<p class="svelte-27dan1"> </p>'), $N = /* @__PURE__ */ m('<p class="warn svelte-27dan1"> </p>'), zN = /* @__PURE__ */ m('<p class="svelte-27dan1">The service runs from sign-in until you sign out of macOS.</p>'), WN = /* @__PURE__ */ m('<p class="svelte-27dan1">The service starts at sign-in. With user lingering enabled, it can start at boot and stay on after sign-out.</p>'), qN = /* @__PURE__ */ m('<small class="svelte-27dan1">Requires administrator approval</small>'), jN = /* @__PURE__ */ m('<button class="btn primary small"> </button> <!>', 1), HN = /* @__PURE__ */ m('<button class="btn small">Stop</button> <button class="btn small">Restart</button>', 1), UN = /* @__PURE__ */ m("<button> </button>"), KN = /* @__PURE__ */ m("<!> <button> </button>", 1), VN = /* @__PURE__ */ m('<!> <div class="service-actions svelte-27dan1"><!> <!></div>', 1), GN = /* @__PURE__ */ m('<div class="summary svelte-27dan1" aria-live="polite"><div class="art svelte-27dan1"><!></div> <div><!></div></div> <section class="settings svelte-27dan1"><div class="setting svelte-27dan1"><div class="row svelte-27dan1"><h4 class="svelte-27dan1">Run as a service</h4> <span> </span></div> <!></div> <label class="setting row svelte-27dan1"><span><b class="svelte-27dan1">Start with computer</b> <span class="hint svelte-27dan1">Open the AllMyStuff app automatically when you sign in.</span></span> <span class="switch svelte-27dan1"><span> </span> <input type="checkbox" role="switch" aria-label="Start with computer" class="svelte-27dan1"/></span></label></section> <p class="security svelte-27dan1">Remote screen access still requires signing in to the OS.</p> <section class="window svelte-27dan1"><h4 class="svelte-27dan1">Window behavior</h4> <label><span>Start minimized<span class="hint svelte-27dan1"> </span></span> <input type="checkbox" role="switch" aria-label="Start minimized" class="svelte-27dan1"/></label> <label class="row svelte-27dan1"><span>Keep running when I close the window<span class="hint svelte-27dan1"> </span></span> <input type="checkbox" role="switch" aria-label="Keep running when I close the window" class="svelte-27dan1"/></label> <label class="row svelte-27dan1"> <input type="checkbox" role="switch" class="svelte-27dan1"/></label></section>', 1), YN = /* @__PURE__ */ m('<div class="section svelte-27dan1"><header class="svelte-27dan1"><h3 class="svelte-27dan1">Always On</h3> <!></header> <!></div>');
 function JN(i, e) {
   Rs(e, !0);
-  const s = ei(), r = /* @__PURE__ */ P(() => c.serviceInfo), n = /* @__PURE__ */ P(() => c.autostartEnabled), a = /* @__PURE__ */ P(() => c.windowBehavior), o = /* @__PURE__ */ P(() => c.serviceBusy), d = /* @__PURE__ */ P(() => DS(t(r), t(n))), h = /* @__PURE__ */ P(() => t(r)?.platform === "macos" ? "menu bar" : "system tray"), f = {
+  const s = Qs(), r = /* @__PURE__ */ P(() => c.serviceInfo), n = /* @__PURE__ */ P(() => c.autostartEnabled), a = /* @__PURE__ */ P(() => c.windowBehavior), o = /* @__PURE__ */ P(() => c.serviceBusy), d = /* @__PURE__ */ P(() => DS(t(r), t(n))), h = /* @__PURE__ */ P(() => t(r)?.platform === "macos" ? "menu bar" : "system tray"), f = {
     running: "Running",
     stopped: "Stopped",
     missing: "Not installed",
@@ -22969,7 +22969,7 @@ function xO(i, e) {
   p(i, Z), Ts();
 }
 Hs(["click"]);
-const Ag = "ams.consoleAutoHideMouse", Yu = "allmystuff:auto-hide-mouse-changed", IS = () => ei() && !Ei();
+const Ag = "ams.consoleAutoHideMouse", Yu = "allmystuff:auto-hide-mouse-changed", IS = () => Qs() && !Ei();
 function Ow() {
   try {
     const i = localStorage.getItem(Ag);
@@ -23592,10 +23592,10 @@ function zS(i, e) {
     v(D, !0);
     try {
       await c.dropConsoleFiles(Ce, { ...ps, screen: t(F) });
-      const Qs = Ce.length === 1 ? "file" : "files";
-      c.toast("info", `${Ce.length} ${Qs} sent to ${di}`);
-    } catch (Qs) {
-      c.toast("warn", `Couldn't send dropped files: ${Qs}`);
+      const ei = Ce.length === 1 ? "file" : "files";
+      c.toast("info", `${Ce.length} ${ei} sent to ${di}`);
+    } catch (ei) {
+      c.toast("warn", `Couldn't send dropped files: ${ei}`);
     } finally {
       v(D, !1), v(T, 0);
     }
@@ -23748,12 +23748,12 @@ function zS(i, e) {
       ct.setPointerCapture(Ce.pointerId);
     } catch {
     }
-    const Qs = (fe) => {
+    const ei = (fe) => {
       v(xe, Math.min(Qt, Math.max(-Qt, ps(fe) - di)), !0);
     }, Li = () => {
-      ct.removeEventListener("pointermove", Qs), ct.removeEventListener("pointerup", Li), ct.removeEventListener("pointercancel", Li);
+      ct.removeEventListener("pointermove", ei), ct.removeEventListener("pointerup", Li), ct.removeEventListener("pointercancel", Li);
     };
-    ct.addEventListener("pointermove", Qs), ct.addEventListener("pointerup", Li), ct.addEventListener("pointercancel", Li);
+    ct.addEventListener("pointermove", ei), ct.addEventListener("pointerup", Li), ct.addEventListener("pointercancel", Li);
   }
   let qt = /* @__PURE__ */ O(!1);
   function Ft() {
@@ -23783,7 +23783,7 @@ function zS(i, e) {
   function at(Ce) {
     const ct = Math.min(8, Math.max(1, Ce.scale)), Qt = t(H), ps = t(A);
     if (!Qt || !ps || ct === 1 && t(Cs) <= 0) return { scale: ct, x: 0, y: 0 };
-    const di = ps.clientWidth, Qs = ps.clientHeight, Li = It({ left: 0, top: 0, width: di, height: Qs }), fe = Math.max(0, (Li.width * ct - di) / 2), re = Math.max(0, (Li.height * ct - Qs) / 2), Ze = -(re + Math.max(0, t(Cs)));
+    const di = ps.clientWidth, ei = ps.clientHeight, Li = It({ left: 0, top: 0, width: di, height: ei }), fe = Math.max(0, (Li.width * ct - di) / 2), re = Math.max(0, (Li.height * ct - ei) / 2), Ze = -(re + Math.max(0, t(Cs)));
     return {
       scale: ct,
       x: Math.min(fe, Math.max(-fe, Ce.x)),
@@ -23798,8 +23798,8 @@ function zS(i, e) {
     return Ce ? { x: Ce.left + Ce.width / 2, y: Ce.top + Ce.height / 2 } : { x: 0, y: 0 };
   }
   function yt(Ce, ct, Qt) {
-    const ps = Pt(), di = Math.min(8, Math.max(1, Ce)), Qs = (ct - ps.x - t(He).x) / t(He).scale, Li = (Qt - ps.y - t(He).y) / t(He).scale;
-    Dt({ scale: di, x: ct - ps.x - Qs * di, y: Qt - ps.y - Li * di });
+    const ps = Pt(), di = Math.min(8, Math.max(1, Ce)), ei = (ct - ps.x - t(He).x) / t(He).scale, Li = (Qt - ps.y - t(He).y) / t(He).scale;
+    Dt({ scale: di, x: ct - ps.x - ei * di, y: Qt - ps.y - Li * di });
   }
   const Gt = 0.125;
   function jt(Ce) {
@@ -23844,7 +23844,7 @@ function zS(i, e) {
         v(qe, "automatic"), v(et, !0);
       }
     let ps = 0, di = 0;
-    const Qs = setInterval(
+    const ei = setInterval(
       () => {
         v(Me, ae, !0);
         const re = we;
@@ -23867,7 +23867,7 @@ function zS(i, e) {
       );
     };
     return Li && (Li.addEventListener("resize", fe), Li.addEventListener("scroll", fe), fe()), () => {
-      Qt = !1, Ce?.(), ct?.(), clearInterval(Qs), Li && (Li.removeEventListener("resize", fe), Li.removeEventListener("scroll", fe));
+      Qt = !1, Ce?.(), ct?.(), clearInterval(ei), Li && (Li.removeEventListener("resize", fe), Li.removeEventListener("scroll", fe));
     };
   });
   function st(Ce) {
@@ -23888,7 +23888,7 @@ function zS(i, e) {
   os(() => {
     const Ce = c.consoleVideoLive, ct = t(et), Qt = t(qe);
     if (tn(() => t(G)) && Ce !== ot && tn(U), v(G, !1), v(de, 0), v(he, 0), v(ns, ts, !0), We = !1, Re = null, v(X, null), v(Me, 0), v(pe, ""), v(ve, 0), v(me, ""), v(be, 0), v(Te, 0), v(ke, ""), ae = 0, we = 0, _e = 0, v(Q, 0), ie = 0, Ce !== ot && (ot = Ce, v(He, { scale: 1, x: 0, y: 0 }, !0), Jt.x = 0.5, Jt.y = 0.5, tn(() => as.reset())), !Ce) return;
-    let ps = !1, di, Qs;
+    let ps = !1, di, ei;
     c.loadDebugLogging();
     const Li = new MO(performance.now()), fe = setInterval(
       () => {
@@ -23905,7 +23905,7 @@ function zS(i, e) {
     C2(Ce, (Bs) => {
       ps || v(X, Bs.state === "ok" ? null : Bs, !0);
     }).then((Bs) => {
-      ps ? Bs() : Qs = Bs;
+      ps ? Bs() : ei = Bs;
     });
     let re = null, Ze = null, lt = "prefer-hardware", $t = 0, is = new $w();
     const js = () => is.resume(performance.now());
@@ -24035,7 +24035,7 @@ function zS(i, e) {
     ).then((Bs) => {
       ps ? Bs() : di = Bs;
     }), () => {
-      ps = !0, clearInterval(fe), document.removeEventListener("visibilitychange", js), di?.(), Qs?.(), $e = () => {
+      ps = !0, clearInterval(fe), document.removeEventListener("visibilitychange", js), di?.(), ei?.(), $e = () => {
       }, yi && (yi.close(), yi = null);
       try {
         re && re.state !== "closed" && re.close();
@@ -24076,7 +24076,7 @@ function zS(i, e) {
     if (Qt.width === 0 || Qt.height === 0) return null;
     const ps = (Ce.clientX - Qt.left) / Qt.width, di = (Ce.clientY - Qt.top) / Qt.height;
     if (ps < 0 || ps > 1 || di < 0 || di > 1) return null;
-    const Qs = t(ss), Li = Math.min(1, Math.max(0, (ps - Qs.x0) / (Qs.x1 - Qs.x0))), fe = Math.min(1, Math.max(0, (di - Qs.y0) / (Qs.y1 - Qs.y0)));
+    const ei = t(ss), Li = Math.min(1, Math.max(0, (ps - ei.x0) / (ei.x1 - ei.x0))), fe = Math.min(1, Math.max(0, (di - ei.y0) / (ei.y1 - ei.y0)));
     return { x: Li, y: fe };
   }
   const ts = { x0: 0, y0: 0, x1: 1, y1: 1 };
@@ -24095,7 +24095,7 @@ function zS(i, e) {
     Bt || (Bt = document.createElement("canvas"), Bt.width = ut, Bt.height = gt);
     const ct = Bt.getContext("2d", { willReadFrequently: !0 });
     if (!ct) return;
-    const Qt = ut, ps = gt, di = 24, Qs = (mi) => mi.slice().sort((zi, ir) => zi - ir)[mi.length >> 1];
+    const Qt = ut, ps = gt, di = 24, ei = (mi) => mi.slice().sort((zi, ir) => zi - ir)[mi.length >> 1];
     let Li = 0, fe = Qt, re = 0, Ze = ps, lt = !1;
     try {
       ct.drawImage(Ce, 0, 0, Qt, ps);
@@ -24120,7 +24120,7 @@ function zS(i, e) {
         for (; br > Ii && !zi(kr, br); ) br--;
         Ii < br && (xi.push(Ii), Bs.push(br));
       }
-      lt = ir.length >= 4, ir.length >= 4 && (Li = Qs(ir), fe = Qs(Ui) + 1), xi.length >= 4 && (re = Qs(xi), Ze = Qs(Bs) + 1);
+      lt = ir.length >= 4, ir.length >= 4 && (Li = ei(ir), fe = ei(Ui) + 1), xi.length >= 4 && (re = ei(xi), Ze = ei(Bs) + 1);
     } catch {
       return;
     }
@@ -24178,7 +24178,7 @@ function zS(i, e) {
     if (t(He).scale <= 1.001 && t(Cs) <= 0) return;
     const Ce = t(H), ct = t(A);
     if (!Ce || !ct || !t(G)) return;
-    const Qt = Ce.getBoundingClientRect(), ps = ct.getBoundingClientRect(), di = t(ss), Qs = It(Qt), Li = Qs.left + (di.x0 + Jt.x * (di.x1 - di.x0)) * Qs.width, fe = Qs.top + (di.y0 + Jt.y * (di.y1 - di.y0)) * Qs.height, re = ps.left + ps.width / 2, Ze = ps.top + (ps.height - t(Cs)) / 2;
+    const Qt = Ce.getBoundingClientRect(), ps = ct.getBoundingClientRect(), di = t(ss), ei = It(Qt), Li = ei.left + (di.x0 + Jt.x * (di.x1 - di.x0)) * ei.width, fe = ei.top + (di.y0 + Jt.y * (di.y1 - di.y0)) * ei.height, re = ps.left + ps.width / 2, Ze = ps.top + (ps.height - t(Cs)) / 2;
     Dt({
       scale: t(He).scale,
       x: t(He).x + (re - Li),
@@ -24199,7 +24199,7 @@ function zS(i, e) {
   function kt() {
     const Ce = t(J), ct = t(H), Qt = t(A);
     if (!Ce || !ct || !Qt || !t(G)) return;
-    const ps = It(ct.getBoundingClientRect()), di = Qt.getBoundingClientRect(), Qs = t(ss), Li = ps.left - di.left + (Qs.x0 + Jt.x * (Qs.x1 - Qs.x0)) * ps.width, fe = ps.top - di.top + (Qs.y0 + Jt.y * (Qs.y1 - Qs.y0)) * ps.height;
+    const ps = It(ct.getBoundingClientRect()), di = Qt.getBoundingClientRect(), ei = t(ss), Li = ps.left - di.left + (ei.x0 + Jt.x * (ei.x1 - ei.x0)) * ps.width, fe = ps.top - di.top + (ei.y0 + Jt.y * (ei.y1 - ei.y0)) * ps.height;
     Ce.style.transform = `translate(${Li}px, ${fe}px)`;
   }
   os(() => {
@@ -24221,8 +24221,8 @@ function zS(i, e) {
       if (!ps.width || !ps.height) return;
       const di = t(ss);
       Jt.x = Math.min(1, Math.max(0, Jt.x + Ce / (ps.width * (di.x1 - di.x0)))), Jt.y = Math.min(1, Math.max(0, Jt.y + ct / (ps.height * (di.y1 - di.y0))));
-      const Qs = performance.now();
-      Qs - gr >= 16 && (gr = Qs, rs()), Ht(), kt();
+      const ei = performance.now();
+      ei - gr >= 16 && (gr = ei, rs()), Ht(), kt();
     },
     button: (Ce, ct) => {
       if (ct)
@@ -24492,9 +24492,9 @@ function zS(i, e) {
       let Qt;
       var ps = l(ct);
       let di;
-      var Qs = l(ps);
+      var ei = l(ps);
       let Li;
-      var fe = l(Qs);
+      var fe = l(ei);
       {
         var re = (ys) => {
           var Ks = XO();
@@ -24635,8 +24635,8 @@ function zS(i, e) {
           t($) ? ys(lt) : ys($t, -1);
         });
       }
-      Di(Qs, (ys) => v(A, ys), () => t(A)), oa(Qs, (ys) => Lr?.(ys));
-      var is = u(Qs, 2);
+      Di(ei, (ys) => v(A, ys), () => t(A)), oa(ei, (ys) => Lr?.(ys));
+      var is = u(ei, 2);
       let js, yi;
       var vi = l(is);
       let pr;
@@ -24691,7 +24691,7 @@ function zS(i, e) {
               C(() => {
                 ne(Sr, "title", `Pop ${t(N).label ?? ""} out into its own window`), ne(Sr, "aria-label", `Pop ${t(N).label ?? ""} out into its own window`);
               }), x("click", Sr, () => t(L) && void c.popOutConsoleInput(t(L), t(qe))), p(zr, Sr);
-            }, ln = /* @__PURE__ */ P(() => (ei() || c.browserWorkspace) && t(N) && !t($));
+            }, ln = /* @__PURE__ */ P(() => (Qs() || c.browserWorkspace) && t(N) && !t($));
             M(on, (zr) => {
               t(ln) && zr(Rn);
             });
@@ -25104,7 +25104,7 @@ function zS(i, e) {
                     C(() => ne(Ns, "aria-label", `Pop ${t(xr).label ?? ""} out into its own window`)), x("click", Ns, (fi) => {
                       fi.stopPropagation(), c.popOutConsoleInput(t(xr).id, t(qe));
                     }), p(pt, Ns);
-                  }, ft = /* @__PURE__ */ P(() => (ei() || c.browserWorkspace) && !cs);
+                  }, ft = /* @__PURE__ */ P(() => (Qs() || c.browserWorkspace) && !cs);
                   M(Ho, (pt) => {
                     t(Br) ? pt(ol) : t(ft) && pt(ll, 1);
                   });
@@ -25359,7 +25359,7 @@ function zS(i, e) {
       }
       Di(ps, (ys) => v(Xt, ys), () => t(Xt)), C(
         (ys, Ks) => {
-          Qt = Ne(ct, 1, "scrim svelte-1oe9zjv", null, Qt, { windowed: a() }), di = Ne(ps, 1, "console svelte-1oe9zjv", null, di, { theater: t(te) }), ne(ps, "aria-modal", !a()), ne(ps, "aria-label", `Console for ${ys ?? ""}`), Li = Ne(Qs, 1, "stage svelte-1oe9zjv", null, Li, { grabbing: t(j) }), ne(Qs, "tabindex", c.consoleControl ? 0 : -1), js = Ne(is, 1, "bar-anchor svelte-1oe9zjv", null, js, { v: Nt, h: !Nt }), yi = Zs(is, "", yi, {
+          Qt = Ne(ct, 1, "scrim svelte-1oe9zjv", null, Qt, { windowed: a() }), di = Ne(ps, 1, "console svelte-1oe9zjv", null, di, { theater: t(te) }), ne(ps, "aria-modal", !a()), ne(ps, "aria-label", `Console for ${ys ?? ""}`), Li = Ne(ei, 1, "stage svelte-1oe9zjv", null, Li, { grabbing: t(j) }), ne(ei, "tabindex", c.consoleControl ? 0 : -1), js = Ne(is, 1, "bar-anchor svelte-1oe9zjv", null, js, { v: Nt, h: !Nt }), yi = Zs(is, "", yi, {
             transform: Nt ? `translateY(calc(-50% + ${t(xe)}px))` : `translateX(calc(-50% + ${t(xe)}px))`
           }), pr = Ne(vi, 1, "bar-tab svelte-1oe9zjv", null, pr, { hidden: t(qt) }), ne(vi, "title", t(qt) ? "Show controls" : "Hide controls"), ne(vi, "aria-label", t(qt) ? "Show console controls" : "Hide console controls"), S(Hi, Nt ? t(qt) ? "‹" : "›" : t(qt) ? "▾" : "▴"), mi = Ne(Fi, 1, "kvmbar svelte-1oe9zjv", null, mi, { asleep: t(qt) }), Ui = Ne(ir, 1, "kbtn svelte-1oe9zjv", null, Ui, { open: t(De) === "session" }), ne(ir, "title", `${Ks ?? ""}: session`), Bs = Ne(xi, 1, "presence svelte-1oe9zjv", null, Bs, { on: t(d).online }), Qr = Ne(yn, 1, "kbtn svelte-1oe9zjv", null, Qr, { open: t(De) === "video", warn: !!t(me) });
         },
@@ -25367,14 +25367,14 @@ function zS(i, e) {
           () => As(t(d)),
           () => As(t(d))
         ]
-      ), ms("dragover", Qs, (ys) => {
+      ), ms("dragover", ei, (ys) => {
         c.browserWorkspace && ys.preventDefault();
-      }), ms("drop", Qs, (ys) => {
+      }), ms("drop", ei, (ys) => {
         if (!c.browserWorkspace) return;
         ys.preventDefault();
         const Ks = Array.from(ys.dataTransfer?.files ?? []);
         Ks.length && !t(D) && q(Ks, ys.clientX, ys.clientY);
-      }), x("pointermove", Qs, mn), x("pointerdown", Qs, (ys) => Pr(ys, !0)), x("pointerup", Qs, (ys) => Pr(ys, !1)), ms("pointercancel", Qs, yr), ms("wheel", Qs, Cn), x("keydown", Qs, (ys) => Ur(ys, !0)), x("keyup", Qs, (ys) => Ur(ys, !1)), ms("blur", Qs, () => sn.releaseAll()), x("contextmenu", Qs, (ys) => c.consoleControl && ys.preventDefault()), ms("pointerleave", is, Si), ms(
+      }), x("pointermove", ei, mn), x("pointerdown", ei, (ys) => Pr(ys, !0)), x("pointerup", ei, (ys) => Pr(ys, !1)), ms("pointercancel", ei, yr), ms("wheel", ei, Cn), x("keydown", ei, (ys) => Ur(ys, !0)), x("keyup", ei, (ys) => Ur(ys, !1)), ms("blur", ei, () => sn.releaseAll()), x("contextmenu", ei, (ys) => c.consoleControl && ys.preventDefault()), ms("pointerleave", is, Si), ms(
         "pointerdown",
         is,
         (ys) => {
@@ -25471,7 +25471,7 @@ function oz(i, e) {
 }
 function WS(i = () => !0) {
   let e = /* @__PURE__ */ O(""), s = /* @__PURE__ */ O(""), r = /* @__PURE__ */ O(0);
-  const n = ei(), a = /* @__PURE__ */ P(() => c.browserWorkspace ? c.browserReceivingSupport.number ?? "" : t(e)), o = /* @__PURE__ */ P(() => {
+  const n = Qs(), a = /* @__PURE__ */ P(() => c.browserWorkspace ? c.browserReceivingSupport.number ?? "" : t(e)), o = /* @__PURE__ */ P(() => {
     if (c.browserWorkspace) {
       const h = c.browserReceivingSupport;
       if (h.pending) return "A support request is waiting for your approval.";
@@ -26138,7 +26138,7 @@ var eW = /* @__PURE__ */ m('<p class="svelte-1b6709y">Name this browser to get y
 function qS(i, e) {
   Rs(e, !0);
   let s = ci(e, "directoryOpen", 3, !1), r = /* @__PURE__ */ O(null), n = /* @__PURE__ */ O(!1);
-  const a = WS(), o = /* @__PURE__ */ P(() => a.raw), d = /* @__PURE__ */ P(() => a.error), h = ei(), f = /* @__PURE__ */ P(() => c.browserReceivingSupport), g = !!globalThis.navigator?.mediaDevices?.getDisplayMedia, b = /* @__PURE__ */ P(() => c.localNode), y = /* @__PURE__ */ P(() => [...t(r)?.disks ?? []].sort((V, ee) => Number(V.removable) - Number(ee.removable))), k = /* @__PURE__ */ P(() => t(r)?.os || t(b)?.summary?.os), _ = /* @__PURE__ */ P(() => a.formatted), R = {
+  const a = WS(), o = /* @__PURE__ */ P(() => a.raw), d = /* @__PURE__ */ P(() => a.error), h = Qs(), f = /* @__PURE__ */ P(() => c.browserReceivingSupport), g = !!globalThis.navigator?.mediaDevices?.getDisplayMedia, b = /* @__PURE__ */ P(() => c.localNode), y = /* @__PURE__ */ P(() => [...t(r)?.disks ?? []].sort((V, ee) => Number(V.removable) - Number(ee.removable))), k = /* @__PURE__ */ P(() => t(r)?.os || t(b)?.summary?.os), _ = /* @__PURE__ */ P(() => a.formatted), R = {
     once: "This session only",
     three_hours: "Approved for 3 hours",
     forever: "Always approved"
@@ -29929,7 +29929,7 @@ function KS(i, e) {
   }), os(() => {
     c.filesSettings.iconSizeModel !== 2 && c.updateFilesSettings({ thumbnailSize: 48, iconSizeModel: 2 }), v(te, c.filesSettings.showHidden, !0), v(J, c.filesSettings.defaultView, !0), v(G, c.filesSettings.thumbnailSize, !0);
   });
-  const qs = /* @__PURE__ */ P(() => t(j).find((w) => w.id === t(ee)) ?? null), Js = /* @__PURE__ */ P(() => t(Ye) !== null), ji = /* @__PURE__ */ P(() => t(Lt) || t(Js)), Er = /* @__PURE__ */ P(() => t(Nt).some((w) => !w.complete)), Oi = /* @__PURE__ */ P(() => Qs(t(Mt))), sr = /* @__PURE__ */ P(() => {
+  const qs = /* @__PURE__ */ P(() => t(j).find((w) => w.id === t(ee)) ?? null), Js = /* @__PURE__ */ P(() => t(Ye) !== null), ji = /* @__PURE__ */ P(() => t(Lt) || t(Js)), Er = /* @__PURE__ */ P(() => t(Nt).some((w) => !w.complete)), Oi = /* @__PURE__ */ P(() => ei(t(Mt))), sr = /* @__PURE__ */ P(() => {
     if (!t(Js) || t(Xe) || !t(Ye)) return [];
     const w = _g(t(ds)?.path ?? t(N), t(ds) ? "" : t($)), I = w.findIndex((se) => ri(se.path, t(Ye).rootPath));
     return Jo(I < 0 ? [] : w.slice(I + 1), (se) => se.path);
@@ -30233,10 +30233,10 @@ function KS(i, e) {
       v(de, Oe.fresh, !0), v(he, Oe.cursor, !0), v(Me, !Oe.cursor);
     }
   }
-  function Qs(w, I = 0) {
+  function ei(w, I = 0) {
     const se = [];
     for (const le of w)
-      se.push({ kind: "folder", node: le, depth: I }), le.expanded && (se.push(...Qs(le.children, I + 1)), le.loaded && !le.complete && se.push({ kind: "more", node: le, depth: I + 1 }));
+      se.push({ kind: "folder", node: le, depth: I }), le.expanded && (se.push(...ei(le.children, I + 1)), le.loaded && !le.complete && se.push({ kind: "more", node: le, depth: I + 1 }));
     return se;
   }
   async function Li(w) {
@@ -30618,7 +30618,7 @@ function KS(i, e) {
       v(je, "/"), await Qr("/");
       return;
     }
-    if (e.task && !ei()) {
+    if (e.task && !Qs()) {
       await Qr("/Users/you/Fleetfiles/Desktop", !1), t(N) === "/Users/you/Fleetfiles/Desktop" && (v(Pe, !0), v(Ee, "Fleetfiles"), cn());
       return;
     }
@@ -34070,7 +34070,7 @@ function aK(i, e) {
       F = Ne(ee, 1, "status svelte-1pan2gm", null, F, { live: c.backendConnected }), S(H, Ae), S(me, Pe), S(ie, c.activeMeshRows.length), S(tt, t(E).length), S(ye, t(L).length);
     },
     [
-      () => c.backendConnected ? "Online" : ei() ? "Offline" : "Preview",
+      () => c.backendConnected ? "Online" : Qs() ? "Offline" : "Preview",
       () => c.inFleet ? c.fleetName || c.fleetOwnerName() || "Joined" : "Not joined"
     ]
   ), x("click", pe, () => c.openSettings("fleet")), p(i, Z), Ts();
@@ -34368,9 +34368,9 @@ function IK(i, e) {
     })), p(_e, tt);
   };
   let a = mt({ venue: !1, mesh: !1 }), o = mt({ venue: null, mesh: null }), d = /* @__PURE__ */ O(!1), h = /* @__PURE__ */ O(null), f = /* @__PURE__ */ O(""), g = /* @__PURE__ */ O(mt(po)), b = /* @__PURE__ */ O(void 0);
-  const y = /* @__PURE__ */ P(() => c.browserWorkspace ? !!c.identity : !ei() || c.backendConnected && !!c.ownedFleet);
+  const y = /* @__PURE__ */ P(() => c.browserWorkspace ? !!c.identity : !Qs() || c.backendConnected && !!c.ownedFleet);
   os(() => {
-    ei() && !c.backendConnected || tn(() => {
+    Qs() && !c.backendConnected || tn(() => {
       c.refreshNetworkLists(), c.loadNetworkConfigs(), c.loadOwnedFleet();
     });
   });
@@ -35480,7 +35480,7 @@ function XS(i, e) {
     ), p(ce, ze);
   };
   let r = ci(e, "onNetworking", 3, () => c.openTask("networking")), n = ci(e, "activeMetric", 15, "cpu");
-  const a = ei() && !Ei(), o = Array.from({ length: oh.divisions + 1 }, (ce, ye) => 1 - ye / oh.divisions), d = "#ef8cce", h = "#65d7c2", f = ["#69c3fb", "#d5a3fa", "#76d4b0", "#e9be81"], g = {
+  const a = Qs() && !Ei(), o = Array.from({ length: oh.divisions + 1 }, (ce, ye) => 1 - ye / oh.divisions), d = "#ef8cce", h = "#65d7c2", f = ["#69c3fb", "#d5a3fa", "#76d4b0", "#e9be81"], g = {
     cpu: {
       name: "CPU",
       detail: "Share of device capacity",
@@ -36603,7 +36603,7 @@ function IG(i) {
       detail: dn[my[_]]
     });
   }
-  ei() && !Ei() && e.push({
+  Qs() && !Ei() && e.push({
     key: "toolbox",
     title: "Local Toolbox",
     kind: "Support",
@@ -36918,7 +36918,7 @@ function yY(i, e) {
   const k = Object.keys(Qd), _ = /* @__PURE__ */ P(() => t(o) ?? t(a) ?? wc("Spotlight", jU.map((U) => {
     const X = e.resolve(U);
     return X ? { key: U, title: X.title } : null;
-  }))), R = ei() && !Ei(), E = R, L = /* @__PURE__ */ P(() => DS(c.serviceInfo, c.autostartEnabled)), N = /* @__PURE__ */ P(() => t(_).slots.slice(0, Qd[t(_).layout]).map((U, X) => {
+  }))), R = Qs() && !Ei(), E = R, L = /* @__PURE__ */ P(() => DS(c.serviceInfo, c.autostartEnabled)), N = /* @__PURE__ */ P(() => t(_).slots.slice(0, Qd[t(_).layout]).map((U, X) => {
     if (!U) return null;
     const Y = HU(U, X, R && !!t(L).warning);
     return Y === U.key ? U : { key: Y, title: e.resolve(Y)?.title ?? "Always On" };
@@ -37195,7 +37195,7 @@ function yY(i, e) {
             }), x("click", Ae, () => e.go(t(we), !0)), p(Se, Ae);
           }, ce = (Se) => {
             {
-              let Ae = /* @__PURE__ */ P(() => $.error || !ei() ? "Open Support" : "Connecting…");
+              let Ae = /* @__PURE__ */ P(() => $.error || !Qs() ? "Open Support" : "Connecting…");
               Xm(Se, {
                 get number() {
                   return $.formatted;
@@ -37863,7 +37863,7 @@ function LJ(i, e) {
           var U = (he) => {
             var Me = mJ();
             C(() => Me.disabled = !t(o).online), x("click", Me, () => c.openToolbox(t(o).id)), p(he, Me);
-          }, X = /* @__PURE__ */ P(() => (c.browserWorkspace || ei() && !Ei()) && t(d).control && t(o).features?.includes("toolbox-v1"));
+          }, X = /* @__PURE__ */ P(() => (c.browserWorkspace || Qs() && !Ei()) && t(d).control && t(o).features?.includes("toolbox-v1"));
           M(K, (he) => {
             t(X) && he(U);
           });
@@ -38884,7 +38884,7 @@ function ZX(i, e) {
   let j = /* @__PURE__ */ O(UU());
   const Z = /* @__PURE__ */ P(() => t(j).map(J).filter((je) => !!je)), te = /* @__PURE__ */ P(() => t(W).filter((je) => je.kind === "Computers")), V = /* @__PURE__ */ P(() => t(W).filter((je) => je.page === t(h) && Fg(je, t(b)))), ee = /* @__PURE__ */ P(() => t(V).filter((je) => t(f) === "All" || je.filter === t(f))), F = /* @__PURE__ */ P(() => t(ee).slice(0, t(y))), H = /* @__PURE__ */ P(() => t(F).find((je) => je.key === t(g)) ?? t(F)[0]), A = /* @__PURE__ */ P(() => t(W).filter((je) => je.warning)), B = /* @__PURE__ */ P(() => t(A).length + +!!t(o) + +!!N.alerts.length);
   os(() => {
-    t(h) === "sites" && !c.browserWorkspace && (!ei() || c.backendConnected) && tn(() => void c.loadSites());
+    t(h) === "sites" && !c.browserWorkspace && (!Qs() || c.backendConnected) && tn(() => void c.loadSites());
   });
   let D = 0;
   function T() {
@@ -38895,7 +38895,7 @@ function ZX(i, e) {
     });
   }
   os(() => {
-    if (!(ei() && !c.backendConnected))
+    if (!(Qs() && !c.backendConnected))
       return T(), () => {
         ++D;
       };
@@ -38909,7 +38909,7 @@ function ZX(i, e) {
     _t >= 50 && v(y, 50 * Math.ceil((_t + 1) / 50)), R.scrollTop = 0, wt && je !== "files" && Kn().then(() => R.querySelector(".selected")?.scrollIntoView({ block: "nearest" }));
   }
   function J(je) {
-    return je.startsWith("directory:") && ei() && !Ei() ? ex(je.slice(10)) : t($).get(je);
+    return je.startsWith("directory:") && Qs() && !Ei() ? ex(je.slice(10)) : t($).get(je);
   }
   function G(je) {
     t(j)[0] !== je && ue(GS([je, ...t(j)]));
@@ -39485,7 +39485,7 @@ function ZX(i, e) {
       ne(we, "aria-current", t(h) === "networking" ? "page" : void 0), ne(we, "aria-expanded", c.netMenuOpen), S(oe, `${c.activeMeshRows.length ?? ""} on · ${c.offMeshCount ?? ""} off`), ne(qe, "aria-label", dn.device), ne(qe, "title", dn.device), ne(qe, "aria-current", t(h) === "device" ? "page" : void 0), S(Fe, dn.device), Se = Ne(ze, 1, "svelte-1plmctq", null, Se, { live: c.backendConnected }), S(Ae, `● ${je ?? ""}`), Xe = Ne(Pe, 1, "viewport svelte-1plmctq", null, Xe, { filing: t(h) === "files" });
     },
     [
-      () => c.backendConnected ? "Online" : ei() ? "Connecting…" : "Preview"
+      () => c.backendConnected ? "Online" : Qs() ? "Connecting…" : "Preview"
     ]
   ), x("click", we, () => c.netMenuOpen = !c.netMenuOpen), x("click", qe, () => q("device")), p(i, pe), Ts(), n();
 }
@@ -51927,8 +51927,8 @@ function bre(i, e) {
 Hs(["pointerdown", "click"]);
 var G0 = /* @__PURE__ */ m("<!> <!>", 1), wre = /* @__PURE__ */ m('<span class="ver svelte-1ocnzw1" title="Running version"> </span>'), yre = /* @__PURE__ */ m('<span class="net-off svelte-1ocnzw1"> </span>'), kre = /* @__PURE__ */ m('<span class="net-anchor svelte-1ocnzw1"><button title="Your meshes: switch them on or off, or open mesh settings" aria-haspopup="menu"><span class="net-dot svelte-1ocnzw1"></span> <span class="net-label svelte-1ocnzw1"> </span> <!> <span aria-hidden="true">▾</span></button> <!></span>'), Sre = /* @__PURE__ */ m("<button> </button>"), xre = /* @__PURE__ */ m('<button class="btn svelte-1ocnzw1">Stop sharing</button>'), Cre = /* @__PURE__ */ m('<button class="nudge svelte-1ocnzw1"><span class="nudge-mark svelte-1ocnzw1" aria-hidden="true">🕑</span> clock out of sync</button>'), Mre = /* @__PURE__ */ m('<button class="nudge claim svelte-1ocnzw1" data-tour-action="" data-tour-target="claim-nudge"><span class="nudge-mark claim-mark svelte-1ocnzw1" aria-hidden="true">＋</span> 1 device to claim · demo</button>'), Rre = /* @__PURE__ */ m('<button class="nudge claim svelte-1ocnzw1" title="A device is ready to claim"><span class="nudge-mark claim-mark svelte-1ocnzw1" aria-hidden="true">＋</span> </button>'), Tre = /* @__PURE__ */ m('<a class="btn primary desktop-download svelte-1ocnzw1" target="_blank" rel="noopener noreferrer" aria-label="Get Desktop App (opens in a new tab)"><!>Get Desktop App</a>'), Ere = /* @__PURE__ */ m('<div class="workspace svelte-1ocnzw1"><!></div> <!>', 1), Lre = /* @__PURE__ */ m('<div class="scrim room-manager svelte-1ocnzw1"><button class="room-backdrop svelte-1ocnzw1" aria-label="Close room dialog"></button> <div class="room-manager-panel svelte-1ocnzw1" role="dialog" aria-modal="true"><header class="svelte-1ocnzw1"><strong class="svelte-1ocnzw1"> </strong><button class="btn small svelte-1ocnzw1">Close</button></header> <!></div></div>'), Are = /* @__PURE__ */ m('<div class="mobile-support-chat svelte-1ocnzw1" role="dialog" aria-label="Remote Toolbox"><!></div>'), Dre = /* @__PURE__ */ m('<div class="mobile-support-chat svelte-1ocnzw1" role="dialog" aria-modal="true" aria-label="Support chat"><!></div>'), Pre = /* @__PURE__ */ m('<div class="update-curtain svelte-1ocnzw1" role="alert" aria-live="assertive"><section class="update-card svelte-1ocnzw1"><div aria-hidden="true"> </div> <h2 class="svelte-1ocnzw1"> </h2> <p class="svelte-1ocnzw1"> </p> <div class="update-progress svelte-1ocnzw1" role="progressbar" aria-label="Update repair progress" aria-valuemin="0" aria-valuemax="100"><span class="svelte-1ocnzw1"></span></div> <div class="update-attempt svelte-1ocnzw1"><span class="svelte-1ocnzw1"> </span> <span class="svelte-1ocnzw1"> </span></div></section></div>'), Fre = /* @__PURE__ */ m('<div class="shell svelte-1ocnzw1"><header><div class="topbar-left svelte-1ocnzw1"><div class="brand svelte-1ocnzw1"><svg class="logo svelte-1ocnzw1" viewBox="0 0 256 256" aria-hidden="true"><g stroke="currentColor" stroke-width="13" fill="none" stroke-linecap="round" class="svelte-1ocnzw1"><path d="M128 74 L77 165 M128 74 L181 160 M77 165 L181 160" class="svelte-1ocnzw1"></path></g><circle cx="128" cy="72" r="27" fill="currentColor" class="svelte-1ocnzw1"></circle><circle cx="76" cy="166" r="22" fill="currentColor" class="svelte-1ocnzw1"></circle><circle cx="182" cy="160" r="22" fill="currentColor" class="svelte-1ocnzw1"></circle></svg> <div class="brandtext svelte-1ocnzw1"><div class="name svelte-1ocnzw1">AllMyStuff<!></div> <div class="tag svelte-1ocnzw1">everything you own, wired together</div></div> <!></div></div> <div class="topbar-right svelte-1ocnzw1"><div class="experience-toggle svelte-1ocnzw1" role="group" aria-label="Workspace mode"></div> <div class="actions svelte-1ocnzw1"><!> <!> <!> <div class="tools svelte-1ocnzw1"><!> <button class="btn help svelte-1ocnzw1" title="How your devices connect" aria-label="How it works" aria-haspopup="dialog"><span aria-hidden="true" class="svelte-1ocnzw1">?</span></button> <button title="Restart mesh: reconnect" aria-label="Restart mesh">↻</button> <button class="btn gear svelte-1ocnzw1" title="Settings" aria-label="Settings">⚙</button></div></div></div></header> <main class="stage svelte-1ocnzw1"><!> <!></main> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!></div>');
 function Ire(i, e) {
-  Rs(e, !0), typeof document < "u" && Ei() && document.documentElement.classList.add("is-mobile");
-  const s = s2(), r = i2(), n = r2(), a = n2(), o = kv(), d = a2(), h = o2(), f = l2(), g = new URLSearchParams(window.location.search), b = ei() ? g.get("toolbox") : null, y = ei() && new URLSearchParams(window.location.search).has("performance"), k = !(s || r || n || a || o || d || h || f || b || y);
+  Rs(e, !0), typeof document < "u" && Ei() && (document.documentElement.classList.add("is-mobile"), document.documentElement.classList.toggle("is-native-mobile", Qs()));
+  const s = s2(), r = i2(), n = r2(), a = n2(), o = kv(), d = a2(), h = o2(), f = l2(), g = new URLSearchParams(window.location.search), b = Qs() ? g.get("toolbox") : null, y = Qs() && new URLSearchParams(window.location.search).has("performance"), k = !(s || r || n || a || o || d || h || f || b || y);
   k && !c.browserWorkspace && c.restoreWorkspace(), gT(k), qi(() => pT(k)), os(() => {
     const ae = document.documentElement;
     ae.style.fontSize = `${Hr.current.overallFontScale}%`, ae.style.setProperty("--tasks-font-unit", Hr.fontUnit("featureFontScale")), ae.style.setProperty("--graph-font-unit", Hr.fontUnit("graphFontScale")), ae.style.setProperty("--console-font-unit", Hr.fontUnit("consoleFontScale"));
@@ -51938,9 +51938,9 @@ function Ire(i, e) {
   let N = /* @__PURE__ */ O(null);
   const W = /* @__PURE__ */ P(() => c.uiMode === "tasks"), $ = /* @__PURE__ */ P(() => t(W) ? c.taskLocation.page : null), j = bS(k, () => t($) === "performance");
   let Z = /* @__PURE__ */ O(!1), te = 0, V = /* @__PURE__ */ O(null), ee = /* @__PURE__ */ O(!1), F = /* @__PURE__ */ O(!1), H = /* @__PURE__ */ O(!1), A;
-  const B = !ei() && new URLSearchParams(window.location.search).get("onboarding") === "1";
+  const B = !Qs() && new URLSearchParams(window.location.search).get("onboarding") === "1";
   os(() => {
-    if (!(t(ee) || !k) && !(!B && (!ei() || !c.backendConnected || !c.localNode || !c.ownedFleet)) && (v(ee, !0), !(!B && c.inFleet))) {
+    if (!(t(ee) || !k) && !(!B && (!Qs() || !c.backendConnected || !c.localNode || !c.ownedFleet)) && (v(ee, !0), !(!B && c.inFleet))) {
       try {
         if (!B && localStorage.getItem(Sy)) return;
       } catch {
@@ -52004,7 +52004,7 @@ function Ire(i, e) {
       ae && G();
     }).then((oe) => {
       ae ? we = oe : oe();
-    }), k && ei() && !Ei() && f6((oe) => {
+    }), k && Qs() && !Ei() && f6((oe) => {
       oe === "storage" ? c.openSettings("files") : oe === "private-networking" ? c.openTask("networking") : oe === "always-on" ? c.openSettings("always_on") : c.openTask("remote");
     }).then((oe) => {
       ae ? _e = oe : oe();
