@@ -58,6 +58,7 @@ class FeatureGrid(HTMLParser):
 
 
 def header(prefix: str, current: str, features: list[Feature]) -> str:
+    subnav = "\n" + feature_nav(prefix, current, features) if prefix else ""
     return f"""  <header class="site-header">
     <nav class="wrap site-nav" aria-label="Main navigation">
       <a class="site-brand" href="{prefix or './'}">
@@ -68,11 +69,11 @@ def header(prefix: str, current: str, features: list[Feature]) -> str:
         <a href="{prefix}#features">Features</a>
         <a href="{prefix}layers/">How it works</a>
         <a href="{prefix}download/">Download</a>
+        <a href="{prefix}#agent-skill">Agent skill</a>
         <a href="{prefix}faq/">FAQ</a>
       </div>
-      <a class="btn btn-ghost btn-sm nav-install" href="{prefix}#agent-skill">Install skill</a>
-    </nav>
-{feature_nav(prefix, current, features)}
+      <a class="btn btn-ghost btn-sm nav-install" href="{prefix}app/">Open app <span aria-hidden="true">→</span></a>
+    </nav>{subnav}
   </header>"""
 
 
@@ -88,7 +89,7 @@ def footer(prefix: str) -> str:
             <img src="{prefix}favicon.svg" alt="" width="28" height="28">
             <span>allmystuff<span>.works</span></span>
           </a>
-          <p>Free and open source for Windows, macOS, and Linux.</p>
+          <p>Free and open source. Use it in your browser or on Windows, macOS, and Linux.</p>
         </div>
         <nav class="footer-nav" aria-label="Footer navigation">
           <div>
@@ -103,7 +104,8 @@ def footer(prefix: str) -> str:
           <div>
             <h2>Get started</h2>
             <ul>
-              <li><a href="{prefix}download/">Download AllMyStuff</a></li>
+              <li><a href="{prefix}app/">Open the browser app</a></li>
+              <li><a href="{prefix}download/">Download the desktop app</a></li>
               <li><a href="{prefix}#agent-skill">Install the agent skill</a></li>
               <li><a href="{prefix}features/private-networking/#fleet-setup">Connect a device</a></li>
               <li><a href="{prefix}linux/">Linux compatibility</a></li>
@@ -170,7 +172,7 @@ def navigation_updates() -> dict[Path, str]:
     updates = {}
     for page in sorted(ROOT.rglob("index.html")):
         html = page.read_text(encoding="utf-8")
-        if '<meta http-equiv="refresh"' in html:
+        if page == ROOT / "app/index.html" or '<meta http-equiv="refresh"' in html:
             continue
         directory = page.parent.relative_to(ROOT)
         prefix = "../" * len(directory.parts)

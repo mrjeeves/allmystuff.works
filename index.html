@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AllMyStuff · Use your devices from anywhere</title>
-  <meta name="description" content="Control computers, reach files, mount drives, and host services through Sites. Use the free AllMyStuff app on Windows, macOS, or Linux, or give the skill to your agent.">
+  <title>AllMyStuff · Remote access in your browser or on desktop</title>
+  <meta name="description" content="Control your computers, access files, and offer support in a browser. Download AllMyStuff for Windows, macOS, or Linux to keep a computer reachable.">
   <meta name="theme-color" content="#0a0914">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="AllMyStuff · Use your devices from anywhere">
-  <meta property="og:description" content="One free app for remote control, files, mapped drives, terminals, and the services your machines run. Use it yourself or give the skill to your agent.">
+  <meta property="og:title" content="AllMyStuff · Remote access in your browser or on desktop">
+  <meta property="og:description" content="Control your computers, access files, and offer support in a browser. Download AllMyStuff for Windows, macOS, or Linux to keep a computer reachable.">
   <meta property="og:url" content="https://allmystuff.works/">
   <meta property="og:image" content="https://allmystuff.works/og.png">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -35,217 +35,227 @@
         <a href="#features">Features</a>
         <a href="layers/">How it works</a>
         <a href="download/">Download</a>
+        <a href="#agent-skill">Agent skill</a>
         <a href="faq/">FAQ</a>
       </div>
-      <a class="btn btn-ghost btn-sm nav-install" href="#agent-skill">Install skill</a>
-    </nav>
-    <nav class="feature-subnav" aria-label="All features">
-      <ul class="wrap feature-jump-list" role="list">
-        <li><a class="features-home" href="#features">Features</a></li>
-        <li><a href="features/remote-control/">
-          Remote control
-          <img class="feature-preview" src="assets/features/remote-control.webp" alt="" loading="lazy" decoding="async">
-        </a></li>
-        <li><a href="features/private-networking/">
-          Private networking
-          <img class="feature-preview" src="assets/features/private-networking.webp" alt="" loading="lazy" decoding="async">
-        </a></li>
-        <li><a href="features/always-on/">
-          Always On
-          <img class="feature-preview" src="assets/features/always-on.webp" alt="" loading="lazy" decoding="async">
-        </a></li>
-        <li><a href="features/support/">
-          Support
-          <img class="feature-preview" src="assets/features/support.webp" alt="" loading="lazy" decoding="async">
-        </a></li>
-        <li><a href="features/sites/">
-          Sites
-          <img class="feature-preview" src="assets/features/sites.webp" alt="" loading="lazy" decoding="async">
-        </a></li>
-        <li><a href="features/mapped-drives/">
-          Mapped drives
-          <img class="feature-preview" src="assets/features/mapped-drives.webp" alt="" loading="lazy" decoding="async">
-        </a></li>
-        <li><a href="features/files/">
-          Files
-          <img class="feature-preview" src="assets/features/files.webp" alt="" loading="lazy" decoding="async">
-        </a></li>
-        <li><a href="features/terminal/">
-          Terminal
-          <img class="feature-preview" src="assets/features/terminal.webp" alt="" loading="lazy" decoding="async">
-        </a></li>
-        <li><a href="features/sharing/">
-          Sharing
-          <img class="feature-preview" src="assets/features/sharing.webp" alt="" loading="lazy" decoding="async">
-        </a></li>
-        <li><a href="features/rooms/">
-          Rooms
-          <img class="feature-preview" src="assets/features/rooms.webp" alt="" loading="lazy" decoding="async">
-        </a></li>
-        <li><a href="features/agents/">
-          Agents
-          <img class="feature-preview" src="assets/features/agents.webp" alt="" loading="lazy" decoding="async">
-        </a></li>
-        <li><a href="features/performance/">
-          Performance
-          <img class="feature-preview" src="assets/features/performance.webp" alt="" loading="lazy" decoding="async">
-        </a></li>
-      </ul>
+      <a class="btn btn-ghost btn-sm nav-install" href="app/">Open app <span aria-hidden="true">→</span></a>
     </nav>
   </header>
   <!-- site-header:end -->
 
   <main>
-    <div class="wrap">
-      <header class="intro" id="idea">
-        <h1>Use your devices <em>from anywhere.</em></h1>
-        <p class="lede">Control your computers, work with their files, and reach the services they run.</p>
-        <p class="platforms">Windows, macOS, and Linux <span aria-hidden="true">·</span> Free and open source</p>
-      </header>
+    <section class="hero" id="idea" aria-labelledby="hero-title">
+      <svg class="paths" viewBox="0 0 1600 500" fill="none" aria-hidden="true">
+        <g stroke="currentColor" stroke-dasharray="2 6">
+          <path d="M-60 325C149 321 130 77 470 80M-4 115C111 114 103 190 267 190"/>
+          <path d="M1660 325C1451 321 1470 77 1130 80M1604 115C1489 114 1497 190 1333 190"/>
+        </g>
+        <g fill="currentColor" stroke="currentColor" stroke-opacity=".22" stroke-width="10">
+          <circle cx="120" cy="252" r="4"/><circle cx="272" cy="116" r="4"/>
+          <circle cx="1480" cy="252" r="4"/><circle cx="1328" cy="116" r="4"/>
+        </g>
+      </svg>
+      <div class="wrap">
+        <header class="intro">
+          <h1 id="hero-title">Your computers, <em>one tab away.</em></h1>
+          <p>Control a desktop, grab a file, or open a terminal from wherever you are.</p>
+        </header>
 
-      <div class="entry-paths">
-        <section id="features" aria-labelledby="features-title">
-          <div class="feature-heading">
-            <h2 class="display-m" id="features-title">Features</h2>
-            <a class="btn btn-ghost btn-sm" href="download/" id="download">Download AllMyStuff <span aria-hidden="true">↓</span></a>
+        <div class="editions">
+          <article class="edition web">
+            <div class="edition-copy">
+              <h2>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg>
+                In your browser
+              </h2>
+              <p>Connect to your computers or give support from this tab. No download or browser extension required.</p>
+              <a class="launch" href="app/"><span>Open <span class="qualifier">browser </span>app</span> <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+            <a class="product-shot" href="assets/browser.webp" aria-label="Enlarge the browser app screenshot">
+              <span class="frame" aria-hidden="true">
+                <span class="lights"></span>
+                <span class="address"><svg viewBox="0 0 16 16"><path d="M5 7V5a3 3 0 0 1 6 0v2"/><rect x="3" y="7" width="10" height="7" rx="2"/></svg>allmystuff.works/app</span>
+                <svg class="expand" viewBox="0 0 16 16"><path d="M9.5 2H14v4.5M14 2 9 7M2 9.5V14h4.5M2 14l5-5"/></svg>
+              </span>
+              <img src="assets/browser.webp" width="2140" height="1420" fetchpriority="high" alt="AllMyStuff in a browser, choosing among four screens on a sample editing PC.">
+            </a>
+          </article>
+
+          <article class="edition desktop" id="download">
+            <div class="edition-copy">
+              <h2>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3.5" width="20" height="13.5" rx="2"/><path d="M12 17v3.5M7 20.5h10"/></svg>
+                On your desktop
+              </h2>
+              <p>Install on the computer you want to reach. Map drives and host services on Windows, macOS, or Linux.</p>
+              <a class="launch" href="download/"><span>Download<span class="qualifier"> desktop app</span></span> <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11M6 9l4 4 4-4M3 13.5V17h14v-3.5"/></svg></a>
+            </div>
+            <a class="product-shot" href="assets/features/workspaces/overview.webp" aria-label="Enlarge the desktop app screenshot">
+              <span class="frame" aria-hidden="true">
+                <span class="lights"></span>
+                AllMyStuff
+                <svg class="expand" viewBox="0 0 16 16"><path d="M9.5 2H14v4.5M14 2 9 7M2 9.5V14h4.5M2 14l5-5"/></svg>
+              </span>
+              <img src="assets/features/workspaces/overview.webp" width="2140" height="1420" fetchpriority="high" alt="Desktop Tasks overview with Quick access shortcuts, recent connections and alerts.">
+            </a>
+          </article>
+        </div>
+        <div class="hero-notes">
+          <a href="features/private-networking/#fleet-setup">Connecting your first computer? <strong>Start here <span aria-hidden="true">→</span></strong></a>
+          <a href="https://github.com/mrjeeves/AllMyStuff">Free and open source <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <dialog id="screenshot" aria-label="AllMyStuff preview">
+      <form method="dialog"><span></span><button type="submit" class="btn btn-ghost btn-sm">Close</button></form>
+      <img alt="">
+    </dialog>
+
+    <div class="wrap directory">
+      <section id="features" aria-labelledby="features-title">
+        <div class="feature-heading">
+          <h2 class="display-m" id="features-title">Explore AllMyStuff</h2>
+          <div class="switch" role="group" aria-label="Explore AllMyStuff" hidden>
+            <button type="button" aria-pressed="true">Feature guides</button>
+            <button type="button" aria-pressed="false">Browser shortcuts</button>
           </div>
-          <ul class="feature-grid" role="list">
-            <li id="hardware">
-              <a class="feature-card" href="features/remote-control/">
-                <img class="feature-thumb" src="assets/features/remote-control.webp" alt="" width="345" height="136" decoding="async">
-                <div class="feature-copy">
-                  <h3>Remote control</h3>
-                  <p>Control desktops, pop out monitors, and manage hardware KVMs.</p>
-                  <span class="card-arrow" aria-hidden="true">→</span>
-                </div>
-              </a>
-            </li>
-            <li id="claiming">
-              <a class="feature-card" href="features/private-networking/">
-                <img class="feature-thumb" src="assets/features/private-networking.webp" alt="" width="345" height="136" decoding="async">
-                <div class="feature-copy">
-                  <h3>Private networking</h3>
-                  <p>Claim devices and manage your fleet, meshes, and venues.</p>
-                  <span class="card-arrow" aria-hidden="true">→</span>
-                </div>
-              </a>
-            </li>
-            <li>
-              <a class="feature-card" href="features/always-on/">
-                <img class="feature-thumb" src="assets/features/always-on.webp" alt="" width="345" height="136" decoding="async">
-                <div class="feature-copy">
-                  <h3>Always On</h3>
-                  <p>Keep this device reachable in the background.</p>
-                  <span class="card-arrow" aria-hidden="true">→</span>
-                </div>
-              </a>
-            </li>
-            <li>
-              <a class="feature-card" href="features/support/">
-                <img class="feature-thumb" src="assets/features/support.webp" alt="" width="346" height="136" decoding="async">
-                <div class="feature-copy">
-                  <h3>Support</h3>
-                  <p>Give or receive remote help with a support number.</p>
-                  <span class="card-arrow" aria-hidden="true">→</span>
-                </div>
-              </a>
-            </li>
-            <li>
-              <a class="feature-card" href="features/sites/">
-                <img class="feature-thumb" src="assets/features/sites.webp" alt="" width="345" height="136" decoding="async">
-                <div class="feature-copy">
-                  <h3>Sites</h3>
-                  <p>Reach services, even with mapped storage.</p>
-                  <span class="card-arrow" aria-hidden="true">→</span>
-                </div>
-              </a>
-            </li>
-            <li>
-              <a class="feature-card" href="features/mapped-drives/">
-                <img class="feature-thumb" src="assets/features/mapped-drives.webp" alt="" width="345" height="136" decoding="async">
-                <div class="feature-copy">
-                  <h3>Mapped drives</h3>
-                  <p>Mount shared folders as native drives.</p>
-                  <span class="card-arrow" aria-hidden="true">→</span>
-                </div>
-              </a>
-            </li>
-            <li>
-              <a class="feature-card" href="features/files/">
-                <img class="feature-thumb" src="assets/features/files.webp" alt="" width="345" height="136" decoding="async">
-                <div class="feature-copy">
-                  <h3>Files</h3>
-                  <p>Browse files and restore earlier versions.</p>
-                  <span class="card-arrow" aria-hidden="true">→</span>
-                </div>
-              </a>
-            </li>
-            <li>
-              <a class="feature-card" href="features/terminal/">
-                <img class="feature-thumb" src="assets/features/terminal.webp" alt="" width="346" height="136" decoding="async">
-                <div class="feature-copy">
-                  <h3>Terminal</h3>
-                  <p>Run commands or join a shared shell.</p>
-                  <span class="card-arrow" aria-hidden="true">→</span>
-                </div>
-              </a>
-            </li>
-            <li id="sharing">
-              <a class="feature-card" href="features/sharing/">
-                <img class="feature-thumb" src="assets/features/sharing.webp" alt="" width="345" height="136" decoding="async">
-                <div class="feature-copy">
-                  <h3>Sharing</h3>
-                  <p>Grant access to specific resources.</p>
-                  <span class="card-arrow" aria-hidden="true">→</span>
-                </div>
-              </a>
-            </li>
-            <li>
-              <a class="feature-card" href="features/rooms/">
-                <img class="feature-thumb" src="assets/features/rooms.webp" alt="" width="345" height="136" decoding="async">
-                <div class="feature-copy">
-                  <h3>Rooms</h3>
-                  <p>Share screens, cameras, sound, or files.</p>
-                  <span class="card-arrow" aria-hidden="true">→</span>
-                </div>
-              </a>
-            </li>
-            <li>
-              <a class="feature-card" href="features/agents/">
-                <img class="feature-thumb" src="assets/features/agents.webp" alt="" width="345" height="136" decoding="async">
-                <div class="feature-copy">
-                  <h3>Agents</h3>
-                  <p>Set up the AllMyStuff skill for your agents.</p>
-                  <span class="card-arrow" aria-hidden="true">→</span>
-                </div>
-              </a>
-            </li>
-            <li>
-              <a class="feature-card" href="features/performance/">
-                <img class="feature-thumb" src="assets/features/performance.webp" alt="" width="346" height="136" decoding="async">
-                <div class="feature-copy">
-                  <h3>Performance</h3>
-                  <p>See how AllMyStuff and MyOwnMesh use this device.</p>
-                  <span class="card-arrow" aria-hidden="true">→</span>
-                </div>
-              </a>
-            </li>
-          </ul>
-          <details class="workspace-overview">
-            <summary>See the sample setup in AllMyStuff</summary>
-            <figure>
-              <img src="assets/features/workspaces/overview.webp" width="1650" height="1044" alt="AllMyStuff opens in Features mode with a four-column grid and a sidebar for Files, Sites, Support, and Devices." loading="lazy" decoding="async">
-              <figcaption>Previews show sample devices. In the app they show your devices and services. Choose Devices in the sidebar to return to your last Normal or Advanced view.</figcaption>
-            </figure>
-          </details>
-        </section>
+        </div>
+        <ul class="feature-grid" role="list">
+          <li id="hardware">
+            <a class="feature-card" href="features/remote-control/" data-task="remote-control" data-summary="Connect to a desktop or view a hardware KVM.">
+              <img class="feature-thumb" loading="lazy" src="assets/features/remote-control.webp" alt="" width="872" height="344" decoding="async">
+              <div class="feature-copy">
+                <h3>Remote control</h3>
+                <p>Control a desktop, pop out a monitor, or connect to a hardware KVM.</p>
+                <span class="card-arrow" aria-hidden="true">→</span>
+              </div>
+            </a>
+          </li>
+          <li id="claiming">
+            <a class="feature-card" href="features/private-networking/" data-task="private-networking" data-summary="Manage meshes and connect your browser to other devices.">
+              <img class="feature-thumb" loading="lazy" src="assets/features/private-networking.webp" alt="" width="928" height="366" decoding="async">
+              <div class="feature-copy">
+                <h3>Private networking</h3>
+                <p>Find your computers and group them into a private fleet.</p>
+                <span class="card-arrow" aria-hidden="true">→</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="feature-card" href="features/always-on/">
+              <img class="feature-thumb" loading="lazy" src="assets/features/always-on.webp" alt="" width="880" height="346" decoding="async">
+              <div class="feature-copy">
+                <h3>Always On</h3>
+                <p>Keep a computer available in the background.</p>
+                <span class="card-arrow" aria-hidden="true">→</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="feature-card" href="features/support/" data-task="support" data-summary="Offer help, chat, or share your screen for support.">
+              <img class="feature-thumb" loading="lazy" src="assets/features/support.webp" alt="" width="598" height="236" decoding="async">
+              <div class="feature-copy">
+                <h3>Support</h3>
+                <p>Help someone with a support number or ask for help.</p>
+                <span class="card-arrow" aria-hidden="true">→</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="feature-card" href="features/sites/" data-task="sites" data-summary="Find web services shared by your devices.">
+              <img class="feature-thumb" loading="lazy" src="assets/features/sites.webp" alt="" width="970" height="382" decoding="async">
+              <div class="feature-copy">
+                <h3>Sites</h3>
+                <p>Connect desktop apps to services such as databases.</p>
+                <span class="card-arrow" aria-hidden="true">→</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="feature-card" href="features/mapped-drives/">
+              <img class="feature-thumb" loading="lazy" src="assets/features/mapped-drives.webp" alt="" width="870" height="342" decoding="async">
+              <div class="feature-copy">
+                <h3>Mapped drives</h3>
+                <p>Use a shared folder like a drive on your computer.</p>
+                <span class="card-arrow" aria-hidden="true">→</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="feature-card" href="features/files/" data-task="files" data-summary="Upload, preview, or download shared files.">
+              <img class="feature-thumb" loading="lazy" src="assets/features/files.webp" alt="" width="656" height="258" decoding="async">
+              <div class="feature-copy">
+                <h3>Files</h3>
+                <p>Browse shared folders and recover earlier file versions.</p>
+                <span class="card-arrow" aria-hidden="true">→</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="feature-card" href="features/terminal/" data-task="terminal" data-summary="Start or join a shell on an authorized computer.">
+              <img class="feature-thumb" loading="lazy" src="assets/features/terminal.webp" alt="" width="922" height="364" decoding="async">
+              <div class="feature-copy">
+                <h3>Terminal</h3>
+                <p>Run commands on a remote computer or join an open shell.</p>
+                <span class="card-arrow" aria-hidden="true">→</span>
+              </div>
+            </a>
+          </li>
+          <li id="sharing">
+            <a class="feature-card" href="features/sharing/" data-task="sharing" data-summary="See what other devices have shared with you.">
+              <img class="feature-thumb" loading="lazy" src="assets/features/sharing.webp" alt="" width="782" height="308" decoding="async">
+              <div class="feature-copy">
+                <h3>Sharing</h3>
+                <p>Choose who can use each screen, folder, or service.</p>
+                <span class="card-arrow" aria-hidden="true">→</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="feature-card" href="features/rooms/" data-task="rooms" data-summary="Join a room and chat with other members.">
+              <img class="feature-thumb" loading="lazy" src="assets/features/rooms.webp" alt="" width="598" height="236" decoding="async">
+              <div class="feature-copy">
+                <h3>Rooms</h3>
+                <p>Meet up to share screens, video, audio, and files.</p>
+                <span class="card-arrow" aria-hidden="true">→</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="feature-card" href="features/agents/">
+              <img class="feature-thumb" loading="lazy" src="assets/features/agents.webp" alt="" width="668" height="264" decoding="async">
+              <div class="feature-copy">
+                <h3>Agents</h3>
+                <p>Let an AI agent use AllMyStuff with your permission.</p>
+                <span class="card-arrow" aria-hidden="true">→</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="feature-card" href="features/performance/" data-task="performance" data-summary="See how much traffic the browser app is sending and receiving.">
+              <img class="feature-thumb" loading="lazy" src="assets/features/performance.webp" alt="" width="1124" height="444" decoding="async">
+              <div class="feature-copy">
+                <h3>Performance</h3>
+                <p>Track CPU, memory, temperatures, and network traffic.</p>
+                <span class="card-arrow" aria-hidden="true">→</span>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </section>
 
-        <div class="path-divider"><span>OR</span></div>
-
-        <section class="agent-panel" id="agent-skill" aria-labelledby="agent-title">
-          <h2 class="display-m" id="agent-title">Give the skill to your agent</h2>
+      <section class="agent-panel" id="agent-skill" aria-labelledby="agent-title">
+        <div class="agent-intro">
+          <h2 class="display-m" id="agent-title">Give AllMyStuff to your agent</h2>
           <p>Ask for what you want. Your agent can install AllMyStuff and help connect your devices.</p>
 
+          <a class="btn btn-primary codex-install" href="codex://new?prompt=Use%20%24skill-installer%20to%20install%20the%20AllMyStuff%20skill%20from%20mrjeeves%2FAllMyStuff%2C%20path%20skills%2Fallmystuff.%0Ahttps%3A%2F%2Fraw.githubusercontent.com%2Fmrjeeves%2FAllMyStuff%2Frefs%2Fheads%2Fmain%2Fskills%2Fallmystuff%2FSKILL.md">Install skill in Codex <span aria-hidden="true">↗</span></a>
+          <p class="agent-note">Opens an install request in Codex. Review it and send it to install the skill.</p>
+
+          <a class="source-link" href="https://raw.githubusercontent.com/mrjeeves/AllMyStuff/refs/heads/main/skills/allmystuff/SKILL.md">Read SKILL.md <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="agent-steps">
           <div class="agent-example">
             <div class="example-heading">
               <h3>What to ask</h3>
@@ -253,9 +263,6 @@
             </div>
             <blockquote id="first-request" tabindex="-1">Use AllMyStuff to set up this computer so I can open files on my studio PC.</blockquote>
           </div>
-
-          <a class="btn btn-primary codex-install" href="codex://new?prompt=Use%20%24skill-installer%20to%20install%20the%20AllMyStuff%20skill%20from%20mrjeeves%2FAllMyStuff%2C%20path%20skills%2Fallmystuff.%0Ahttps%3A%2F%2Fraw.githubusercontent.com%2Fmrjeeves%2FAllMyStuff%2Frefs%2Fheads%2Fmain%2Fskills%2Fallmystuff%2FSKILL.md">Install skill in Codex <span aria-hidden="true">↗</span></a>
-          <p class="agent-note">Opens an install request in Codex. Review it and send it to install the skill.</p>
 
           <details class="install-options">
             <summary>Copy a prompt or terminal command</summary>
@@ -277,10 +284,9 @@ https://raw.githubusercontent.com/mrjeeves/AllMyStuff/refs/heads/main/skills/all
             </div>
           </details>
 
-          <a class="source-link" href="https://raw.githubusercontent.com/mrjeeves/AllMyStuff/refs/heads/main/skills/allmystuff/SKILL.md">Read SKILL.md <span aria-hidden="true">↗</span></a>
-          <span class="visually-hidden" id="copy-status" role="status"></span>
-        </section>
-      </div>
+        </div>
+        <span class="visually-hidden" id="copy-status" role="status"></span>
+      </section>
     </div>
   </main>
 
@@ -293,7 +299,7 @@ https://raw.githubusercontent.com/mrjeeves/AllMyStuff/refs/heads/main/skills/all
             <img src="favicon.svg" alt="" width="28" height="28">
             <span>allmystuff<span>.works</span></span>
           </a>
-          <p>Free and open source for Windows, macOS, and Linux.</p>
+          <p>Free and open source. Use it in your browser or on Windows, macOS, and Linux.</p>
         </div>
         <nav class="footer-nav" aria-label="Footer navigation">
           <div>
@@ -308,7 +314,8 @@ https://raw.githubusercontent.com/mrjeeves/AllMyStuff/refs/heads/main/skills/all
           <div>
             <h2>Get started</h2>
             <ul>
-              <li><a href="download/">Download AllMyStuff</a></li>
+              <li><a href="app/">Open the browser app</a></li>
+              <li><a href="download/">Download the desktop app</a></li>
               <li><a href="#agent-skill">Install the agent skill</a></li>
               <li><a href="features/private-networking/#fleet-setup">Connect a device</a></li>
               <li><a href="linux/">Linux compatibility</a></li>
