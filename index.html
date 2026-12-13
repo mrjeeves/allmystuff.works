@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AllMyStuff · Remote access in your browser or on desktop</title>
-  <meta name="description" content="Control your computers, access files, and offer support in a browser. Download AllMyStuff for Windows, macOS, or Linux to keep a computer reachable.">
+  <meta name="description" content="Control your computers and access files from a browser on iPhone, Android or desktop. Download AllMyStuff for Windows, macOS, or Linux to keep a computer reachable.">
   <meta name="theme-color" content="#0a0914">
   <meta property="og:type" content="website">
   <meta property="og:title" content="AllMyStuff · Remote access in your browser or on desktop">
-  <meta property="og:description" content="Control your computers, access files, and offer support in a browser. Download AllMyStuff for Windows, macOS, or Linux to keep a computer reachable.">
+  <meta property="og:description" content="Control your computers and access files from a browser on iPhone, Android or desktop. Download AllMyStuff for Windows, macOS, or Linux to keep a computer reachable.">
   <meta property="og:url" content="https://allmystuff.works/">
   <meta property="og:image" content="https://allmystuff.works/og.png">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -45,60 +45,82 @@
 
   <main>
     <section class="hero" id="idea" aria-labelledby="hero-title">
-      <svg class="paths" viewBox="0 0 1600 500" fill="none" aria-hidden="true">
-        <g stroke="currentColor" stroke-dasharray="2 6">
-          <path d="M-60 325C149 321 130 77 470 80M-4 115C111 114 103 190 267 190"/>
-          <path d="M1660 325C1451 321 1470 77 1130 80M1604 115C1489 114 1497 190 1333 190"/>
-        </g>
-        <g fill="currentColor" stroke="currentColor" stroke-opacity=".22" stroke-width="10">
-          <circle cx="120" cy="252" r="4"/><circle cx="272" cy="116" r="4"/>
-          <circle cx="1480" cy="252" r="4"/><circle cx="1328" cy="116" r="4"/>
-        </g>
-      </svg>
       <div class="wrap">
-        <header class="intro">
-          <h1 id="hero-title">Your computers, <em>one tab away.</em></h1>
-          <p>Control a desktop, grab a file, or open a terminal from wherever you are.</p>
-        </header>
-
-        <div class="editions">
-          <article class="edition web">
-            <div class="edition-copy">
-              <h2>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg>
-                In your browser
-              </h2>
-              <p>Connect to your computers or give support from this tab. No download or browser extension required.</p>
-              <a class="launch" href="app/"><span>Open <span class="qualifier">browser </span>app</span> <span class="arrow" aria-hidden="true">→</span></a>
+        <div class="showcase">
+          <header class="intro">
+            <div class="platforms">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="1.5" width="13" height="21" rx="3"/><path d="M10 4h4m-3.5 15.5h3"/></svg>
+              Works on iPhone and Android
             </div>
-            <a class="product-shot" href="assets/browser.webp" aria-label="Enlarge the browser app screenshot">
-              <span class="frame" aria-hidden="true">
-                <span class="lights"></span>
-                <span class="address"><svg viewBox="0 0 16 16"><path d="M5 7V5a3 3 0 0 1 6 0v2"/><rect x="3" y="7" width="10" height="7" rx="2"/></svg>allmystuff.works/app</span>
-                <svg class="expand" viewBox="0 0 16 16"><path d="M9.5 2H14v4.5M14 2 9 7M2 9.5V14h4.5M2 14l5-5"/></svg>
-              </span>
-              <img src="assets/browser.webp" width="2140" height="1420" fetchpriority="high" alt="AllMyStuff in a browser, choosing among four screens on a sample editing PC.">
-            </a>
-          </article>
-
-          <article class="edition desktop" id="download">
-            <div class="edition-copy">
-              <h2>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3.5" width="20" height="13.5" rx="2"/><path d="M12 17v3.5M7 20.5h10"/></svg>
-                On your desktop
-              </h2>
-              <p>Install on the computer you want to reach. Map drives and host services on Windows, macOS, or Linux.</p>
-              <a class="launch" href="download/"><span>Download<span class="qualifier"> desktop app</span></span> <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11M6 9l4 4 4-4M3 13.5V17h14v-3.5"/></svg></a>
+            <h1 id="hero-title">Your computers,<br><em>one tap away.</em></h1>
+            <p>Control your computer, grab a file, or open a terminal in your phone’s browser. <span>No download needed.</span></p>
+            <div class="launchers">
+              <a class="launch primary" href="app/">Open web app <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+              <a class="launch secondary" id="download" href="download/"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11M6 9l4 4 4-4M3 13.5V17h14v-3.5"/></svg><span class="get">Get desktop app</span><span class="short">Desktop app</span></a>
             </div>
-            <a class="product-shot" href="assets/features/workspaces/overview.webp" aria-label="Enlarge the desktop app screenshot">
-              <span class="frame" aria-hidden="true">
-                <span class="lights"></span>
-                AllMyStuff
-                <svg class="expand" viewBox="0 0 16 16"><path d="M9.5 2H14v4.5M14 2 9 7M2 9.5V14h4.5M2 14l5-5"/></svg>
-              </span>
-              <img src="assets/features/workspaces/overview.webp" width="2140" height="1420" fetchpriority="high" alt="Desktop Tasks overview with Quick access shortcuts, recent connections and alerts.">
-            </a>
-          </article>
+            <p class="home-tip">Add it to your Home Screen for one-tap access.</p>
+            <div class="handoff">
+              <a href="app/" aria-label="Open the AllMyStuff web app">
+                <img src="assets/open-on-phone.svg" width="111" height="111" alt="QR code for https://allmystuff.works/app/">
+              </a>
+              <div>
+                <strong>Scan to try it on your phone</strong>
+                <p>Add it to your Home Screen to launch without browser tabs.</p>
+              </div>
+            </div>
+          </header>
+
+          <div class="showcase-art">
+            <div class="devices">
+              <svg class="orbit" viewBox="0 0 740 560" aria-hidden="true">
+                <defs>
+                  <linearGradient id="wire" x1="0" x2="1"><stop stop-color="#fb51b6"/><stop offset=".68" stop-color="#bd8eff"/><stop offset="1" stop-color="#9076ff"/></linearGradient>
+                </defs>
+                <g fill="none" stroke="url(#wire)" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 7">
+                  <path d="M83 196V83Q83 30 136 30H285Q328 30 328 73V140"/>
+                  <path d="M455 404V464Q455 515 506 515H657Q695 515 695 477V400"/>
+                </g>
+                <g fill="#ffa0da" stroke="#fc44b9" stroke-width="8" stroke-opacity=".2">
+                  <circle cx="83" cy="114" r="4.5"/><circle cx="177" cy="30" r="4.5"/>
+                </g>
+                <circle cx="641" cy="515" r="4.5" fill="#bda7ff" stroke="#9066ff" stroke-width="8" stroke-opacity=".28"/>
+              </svg>
+              <article class="notebook">
+                <h2 class="visually-hidden">In your browser</h2>
+                <a class="product-shot lid" href="assets/browser.webp" aria-label="Enlarge the browser screenshot">
+                  <span class="bezel">
+                    <span class="glass">
+                      <span class="frame" aria-hidden="true">
+                        <span class="lights"></span>
+                        <span class="address"><svg viewBox="0 0 16 16"><path d="M5 7V5a3 3 0 0 1 6 0v2"/><rect x="3" y="7" width="10" height="7" rx="2"/></svg>allmystuff.works/app</span>
+                      </span>
+                      <img src="assets/browser.webp" width="2140" height="1388" fetchpriority="high" alt="Remote control in a browser, with four displays on the Editing PC.">
+                    </span>
+                  </span>
+                </a>
+                <span class="base" aria-hidden="true"></span>
+              </article>
+              <article class="phone">
+                <h2 class="visually-hidden">On your phone</h2>
+                <a class="product-shot handset" href="assets/phone-files.webp" aria-label="Enlarge the mobile web app screenshot">
+                  <span class="oled">
+                    <span class="status" aria-hidden="true">9:41
+                      <svg viewBox="0 0 52 12">
+                        <g fill="currentColor" stroke="none">
+                          <rect y="7" width="2.5" height="4" rx=".6"/><rect x="3.8" y="5" width="2.5" height="6" rx=".6"/><rect x="7.6" y="3" width="2.5" height="8" rx=".6"/><rect x="11.4" y="1" width="2.5" height="10" rx=".6"/>
+                          <rect x="36" y="3" width="11.5" height="6" rx="1"/>
+                        </g>
+                        <path d="M18 4q6-5.5 12 0m-10 2.5q4-3.7 8 0m-6 2.4q2-1.8 4 0M24 10.5h.1" stroke-width="1.8"/>
+                        <rect x="34.5" y="1.5" width="15" height="9" rx="2.2"/><path d="M51.2 5v2"/>
+                      </svg>
+                    </span>
+                    <img src="assets/phone-files.webp" width="728" height="1576" fetchpriority="high" alt="The mobile web app browsing the Editing PC’s project folders, footage and files.">
+                    <span class="gesture" aria-hidden="true"></span>
+                  </span>
+                </a>
+              </article>
+            </div>
+          </div>
         </div>
         <div class="hero-notes">
           <a href="features/private-networking/#fleet-setup">Connecting your first computer? <strong>Start here <span aria-hidden="true">→</span></strong></a>
@@ -203,7 +225,7 @@
             </a>
           </li>
           <li id="sharing">
-            <a class="feature-card" href="features/sharing/" data-task="sharing" data-summary="See what other devices have shared with you.">
+            <a class="feature-card" href="features/sharing/" data-task="sharing" data-summary="Share files from this tab and see what others have shared with you.">
               <img class="feature-thumb" loading="lazy" src="assets/features/sharing.webp" alt="" width="782" height="308" decoding="async">
               <div class="feature-copy">
                 <h3>Sharing</h3>

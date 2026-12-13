@@ -1,7 +1,7 @@
-import { getCurrentWebview as a, Webview as u } from "./webview-CzmK4B1S.js";
-import { W as w } from "./window-D6_JVhnj.js";
-import { listen as p, once as s } from "./event-CGi5_8f3.js";
-import { invoke as l } from "./core-QuRYvMt8.js";
+import { getCurrentWebview as a, Webview as u } from "./webview-CqJoMSyE.js";
+import { Window as w } from "./window-BiBi3NFn.js";
+import { listen as p, once as s } from "./event-BZd9QWXi.js";
+import { i as l } from "./core-BGGCaPHL.js";
 function b() {
   const i = a();
   return new o(i.label, { skip: !0 });

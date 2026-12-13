@@ -1,179 +1,13 @@
-import { SERIALIZE_TO_IPC_FN as r, invoke as i } from "./core-QuRYvMt8.js";
-import { listen as C, once as k, emit as L, emitTo as A, TauriEvent as o } from "./event-CGi5_8f3.js";
-import { t as D } from "./image-JYQ6eFl-.js";
-class v {
-  constructor(...e) {
-    this.type = "Logical", e.length === 1 ? "Logical" in e[0] ? (this.width = e[0].Logical.width, this.height = e[0].Logical.height) : (this.width = e[0].width, this.height = e[0].height) : (this.width = e[0], this.height = e[1]);
-  }
-  /**
-   * Converts the logical size to a physical one.
-   * @example
-   * ```typescript
-   * import { LogicalSize } from '@tauri-apps/api/dpi';
-   * import { getCurrentWindow } from '@tauri-apps/api/window';
-   *
-   * const appWindow = getCurrentWindow();
-   * const factor = await appWindow.scaleFactor();
-   * const size = new LogicalSize(400, 500);
-   * const physical = size.toPhysical(factor);
-   * ```
-   *
-   * @since 2.0.0
-   */
-  toPhysical(e) {
-    return new h(this.width * e, this.height * e);
-  }
-  [r]() {
-    return {
-      width: this.width,
-      height: this.height
-    };
-  }
-  toJSON() {
-    return this[r]();
-  }
-}
-class h {
-  constructor(...e) {
-    this.type = "Physical", e.length === 1 ? "Physical" in e[0] ? (this.width = e[0].Physical.width, this.height = e[0].Physical.height) : (this.width = e[0].width, this.height = e[0].height) : (this.width = e[0], this.height = e[1]);
-  }
-  /**
-   * Converts the physical size to a logical one.
-   * @example
-   * ```typescript
-   * import { getCurrentWindow } from '@tauri-apps/api/window';
-   * const appWindow = getCurrentWindow();
-   * const factor = await appWindow.scaleFactor();
-   * const size = await appWindow.innerSize(); // PhysicalSize
-   * const logical = size.toLogical(factor);
-   * ```
-   */
-  toLogical(e) {
-    return new v(this.width / e, this.height / e);
-  }
-  [r]() {
-    return {
-      width: this.width,
-      height: this.height
-    };
-  }
-  toJSON() {
-    return this[r]();
-  }
-}
-class c {
-  constructor(e) {
-    this.size = e;
-  }
-  toLogical(e) {
-    return this.size instanceof v ? this.size : this.size.toLogical(e);
-  }
-  toPhysical(e) {
-    return this.size instanceof h ? this.size : this.size.toPhysical(e);
-  }
-  [r]() {
-    return {
-      [`${this.size.type}`]: {
-        width: this.size.width,
-        height: this.size.height
-      }
-    };
-  }
-  toJSON() {
-    return this[r]();
-  }
-}
-class f {
-  constructor(...e) {
-    this.type = "Logical", e.length === 1 ? "Logical" in e[0] ? (this.x = e[0].Logical.x, this.y = e[0].Logical.y) : (this.x = e[0].x, this.y = e[0].y) : (this.x = e[0], this.y = e[1]);
-  }
-  /**
-   * Converts the logical position to a physical one.
-   * @example
-   * ```typescript
-   * import { LogicalPosition } from '@tauri-apps/api/dpi';
-   * import { getCurrentWindow } from '@tauri-apps/api/window';
-   *
-   * const appWindow = getCurrentWindow();
-   * const factor = await appWindow.scaleFactor();
-   * const position = new LogicalPosition(400, 500);
-   * const physical = position.toPhysical(factor);
-   * ```
-   *
-   * @since 2.0.0
-   */
-  toPhysical(e) {
-    return new a(this.x * e, this.y * e);
-  }
-  [r]() {
-    return {
-      x: this.x,
-      y: this.y
-    };
-  }
-  toJSON() {
-    return this[r]();
-  }
-}
-class a {
-  constructor(...e) {
-    this.type = "Physical", e.length === 1 ? "Physical" in e[0] ? (this.x = e[0].Physical.x, this.y = e[0].Physical.y) : (this.x = e[0].x, this.y = e[0].y) : (this.x = e[0], this.y = e[1]);
-  }
-  /**
-   * Converts the physical position to a logical one.
-   * @example
-   * ```typescript
-   * import { PhysicalPosition } from '@tauri-apps/api/dpi';
-   * import { getCurrentWindow } from '@tauri-apps/api/window';
-   *
-   * const appWindow = getCurrentWindow();
-   * const factor = await appWindow.scaleFactor();
-   * const position = new PhysicalPosition(400, 500);
-   * const physical = position.toLogical(factor);
-   * ```
-   *
-   * @since 2.0.0
-   */
-  toLogical(e) {
-    return new f(this.x / e, this.y / e);
-  }
-  [r]() {
-    return {
-      x: this.x,
-      y: this.y
-    };
-  }
-  toJSON() {
-    return this[r]();
-  }
-}
-class w {
-  constructor(e) {
-    this.position = e;
-  }
-  toLogical(e) {
-    return this.position instanceof f ? this.position : this.position.toLogical(e);
-  }
-  toPhysical(e) {
-    return this.position instanceof a ? this.position : this.position.toPhysical(e);
-  }
-  [r]() {
-    return {
-      [`${this.position.type}`]: {
-        x: this.position.x,
-        y: this.position.y
-      }
-    };
-  }
-  toJSON() {
-    return this[r]();
-  }
-}
-var b;
-(function(t) {
-  t[t.Critical = 1] = "Critical", t[t.Informational = 2] = "Informational";
-})(b || (b = {}));
-class P {
+import { P as o, a as w, S as u, b as c, L as T } from "./dpi-BJst8UGT.js";
+import { c as V } from "./dpi-BJst8UGT.js";
+import { listen as W, once as k, emit as C, emitTo as S, TauriEvent as s } from "./event-BZd9QWXi.js";
+import { i as n } from "./core-BGGCaPHL.js";
+import { t as g } from "./image-DqqtM_a-.js";
+var h;
+(function(i) {
+  i[i.Critical = 1] = "Critical", i[i.Informational = 2] = "Informational";
+})(h || (h = {}));
+class A {
   constructor(e) {
     this._preventDefault = !1, this.event = e.event, this.id = e.id;
   }
@@ -184,24 +18,24 @@ class P {
     return this._preventDefault;
   }
 }
-var g;
-(function(t) {
-  t.None = "none", t.Normal = "normal", t.Indeterminate = "indeterminate", t.Paused = "paused", t.Error = "error";
-})(g || (g = {}));
-function W() {
-  return new z(window.__TAURI_INTERNALS__.metadata.currentWindow.label, {
+var y;
+(function(i) {
+  i.None = "none", i.Normal = "normal", i.Indeterminate = "indeterminate", i.Paused = "paused", i.Error = "error";
+})(y || (y = {}));
+function O() {
+  return new D(window.__TAURI_INTERNALS__.metadata.currentWindow.label, {
     // @ts-expect-error `skip` is not defined in the public API but it is handled by the constructor
     skip: !0
   });
 }
-async function d() {
-  return i("plugin:window|get_all_windows").then((t) => t.map((e) => new z(e, {
+async function b() {
+  return n("plugin:window|get_all_windows").then((i) => i.map((e) => new D(e, {
     // @ts-expect-error `skip` is not defined in the public API but it is handled by the constructor
     skip: !0
   })));
 }
 const p = ["tauri://created", "tauri://error"];
-class z {
+class D {
   /**
    * Creates a new Window.
    * @example
@@ -219,15 +53,15 @@ class z {
    * @param label The unique window label. Must be alphanumeric: `a-zA-Z-/:_`.
    * @returns The {@link Window} instance to communicate with the window.
    */
-  constructor(e, n = {}) {
-    var l;
-    this.label = e, this.listeners = /* @__PURE__ */ Object.create(null), n?.skip || i("plugin:window|create", {
+  constructor(e, l = {}) {
+    var a;
+    this.label = e, this.listeners = /* @__PURE__ */ Object.create(null), l?.skip || n("plugin:window|create", {
       options: {
-        ...n,
-        parent: typeof n.parent == "string" ? n.parent : (l = n.parent) === null || l === void 0 ? void 0 : l.label,
+        ...l,
+        parent: typeof l.parent == "string" ? l.parent : (a = l.parent) === null || a === void 0 ? void 0 : a.label,
         label: e
       }
-    }).then(async () => this.emit("tauri://created")).catch(async (u) => this.emit("tauri://error", u));
+    }).then(async () => this.emit("tauri://created")).catch(async (r) => this.emit("tauri://error", r));
   }
   /**
    * Gets the Window associated with the given label.
@@ -241,20 +75,20 @@ class z {
    * @returns The Window instance to communicate with the window or null if the window doesn't exist.
    */
   static async getByLabel(e) {
-    var n;
-    return (n = (await d()).find((l) => l.label === e)) !== null && n !== void 0 ? n : null;
+    var l;
+    return (l = (await b()).find((a) => a.label === e)) !== null && l !== void 0 ? l : null;
   }
   /**
    * Get an instance of `Window` for the current window.
    */
   static getCurrent() {
-    return W();
+    return O();
   }
   /**
    * Gets a list of instances of `Window` for all available windows.
    */
   static async getAll() {
-    return d();
+    return b();
   }
   /**
    *  Gets the focused window.
@@ -267,7 +101,7 @@ class z {
    * @returns The Window instance or `undefined` if there is not any focused window.
    */
   static async getFocusedWindow() {
-    for (const e of await d())
+    for (const e of await b())
       if (await e.isFocused())
         return e;
     return null;
@@ -291,11 +125,11 @@ class z {
    * @returns A promise resolving to a function to unlisten to the event.
    * Note that removing the listener is required if your listener goes out of scope e.g. the component is unmounted.
    */
-  async listen(e, n) {
-    return this._handleTauriEvent(e, n) ? () => {
-      const l = this.listeners[e];
-      l.splice(l.indexOf(n), 1);
-    } : C(e, n, {
+  async listen(e, l) {
+    return this._handleTauriEvent(e, l) ? () => {
+      const a = this.listeners[e];
+      a.splice(a.indexOf(l), 1);
+    } : W(e, l, {
       target: { kind: "Window", label: this.label }
     });
   }
@@ -318,11 +152,11 @@ class z {
    * @returns A promise resolving to a function to unlisten to the event.
    * Note that removing the listener is required if your listener goes out of scope e.g. the component is unmounted.
    */
-  async once(e, n) {
-    return this._handleTauriEvent(e, n) ? () => {
-      const l = this.listeners[e];
-      l.splice(l.indexOf(n), 1);
-    } : k(e, n, {
+  async once(e, l) {
+    return this._handleTauriEvent(e, l) ? () => {
+      const a = this.listeners[e];
+      a.splice(a.indexOf(l), 1);
+    } : k(e, l, {
       target: { kind: "Window", label: this.label }
     });
   }
@@ -337,17 +171,17 @@ class z {
    * @param event Event name. Must include only alphanumeric characters, `-`, `/`, `:` and `_`.
    * @param payload Event payload.
    */
-  async emit(e, n) {
+  async emit(e, l) {
     if (p.includes(e)) {
-      for (const l of this.listeners[e] || [])
-        l({
+      for (const a of this.listeners[e] || [])
+        a({
           event: e,
           id: -1,
-          payload: n
+          payload: l
         });
       return;
     }
-    return L(e, n);
+    return C(e, l);
   }
   /**
    * Emits an event to all {@link EventTarget|targets} matching the given target.
@@ -361,21 +195,21 @@ class z {
    * @param event Event name. Must include only alphanumeric characters, `-`, `/`, `:` and `_`.
    * @param payload Event payload.
    */
-  async emitTo(e, n, l) {
-    if (p.includes(n)) {
-      for (const u of this.listeners[n] || [])
-        u({
-          event: n,
+  async emitTo(e, l, a) {
+    if (p.includes(l)) {
+      for (const r of this.listeners[l] || [])
+        r({
+          event: l,
           id: -1,
-          payload: l
+          payload: a
         });
       return;
     }
-    return A(e, n, l);
+    return S(e, l, a);
   }
   /** @ignore */
-  _handleTauriEvent(e, n) {
-    return p.includes(e) ? (e in this.listeners ? this.listeners[e].push(n) : this.listeners[e] = [n], !0) : !1;
+  _handleTauriEvent(e, l) {
+    return p.includes(e) ? (e in this.listeners ? this.listeners[e].push(l) : this.listeners[e] = [l], !0) : !1;
   }
   // Getters
   /**
@@ -389,7 +223,7 @@ class z {
    * @returns The window's monitor scale factor.
    */
   async scaleFactor() {
-    return i("plugin:window|scale_factor", {
+    return n("plugin:window|scale_factor", {
       label: this.label
     });
   }
@@ -404,9 +238,9 @@ class z {
    * @returns The window's inner position.
    */
   async innerPosition() {
-    return i("plugin:window|inner_position", {
+    return n("plugin:window|inner_position", {
       label: this.label
-    }).then((e) => new a(e));
+    }).then((e) => new o(e));
   }
   /**
    * The position of the top-left hand corner of the window relative to the top-left hand corner of the desktop.
@@ -419,9 +253,9 @@ class z {
    * @returns The window's outer position.
    */
   async outerPosition() {
-    return i("plugin:window|outer_position", {
+    return n("plugin:window|outer_position", {
       label: this.label
-    }).then((e) => new a(e));
+    }).then((e) => new o(e));
   }
   /**
    * The physical size of the window's client area.
@@ -435,9 +269,9 @@ class z {
    * @returns The window's inner size.
    */
   async innerSize() {
-    return i("plugin:window|inner_size", {
+    return n("plugin:window|inner_size", {
       label: this.label
-    }).then((e) => new h(e));
+    }).then((e) => new w(e));
   }
   /**
    * The physical size of the entire window.
@@ -451,9 +285,9 @@ class z {
    * @returns The window's outer size.
    */
   async outerSize() {
-    return i("plugin:window|outer_size", {
+    return n("plugin:window|outer_size", {
       label: this.label
-    }).then((e) => new h(e));
+    }).then((e) => new w(e));
   }
   /**
    * Gets the window's current fullscreen state.
@@ -466,7 +300,7 @@ class z {
    * @returns Whether the window is in fullscreen mode or not.
    */
   async isFullscreen() {
-    return i("plugin:window|is_fullscreen", {
+    return n("plugin:window|is_fullscreen", {
       label: this.label
     });
   }
@@ -479,7 +313,7 @@ class z {
    * ```
    */
   async isMinimized() {
-    return i("plugin:window|is_minimized", {
+    return n("plugin:window|is_minimized", {
       label: this.label
     });
   }
@@ -494,7 +328,7 @@ class z {
    * @returns Whether the window is maximized or not.
    */
   async isMaximized() {
-    return i("plugin:window|is_maximized", {
+    return n("plugin:window|is_maximized", {
       label: this.label
     });
   }
@@ -509,7 +343,7 @@ class z {
    * @returns Whether the window is focused or not.
    */
   async isFocused() {
-    return i("plugin:window|is_focused", {
+    return n("plugin:window|is_focused", {
       label: this.label
     });
   }
@@ -524,7 +358,7 @@ class z {
    * @returns Whether the window is decorated or not.
    */
   async isDecorated() {
-    return i("plugin:window|is_decorated", {
+    return n("plugin:window|is_decorated", {
       label: this.label
     });
   }
@@ -539,7 +373,7 @@ class z {
    * @returns Whether the window is resizable or not.
    */
   async isResizable() {
-    return i("plugin:window|is_resizable", {
+    return n("plugin:window|is_resizable", {
       label: this.label
     });
   }
@@ -559,7 +393,7 @@ class z {
    * @returns Whether the window's native maximize button is enabled or not.
    */
   async isMaximizable() {
-    return i("plugin:window|is_maximizable", {
+    return n("plugin:window|is_maximizable", {
       label: this.label
     });
   }
@@ -579,7 +413,7 @@ class z {
    * @returns Whether the window's native minimize button is enabled or not.
    */
   async isMinimizable() {
-    return i("plugin:window|is_minimizable", {
+    return n("plugin:window|is_minimizable", {
       label: this.label
     });
   }
@@ -599,7 +433,7 @@ class z {
    * @returns Whether the window's native close button is enabled or not.
    */
   async isClosable() {
-    return i("plugin:window|is_closable", {
+    return n("plugin:window|is_closable", {
       label: this.label
     });
   }
@@ -614,7 +448,7 @@ class z {
    * @returns Whether the window is visible or not.
    */
   async isVisible() {
-    return i("plugin:window|is_visible", {
+    return n("plugin:window|is_visible", {
       label: this.label
     });
   }
@@ -627,7 +461,7 @@ class z {
    * ```
    */
   async title() {
-    return i("plugin:window|title", {
+    return n("plugin:window|title", {
       label: this.label
     });
   }
@@ -647,7 +481,7 @@ class z {
    * @returns The window theme.
    */
   async theme() {
-    return i("plugin:window|theme", {
+    return n("plugin:window|theme", {
       label: this.label
     });
   }
@@ -662,17 +496,17 @@ class z {
    * @returns Whether the window is visible or not.
    */
   async isAlwaysOnTop() {
-    return i("plugin:window|is_always_on_top", {
+    return n("plugin:window|is_always_on_top", {
       label: this.label
     });
   }
   async activityName() {
-    return i("plugin:window|activity_name", {
+    return n("plugin:window|activity_name", {
       label: this.label
     });
   }
   async sceneIdentifier() {
-    return i("plugin:window|scene_identifier", {
+    return n("plugin:window|scene_identifier", {
       label: this.label
     });
   }
@@ -688,7 +522,7 @@ class z {
    * @returns A promise indicating the success or failure of the operation.
    */
   async center() {
-    return i("plugin:window|center", {
+    return n("plugin:window|center", {
       label: this.label
     });
   }
@@ -713,10 +547,10 @@ class z {
    * @returns A promise indicating the success or failure of the operation.
    */
   async requestUserAttention(e) {
-    let n = null;
-    return e && (e === b.Critical ? n = { type: "Critical" } : n = { type: "Informational" }), i("plugin:window|request_user_attention", {
+    let l = null;
+    return e && (e === h.Critical ? l = { type: "Critical" } : l = { type: "Informational" }), n("plugin:window|request_user_attention", {
       label: this.label,
-      value: n
+      value: l
     });
   }
   /**
@@ -730,7 +564,7 @@ class z {
    * @returns A promise indicating the success or failure of the operation.
    */
   async setResizable(e) {
-    return i("plugin:window|set_resizable", {
+    return n("plugin:window|set_resizable", {
       label: this.label,
       value: e
     });
@@ -748,7 +582,7 @@ class z {
    * @since 2.0.0
    */
   async setEnabled(e) {
-    return i("plugin:window|set_enabled", {
+    return n("plugin:window|set_enabled", {
       label: this.label,
       value: e
     });
@@ -766,7 +600,7 @@ class z {
    * @since 2.0.0
    */
   async isEnabled() {
-    return i("plugin:window|is_enabled", {
+    return n("plugin:window|is_enabled", {
       label: this.label
     });
   }
@@ -788,7 +622,7 @@ class z {
    * @returns A promise indicating the success or failure of the operation.
    */
   async setMaximizable(e) {
-    return i("plugin:window|set_maximizable", {
+    return n("plugin:window|set_maximizable", {
       label: this.label,
       value: e
     });
@@ -809,7 +643,7 @@ class z {
    * @returns A promise indicating the success or failure of the operation.
    */
   async setMinimizable(e) {
-    return i("plugin:window|set_minimizable", {
+    return n("plugin:window|set_minimizable", {
       label: this.label,
       value: e
     });
@@ -831,7 +665,7 @@ class z {
    * @returns A promise indicating the success or failure of the operation.
    */
   async setClosable(e) {
-    return i("plugin:window|set_closable", {
+    return n("plugin:window|set_closable", {
       label: this.label,
       value: e
     });
@@ -848,7 +682,7 @@ class z {
    * @returns A promise indicating the success or failure of the operation.
    */
   async setTitle(e) {
-    return i("plugin:window|set_title", {
+    return n("plugin:window|set_title", {
       label: this.label,
       value: e
     });
@@ -864,7 +698,7 @@ class z {
    * @returns A promise indicating the success or failure of the operation.
    */
   async maximize() {
-    return i("plugin:window|maximize", {
+    return n("plugin:window|maximize", {
       label: this.label
     });
   }
@@ -879,7 +713,7 @@ class z {
    * @returns A promise indicating the success or failure of the operation.
    */
   async unmaximize() {
-    return i("plugin:window|unmaximize", {
+    return n("plugin:window|unmaximize", {
       label: this.label
     });
   }
@@ -894,7 +728,7 @@ class z {
    * @returns A promise indicating the success or failure of the operation.
    */
   async toggleMaximize() {
-    return i("plugin:window|toggle_maximize", {
+    return n("plugin:window|toggle_maximize", {
       label: this.label
     });
   }
@@ -909,7 +743,7 @@ class z {
    * @returns A promise indicating the success or failure of the operation.
    */
   async minimize() {
-    return i("plugin:window|minimize", {
+    return n("plugin:window|minimize", {
       label: this.label
     });
   }
@@ -924,7 +758,7 @@ class z {
    * @returns A promise indicating the success or failure of the operation.
    */
   async unminimize() {
-    return i("plugin:window|unminimize", {
+    return n("plugin:window|unminimize", {
       label: this.label
     });
   }
@@ -939,7 +773,7 @@ class z {
    * @returns A promise indicating the success or failure of the operation.
    */
   async show() {
-    return i("plugin:window|show", {
+    return n("plugin:window|show", {
       label: this.label
     });
   }
@@ -954,7 +788,7 @@ class z {
    * @returns A promise indicating the success or failure of the operation.
    */
   async hide() {
-    return i("plugin:window|hide", {
+    return n("plugin:window|hide", {
       label: this.label
     });
   }
@@ -971,7 +805,7 @@ class z {
    * @returns A promise indicating the success or failure of the operation.
    */
   async close() {
-    return i("plugin:window|close", {
+    return n("plugin:window|close", {
       label: this.label
     });
   }
@@ -986,7 +820,7 @@ class z {
    * @returns A promise indicating the success or failure of the operation.
    */
   async destroy() {
-    return i("plugin:window|destroy", {
+    return n("plugin:window|destroy", {
       label: this.label
     });
   }
@@ -1002,7 +836,7 @@ class z {
    * @returns A promise indicating the success or failure of the operation.
    */
   async setDecorations(e) {
-    return i("plugin:window|set_decorations", {
+    return n("plugin:window|set_decorations", {
       label: this.label,
       value: e
     });
@@ -1027,7 +861,7 @@ class z {
    * @returns A promise indicating the success or failure of the operation.
    */
   async setShadow(e) {
-    return i("plugin:window|set_shadow", {
+    return n("plugin:window|set_shadow", {
       label: this.label,
       value: e
     });
@@ -1036,7 +870,7 @@ class z {
    * Set window effects.
    */
   async setEffects(e) {
-    return i("plugin:window|set_effects", {
+    return n("plugin:window|set_effects", {
       label: this.label,
       value: e
     });
@@ -1045,7 +879,7 @@ class z {
    * Clear any applied effects if possible.
    */
   async clearEffects() {
-    return i("plugin:window|set_effects", {
+    return n("plugin:window|set_effects", {
       label: this.label,
       value: null
     });
@@ -1062,7 +896,7 @@ class z {
    * @returns A promise indicating the success or failure of the operation.
    */
   async setAlwaysOnTop(e) {
-    return i("plugin:window|set_always_on_top", {
+    return n("plugin:window|set_always_on_top", {
       label: this.label,
       value: e
     });
@@ -1079,7 +913,7 @@ class z {
    * @returns A promise indicating the success or failure of the operation.
    */
   async setAlwaysOnBottom(e) {
-    return i("plugin:window|set_always_on_bottom", {
+    return n("plugin:window|set_always_on_bottom", {
       label: this.label,
       value: e
     });
@@ -1095,7 +929,7 @@ class z {
    * @returns A promise indicating the success or failure of the operation.
    */
   async setContentProtected(e) {
-    return i("plugin:window|set_content_protected", {
+    return n("plugin:window|set_content_protected", {
       label: this.label,
       value: e
     });
@@ -1112,9 +946,9 @@ class z {
    * @returns A promise indicating the success or failure of the operation.
    */
   async setSize(e) {
-    return i("plugin:window|set_size", {
+    return n("plugin:window|set_size", {
       label: this.label,
-      value: e instanceof c ? e : new c(e)
+      value: e instanceof u ? e : new u(e)
     });
   }
   /**
@@ -1129,9 +963,9 @@ class z {
    * @returns A promise indicating the success or failure of the operation.
    */
   async setMinSize(e) {
-    return i("plugin:window|set_min_size", {
+    return n("plugin:window|set_min_size", {
       label: this.label,
-      value: e instanceof c ? e : e ? new c(e) : null
+      value: e instanceof u ? e : e ? new u(e) : null
     });
   }
   /**
@@ -1146,9 +980,9 @@ class z {
    * @returns A promise indicating the success or failure of the operation.
    */
   async setMaxSize(e) {
-    return i("plugin:window|set_max_size", {
+    return n("plugin:window|set_max_size", {
       label: this.label,
-      value: e instanceof c ? e : e ? new c(e) : null
+      value: e instanceof u ? e : e ? new u(e) : null
     });
   }
   /**
@@ -1163,16 +997,16 @@ class z {
    * @returns A promise indicating the success or failure of the operation.
    */
   async setSizeConstraints(e) {
-    function n(l) {
-      return l ? { Logical: l } : null;
+    function l(a) {
+      return a ? { Logical: a } : null;
     }
-    return i("plugin:window|set_size_constraints", {
+    return n("plugin:window|set_size_constraints", {
       label: this.label,
       value: {
-        minWidth: n(e?.minWidth),
-        minHeight: n(e?.minHeight),
-        maxWidth: n(e?.maxWidth),
-        maxHeight: n(e?.maxHeight)
+        minWidth: l(e?.minWidth),
+        minHeight: l(e?.minHeight),
+        maxWidth: l(e?.maxWidth),
+        maxHeight: l(e?.maxHeight)
       }
     });
   }
@@ -1188,9 +1022,9 @@ class z {
    * @returns A promise indicating the success or failure of the operation.
    */
   async setPosition(e) {
-    return i("plugin:window|set_position", {
+    return n("plugin:window|set_position", {
       label: this.label,
-      value: e instanceof w ? e : new w(e)
+      value: e instanceof c ? e : new c(e)
     });
   }
   /**
@@ -1205,7 +1039,7 @@ class z {
    * @returns A promise indicating the success or failure of the operation.
    */
   async setFullscreen(e) {
-    return i("plugin:window|set_fullscreen", {
+    return n("plugin:window|set_fullscreen", {
       label: this.label,
       value: e
     });
@@ -1220,7 +1054,7 @@ class z {
    * @returns A promise indicating the success or failure of the operation.
    */
   async setSimpleFullscreen(e) {
-    return i("plugin:window|set_simple_fullscreen", {
+    return n("plugin:window|set_simple_fullscreen", {
       label: this.label,
       value: e
     });
@@ -1236,7 +1070,7 @@ class z {
    * @returns A promise indicating the success or failure of the operation.
    */
   async setFocus() {
-    return i("plugin:window|set_focus", {
+    return n("plugin:window|set_focus", {
       label: this.label
     });
   }
@@ -1258,7 +1092,7 @@ class z {
    * @returns A promise indicating the success or failure of the operation.
    */
   async setFocusable(e) {
-    return i("plugin:window|set_focusable", {
+    return n("plugin:window|set_focusable", {
       label: this.label,
       value: e
     });
@@ -1282,9 +1116,9 @@ class z {
    * @returns A promise indicating the success or failure of the operation.
    */
   async setIcon(e) {
-    return i("plugin:window|set_icon", {
+    return n("plugin:window|set_icon", {
       label: this.label,
-      value: D(e)
+      value: g(e)
     });
   }
   /**
@@ -1303,7 +1137,7 @@ class z {
    * @returns A promise indicating the success or failure of the operation.
    */
   async setSkipTaskbar(e) {
-    return i("plugin:window|set_skip_taskbar", {
+    return n("plugin:window|set_skip_taskbar", {
       label: this.label,
       value: e
     });
@@ -1328,7 +1162,7 @@ class z {
    * @returns A promise indicating the success or failure of the operation.
    */
   async setCursorGrab(e) {
-    return i("plugin:window|set_cursor_grab", {
+    return n("plugin:window|set_cursor_grab", {
       label: this.label,
       value: e
     });
@@ -1351,7 +1185,7 @@ class z {
    * @returns A promise indicating the success or failure of the operation.
    */
   async setCursorVisible(e) {
-    return i("plugin:window|set_cursor_visible", {
+    return n("plugin:window|set_cursor_visible", {
       label: this.label,
       value: e
     });
@@ -1368,7 +1202,7 @@ class z {
    * @returns A promise indicating the success or failure of the operation.
    */
   async setCursorIcon(e) {
-    return i("plugin:window|set_cursor_icon", {
+    return n("plugin:window|set_cursor_icon", {
       label: this.label,
       value: e
     });
@@ -1386,7 +1220,7 @@ class z {
    * @since 2.1.0
    */
   async setBackgroundColor(e) {
-    return i("plugin:window|set_background_color", { color: e });
+    return n("plugin:window|set_background_color", { color: e });
   }
   /**
    * Changes the position of the cursor in window coordinates.
@@ -1400,9 +1234,9 @@ class z {
    * @returns A promise indicating the success or failure of the operation.
    */
   async setCursorPosition(e) {
-    return i("plugin:window|set_cursor_position", {
+    return n("plugin:window|set_cursor_position", {
       label: this.label,
-      value: e instanceof w ? e : new w(e)
+      value: e instanceof c ? e : new c(e)
     });
   }
   /**
@@ -1418,7 +1252,7 @@ class z {
    * @returns A promise indicating the success or failure of the operation.
    */
   async setIgnoreCursorEvents(e) {
-    return i("plugin:window|set_ignore_cursor_events", {
+    return n("plugin:window|set_ignore_cursor_events", {
       label: this.label,
       value: e
     });
@@ -1434,7 +1268,7 @@ class z {
    * @return A promise indicating the success or failure of the operation.
    */
   async startDragging() {
-    return i("plugin:window|start_dragging", {
+    return n("plugin:window|start_dragging", {
       label: this.label
     });
   }
@@ -1449,7 +1283,7 @@ class z {
    * @return A promise indicating the success or failure of the operation.
    */
   async startResizeDragging(e) {
-    return i("plugin:window|start_resize_dragging", {
+    return n("plugin:window|start_resize_dragging", {
       label: this.label,
       value: e
     });
@@ -1471,7 +1305,7 @@ class z {
    * @return A promise indicating the success or failure of the operation.
    */
   async setBadgeCount(e) {
-    return i("plugin:window|set_badge_count", {
+    return n("plugin:window|set_badge_count", {
       label: this.label,
       value: e
     });
@@ -1489,7 +1323,7 @@ class z {
    * @return A promise indicating the success or failure of the operation.
    */
   async setBadgeLabel(e) {
-    return i("plugin:window|set_badge_label", {
+    return n("plugin:window|set_badge_label", {
       label: this.label,
       value: e
     });
@@ -1517,9 +1351,9 @@ class z {
    * @return A promise indicating the success or failure of the operation.
    */
   async setOverlayIcon(e) {
-    return i("plugin:window|set_overlay_icon", {
+    return n("plugin:window|set_overlay_icon", {
       label: this.label,
-      value: e ? D(e) : void 0
+      value: e ? g(e) : void 0
     });
   }
   /**
@@ -1542,7 +1376,7 @@ class z {
    * @return A promise indicating the success or failure of the operation.
    */
   async setProgressBar(e) {
-    return i("plugin:window|set_progress_bar", {
+    return n("plugin:window|set_progress_bar", {
       label: this.label,
       value: e
     });
@@ -1557,7 +1391,7 @@ class z {
    * @since 2.0.0
    */
   async setVisibleOnAllWorkspaces(e) {
-    return i("plugin:window|set_visible_on_all_workspaces", {
+    return n("plugin:window|set_visible_on_all_workspaces", {
       label: this.label,
       value: e
     });
@@ -1568,7 +1402,7 @@ class z {
    * @since 2.0.0
    */
   async setTitleBarStyle(e) {
-    return i("plugin:window|set_title_bar_style", {
+    return n("plugin:window|set_title_bar_style", {
       label: this.label,
       value: e
     });
@@ -1584,7 +1418,7 @@ class z {
    * @since 2.0.0
    */
   async setTheme(e) {
-    return i("plugin:window|set_theme", {
+    return n("plugin:window|set_theme", {
       label: this.label,
       value: e
     });
@@ -1608,8 +1442,8 @@ class z {
    * Note that removing the listener is required if your listener goes out of scope e.g. the component is unmounted.
    */
   async onResized(e) {
-    return this.listen(o.WINDOW_RESIZED, (n) => {
-      n.payload = new h(n.payload), e(n);
+    return this.listen(s.WINDOW_RESIZED, (l) => {
+      l.payload = new w(l.payload), e(l);
     });
   }
   /**
@@ -1630,8 +1464,8 @@ class z {
    * Note that removing the listener is required if your listener goes out of scope e.g. the component is unmounted.
    */
   async onMoved(e) {
-    return this.listen(o.WINDOW_MOVED, (n) => {
-      n.payload = new a(n.payload), e(n);
+    return this.listen(s.WINDOW_MOVED, (l) => {
+      l.payload = new o(l.payload), e(l);
     });
   }
   /**
@@ -1657,9 +1491,9 @@ class z {
    * Note that removing the listener is required if your listener goes out of scope e.g. the component is unmounted.
    */
   async onCloseRequested(e) {
-    return this.listen(o.WINDOW_CLOSE_REQUESTED, async (n) => {
-      const l = new P(n);
-      await e(l), l.isPreventDefault() || await this.destroy();
+    return this.listen(s.WINDOW_CLOSE_REQUESTED, async (l) => {
+      const a = new A(l);
+      await e(a), a.isPreventDefault() || await this.destroy();
     });
   }
   /**
@@ -1688,37 +1522,37 @@ class z {
    * Note that removing the listener is required if your listener goes out of scope e.g. the component is unmounted.
    */
   async onDragDropEvent(e) {
-    const n = await this.listen(o.DRAG_ENTER, (s) => {
+    const l = await this.listen(s.DRAG_ENTER, (t) => {
       e({
-        ...s,
+        ...t,
         payload: {
           type: "enter",
-          paths: s.payload.paths,
-          position: new a(s.payload.position)
+          paths: t.payload.paths,
+          position: new o(t.payload.position)
         }
       });
-    }), l = await this.listen(o.DRAG_OVER, (s) => {
+    }), a = await this.listen(s.DRAG_OVER, (t) => {
       e({
-        ...s,
+        ...t,
         payload: {
           type: "over",
-          position: new a(s.payload.position)
+          position: new o(t.payload.position)
         }
       });
-    }), u = await this.listen(o.DRAG_DROP, (s) => {
+    }), r = await this.listen(s.DRAG_DROP, (t) => {
       e({
-        ...s,
+        ...t,
         payload: {
           type: "drop",
-          paths: s.payload.paths,
-          position: new a(s.payload.position)
+          paths: t.payload.paths,
+          position: new o(t.payload.position)
         }
       });
-    }), O = await this.listen(o.DRAG_LEAVE, (s) => {
-      e({ ...s, payload: { type: "leave" } });
+    }), f = await this.listen(s.DRAG_LEAVE, (t) => {
+      e({ ...t, payload: { type: "leave" } });
     });
     return () => {
-      n(), u(), l(), O();
+      l(), r(), a(), f();
     };
   }
   /**
@@ -1739,13 +1573,13 @@ class z {
    * Note that removing the listener is required if your listener goes out of scope e.g. the component is unmounted.
    */
   async onFocusChanged(e) {
-    const n = await this.listen(o.WINDOW_FOCUS, (u) => {
-      e({ ...u, payload: !0 });
-    }), l = await this.listen(o.WINDOW_BLUR, (u) => {
-      e({ ...u, payload: !1 });
+    const l = await this.listen(s.WINDOW_FOCUS, (r) => {
+      e({ ...r, payload: !0 });
+    }), a = await this.listen(s.WINDOW_BLUR, (r) => {
+      e({ ...r, payload: !1 });
     });
     return () => {
-      n(), l();
+      l(), a();
     };
   }
   /**
@@ -1770,7 +1604,7 @@ class z {
    * Note that removing the listener is required if your listener goes out of scope e.g. the component is unmounted.
    */
   async onScaleChanged(e) {
-    return this.listen(o.WINDOW_SCALE_FACTOR_CHANGED, e);
+    return this.listen(s.WINDOW_SCALE_FACTOR_CHANGED, e);
   }
   /**
    * Listen to the system theme change.
@@ -1790,89 +1624,71 @@ class z {
    * Note that removing the listener is required if your listener goes out of scope e.g. the component is unmounted.
    */
   async onThemeChanged(e) {
-    return this.listen(o.WINDOW_THEME_CHANGED, e);
+    return this.listen(s.WINDOW_THEME_CHANGED, e);
   }
 }
-var x;
-(function(t) {
-  t.Disabled = "disabled", t.Throttle = "throttle", t.Suspend = "suspend";
-})(x || (x = {}));
-var S;
-(function(t) {
-  t.Default = "default", t.FluentOverlay = "fluentOverlay";
-})(S || (S = {}));
 var _;
-(function(t) {
-  t.AppearanceBased = "appearanceBased", t.Light = "light", t.Dark = "dark", t.MediumLight = "mediumLight", t.UltraDark = "ultraDark", t.Titlebar = "titlebar", t.Selection = "selection", t.Menu = "menu", t.Popover = "popover", t.Sidebar = "sidebar", t.HeaderView = "headerView", t.Sheet = "sheet", t.WindowBackground = "windowBackground", t.HudWindow = "hudWindow", t.FullScreenUI = "fullScreenUI", t.Tooltip = "tooltip", t.ContentBackground = "contentBackground", t.UnderWindowBackground = "underWindowBackground", t.UnderPageBackground = "underPageBackground", t.Mica = "mica", t.Blur = "blur", t.Acrylic = "acrylic", t.Tabbed = "tabbed", t.TabbedDark = "tabbedDark", t.TabbedLight = "tabbedLight";
+(function(i) {
+  i.Disabled = "disabled", i.Throttle = "throttle", i.Suspend = "suspend";
 })(_ || (_ = {}));
 var m;
-(function(t) {
-  t.FollowsWindowActiveState = "followsWindowActiveState", t.Active = "active", t.Inactive = "inactive";
+(function(i) {
+  i.Default = "default", i.FluentOverlay = "fluentOverlay";
 })(m || (m = {}));
-function y(t) {
-  return t === null ? null : {
-    name: t.name,
-    scaleFactor: t.scaleFactor,
-    position: new a(t.position),
-    size: new h(t.size),
+var v;
+(function(i) {
+  i.AppearanceBased = "appearanceBased", i.Light = "light", i.Dark = "dark", i.MediumLight = "mediumLight", i.UltraDark = "ultraDark", i.Titlebar = "titlebar", i.Selection = "selection", i.Menu = "menu", i.Popover = "popover", i.Sidebar = "sidebar", i.HeaderView = "headerView", i.Sheet = "sheet", i.WindowBackground = "windowBackground", i.HudWindow = "hudWindow", i.FullScreenUI = "fullScreenUI", i.Tooltip = "tooltip", i.ContentBackground = "contentBackground", i.UnderWindowBackground = "underWindowBackground", i.UnderPageBackground = "underPageBackground", i.Mica = "mica", i.Blur = "blur", i.Acrylic = "acrylic", i.Tabbed = "tabbed", i.TabbedDark = "tabbedDark", i.TabbedLight = "tabbedLight";
+})(v || (v = {}));
+var z;
+(function(i) {
+  i.FollowsWindowActiveState = "followsWindowActiveState", i.Active = "active", i.Inactive = "inactive";
+})(z || (z = {}));
+function d(i) {
+  return i === null ? null : {
+    name: i.name,
+    scaleFactor: i.scaleFactor,
+    position: new o(i.position),
+    size: new w(i.size),
     workArea: {
-      position: new a(t.workArea.position),
-      size: new h(t.workArea.size)
+      position: new o(i.workArea.position),
+      size: new w(i.workArea.size)
     }
   };
 }
-async function I() {
-  return i("plugin:window|current_monitor").then(y);
-}
-async function T() {
-  return i("plugin:window|primary_monitor").then(y);
-}
-async function N(t, e) {
-  return i("plugin:window|monitor_from_point", {
-    x: t,
-    y: e
-  }).then(y);
-}
-async function M() {
-  return i("plugin:window|available_monitors").then((t) => t.map(y));
-}
 async function R() {
-  return i("plugin:window|cursor_position").then((t) => new a(t));
+  return n("plugin:window|current_monitor").then(d);
 }
-const H = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
-  __proto__: null,
-  CloseRequestedEvent: P,
-  get Effect() {
-    return _;
-  },
-  get EffectState() {
-    return m;
-  },
-  LogicalPosition: f,
-  LogicalSize: v,
-  PhysicalPosition: a,
-  PhysicalSize: h,
-  get ProgressBarStatus() {
-    return g;
-  },
-  get UserAttentionType() {
-    return b;
-  },
-  Window: z,
-  availableMonitors: M,
-  currentMonitor: I,
-  cursorPosition: R,
-  getAllWindows: d,
-  getCurrentWindow: W,
-  monitorFromPoint: N,
-  primaryMonitor: T
-}, Symbol.toStringTag, { value: "Module" }));
+async function P() {
+  return n("plugin:window|primary_monitor").then(d);
+}
+async function B(i, e) {
+  return n("plugin:window|monitor_from_point", {
+    x: i,
+    y: e
+  }).then(d);
+}
+async function L() {
+  return n("plugin:window|available_monitors").then((i) => i.map(d));
+}
+async function N() {
+  return n("plugin:window|cursor_position").then((i) => new o(i));
+}
 export {
-  a as P,
-  c as S,
-  z as W,
-  h as a,
-  w as b,
-  W as g,
-  H as w
+  A as CloseRequestedEvent,
+  v as Effect,
+  z as EffectState,
+  T as LogicalPosition,
+  V as LogicalSize,
+  o as PhysicalPosition,
+  w as PhysicalSize,
+  y as ProgressBarStatus,
+  h as UserAttentionType,
+  D as Window,
+  L as availableMonitors,
+  R as currentMonitor,
+  N as cursorPosition,
+  b as getAllWindows,
+  O as getCurrentWindow,
+  B as monitorFromPoint,
+  P as primaryMonitor
 };

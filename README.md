@@ -10,7 +10,7 @@ the website and preview images. The browser stores device data by origin.
 
 ## Refresh the browser runtime
 
-The current browser build uses the [AllMyStuff v0.4.2](https://github.com/mrjeeves/AllMyStuff/releases/tag/v0.4.2)
+The current browser build uses the [AllMyStuff v0.4.5](https://github.com/mrjeeves/AllMyStuff/releases/tag/v0.4.5)
 desktop interface with the browser backend. Keep the GUI package version and
 Rust workspace version in sync. **This Device** displays the GUI version and
 the WebAssembly core sends the Rust version to peers.
@@ -39,9 +39,13 @@ to meet your PC. Installed web apps start with the name step.
 You can skip setup or reopen it from **Settings → Fleet** before joining a
 fleet. Renaming in **This Device** keeps the device ID and grants.
 
-On mobile, pull down from the top of Tasks or Devices and release to reload
+Devices is a task in the sidebar. The app restores the last task or tab,
+including the device graph from an older browser session. On mobile, pull
+down from the top of a task or the device list and release to reload
 the web app. This checks for updated app files before reloading. Save any
-drafts first. The ↻ button reconnects meshes without reloading the page.
+drafts first. The ↻ button refreshes the saved mesh list, restarts the
+connections and rebuilds the device list without reloading the page.
+A completed refresh does not mean every peer is online.
 
 The Home Screen icon opens `/app/` in standalone mode. On iPhone and iPad,
 leave **Open as Web App** on for a window without browser tabs. Open the
@@ -49,11 +53,16 @@ icon before claiming. The installed app can have its own browser storage
 and identity. Installing does not transfer a private key or fleet membership.
 
 On the PC that will claim this browser, join the same mesh at **Public
-(MyOwnMesh)** and enable **Settings → Fleet → Allow claiming over the public
-mesh**. Only publish when ready. Anyone on that mesh can claim the browser
-for up to five minutes. Select the browser in **Ready to claim** on the PC,
-then turn off public claiming if no longer needed. The guide saves its
-progress, but reloading the page never republishes a claim offer.
+(MyOwnMesh)**. In the browser, choose **Publish for 5 minutes** only when
+ready. Anyone on that mesh can claim the browser while the offer is active.
+On the PC, find the browser under **Settings → Fleet → Ready to claim**.
+Check the device name, select **Claim**, then **Allow once and claim** if
+prompted. This leaves the saved public claiming setting alone. Reloading the
+page never republishes a claim offer.
+
+In **Sharing**, browser users can share selected files read-only while the
+tab is open and open incoming shares grouped by source device. Connecting
+two fleets by number requires the desktop app.
 
 The browser stores its identity, joined mesh addresses, and the last known
 verified devices for each mesh in IndexedDB. It reconnects to the last active

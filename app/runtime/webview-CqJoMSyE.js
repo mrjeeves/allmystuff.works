@@ -1,14 +1,15 @@
-import { P as l, a as y, S as w, b, W as _, g } from "./window-D6_JVhnj.js";
-import { listen as v, once as d, emit as f, emitTo as m, TauriEvent as r } from "./event-CGi5_8f3.js";
-import { invoke as s } from "./core-QuRYvMt8.js";
+import { P as a, a as y, S as w, b } from "./dpi-BJst8UGT.js";
+import { listen as _, once as v, emit as g, emitTo as d, TauriEvent as r } from "./event-BZd9QWXi.js";
+import { i as s } from "./core-BGGCaPHL.js";
+import { Window as f, getCurrentWindow as m } from "./window-BiBi3NFn.js";
 function D() {
-  return new p(g(), window.__TAURI_INTERNALS__.metadata.currentWebview.label, {
+  return new p(m(), window.__TAURI_INTERNALS__.metadata.currentWebview.label, {
     // @ts-expect-error `skip` is not defined in the public API but it is handled by the constructor
     skip: !0
   });
 }
 async function c() {
-  return s("plugin:webview|get_all_webviews").then((u) => u.map((e) => new p(new _(e.windowLabel, {
+  return s("plugin:webview|get_all_webviews").then((u) => u.map((e) => new p(new f(e.windowLabel, {
     // @ts-expect-error `skip` is not defined in the public API but it is handled by the constructor
     skip: !0
   }), e.label, {
@@ -57,7 +58,7 @@ class p {
         ...t,
         label: i
       }
-    }).then(async () => this.emit("tauri://created")).catch(async (a) => this.emit("tauri://error", a));
+    }).then(async () => this.emit("tauri://created")).catch(async (l) => this.emit("tauri://error", l));
   }
   /**
    * Gets the Webview for the webview associated with the given label.
@@ -109,7 +110,7 @@ class p {
     return this._handleTauriEvent(e, i) ? () => {
       const t = this.listeners[e];
       t.splice(t.indexOf(i), 1);
-    } : v(e, i, {
+    } : _(e, i, {
       target: { kind: "Webview", label: this.label }
     });
   }
@@ -136,7 +137,7 @@ class p {
     return this._handleTauriEvent(e, i) ? () => {
       const t = this.listeners[e];
       t.splice(t.indexOf(i), 1);
-    } : d(e, i, {
+    } : v(e, i, {
       target: { kind: "Webview", label: this.label }
     });
   }
@@ -162,7 +163,7 @@ class p {
         });
       return;
     }
-    return f(e, i);
+    return g(e, i);
   }
   /**
    * Emits an event to all {@link EventTarget|targets} matching the given target.
@@ -179,15 +180,15 @@ class p {
    */
   async emitTo(e, i, t) {
     if (o.includes(i)) {
-      for (const a of this.listeners[i] || [])
-        a({
+      for (const l of this.listeners[i] || [])
+        l({
           event: i,
           id: -1,
           payload: t
         });
       return;
     }
-    return m(e, i, t);
+    return d(e, i, t);
   }
   /** @ignore */
   _handleTauriEvent(e, i) {
@@ -207,7 +208,7 @@ class p {
   async position() {
     return s("plugin:webview|webview_position", {
       label: this.label
-    }).then((e) => new l(e));
+    }).then((e) => new a(e));
   }
   /**
    * The physical size of the webview's client area.
@@ -434,7 +435,7 @@ class p {
         payload: {
           type: "enter",
           paths: n.payload.paths,
-          position: new l(n.payload.position)
+          position: new a(n.payload.position)
         }
       });
     }), t = await this.listen(r.DRAG_OVER, (n) => {
@@ -442,23 +443,23 @@ class p {
         ...n,
         payload: {
           type: "over",
-          position: new l(n.payload.position)
+          position: new a(n.payload.position)
         }
       });
-    }), a = await this.listen(r.DRAG_DROP, (n) => {
+    }), l = await this.listen(r.DRAG_DROP, (n) => {
       e({
         ...n,
         payload: {
           type: "drop",
           paths: n.payload.paths,
-          position: new l(n.payload.position)
+          position: new a(n.payload.position)
         }
       });
     }), h = await this.listen(r.DRAG_LEAVE, (n) => {
       e({ ...n, payload: { type: "leave" } });
     });
     return () => {
-      i(), a(), t(), h();
+      i(), l(), t(), h();
     };
   }
 }
