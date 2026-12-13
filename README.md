@@ -65,6 +65,15 @@ Browser Remote Control uses the desktop Console and the shared Rust
 session engine. Share Remote Control with the browser device from the host
 using the normal AMS grant. The browser consumes display streams over the
 existing MJPEG channel and forwards input when the host grants control.
+
+To view a claimed desktop browser, leave its AMS tab open and choose the
+browser device in **Remote Control** on another device in the same fleet.
+In the browser, check the requesting device name, click **Choose what to
+share**, then select a surface in the browser picker. The session is
+view-only. Select **Stop sharing** to end it. Requests expire after two
+minutes and a new connection needs fresh consent. The browser must support
+screen capture. Joining a mesh or sharing a folder grants no viewing access.
+
 Terminal uses the same xterm.js workspace and route protocol as the desktop
 app. A browser can open or join a shell on an authorized AMS host. The host
 runs the shell and enforces the ordinary Terminal permission.
@@ -84,6 +93,10 @@ It uses the existing file browser for folder navigation, previews, uploads,
 and file operations. The desktop host enforces the folder grant. Downloads
 stream to the selected file in browsers with a save-file picker. Other
 browsers use a bounded download path for files up to 64 MiB.
+
+On a phone, tap a folder to enter it or a file to preview it. Tap **…**
+for available actions. **Up** and **Home** navigate the remote folders.
+**Files** closes a preview. **Back** returns to the previous AMS screen.
 
 ## Deploy
 

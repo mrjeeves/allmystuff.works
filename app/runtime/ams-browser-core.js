@@ -335,8 +335,8 @@ export class BrowserRouteSession {
 if (Symbol.dispose) BrowserRouteSession.prototype[Symbol.dispose] = BrowserRouteSession.prototype.free;
 
 /**
- * Created only after the local user approves this authenticated technician.
- * The browser may then provide exactly one display route to that peer.
+ * Bound to one verified fleet peer or an approved Support technician.
+ * Route negotiation does not grant capture. Only the local picker does.
  */
 export class BrowserSupportScreen {
     __destroy_into_raw() {
