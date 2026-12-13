@@ -10,7 +10,7 @@ the website and preview images. The browser stores device data by origin.
 
 ## Refresh the browser runtime
 
-The current browser build uses the [AllMyStuff v0.4.7](https://github.com/mrjeeves/AllMyStuff/releases/tag/v0.4.7)
+The current browser build uses the [AllMyStuff v0.5.0](https://github.com/mrjeeves/AllMyStuff/pull/370)
 desktop interface with the browser backend. Keep the GUI package version and
 Rust workspace version in sync. **This Device** displays the GUI version and
 the WebAssembly core sends the Rust version to peers.
@@ -21,12 +21,14 @@ must come from the same build. No separate build runs on the Pages server.
 
 1. In the AllMyStuff checkout that contains the browser client, install the
    Rust `wasm32-unknown-unknown` target and the `wasm-bindgen-cli` version
-   pinned by `allmystuff-browser-core`. The build checks the version.
+   pinned by `allmystuff-browser-core`. The build checks the version. The
+   Rust TLS provider needs a C compiler that targets wasm32, such as Clang.
 2. In `gui/`, run `pnpm install --frozen-lockfile` and `pnpm run build:browser`.
 3. Replace the contents of the website's `app/runtime/` with the fresh
    `gui/dist-browser-graph/` output, omitting TypeScript declarations. Keep
    the generated filenames. Do not copy older chunks from a preview folder.
-4. Run `just check` and test `/app/` and `/app/#remote-control` locally.
+4. Run `just check` and `node --test scripts/check_browser.mjs` (Node 24).
+   Test `/app/` and `/app/#remote-control` locally.
    Check `/app/#private-networking` and use **Meshes → Manage Meshes** to
    join a test mesh. Reload and confirm **This Device** still shows the same
    device ID. Include the runtime files in the site change.
@@ -73,12 +75,29 @@ A verified removal from another device takes effect even when storage
 is unavailable. Keep the tab open until the storage warning clears so the
 browser can finish saving the change.
 
-In **Sharing**, browser users can share selected files read-only while the
-tab is open. When fleet names match, look for a distinctive device name or
-a short reference beside the fleet name. Expand a fleet to see incoming
-shares by device. **Forget on this browser** removes a source locally and
-leaves host permissions intact. Connecting two fleets by number requires
-the desktop app.
+## Chat and Sharing
+
+Open **Chat** or **Sharing** and choose **Connect a fleet**. Enter the
+other device’s nine-digit number and compare the confirmation code before
+accepting. This creates a connection for Chat. Screen control, files and
+other resources still need separate permission. The browser can offer
+selected files read-only to one device while the tab is open.
+
+Find conversations under **Chat**. The browser keeps history and pending
+deliveries in IndexedDB for the current identity and fleet. Delivery resumes
+after reconnecting. The device that creates a group relays group messages.
+Room conversations still last for the session.
+
+## Browser identity and data protection
+
+On a connection between two compatible 0.5.0 peers, the browser uses
+[MyOwnMesh v0.4.0 framing](https://github.com/mrjeeves/MyOwnMesh/blob/v0.4.0/crates/myownmesh-core/src/transport/hybrid.rs)
+and hybrid TLS 1.3 (X25519MLKEM768) for the ordered WebRTC data channel.
+The browser reuses the saved Ed25519 identity to authenticate the session.
+A peer that advertises hybrid support must supply a valid signed proof.
+A failed handshake closes the connection. Older peers without hybrid support
+can connect using WebRTC’s existing encryption. Audio and video tracks use
+their own DTLS-SRTP keys.
 
 The browser stores its identity, joined mesh addresses, and the last known
 verified devices for each mesh in IndexedDB. It reconnects to the last active

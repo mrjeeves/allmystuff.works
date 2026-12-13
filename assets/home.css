@@ -278,6 +278,44 @@ main { padding-bottom: clamp(40px, 6vw, 84px); }
   .launch { font-size: 14px; padding: 0 .8em; }
   .intro > p { font-size: 15px; }
 }
+.handshake {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 4vw, 64px);
+  align-items: center;
+  padding-block: clamp(30px, 3.5vw, 56px);
+  border-bottom: 1px solid var(--border);
+}
+.handshake picture { min-width: 0; }
+.handshake img { display: block; width: 100%; height: auto; }
+.handshake-release {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  color: #70e6d4;
+  font-size: 14px;
+  font-weight: 600;
+}
+.handshake-release span {
+  color: #b9b9ff;
+  font: 13px var(--font-mono);
+  padding-left: 12px;
+  border-left: 1px solid var(--border-bright);
+}
+.handshake h2 { margin: 10px 0; font-size: clamp(30px, 2.9vw, 42px); line-height: 1.12; }
+.handshake em { color: #ff87c9; font-style: normal; white-space: nowrap; }
+.handshake h2 + p { color: #d8d4e8; max-width: 56ch; line-height: 1.55; text-wrap: pretty; }
+.handshake a { display: inline-block; margin-top: 12px; color: #ff87c9; font-weight: 600; }
+.handshake a:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 820px) {
+  .handshake { grid-template-columns: minmax(0, 1fr); gap: 16px; text-align: center; }
+  .handshake picture { width: min(100%, 520px); margin-inline: auto; }
+  .handshake em { display: block; }
+  .handshake-release { justify-content: center; }
+  .handshake h2 + p { margin-inline: auto; text-wrap: balance; }
+}
+
 #screenshot {
   margin: auto;
   padding: 0;

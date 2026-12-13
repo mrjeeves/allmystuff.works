@@ -19,3 +19,7 @@ jobs:
           python-version: "3.x"
       - uses: extractions/setup-just@v2
       - run: just build
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: node --test scripts/check_browser.mjs
