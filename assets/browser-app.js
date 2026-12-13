@@ -1,9 +1,12 @@
+import { enablePullRefresh } from "./pull-refresh.js";
+import { addToHomeScreen, canInstall } from "./home-screen.js";
+
 async function start() {
   const { mountBrowserApp } = await import("../app/runtime/ams-app.js");
   const nativeStyles = document.createElement("link");
   nativeStyles.rel = "stylesheet";
   nativeStyles.href = new URL("../app/runtime/ams-app.css", import.meta.url);
-  const fallbackStyles = [...document.querySelectorAll('link[rel="stylesheet"]')];
+  const startupStyle = document.querySelector('link[href="assets/app-start.css"]');
   const stylesReady = new Promise((resolve, reject) => {
     nativeStyles.addEventListener("load", resolve, { once: true });
     nativeStyles.addEventListener("error", reject, { once: true });
@@ -14,10 +17,14 @@ async function start() {
   document.body.append(root);
   try {
     await stylesReady;
-    await mountBrowserApp(root, { downloadUrl: new URL("../download/", import.meta.url).href });
-    for (const sheet of fallbackStyles) sheet.disabled = true;
-    document.body.replaceChildren(root);
+    await mountBrowserApp(root, {
+      downloadUrl: new URL("../download/", import.meta.url).href,
+      addToHomeScreen: canInstall ? addToHomeScreen : undefined,
+    });
+    startupStyle.remove();
+    document.getElementById("startup").remove();
     root.hidden = false;
+    enablePullRefresh(root);
     document.title = "AllMyStuff";
   } catch (error) {
     nativeStyles.remove();

@@ -9,8 +9,14 @@
   <!-- The shared UI loads its screenshots relative to the website root. -->
   <base href="../">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="manifest" href="app/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="AllMyStuff">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="assets/app-start.css">
+  <link rel="stylesheet" href="assets/home-screen.css">
+  <link rel="stylesheet" href="assets/pull-refresh.css">
   <script src="assets/browser-app.js" type="module"></script>
 </head>
 <body>
@@ -21,5 +27,36 @@
     <noscript>Enable JavaScript to use AllMyStuff in this browser.</noscript>
     <nav><a href="./">Home</a> · <a href="download/">Get the desktop app</a></nav>
   </main>
+  <dialog id="home-screen" aria-labelledby="home-screen-title">
+    <header>
+      <img src="apple-touch-icon.png" width="44" height="44" alt="">
+      <div>
+        <small>AllMyStuff</small>
+        <h2 id="home-screen-title">Add to Home Screen</h2>
+      </div>
+    </header>
+    <div id="apple-steps" hidden>
+      <ol>
+        <li>Tap <strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V2m-4 4 4-4 4 4M8 10H4v12h16V10h-4"/></svg> Share</strong>. In Safari, check the page menu if you don’t see it.</li>
+        <li>Choose <strong>Add to Home Screen</strong>. If it’s missing, look under <strong>Edit Actions</strong>.</li>
+        <li>Leave <strong>Open as Web App</strong> on if shown. Tap <strong>Add</strong>, then open the new icon to finish setup without browser tabs.</li>
+      </ol>
+      <p><strong>Already claimed this browser?</strong> The web app may need its own claim. To keep using this browser’s identity and tabs, turn off <strong>Open as Web App</strong> instead.</p>
+    </div>
+    <ol id="browser-steps" hidden>
+      <li>Open your browser’s <strong>⋮ menu</strong>.</li>
+      <li>Choose <strong>Add to Home screen</strong> or <strong>Install app</strong>.</li>
+      <li>Choose <strong>Install</strong> for a window without browser tabs. A shortcut may open a regular tab.</li>
+    </ol>
+    <ol id="desktop-steps" hidden>
+      <li>Look for <strong>Install</strong> in the address bar or the browser menu. In Safari, choose <strong>File → Add to Dock</strong>.</li>
+      <li>Confirm, then open the new AllMyStuff icon to finish setup.</li>
+    </ol>
+    <button class="btn primary" type="button" id="install-now" hidden>Install AllMyStuff</button>
+    <form method="dialog">
+      <a href="download/" target="_blank" rel="noopener noreferrer">Get desktop app ↗</a>
+      <button class="btn primary" autofocus>Got it</button>
+    </form>
+  </dialog>
 </body>
 </html>
