@@ -10,6 +10,11 @@ the website and preview images. The browser stores device data by origin.
 
 ## Refresh the browser runtime
 
+The current browser build uses the [AllMyStuff v0.4.2](https://github.com/mrjeeves/AllMyStuff/releases/tag/v0.4.2)
+desktop interface with the browser backend. Keep the GUI package version and
+Rust workspace version in sync. **This Device** displays the GUI version and
+the WebAssembly core sends the Rust version to peers.
+
 GitHub Pages serves the repository root on `main` directly. The deployable
 browser files live in `app/runtime/`. The JS modules and WebAssembly binary
 must come from the same build. No separate build runs on the Pages server.
@@ -22,7 +27,9 @@ must come from the same build. No separate build runs on the Pages server.
    `gui/dist-browser-graph/` output, omitting TypeScript declarations. Keep
    the generated filenames. Do not copy older chunks from a preview folder.
 4. Run `just check` and test `/app/` and `/app/#remote-control` locally.
-   Include the runtime files in the site change.
+   Check `/app/#private-networking` and use **Meshes → Manage Meshes** to
+   join a test mesh. Reload and confirm **This Device** still shows the same
+   device ID. Include the runtime files in the site change.
 
 The browser stores its identity, joined mesh addresses, and the last known
 verified devices for each mesh in IndexedDB. It reconnects to the last active
