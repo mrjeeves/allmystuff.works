@@ -37,6 +37,10 @@ name, optionally install the web app, then create a mesh to meet your PC.
 You can skip setup or reopen it from **Settings → Fleet** before joining a
 fleet. Renaming in **This Device** keeps the device ID and grants.
 
+On mobile, pull down from the top of Tasks or Devices and release to reload
+the web app. This checks for updated app files before reloading. Save any
+drafts first. The ↻ button reconnects meshes without reloading the page.
+
 The Home Screen icon opens `/app/` in standalone mode. On iPhone and iPad,
 leave **Open as Web App** on for a window without browser tabs. Open the
 icon before claiming. The installed app can have its own browser storage

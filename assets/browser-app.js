@@ -1,3 +1,4 @@
+import { enablePullRefresh } from "./pull-refresh.js";
 import { addToHomeScreen, canInstall } from "./home-screen.js";
 
 async function start() {
@@ -23,6 +24,7 @@ async function start() {
     startupStyle.remove();
     document.getElementById("startup").remove();
     root.hidden = false;
+    enablePullRefresh(root);
     document.title = "AllMyStuff";
   } catch (error) {
     nativeStyles.remove();
