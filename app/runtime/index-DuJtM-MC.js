@@ -1,4 +1,4 @@
-const jn = "0.4.6", we = () => ({ received: 0, sent: 0 }), be = /* @__PURE__ */ new Map(), dt = /* @__PURE__ */ new Set(), Pt = 12e4;
+const jn = "0.4.7", we = () => ({ received: 0, sent: 0 }), be = /* @__PURE__ */ new Map(), dt = /* @__PURE__ */ new Set(), Pt = 12e4;
 let se = { status: "idle" }, it = 0, Ut;
 function pt(e) {
   return {
