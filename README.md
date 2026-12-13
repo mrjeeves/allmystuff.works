@@ -88,8 +88,17 @@ offline until the browser verifies a new connection.
 
 Browser Remote Control uses the desktop Console and the shared Rust
 session engine. Share Remote Control with the browser device from the host
-using the normal AMS grant. The browser consumes display streams over the
-existing MJPEG channel and forwards input when the host grants control.
+using the normal AMS grant. Keyboard and mouse input still require control
+permission. The viewer uses the existing MyOwnMesh connection to receive
+H.264 video and Opus audio after the host accepts each route. This requires
+no local camera or microphone access.
+
+On a compatible connection, use the **Video menu** to change mode, frame
+rate, resolution, bitrate or codec. Auto prefers WebRTC and retries once
+with MJPEG if no picture arrives within five seconds in a visible tab.
+The browser uses one video track and one audio track per peer. Additional
+sources and devices without a matching track use the existing MJPEG and
+PCM channels. Browser screen sharing still uses the browser picker below.
 
 To view a claimed desktop browser, leave its AMS tab open and choose the
 browser device in **Remote Control** on another device in the same fleet.

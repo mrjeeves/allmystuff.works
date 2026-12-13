@@ -1,4 +1,4 @@
-import { b as s, a as o, e8 as a, ea as t, e9 as w, f as B, j as i, ej as d, e6 as n, l as h, m, r as y, ei as M, ee as b } from "./index-DuJtM-MC.js";
+import { b as s, a as o, e9 as a, eb as t, ea as w, f as B, j as i, ek as d, e7 as n, l as b, m as f, r as h, ej as m, ef as y } from "./index-CIFCPoGA.js";
 export {
   s as browserMeshConfig,
   o as browserMeshKey,
@@ -9,9 +9,9 @@ export {
   i as joinBrowserMesh,
   d as loadBrowserIdentity,
   n as loadBrowserMeshHistory,
-  h as loadBrowserRoster,
-  m as mergeBrowserRoster,
-  y as rememberBrowserPeers,
-  M as renameBrowserIdentity,
-  b as saveBrowserMeshSelection
+  b as loadBrowserRoster,
+  f as mergeBrowserRoster,
+  h as rememberBrowserPeers,
+  m as renameBrowserIdentity,
+  y as saveBrowserMeshSelection
 };
