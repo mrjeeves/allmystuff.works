@@ -10,7 +10,7 @@ the website and preview images. The browser stores device data by origin.
 
 ## Refresh the browser runtime
 
-The current browser build uses the [AllMyStuff v0.4.5](https://github.com/mrjeeves/AllMyStuff/releases/tag/v0.4.5)
+The current browser build uses the [AllMyStuff v0.4.6](https://github.com/mrjeeves/AllMyStuff/releases/tag/v0.4.6)
 desktop interface with the browser backend. Keep the GUI package version and
 Rust workspace version in sync. **This Device** displays the GUI version and
 the WebAssembly core sends the Rust version to peers.
@@ -60,9 +60,18 @@ Check the device name, select **Claim**, then **Allow once and claim** if
 prompted. This leaves the saved public claiming setting alone. Reloading the
 page never republishes a claim offer.
 
+In **Devices**, open a device's gear menu to find Files and Support when
+available. **Devices** and **Sharing** use the same fleet groups. On 0.4.6
+and newer, the fleet ID keeps unrelated fleets with the same name separate
+and keeps members together through a rename. The browser remembers up to 256
+recent profiles for 30 days to group offline devices. These display details
+never grant access.
+
 In **Sharing**, browser users can share selected files read-only while the
-tab is open and open incoming shares grouped by source device. Connecting
-two fleets by number requires the desktop app.
+tab is open. Expand a fleet to see incoming shares by device. **Forget on
+this browser** lets you remove one source locally without affecting the
+other devices or revoking permissions on the host. Connecting two fleets
+by number requires the desktop app.
 
 The browser stores its identity, joined mesh addresses, and the last known
 verified devices for each mesh in IndexedDB. It reconnects to the last active
