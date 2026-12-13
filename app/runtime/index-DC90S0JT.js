@@ -219,30 +219,31 @@ async function Bo(e) {
   const t = new Uint8Array(await crypto.subtle.exportKey("raw", e.publicKey)), n = ke(t), r = await kt(n), o = Array.from(r.subarray(0, 3), (i) => i.toString(16).padStart(2, "0")).join("").slice(0, 5).toUpperCase();
   return { name: e.name, id: n, displayId: n + "-" + o };
 }
-function To(e) {
-  const t = e.trim();
-  if (!t || t.length > 64) throw new Error("Enter a device name of up to 64 characters.");
-  return le("readwrite", (n) => {
-    const r = n.get(ze);
-    return r.addEventListener("success", () => {
-      r.result && n.put({ ...r.result, name: t }, ze);
-    }), r;
-  }).then((n) => {
-    if (!n) throw new Error("Create a browser device first.");
-    return { ...n, name: t };
+function To(e, { keepSuggested: t = !1 } = {}) {
+  const n = e.trim();
+  if (!n || n.length > 64) throw new Error("Enter a device name of up to 64 characters.");
+  return le("readwrite", (r) => {
+    const o = r.get(ze);
+    return o.addEventListener("success", () => {
+      const i = o.result;
+      !i || t && !i.suggested || r.put({ ...i, name: n, suggested: !1 }, ze);
+    }), o;
+  }).then((r) => {
+    if (!r) throw new Error("Create a browser device first.");
+    return t && !r.suggested ? r : { ...r, name: n, suggested: !1 };
   });
 }
-async function Fo(e) {
-  const t = await Wt();
-  if (t) return t;
-  const { publicKey: n, privateKey: r } = await crypto.subtle.generateKey("Ed25519", !0, ["sign", "verify"]), o = { name: e, publicKey: n, privateKey: r };
+async function Fo(e, { suggested: t = !1 } = {}) {
+  const n = await Wt();
+  if (n) return n;
+  const { publicKey: r, privateKey: o } = await crypto.subtle.generateKey("Ed25519", !0, ["sign", "verify"]), i = { name: e, publicKey: r, privateKey: o, suggested: t };
   try {
-    return await le("readwrite", (i) => i.add(o, ze)), o;
-  } catch (i) {
-    if (i?.name !== "ConstraintError") throw i;
-    const s = await Wt();
-    if (!s) throw i;
-    return s;
+    return await le("readwrite", (s) => s.add(i, ze)), i;
+  } catch (s) {
+    if (s?.name !== "ConstraintError") throw s;
+    const a = await Wt();
+    if (!a) throw s;
+    return a;
   }
 }
 let We;
@@ -4133,18 +4134,18 @@ export {
   xe as e4,
   Et as e5,
   co as e6,
-  Wt as e7,
+  Fo as e7,
   Wl as e8,
-  Fo as e9,
-  Bo as ea,
-  jn as eb,
-  ao as ec,
-  Oo as ed,
-  Hn as ee,
-  ql as ef,
-  Ai as eg,
-  Is as eh,
-  To as ei,
+  Bo as e9,
+  jn as ea,
+  ao as eb,
+  Oo as ec,
+  Hn as ed,
+  ql as ee,
+  Ai as ef,
+  Is as eg,
+  To as eh,
+  Wt as ei,
   zl as f,
   wn as g,
   pn as h,

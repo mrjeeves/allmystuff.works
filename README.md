@@ -31,6 +31,11 @@ must come from the same build. No separate build runs on the Pages server.
    join a test mesh. Reload and confirm **This Device** still shows the same
    device ID. Include the runtime files in the site change.
 
+On first opening `/app/`, the browser creates a device identity with a
+random name. You can use it immediately. Choose **Keep name** to dismiss
+the suggestion, type a different name and choose **Save name**, or rename
+it later in **This Device**. Renaming keeps the same device ID and grants.
+
 The browser stores its identity, joined mesh addresses, and the last known
 verified devices for each mesh in IndexedDB. It reconnects to the last active
 mesh when reopened. Leave mesh disconnects and disables automatic reconnect for
