@@ -27,9 +27,10 @@
         <a href="../../#features">Features</a>
         <a href="../../layers/">How it works</a>
         <a href="../../download/">Download</a>
+        <a href="../../#agent-skill">Agent skill</a>
         <a href="../../faq/">FAQ</a>
       </div>
-      <a class="btn btn-ghost btn-sm nav-install" href="../../#agent-skill">Install skill</a>
+      <a class="btn btn-ghost btn-sm nav-install" href="../../app/">Open app <span aria-hidden="true">→</span></a>
     </nav>
     <nav class="feature-subnav" aria-label="All features">
       <ul class="wrap feature-jump-list" role="list">
@@ -96,16 +97,16 @@
       <div class="workspace-guide">
         <figure class="workspace-shot">
           <a href="../../assets/features/workspaces/sites.webp" aria-label="View full-size Sites screenshot">
-            <img src="../../assets/features/workspaces/sites.webp" width="1278" height="589" alt="Around your fleet shows the local address of a mapped database. Exposed from this machine and Your ports show what this host offers." decoding="async">
+            <img src="../../assets/features/workspaces/sites.webp" width="2320" height="1500" alt="Services with PostgreSQL on Editing PC connected to localhost:5432." decoding="async">
           </a>
-          <figcaption><span>Around your fleet shows the local address of a mapped database. Exposed from this machine and Your ports show what this host offers.</span> <a href="../../assets/features/workspaces/sites.webp">View full-size sample <span aria-hidden="true">↗</span></a></figcaption>
+          <figcaption><span>Select a mapped service to copy its local address. Here, a database on Editing PC is available at localhost:5432.</span> <a href="../../assets/features/workspaces/sites.webp">View full-size sample <span aria-hidden="true">↗</span></a></figcaption>
         </figure>
         <section class="quick-start" aria-labelledby="start-title">
           <h2 class="display-s" id="start-title">Get started</h2>
           <ol>
-            <li>On the host, start the service. Open <strong>Sites</strong>, find its listening port under <strong>Your ports</strong>, and choose <strong>Expose</strong>.</li>
-            <li>On the client, open the Sites workspace. Under <strong>Around your fleet</strong>, find the host and choose <strong>Map</strong> next to its service.</li>
-            <li>Choose <strong>Copy</strong> on the mapped service to get its local address. For example, a Resolve client can use <code>127.0.0.1:5432</code> when its Project Server maps to local port 5432.</li>
+            <li>On the host, start the service. Open <strong>Services → Local ports</strong>. Select the port, name the service and choose <strong>Expose to fleet</strong>.</li>
+            <li>On the receiving computer, open <strong>Services → Available</strong>. Select the service and choose <strong>Map service</strong>.</li>
+            <li>Choose <strong>Copy address</strong> on the mapped service to get its local address. For example, a Resolve client can use <code>127.0.0.1:5432</code> when its Project Server maps to local port 5432.</li>
           </ol>
         </section>
       </div>
@@ -118,7 +119,7 @@
           </div>
           <div>
             <h3>Expose a service by name</h3>
-            <p>Choose a listening port from Your ports on the service host. Give it a name. Check <strong>Exposed from this machine</strong> to see whether it is listening or offline. Any login required by the application still applies.</p>
+            <p>Choose <strong>Host a service</strong> to find a listening port and give it a name. Check <strong>Hosted</strong> to see which services this computer offers. Any login required by the application still applies.</p>
           </div>
           <div id="shared-storage">
             <h3>Use a mapped drive for service files</h3>
@@ -147,7 +148,7 @@
             <img src="../../favicon.svg" alt="" width="28" height="28">
             <span>allmystuff<span>.works</span></span>
           </a>
-          <p>Free and open source for Windows, macOS, and Linux.</p>
+          <p>Free and open source. Use it in your browser or on Windows, macOS, and Linux.</p>
         </div>
         <nav class="footer-nav" aria-label="Footer navigation">
           <div>
@@ -162,7 +163,8 @@
           <div>
             <h2>Get started</h2>
             <ul>
-              <li><a href="../../download/">Download AllMyStuff</a></li>
+              <li><a href="../../app/">Open the browser app</a></li>
+              <li><a href="../../download/">Download the desktop app</a></li>
               <li><a href="../../#agent-skill">Install the agent skill</a></li>
               <li><a href="../../features/private-networking/#fleet-setup">Connect a device</a></li>
               <li><a href="../../linux/">Linux compatibility</a></li>

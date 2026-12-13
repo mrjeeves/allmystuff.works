@@ -1,6 +1,58 @@
 # allmystuff.works · GitHub Pages site
 
-Static site, no build step.
+Static hosting for the AllMyStuff browser app and documentation.
+
+## Run the website
+
+Run `just dev` and visit `http://localhost:8000/`. The browser app at
+`/app/` uses the same Svelte interface as desktop. The homepage only loads
+the website and preview images. The browser stores device data by origin.
+
+## Refresh the browser runtime
+
+GitHub Pages serves the repository root on `main` directly. The deployable
+browser files live in `app/runtime/`. The JS modules and WebAssembly binary
+must come from the same build. No separate build runs on the Pages server.
+
+1. In the AllMyStuff checkout that contains the browser client, install the
+   Rust `wasm32-unknown-unknown` target and the `wasm-bindgen-cli` version
+   pinned by `allmystuff-browser-core`. The build checks the version.
+2. In `gui/`, run `pnpm install --frozen-lockfile` and `pnpm run build:browser`.
+3. Replace the contents of the website's `app/runtime/` with the fresh
+   `gui/dist-browser-graph/` output, omitting TypeScript declarations. Keep
+   the generated filenames. Do not copy older chunks from a preview folder.
+4. Run `just check` and test `/app/` and `/app/#remote-control` locally.
+   Include the runtime files in the site change.
+
+The browser stores its identity, joined mesh addresses, and the last known
+verified devices for each mesh in IndexedDB. It reconnects to the last active
+mesh when reopened. Leave mesh disconnects and disables automatic reconnect for
+that mesh while keeping the saved entry. The graph marks remembered devices
+offline until the browser verifies a new connection.
+
+Browser Remote Control uses the desktop Console and the shared Rust
+session engine. Share Remote Control with the browser device from the host
+using the normal AMS grant. The browser consumes display streams over the
+existing MJPEG channel and forwards input when the host grants control.
+Terminal uses the same xterm.js workspace and route protocol as the desktop
+app. A browser can open or join a shell on an authorized AMS host. The host
+runs the shell and enforces the ordinary Terminal permission.
+
+In Support, enter the name you want the customer to see and the number they
+read from their desktop app. The browser looks up the device through the
+standard Support venue, independently of your selected mesh. After approval,
+the existing Support chat opens with a Remote Control button.
+
+To receive support in the browser, open Support to find your number and approve the
+request. Chat opens after approval. Share screen opens the browser picker. The
+technician can see the surface you choose until you stop sharing or end the
+session. Giving a technician keyboard and mouse control requires the desktop app.
+
+The browser Files workspace opens folders shared with the browser identity.
+It uses the existing file browser for folder navigation, previews, uploads,
+and file operations. The desktop host enforces the folder grant. Downloads
+stream to the selected file in browsers with a save-file picker. Other
+browsers use a bounded download path for files up to 64 MiB.
 
 ## Deploy
 
@@ -17,18 +69,22 @@ Actions tab, or merge any commit to `main` to kick a fresh one.
 
 The site is organized around one free app and its optional add-ons: the
 software is the whole product; the hardware and the Private Line are extras you
-add only if you need them. Each has a page of its own. The homepage gives
-visitors a feature directory and the option to install the AllMyStuff agent
-skill.
+add only if you need them. Each has a page of its own. The homepage presents the browser and desktop options, feature guides and agent skill.
 
-- `index.html`: the illustrated homepage feature directory and agent install
-  options. The plain HTML works independently of `assets/home.js`, which adds
-  copy buttons.
+- `index.html` links to the browser app and desktop downloads. The landing page
+  uses sample screenshots and never starts an AMS session on its own.
+  `assets/browser.webp` shows the browser Remote control task with sample
+  devices. The desktop image is shared with the feature guide screenshots.
+- `app/index.html` boots the shared bundle through `assets/browser-app.js`.
+  Serve `/app` as a directory with a trailing slash. Keep the same origin to
+  preserve browser devices and preferences. Use `/app/#remote-control` or
+  `/app/#support` for task links. The bare app URL restores the last view.
 - `features/`: one page per feature, with an image, capabilities, and the
-  steps to get started. The directory order and labels follow `gui/src/workspace-features.ts`
-  in the app. The status previews in `assets/features/` and full screenshots in
-  `assets/features/workspaces/` were captured from [AllMyStuff 0.3.3](https://github.com/mrjeeves/AllMyStuff/tree/5e1b5f8d72dcc93ff41a56b56daaada0ad861007)
-  using sample devices, permissions, services, and performance readings. The old Device setup
+  steps to get started. The full screenshots in `assets/features/workspaces/`
+  show the AllMyStuff Tasks interface, including the Quick access overview.
+  The previews in `assets/features/` are close-ups of the same controls.
+  Both sets use the desktop UI with sample devices, files, permissions, services,
+  and performance readings. The old Device setup
   URL redirects to Fleet setup in Private networking. The Hardware KVM feature URL redirects
   to its controls in Remote control. The hardware product guide remains at `/hardware/`.
 - `scripts/sync_navigation.py`: updates the shared header and footer in the
@@ -40,7 +96,7 @@ skill.
 - `service/`: the upcoming Private Line, a managed VPS with its own cec.direct subdomain, automatic TLS, and signaling/STUN/TURN services. The page compares it with the free shared layer and links to the CEC contact form.
 - `linux/`: Linux in detail: remote control by desktop session (GNOME Wayland and X11 full control, other Wayland view-only via the portal, headless), native SMB drive mapping, packages, Always On, the honest limits of unattended access, and a troubleshooting checklist. Mirrors `AllMyStuff/docs/linux-remote-desktop.md`; keep the two in step. Plain HTML.
 - `faq/`: every question, grouped by topic.
-- `download/`: downloads for every platform, with a "for this machine" suggestion sniffed from the user agent (hidden on phones / when unsure) and a tabbed one-liner picker (macOS/Linux · Windows · from source, auto-picked, with copy buttons, the same wiring myownmesh.net uses). Static links to `releases/latest`; a small script upgrades them to direct versioned asset URLs via the GitHub API when reachable.
+- `download/` suggests the desktop installer for the visitor’s operating system and includes setup instructions, alternative packages, shell commands and checksums. The platform picker is optional on mobile. Static links work without JavaScript. The GitHub releases API supplies versioned installer links, sizes and SHA-256 digests when available.
 - `install.sh` / `install.ps1`: the one-liner URLs the site advertises (`curl -fsSL https://allmystuff.works/install.sh | sh`). They are thin stubs that fetch and run the canonical installers maintained in the app repo (`AllMyStuff/scripts/install.{sh,ps1}`), forwarding all flags: one source of truth, zero drift.
 
 Notes:
