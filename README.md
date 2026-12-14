@@ -90,8 +90,13 @@ System banners are opt-in. You can hide message text, silence banners,
 limit them to the background, change the history limit or send a test.
 On iPhone or iPad, open the installed Home Screen app before enabling alerts.
 
-After fleet enrollment, tap **Enable notifications** and allow the system
-prompt. You can also do this in **Settings → Notifications**. Automatic
+Tap the **bell → Enable notifications** at any time, including after
+skipping setup. You can also enable alerts in **This Device → Notification
+history**, in **Settings → Notifications**, or after joining a fleet in the
+tour. Only tapping Enable requests system permission. Without a fleet,
+system alerts work while the app is open.
+
+For Chat alerts while the app is closed, join a fleet. Automatic
 pairs with compatible computers in your signed fleet while the app is open.
 Each gets its own subscription. A paired computer with a pending message
 can send the alert even when another computer is offline. Use Always On
