@@ -280,6 +280,17 @@ test("signed messages keep their author through handoff and bind edits to their 
     const valid = (line,context="")=>right.line("verify",b,JSON.stringify({peer:alice.id,line,context}))==="true";
     const line = sign(message);
     assert.ok(valid({...line,handoff:[bob.id]}));
+    assert.equal(Object.hasOwn(line,"target"),false);
+    const book=JSON.stringify({me:alice.id,name:"Alice",now:12345,
+      peers:{[bob.id]:{thread:"fleet:direct",name:"Bob"},[other.id]:{thread:"fleet:direct",name:"Studio"}}});
+    const legacy={...message,target:bob.id};
+    const history=JSON.parse(browser_chat(book,JSON.stringify({action:"history",line:legacy})));
+    assert.equal(history.line.text,message.text);
+    assert.equal(Object.hasOwn(history.line,"target"),false);
+    const sent=JSON.parse(browser_chat(book,JSON.stringify({action:"send",thread:message.thread,target:bob.id,
+      nonce:message.id,text:message.text})));
+    assert.equal(Object.hasOwn(sent.line,"target"),false);
+    assert.deepEqual(new Set(sent.recipients),new Set([bob.id,other.id]));
     assert.ok(!valid({...line,text:"altered"}));
     assert.ok(!valid({...line,name:"different"}));
     assert.ok(!valid(message));

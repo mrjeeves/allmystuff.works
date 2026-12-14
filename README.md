@@ -17,7 +17,7 @@ and emoji from [#375](https://github.com/mrjeeves/AllMyStuff/pull/375), and
 the merged [#376](https://github.com/mrjeeves/AllMyStuff/pull/376)
 conversation sync and handoff changes. This draft also tracks the in-progress
 Chat v2 work in [AMS #377](https://github.com/mrjeeves/AllMyStuff/pull/377)
-through `5b7429e`. Keep the GUI package version and
+through `2750db3`. Keep the GUI package version and
 Rust workspace version in sync. **This Device** displays the GUI version and
 the WebAssembly core sends the Rust version to peers.
 
@@ -118,7 +118,7 @@ The browser wraps its private Chat seed with a non-exportable Web Crypto
 key in IndexedDB. Local history, the search index and attachment copies
 remain in the browser profile without desktop database encryption.
 
-**Details** includes People, Media, Files, Links, Resources and Saved.
+Fleet conversations address the entire fleet. **Details** includes People, Media, Files, Links, Resources and Saved.
 Owners can update group membership and transfer ownership. A resource
 card points to a device or service. Opening it checks existing access.
 The browser offers device, screen and Support cards and can browse
