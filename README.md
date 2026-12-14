@@ -90,12 +90,19 @@ System banners are opt-in. You can hide message text, silence banners,
 limit them to the background, change the history limit or send a test.
 On iPhone or iPad, open the installed Home Screen app before enabling alerts.
 
-For closed-app Chat alerts, enable system notifications and Chat. Choose a
-trusted desktop computer in your signed fleet, select **Check device** and
-then **Enable Web Push**. The computer needs the
-[AMS sender](https://github.com/mrjeeves/AllMyStuff/pull/375) with the new Chat v2 protocol and must be
-online. Use Always On to keep it running. **Turn off Web Push** revokes the
-browser subscription even when the sender is offline.
+After fleet enrollment, tap **Enable notifications** and allow the system
+prompt. You can also do this in **Settings → Notifications**. Automatic
+pairs with compatible computers in your signed fleet while the app is open.
+Each gets its own subscription. A paired computer with a pending message
+can send the alert even when another computer is offline. Use Always On
+to keep AMS running. The browser verifies [sender support](https://github.com/mrjeeves/AllMyStuff/pull/375)
+over Chat v2. It cannot check whether the desktop service is installed.
+
+Choose a single computer under **Send from** to restrict delivery, or switch
+back to **Automatic**. Existing single-computer choices stay in place.
+**Turn off Web Push** revokes subscriptions even if the computers are offline.
+Multiple senders use the same notification tag so the browser can group
+their alerts. Providers may still deliver more than one alert.
 
 The sender waits for normal delivery first. For recent messages queued to
 this browser, it can send an empty wake-up through the browser’s push

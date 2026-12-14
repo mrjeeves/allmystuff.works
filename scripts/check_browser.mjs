@@ -122,11 +122,12 @@ test("hybrid TLS carries fragmented frames in both directions and rejects tamper
 });
 
 const workerCode = await readFile(new URL("../app/notifications-sw.js", import.meta.url), "utf8");
-function worker(windows = [], silent = false) {
+function worker(windows = [], silent = false, suffix = "") {
   const events = new Map(), banners = [], opened = [];
   const scope = "https://example.org/app/";
   const self = {
-    registration:{ scope, async showNotification(title,opts) { banners.push({ title,...opts }); } },
+    location:{ href:scope + "notifications-sw.js" },
+    registration:{ scope:scope + suffix, async showNotification(title,opts) { banners.push({ title,...opts }); } },
     caches:{ async match(url) { return silent && url === scope + "silent"; } },
     clients:{
       async matchAll() { return windows; },
@@ -157,6 +158,19 @@ test("a closed browser gets a generic Chat notification, never peer-controlled c
   await emit("notificationclick",{notification:{...banners[0],close(){closed=true;}}});
   assert.equal(closed,true);
   assert.deepEqual(opened,["https://example.org/app/#push-chat"]);
+});
+
+test("each backup sender uses the app’s sound setting, notification tag and launch URL", async () => {
+  for (const slot of ["push/a/", "push/b/"]) {
+    const {emit,banners,opened}=worker([],true,slot);
+    await emit("push",{});
+    assert.equal(banners[0].tag,"ams-chat");
+    assert.equal(banners[0].renotify,false);
+    assert.equal(banners[0].silent,true);
+    assert.equal(banners[0].icon,"https://example.org/app/icon-192.png");
+    await emit("notificationclick",{notification:{...banners[0],close(){}}});
+    assert.deepEqual(opened,["https://example.org/app/#push-chat"]);
+  }
 });
 
 test("clicks reuse an open app, skip other pages and resolve only local history IDs", async () => {
