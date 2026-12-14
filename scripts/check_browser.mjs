@@ -45,9 +45,16 @@ function pair(t, server = bob) {
   return { client, host };
 }
 
-test("browser profile matches the homepage release and advertises Chat", async () => {
+test("browser UI, peer profile and homepage agree on the Chat release", async () => {
   const profile = JSON.parse(browser_profile(alice.id, "Browser", 1, Date.now(), JSON.stringify({capabilities: [], claimable: false})));
-  assert.equal(profile.version, "0.5.2");
+  assert.equal(profile.version, "0.5.3");
+  // Check the actual UI imports so an old chunk left on disk cannot mask
+  // a newer WASM profile being shipped with an outdated version label.
+  const runtime = new URL("../app/runtime/", import.meta.url);
+  const app = await readFile(new URL("ams-app.js", runtime), "utf8");
+  const imports = [...app.matchAll(/from\s*["']\.\/([\w-]+\.js)["']/g)];
+  const ui = await Promise.all(imports.map(([,file]) => readFile(new URL(file, runtime), "utf8")));
+  assert.ok([app,...ui].some(js => js.includes(JSON.stringify(profile.version))), "missing UI version " + profile.version);
   const homepage = await readFile(new URL("../index.html", import.meta.url), "utf8");
   assert.ok(homepage.includes(`AllMyStuff v${profile.version} <span>MyOwnMesh`));
   assert.ok(profile.features.includes("chat-v2"));

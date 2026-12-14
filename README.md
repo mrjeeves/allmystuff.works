@@ -10,16 +10,13 @@ the website and preview images. The browser stores device data by origin.
 
 ## Refresh the browser runtime
 
-The current browser build uses the [AllMyStuff v0.5.2](https://github.com/mrjeeves/AllMyStuff/pull/372)
-release version with the browser backend. It includes notifications from
-[AMS #373](https://github.com/mrjeeves/AllMyStuff/pull/373), Chat attachments
-and emoji from [#375](https://github.com/mrjeeves/AllMyStuff/pull/375), and
-the merged [#376](https://github.com/mrjeeves/AllMyStuff/pull/376)
-conversation sync and handoff changes. This draft also tracks the in-progress
-Chat v2 work in [AMS #377](https://github.com/mrjeeves/AllMyStuff/pull/377)
-through `2750db3`. Keep the GUI package version and
-Rust workspace version in sync. **This Device** displays the GUI version and
-the WebAssembly core sends the Rust version to peers.
+The browser targets [AllMyStuff v0.5.3](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.3)
+with MyOwnMesh v0.4.1. It includes [notifications](https://github.com/mrjeeves/AllMyStuff/pull/373),
+[Chat attachments, emoji and push delivery](https://github.com/mrjeeves/AllMyStuff/pull/375),
+[conversation sync and handoff](https://github.com/mrjeeves/AllMyStuff/pull/376),
+and [encrypted Chat v2 and resource cards](https://github.com/mrjeeves/AllMyStuff/pull/377).
+The browser build checks that the GUI version displayed in **This Device**
+matches the version WebAssembly sends to peers.
 
 GitHub Pages serves the repository root on `main` directly. The deployable
 browser files live in `app/runtime/`. The JS modules and both WebAssembly binaries
@@ -119,7 +116,7 @@ has no fetch handler. The site hosts no subscriptions or signing keys.
 
 ## Chat and Sharing
 
-**Chat v2 preview.** Use a matching build on both devices, including any
+**Chat v2.** Use AllMyStuff 0.5.3 or later on both devices, including any
 Always On device you pair for notifications. Older clients cannot exchange
 these messages. Chat waits for an authenticated connection and a signed
 key introduction. This browser remembers the first keys for each device
