@@ -239,7 +239,7 @@ function me(e, t = (n) => {
     }
   };
 }
-const sr = "0.5.0";
+const sr = "0.5.1";
 async function Po(e) {
   const { invoke: t } = await import("./core-BGGCaPHL.js").then((r) => r.c), n = z("sharing_connection");
   return n ? await n({ payload: e }) : t("sharing_connection", { payload: e });
