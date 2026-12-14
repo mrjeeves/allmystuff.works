@@ -1,5 +1,6 @@
 // The app scrolls inside Tasks and Devices, so the document never overscrolls.
-// Only start a pull at the top of a workspace. Leave drags and nested lists alone.
+// A downward scroll can preview the gesture, but only a fresh pull starting
+// at the top of a workspace can reload it. Leave drags and nested lists alone.
 export function enablePullRefresh(root) {
   const stage = root.querySelector("main.stage");
   if (!stage || !document.documentElement.classList.contains("is-mobile")) return;
@@ -10,7 +11,7 @@ export function enablePullRefresh(root) {
   hint.hidden = true;
   stage.append(hint);
 
-  const threshold = 84;
+  const threshold = 108;
   let start;
   let refresh;
 
@@ -20,7 +21,7 @@ export function enablePullRefresh(root) {
     if (!refresh) {
       hint.hidden = true;
       hint.textContent = "";
-      hint.classList.remove("loading", "ready");
+      hint.classList.remove("loading", "ready", "preview", "scrolling");
     }
   }
 
@@ -33,18 +34,22 @@ export function enablePullRefresh(root) {
         target.closest("input, textarea, select, [contenteditable], [draggable=true], [role=slider], [role=dialog], [role=menu], canvas, video")) return;
 
     const panel = stage.querySelector(".tasks > .viewport, .canvas .list-scroll");
-    if (!panel || panel.scrollTop > 0) return;
+    if (!panel) return;
     if (!target.closest(".browser-topbar")) {
       if (!panel.contains(target)) return;
       for (let el = target; el && el !== panel; el = el.parentElement) {
-        if (el.scrollTop > 0 || getComputedStyle(el).touchAction === "none") return;
+        const style = getComputedStyle(el);
+        if (el.scrollTop > 0 || style.touchAction === "none" ||
+            (/^(auto|scroll)$/.test(style.overflowY) && el.scrollHeight > el.clientHeight)) return;
       }
     }
 
     const point = event.touches[0];
-    start = { x: point.clientX, y: point.clientY, id: point.identifier, panel, pulling: false };
+    hint.style.setProperty("--pull-top", stage.getBoundingClientRect().top + "px");
+    const preview = panel.scrollTop > 0;
+    start = { x: point.clientX, y: point.clientY, id: point.identifier, panel, preview, pulling: false };
     // Only an eligible gesture needs a non-passive listener.
-    root.addEventListener("touchmove", move, { passive: false });
+    root.addEventListener("touchmove", move, { passive: preview });
   }
 
   function distance(point) {
@@ -56,10 +61,23 @@ export function enablePullRefresh(root) {
   function move(event) {
     const point = event.touches[0];
     if (event.touches.length !== 1 || point.identifier !== start.id ||
-        !start.panel.isConnected || start.panel.scrollTop > 0 || event.defaultPrevented) return cancel();
+        !start.panel.isConnected || event.defaultPrevented) return cancel();
     const dy = distance(point);
     if (!dy) return cancel();
-    if (dy < 8 && !start.pulling) return;
+    if (start.preview) {
+      // Never steal the scroll, even if momentum takes it all the way to the top.
+      hint.hidden = dy < threshold / 2;
+      if (hint.hidden) return;
+      const scrolling = start.panel.scrollTop > 0;
+      const label = scrolling ? "Pull at the top to refresh" : "Pull again to refresh";
+      hint.classList.toggle("scrolling", scrolling);
+      if (hint.textContent !== label) hint.textContent = label;
+      hint.classList.add("preview");
+      hint.style.setProperty("--pull", 1);
+      return;
+    }
+    if (start.panel.scrollTop > 0) return cancel();
+    if (dy < 12 && !start.pulling) return;
     if (event.cancelable) event.preventDefault();
     start.pulling = true;
     const ready = dy >= threshold;
@@ -91,7 +109,7 @@ export function enablePullRefresh(root) {
       if (refresh !== request) return;
       request.abort();
       hint.textContent = "Couldn’t refresh. Try again.";
-      hint.classList.remove("loading", "ready");
+      hint.classList.remove("loading", "ready", "preview", "scrolling");
       setTimeout(() => {
         if (refresh !== request) return;
         refresh = undefined;
