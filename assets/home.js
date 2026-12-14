@@ -1,12 +1,12 @@
 // Keep bookmarks to the old root-mounted app working. Website anchors win
 // when a name is shared (notably #features and #agent-skill).
 function followAppBookmark() {
-  const id = location.hash.slice(1);
+  const id = location.hash === "#rooms" ? "chat" : location.hash.slice(1);
   if (!id || document.getElementById(id)) return;
   const shortcuts = ["tasks", "home", "overview", "devices", "normal", "advanced", "fleet", "network",
     "remote", "remote-control", "private-networking", "always-on", "sites", "mapped-drives",
-    "files", "terminal", "rooms", "performance", "agents"];
-  if (shortcuts.includes(id)) location.replace("app/" + location.search + location.hash);
+    "files", "terminal", "chat", "performance", "agents"];
+  if (shortcuts.includes(id)) location.replace("app/" + location.search + "#" + id);
 }
 followAppBookmark();
 window.addEventListener("hashchange", followAppBookmark);

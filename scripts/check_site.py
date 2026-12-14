@@ -25,6 +25,13 @@ class ReferenceParser(HTMLParser):
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag == "link" and dict(attrs).get("rel") == "manifest":
             self.manifest = dict(attrs).get("href") or ""
+        if tag == "meta" and dict(attrs).get("http-equiv") == "refresh":
+            # Check the automatic destination as well as the clickable fallback.
+            content = dict(attrs).get("content") or ""
+            redirect = re.fullmatch(r"0;\s*url=(.+)", content, re.IGNORECASE)
+            if not redirect:
+                raise ValueError(f"Invalid redirect: {content!r}")
+            self.references.append(("refresh", redirect.group(1)))
         if tag == "base":
             self.base = dict(attrs).get("href") or ""
             return
@@ -109,7 +116,7 @@ def main() -> int:
         try:
             parser.feed(page.read_text(encoding="utf-8"))
             parser.close()
-        except (OSError, UnicodeError) as error:
+        except (OSError, ValueError) as error:
             errors.append(f"{page.relative_to(ROOT)}: cannot parse: {error}")
             continue
         # Resolve document-relative resources like browser app screenshots from <base>.
