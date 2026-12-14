@@ -173,3 +173,58 @@ test("clicks reuse an open app, skip other pages and resolve only local history 
     ["ams-notification",123],["ams-notification",0],["ams-chat",undefined],
   ]);
 });
+
+test("changes to drafts and read IDs stay within the signed home roster", () => {
+  const thread = "fleet:direct";
+  const book = JSON.stringify({me:alice.id, name:"Alice", now:12345,
+    peers:{[other.id]:{thread:"own",name:"Sibling"}, [bob.id]:{thread,name:"Bob"}}});
+  const parse = args => JSON.parse(browser_chat(book,JSON.stringify(args)));
+  const line = {id:"b".repeat(32),at:12345,thread,name:"Alice",author:alice.id,text:"draft"};
+  const change = {kind:"draft",target:"",line};
+  assert.deepEqual(parse({action:"change",change}).recipients,[other.id]);
+  for (const kind of ["draft","read","delivered","alias","pin","mute","archive","block","bookmark"]) {
+    const target=["read","delivered","bookmark"].includes(kind) ? "a".repeat(32) : "";
+    const from = id => parse({action:"change",peer:id,change:{kind,target,line:{...line,author:id,text:"1"}}});
+    assert.equal(from(bob.id),null,kind);
+    assert.equal(from(other.id).change.kind,kind);
+  }
+  const wire = {type:"changes",changes:[change]};
+  assert.equal(parse({action:"wire",wire}).changes[0].line.text,"draft");
+  assert.ok(parse({action:"wire",wire:{...wire,changes:Array(9).fill(change)}}).error);
+});
+
+test("handoff instructions are accepted only from a signed original author and stripped before storage", () => {
+  const thread = "fleet:direct";
+  const peers = {[bob.id]:{name:"Bob",thread}, [other.id]:{name:"Sibling",thread:"own"}};
+  const line = {id:"a".repeat(32),at:42,thread,name:"Someone",author:other.id,text:"message",handoff:[bob.id]};
+  const receive = (peer,line) => JSON.parse(browser_chat(
+    JSON.stringify({me:alice.id,name:"Alice",now:42,peers}),
+    JSON.stringify({action:"receive",peer,line})));
+  const copy=receive(other.id,line);
+  assert.deepEqual(copy.helpers,[bob.id]);
+  assert.equal(copy.line.handoff,undefined);
+  assert.deepEqual(receive(bob.id,{...line,author:bob.id}).helpers,[]);
+  assert.equal(receive(bob.id,line),null);
+  peers[other.id].thread=thread;
+  assert.equal(receive(bob.id,line).line.author,other.id);
+  assert.equal(receive(bob.id,{...line,withdrawn:"c".repeat(32)}),null);
+  delete peers[other.id];
+  assert.equal(receive(bob.id,line),null);
+});
+
+test("attachment metadata and replies round trip, but unsafe paths and mismatched withdrawals fail", () => {
+  const thread="own",id="a".repeat(32),reply="b".repeat(32);
+  const book=JSON.stringify({me:alice.id,name:"Alice",now:11,peers:{[other.id]:{thread,name:"Sibling"}}});
+  const file={name:"report.txt",size:4,sha256:"1".repeat(64)};
+  const send=(attachment,extra={})=>JSON.parse(browser_chat(book,JSON.stringify({
+    action:"send",thread,nonce:id,text:"Report",reply,attachment,...extra})));
+  const {line}=send(file);
+  assert.deepEqual(line.attachment,file);
+  assert.equal(line.reply,reply);
+  for (const name of ["../file", "folder\\file", "NUL", "unsafe:stream", "file."]) {
+    assert.ok(send({...file,name}).error);
+  }
+  assert.ok(send({...file,preview:"unsafe"}).error);
+  assert.ok(send({...file,sha256:"short"}).error);
+  assert.ok(send(file,{withdrawn:reply}).error);
+});

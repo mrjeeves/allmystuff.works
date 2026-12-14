@@ -11,8 +11,11 @@ the website and preview images. The browser stores device data by origin.
 ## Refresh the browser runtime
 
 The current browser build uses the [AllMyStuff v0.5.2](https://github.com/mrjeeves/AllMyStuff/pull/372)
-desktop interface with the browser backend and previews the changes in
-[AMS #373](https://github.com/mrjeeves/AllMyStuff/pull/373) through `98b8278`. Keep the GUI package version and
+release version with the browser backend. It includes notifications from
+[AMS #373](https://github.com/mrjeeves/AllMyStuff/pull/373), Chat attachments
+and emoji from [#375](https://github.com/mrjeeves/AllMyStuff/pull/375), and
+a preview of [#376](https://github.com/mrjeeves/AllMyStuff/pull/376) through
+`2c2a4fc`. Keep the GUI package version and
 Rust workspace version in sync. **This Device** displays the GUI version and
 the WebAssembly core sends the Rust version to peers.
 
@@ -87,7 +90,7 @@ On iPhone or iPad, open the installed Home Screen app before enabling alerts.
 For closed-app Chat alerts, enable system notifications and Chat. Choose a
 trusted desktop computer in your signed fleet, select **Check device** and
 then **Enable Web Push**. The computer needs the
-[AMS sender](https://github.com/mrjeeves/AllMyStuff/pull/374) and must be
+[AMS sender](https://github.com/mrjeeves/AllMyStuff/pull/375) and must be
 online. Use Always On to keep it running. **Turn off Web Push** revokes the
 browser subscription even when the sender is offline.
 
@@ -100,6 +103,22 @@ outside that queue need an open app. The worker stays under `/app/` and
 has no fetch handler. The site hosts no subscriptions or signing keys.
 
 ## Chat and Sharing
+
+**Messages.** Use the message menu to reply, react, copy, save, forward,
+edit or delete. Search indexes message text and attachment names locally.
+Conversation settings, bookmarks, exact read IDs and text drafts sync with
+signed siblings. A helper that receives an outstanding delivery from the
+original sender can finish it when it has its own verified route. A fleet
+copy alone does not count as a destination receipt.
+
+**Files.** Choose the paperclip, drop files or paste a screenshot. The browser
+stores outgoing copies in IndexedDB. Keep the sending app open while others
+download. The browser has no native Fleetfiles replication or OS trash.
+Set a local limit in **Settings → Chat**. Downloads use the shared file
+route, verify size and SHA-256, and only request a message token. Removing
+a sent attachment deletes the browser copy and withdraws the offer.
+Recipients keep copies already downloaded. Clearing site data also removes
+local messages and attachment bodies.
 
 In **Chat**, compatible fleets on a shared mesh appear under **On your meshes**.
 Start a conversation there, or use **Connect by number** (**Connect a fleet**
