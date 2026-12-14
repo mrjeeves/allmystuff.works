@@ -81,16 +81,23 @@ browser can finish saving the change.
 
 ## Notifications
 
+The third default card on **Overview** lets you enable notifications or
+review delivery. Green means system alerts and Chat are enabled and at
+least one paired fleet PC is online. Amber points to a missing step or an
+offline sender. Red means system alerts are off or unavailable. Editing
+Quick access to pin a different card overrides this default.
+
 Open **Settings → Notifications** from the bell. Chat and Support activity
 can appear in local history, the tab title and the installed app badge.
-System banners are opt-in. You can hide message text, silence banners,
-limit them to the background, change the history limit or send a test.
+System banners require your permission. **Only alert in the background**
+and **Chat when the app is closed** default to on. Both switches remember
+your choice. You can hide message text, silence banners or send a test.
 On iPhone or iPad, open the installed Home Screen app before enabling alerts.
 
 Tap the **bell → Enable notifications** at any time, including after
 skipping setup. You can also enable alerts in **This Device → Notification
 history**, in **Settings → Notifications**, or after joining a fleet in the
-tour. Only tapping Enable requests system permission. Without a fleet,
+tour. Opening the app never prompts for permission. Without a fleet,
 system alerts work while the app is open.
 
 For Chat alerts while the app is closed, join a fleet. Automatic
@@ -102,7 +109,8 @@ over Chat v2. It cannot check whether the desktop service is installed.
 
 Choose a single computer under **Send from** to restrict delivery, or switch
 back to **Automatic**. Existing single-computer choices stay in place.
-**Turn off Web Push** revokes subscriptions even if the computers are offline.
+Turning off **Chat when the app is closed** revokes subscriptions even
+if the computers are offline. You can still receive alerts in an open tab.
 Multiple senders use the same notification tag so the browser can group
 their alerts. Providers may still deliver more than one alert.
 
