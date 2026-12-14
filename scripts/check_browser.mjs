@@ -37,9 +37,11 @@ function pair(t, server = bob) {
   return { client, host };
 }
 
-test("browser release advertises Chat on its device profile", () => {
+test("browser profile matches the homepage release and advertises Chat", async () => {
   const profile = JSON.parse(browser_profile(alice.id, "Browser", 1, Date.now(), JSON.stringify({capabilities: [], claimable: false})));
-  assert.equal(profile.version, "0.5.0");
+  assert.equal(profile.version, "0.5.1");
+  const homepage = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  assert.ok(homepage.includes(`AllMyStuff v${profile.version} <span>MyOwnMesh`));
   assert.ok(profile.features.includes("chat"));
   assert.equal(browser_chat_channel(), "allmystuff/chat/v1");
 });

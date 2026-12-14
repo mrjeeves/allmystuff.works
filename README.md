@@ -10,7 +10,7 @@ the website and preview images. The browser stores device data by origin.
 
 ## Refresh the browser runtime
 
-The current browser build uses the [AllMyStuff v0.5.0](https://github.com/mrjeeves/AllMyStuff/pull/370)
+The current browser build uses the [AllMyStuff v0.5.1](https://github.com/mrjeeves/AllMyStuff/pull/371)
 desktop interface with the browser backend. Keep the GUI package version and
 Rust workspace version in sync. **This Device** displays the GUI version and
 the WebAssembly core sends the Rust version to peers.
@@ -90,8 +90,8 @@ Room conversations still last for the session.
 
 ## Browser identity and data protection
 
-On a connection between two compatible 0.5.0 peers, the browser uses
-[MyOwnMesh v0.4.0 framing](https://github.com/mrjeeves/MyOwnMesh/blob/v0.4.0/crates/myownmesh-core/src/transport/hybrid.rs)
+For connections to compatible peers, the browser uses
+[MyOwnMesh v0.4.1 framing](https://github.com/mrjeeves/MyOwnMesh/blob/v0.4.1/crates/myownmesh-core/src/transport/hybrid.rs)
 and hybrid TLS 1.3 (X25519MLKEM768) for the ordered WebRTC data channel.
 The browser reuses the saved Ed25519 identity to authenticate the session.
 A peer that advertises hybrid support must supply a valid signed proof.
