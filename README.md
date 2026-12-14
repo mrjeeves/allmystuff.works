@@ -10,19 +10,23 @@ the website and preview images. The browser stores device data by origin.
 
 ## Refresh the browser runtime
 
-The current browser build uses the [AllMyStuff v0.5.2](https://github.com/mrjeeves/AllMyStuff/pull/372)
-desktop interface with the browser backend. Keep the GUI package version and
-Rust workspace version in sync. **This Device** displays the GUI version and
-the WebAssembly core sends the Rust version to peers.
+The browser targets [AllMyStuff v0.5.3](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.3)
+with MyOwnMesh v0.4.1. It includes [notifications](https://github.com/mrjeeves/AllMyStuff/pull/373),
+[Chat attachments, emoji and push delivery](https://github.com/mrjeeves/AllMyStuff/pull/375),
+[conversation sync and handoff](https://github.com/mrjeeves/AllMyStuff/pull/376),
+and [encrypted Chat v2 and resource cards](https://github.com/mrjeeves/AllMyStuff/pull/377).
+The browser build checks that the GUI version displayed in **This Device**
+matches the version WebAssembly sends to peers.
 
 GitHub Pages serves the repository root on `main` directly. The deployable
-browser files live in `app/runtime/`. The JS modules and WebAssembly binary
+browser files live in `app/runtime/`. The JS modules and both WebAssembly binaries
 must come from the same build. No separate build runs on the Pages server.
 
 1. In the AllMyStuff checkout that contains the browser client, install the
    Rust `wasm32-unknown-unknown` target and the `wasm-bindgen-cli` version
    pinned by `allmystuff-browser-core`. The build checks the version. The
-   Rust TLS provider needs a C compiler that targets wasm32, such as Clang.
+   Chat v2 has its own locked Cargo build in `crates/browser-chat-v2`.
+   The TLS provider needs a C compiler that targets wasm32, such as Clang.
 2. In `gui/`, run `pnpm install --frozen-lockfile` and `pnpm run build:browser`.
 3. Replace the contents of the website's `app/runtime/` with the fresh
    `gui/dist-browser-graph/` output, omitting TypeScript declarations. Keep
@@ -75,7 +79,76 @@ A verified removal from another device takes effect even when storage
 is unavailable. Keep the tab open until the storage warning clears so the
 browser can finish saving the change.
 
+## Notifications
+
+Open **Settings → Notifications** from the bell. Chat and Support activity
+can appear in local history, the tab title and the installed app badge.
+System banners are opt-in. You can hide message text, silence banners,
+limit them to the background, change the history limit or send a test.
+On iPhone or iPad, open the installed Home Screen app before enabling alerts.
+
+Tap the **bell → Enable notifications** at any time, including after
+skipping setup. You can also enable alerts in **This Device → Notification
+history**, in **Settings → Notifications**, or after joining a fleet in the
+tour. Only tapping Enable requests system permission. Without a fleet,
+system alerts work while the app is open.
+
+For Chat alerts while the app is closed, join a fleet. Automatic
+pairs with compatible computers in your signed fleet while the app is open.
+Each gets its own subscription. A paired computer with a pending message
+can send the alert even when another computer is offline. Use Always On
+to keep AMS running. The browser verifies [sender support](https://github.com/mrjeeves/AllMyStuff/pull/375)
+over Chat v2. It cannot check whether the desktop service is installed.
+
+Choose a single computer under **Send from** to restrict delivery, or switch
+back to **Automatic**. Existing single-computer choices stay in place.
+**Turn off Web Push** revokes subscriptions even if the computers are offline.
+Multiple senders use the same notification tag so the browser can group
+their alerts. Providers may still deliver more than one alert.
+
+The sender waits for normal delivery first. For recent messages queued to
+this browser, it can send an empty wake-up through the browser’s push
+provider. The provider sees request timing and the sender’s IP address.
+The app displays a generic alert, then syncs the messages over the fleet
+when opened. Support requests, live Support messages and room events
+outside that queue need an open app. The worker stays under `/app/` and
+has no fetch handler. The site hosts no subscriptions or signing keys.
+
 ## Chat and Sharing
+
+**Chat v2.** Use AllMyStuff 0.5.3 or later on both devices, including any
+Always On device you pair for notifications. Older clients cannot exchange
+these messages. Chat waits for an authenticated connection and a signed
+key introduction. This browser remembers the first keys for each device
+in that workspace. Compare codes under **Details → People** if needed.
+An unexpected key change stops delivery. There is no plaintext fallback.
+
+The browser wraps its private Chat seed with a non-exportable Web Crypto
+key in IndexedDB. Local history, the search index and attachment copies
+remain in the browser profile without desktop database encryption.
+
+Fleet conversations address the entire fleet. **Details** includes People, Media, Files, Links, Resources and Saved.
+Owners can update group membership and transfer ownership. A resource
+card points to a device or service. Opening it checks existing access.
+The browser offers device, screen and Support cards and can browse
+authorized folders. Binding a local port still needs desktop AMS.
+
+**Messages.** Use the message menu to reply, react, copy, save, forward,
+edit or delete. Search indexes message text and attachment names locally.
+Conversation settings, bookmarks, exact read IDs and text drafts sync with
+signed siblings. A helper that receives an outstanding delivery from the
+original sender can finish it when it has its own verified route. A fleet
+copy alone does not count as a destination receipt.
+
+**Files.** Choose the paperclip, drop files or paste a screenshot. The browser
+stores outgoing copies in IndexedDB. Keep the sending app open while others
+download. The browser has no native Fleetfiles replication or OS trash.
+Set a local limit in **Settings → Chat**. Downloads use the shared file
+route with a separate encrypted key for each request. The receiver checks
+chunk order, size and SHA-256. Removing
+a sent attachment deletes the browser copy and withdraws the offer.
+Recipients keep copies already downloaded. Clearing site data also removes
+local messages and attachment bodies.
 
 In **Chat**, compatible fleets on a shared mesh appear under **On your meshes**.
 Start a conversation there, or use **Connect by number** (**Connect a fleet**

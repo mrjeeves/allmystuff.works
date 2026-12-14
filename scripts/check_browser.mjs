@@ -3,12 +3,16 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
+import { runInNewContext } from "node:vm";
 import { test } from "node:test";
 import {
   BrowserTls, browser_chat, browser_chat_channel, browser_chat_proof,
   browser_chat_thread, browser_incoming_key, browser_profile, initSync,
 } from "../app/runtime/ams-browser-core.js";
 
+import { ChatDevice, initSync as initChat } from "../app/runtime/ams-chat-v2.js";
+
+initChat({module:await readFile(new URL("../app/runtime/ams-chat-v2_bg.wasm",import.meta.url))});
 const module = await readFile(new URL("../app/runtime/ams-browser-core_bg.wasm", import.meta.url));
 initSync({ module });
 
@@ -41,13 +45,20 @@ function pair(t, server = bob) {
   return { client, host };
 }
 
-test("browser profile matches the homepage release and advertises Chat", async () => {
+test("browser UI, peer profile and homepage agree on the Chat release", async () => {
   const profile = JSON.parse(browser_profile(alice.id, "Browser", 1, Date.now(), JSON.stringify({capabilities: [], claimable: false})));
-  assert.equal(profile.version, "0.5.2");
+  assert.equal(profile.version, "0.5.3");
+  // Check the actual UI imports so an old chunk left on disk cannot mask
+  // a newer WASM profile being shipped with an outdated version label.
+  const runtime = new URL("../app/runtime/", import.meta.url);
+  const app = await readFile(new URL("ams-app.js", runtime), "utf8");
+  const imports = [...app.matchAll(/from\s*["']\.\/([\w-]+\.js)["']/g)];
+  const ui = await Promise.all(imports.map(([,file]) => readFile(new URL(file, runtime), "utf8")));
+  assert.ok([app,...ui].some(js => js.includes(JSON.stringify(profile.version))), "missing UI version " + profile.version);
   const homepage = await readFile(new URL("../index.html", import.meta.url), "utf8");
   assert.ok(homepage.includes(`AllMyStuff v${profile.version} <span>MyOwnMesh`));
-  assert.ok(profile.features.includes("chat"));
-  assert.equal(browser_chat_channel(), "allmystuff/chat/v1");
+  assert.ok(profile.features.includes("chat-v2"));
+  assert.equal(browser_chat_channel(), "allmystuff/chat/v2");
 });
 
 test("mesh chat binds a shared thread to the two authenticated identities", () => {
@@ -115,4 +126,237 @@ test("hybrid TLS carries fragmented frames in both directions and rejects tamper
   const altered = client.seal(data.subarray(0, 128));
   altered[altered.length - 1] ^= 1;
   assert.throws(() => host.open(altered));
+});
+
+const workerCode = await readFile(new URL("../app/notifications-sw.js", import.meta.url), "utf8");
+function worker(windows = [], silent = false, suffix = "") {
+  const events = new Map(), banners = [], opened = [];
+  const scope = "https://example.org/app/";
+  const self = {
+    location:{ href:scope + "notifications-sw.js" },
+    registration:{ scope:scope + suffix, async showNotification(title,opts) { banners.push({ title,...opts }); } },
+    caches:{ async match(url) { return silent && url === scope + "silent"; } },
+    clients:{
+      async matchAll() { return windows; },
+      async openWindow(url) { opened.push(url); },
+    },
+    addEventListener(type,handler) { events.set(type,handler); },
+  };
+  runInNewContext(workerCode,{self,URL});
+  async function emit(type,event) {
+    let operation;
+    events.get(type)({...event,waitUntil(p) { operation=p; }});
+    assert.ok(operation,"keep worker alive until the operation completes");
+    await operation;
+  }
+  return {events,banners,opened,emit};
+}
+
+test("a closed browser gets a generic Chat notification, never peer-controlled content or a link", async () => {
+  const {emit,events,banners,opened} = worker([],true);
+  assert.ok(!events.has("fetch"));
+  await emit("push",{data:{text:()=>"private message",json:()=>({url:"https://other.invalid/"})}});
+  assert.equal(banners.length,1);
+  assert.equal(banners[0].title,"AllMyStuff");
+  assert.equal(banners[0].silent,true);
+  assert.equal(banners[0].tag,"ams-chat");
+  assert.ok(!JSON.stringify(banners).includes("private message"));
+  let closed=false;
+  await emit("notificationclick",{notification:{...banners[0],close(){closed=true;}}});
+  assert.equal(closed,true);
+  assert.deepEqual(opened,["https://example.org/app/#push-chat"]);
+});
+
+test("each backup sender uses the app’s sound setting, notification tag and launch URL", async () => {
+  for (const slot of ["push/a/", "push/b/"]) {
+    const {emit,banners,opened}=worker([],true,slot);
+    await emit("push",{});
+    assert.equal(banners[0].tag,"ams-chat");
+    assert.equal(banners[0].renotify,false);
+    assert.equal(banners[0].silent,true);
+    assert.equal(banners[0].icon,"https://example.org/app/icon-192.png");
+    await emit("notificationclick",{notification:{...banners[0],close(){}}});
+    assert.deepEqual(opened,["https://example.org/app/#push-chat"]);
+  }
+});
+
+test("clicks reuse an open app, skip other pages and resolve only local history IDs", async () => {
+  const messages=[];
+  let focused=false;
+  const {emit,opened}=worker([
+    {url:"https://example.org/",focus(){throw Error("wrong page");}},
+    {url:"https://example.org/app/index.html",async focus(){focused=true;},postMessage(m){messages.push(m);}},
+  ]);
+  const click=data=>emit("notificationclick",{notification:{data,close(){}}});
+  await click({id:123});
+  await click({id:"https://other.invalid"});
+  await click({chat:true});
+  assert.equal(focused,true);
+  assert.equal(opened.length,0);
+  assert.deepEqual(messages.map(m=>[m.type,m.id]),[
+    ["ams-notification",123],["ams-notification",0],["ams-chat",undefined],
+  ]);
+});
+
+test("changes to drafts and read IDs stay within the signed home roster", () => {
+  const thread = "fleet:direct";
+  const book = JSON.stringify({me:alice.id, name:"Alice", now:12345,
+    peers:{[other.id]:{thread:"own",name:"Sibling"}, [bob.id]:{thread,name:"Bob"}}});
+  const parse = args => JSON.parse(browser_chat(book,JSON.stringify(args)));
+  const line = {id:"b".repeat(32),at:12345,thread,name:"Alice",author:alice.id,text:"draft"};
+  const change = {kind:"draft",target:"",line};
+  assert.deepEqual(parse({action:"change",change}).recipients,[other.id]);
+  for (const kind of ["draft","read","delivered","alias","pin","mute","archive","block","bookmark"]) {
+    const target=["read","delivered","bookmark"].includes(kind) ? "a".repeat(32) : "";
+    const from = id => parse({action:"change",peer:id,change:{kind,target,line:{...line,author:id,text:"1"}}});
+    assert.equal(from(bob.id),null,kind);
+    assert.equal(from(other.id).change.kind,kind);
+  }
+  const wire = {type:"changes",changes:[change]};
+  assert.equal(parse({action:"wire",wire}).changes[0].line.text,"draft");
+  assert.ok(parse({action:"wire",wire:{...wire,changes:Array(9).fill(change)}}).error);
+});
+
+test("handoff instructions are accepted only from a signed original author and stripped before storage", () => {
+  const thread = "fleet:direct";
+  const peers = {[bob.id]:{name:"Bob",thread}, [other.id]:{name:"Sibling",thread:"own"}};
+  const line = {id:"a".repeat(32),at:42,thread,name:"Someone",author:other.id,text:"message",handoff:[bob.id]};
+  const receive = (peer,line) => JSON.parse(browser_chat(
+    JSON.stringify({me:alice.id,name:"Alice",now:42,peers}),
+    JSON.stringify({action:"receive",peer,line})));
+  const copy=receive(other.id,line);
+  assert.deepEqual(copy.helpers,[bob.id]);
+  assert.equal(copy.line.handoff,undefined);
+  assert.deepEqual(receive(bob.id,{...line,author:bob.id}).helpers,[]);
+  assert.equal(receive(bob.id,line),null);
+  peers[other.id].thread=thread;
+  assert.equal(receive(bob.id,line).line.author,other.id);
+  assert.equal(receive(bob.id,{...line,withdrawn:"c".repeat(32)}),null);
+  delete peers[other.id];
+  assert.equal(receive(bob.id,line),null);
+});
+
+test("attachment metadata and replies round trip, but unsafe paths and mismatched withdrawals fail", () => {
+  const thread="own",id="a".repeat(32),reply="b".repeat(32);
+  const book=JSON.stringify({me:alice.id,name:"Alice",now:11,peers:{[other.id]:{thread,name:"Sibling"}}});
+  const file={name:"report.txt",size:4,sha256:"1".repeat(64)};
+  const send=(attachment,extra={})=>JSON.parse(browser_chat(book,JSON.stringify({
+    action:"send",thread,nonce:id,text:"Report",reply,attachment,...extra})));
+  const {line}=send(file);
+  assert.deepEqual(line.attachment,file);
+  assert.equal(line.reply,reply);
+  for (const name of ["../file", "folder\\file", "NUL", "unsafe:stream", "file."]) {
+    assert.ok(send({...file,name}).error);
+  }
+  assert.ok(send({...file,preview:"unsafe"}).error);
+  assert.ok(send({...file,sha256:"short"}).error);
+  assert.ok(send(file,{withdrawn:reply}).error);
+});
+
+// The exact JS and WASM modules served by Pages must interoperate, including
+// serialization of signed fields retained in the browser's delivery queue.
+function chatPair() {
+  const left = new ChatDevice(alice.id, crypto.getRandomValues(new Uint8Array(64)));
+  const right = new ChatDevice(bob.id, crypto.getRandomValues(new Uint8Array(64)));
+  const key = device => JSON.stringify(JSON.parse(device.hello(false)).public);
+  left.pin(bob.id, left.authenticate(bob.id,right.hello(false)));
+  right.pin(alice.id, right.authenticate(alice.id,left.hello(true)));
+  const book = (me, peer) => JSON.stringify({me, peers:{[peer]:{thread:"fleet:direct",name:"Peer"}}});
+  return {left,right,key,a:book(alice.id,bob.id),b:book(bob.id,alice.id)};
+}
+
+test("Chat locks keys and binds ciphertext to sender, recipient and network", () => {
+  const {left,right,key} = chatPair();
+  const replace = new ChatDevice(bob.id, crypto.getRandomValues(new Uint8Array(64)));
+  try {
+    assert.throws(()=>left.pin(bob.id,key(replace)));
+    const intro=JSON.parse(right.hello(false));
+    assert.throws(()=>left.authenticate(other.id,JSON.stringify(intro)));
+    assert.throws(()=>left.authenticate(bob.id,JSON.stringify({...intro,proof:""})));
+    const code=(d,me,peer)=>d.line("compare_keys",JSON.stringify({me,peers:{[peer]:{thread:"own"}}}),JSON.stringify({device:peer}));
+    assert.equal(code(left,alice.id,bob.id),code(right,bob.id,alice.id));
+    const wire = JSON.stringify({type:"push",request:"pair privately",action:"prepare"});
+    assert.throws(()=>left.seal(other.id,"home",wire));
+    const frame = left.seal(bob.id,"home",wire);
+    assert.equal(JSON.parse(frame).type,"sealed_v2");
+    assert.ok(!frame.includes("pair privately"));
+    assert.deepEqual(JSON.parse(right.open(alice.id,"home",frame)),JSON.parse(wire));
+    assert.throws(()=>right.open(alice.id,"other",frame));
+    assert.throws(()=>right.open(other.id,"home",frame));
+    assert.throws(()=>right.open(alice.id,"home",wire));
+    for(const field of ["enc","body","signature"]) {
+      const broken=JSON.parse(frame);
+      broken[field]=(broken[field][0]==="A"?"B":"A")+broken[field].slice(1);
+      assert.throws(()=>right.open(alice.id,"home",JSON.stringify(broken)));
+    }
+  } finally { left.free();right.free();replace.free(); }
+});
+
+test("signed messages keep their author through handoff and bind edits to their target", () => {
+  const {left,right,a,b}=chatPair();
+  try {
+    const message = {author:alice.id,id:"1".repeat(32),thread:"fleet:direct",
+      name:"Original",text:"Good morning",at:12345};
+    const sign = (line,context="")=>JSON.parse(left.line("sign",a,JSON.stringify({line,context})));
+    const valid = (line,context="")=>right.line("verify",b,JSON.stringify({peer:alice.id,line,context}))==="true";
+    const line = sign(message);
+    assert.ok(valid({...line,handoff:[bob.id]}));
+    assert.equal(Object.hasOwn(line,"target"),false);
+    const book=JSON.stringify({me:alice.id,name:"Alice",now:12345,
+      peers:{[bob.id]:{thread:"fleet:direct",name:"Bob"},[other.id]:{thread:"fleet:direct",name:"Studio"}}});
+    const legacy={...message,target:bob.id};
+    const history=JSON.parse(browser_chat(book,JSON.stringify({action:"history",line:legacy})));
+    assert.equal(history.line.text,message.text);
+    assert.equal(Object.hasOwn(history.line,"target"),false);
+    const sent=JSON.parse(browser_chat(book,JSON.stringify({action:"send",thread:message.thread,target:bob.id,
+      nonce:message.id,text:message.text})));
+    assert.equal(Object.hasOwn(sent.line,"target"),false);
+    assert.deepEqual(new Set(sent.recipients),new Set([bob.id,other.id]));
+    assert.ok(!valid({...line,text:"altered"}));
+    assert.ok(!valid({...line,name:"different"}));
+    assert.ok(!valid(message));
+    const edit = sign(message,"edit:"+message.id);
+    assert.ok(valid(edit,"edit:"+message.id));
+    assert.ok(!valid(edit,"delete:"+message.id));
+    const change={kind:"edit",target:message.id,line:edit,revision:line.signature};
+    const payload=JSON.parse(browser_chat(JSON.stringify({...JSON.parse(a),name:"Alice",now:12345}),
+      JSON.stringify({action:"wire",wire:{type:"changes",changes:[change]}})));
+    assert.equal(payload.changes[0].revision,line.signature);
+    assert.ok(!valid(edit,"edit:"+"2".repeat(32)));
+    assert.throws(()=>sign({...message,author:bob.id}));
+    const card={kind:"device",device:alice.id,item:"",title:"This device"};
+    assert.ok(valid(sign({...message,card})));
+    assert.throws(()=>sign({...message,card:{...card,device:bob.id}}));
+  } finally { left.free();right.free(); }
+});
+
+test("group revisions require the owner, resist rollback and deliver removal notices", () => {
+  const {left,right,a,b}=chatPair();
+  try {
+    const first = {id:"1".repeat(32),name:"Alice",author:alice.id,
+      thread:"group:"+alice.id+":"+"1".repeat(32),at:10,text:"Hello",
+      group:{host:alice.id,title:"Project",members:[alice.id,bob.id]}};
+    const intro=JSON.parse(left.line("sign",a,JSON.stringify({line:first,issue:true})));
+    const valid=(line,known)=>right.line("verify",b,JSON.stringify({line,known,peer:alice.id}))==="true";
+    assert.ok(valid(intro));
+    const manage={thread:first.thread,nonce:"2".repeat(32),now:20,name:"Alice",known:intro.group,operation:"rename",title:"Build"};
+    assert.throws(()=>right.line("group",b,JSON.stringify(manage)));
+    const next=JSON.parse(left.line("group",a,JSON.stringify(manage)));
+    assert.ok(valid(next,intro.group));
+    const transfer=JSON.parse(left.line("group",a,JSON.stringify({...manage,known:next.group,
+      operation:"transfer",device:bob.id,nonce:"4".repeat(32)})));
+    assert.ok(valid(transfer,next.group));
+    assert.ok(valid(transfer));
+    assert.throws(()=>left.line("group",a,JSON.stringify({...manage,known:transfer.group})));
+    const successor=JSON.parse(right.line("group",b,JSON.stringify({...manage,known:transfer.group,
+      name:"Bob",title:"New owner",nonce:"5".repeat(32)})));
+    assert.equal(left.line("verify",a,JSON.stringify({line:successor,peer:bob.id,known:transfer.group})),"true");
+    assert.ok(!valid(intro,next.group));
+    const removed=JSON.parse(left.line("group",a,JSON.stringify({...manage,known:next.group,
+      operation:"remove",device:bob.id,nonce:"3".repeat(32)})));
+    assert.ok(valid(removed,next.group));
+    const result=JSON.parse(browser_chat(JSON.stringify({...JSON.parse(a),name:"Alice",now:30}),
+      JSON.stringify({action:"pending",line:removed})));
+    assert.deepEqual(result.recipients,[bob.id]);
+  } finally { left.free();right.free(); }
 });
