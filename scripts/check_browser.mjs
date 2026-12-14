@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
+import { runInNewContext } from "node:vm";
 import { test } from "node:test";
 import {
   BrowserTls, browser_chat, browser_chat_channel, browser_chat_proof,
@@ -115,4 +116,60 @@ test("hybrid TLS carries fragmented frames in both directions and rejects tamper
   const altered = client.seal(data.subarray(0, 128));
   altered[altered.length - 1] ^= 1;
   assert.throws(() => host.open(altered));
+});
+
+const workerCode = await readFile(new URL("../app/notifications-sw.js", import.meta.url), "utf8");
+function worker(windows = [], silent = false) {
+  const events = new Map(), banners = [], opened = [];
+  const scope = "https://example.org/app/";
+  const self = {
+    registration:{ scope, async showNotification(title,opts) { banners.push({ title,...opts }); } },
+    caches:{ async match(url) { return silent && url === scope + "silent"; } },
+    clients:{
+      async matchAll() { return windows; },
+      async openWindow(url) { opened.push(url); },
+    },
+    addEventListener(type,handler) { events.set(type,handler); },
+  };
+  runInNewContext(workerCode,{self,URL});
+  async function emit(type,event) {
+    let operation;
+    events.get(type)({...event,waitUntil(p) { operation=p; }});
+    assert.ok(operation,"keep worker alive until the operation completes");
+    await operation;
+  }
+  return {events,banners,opened,emit};
+}
+
+test("a closed browser gets a generic Chat notification, never peer-controlled content or a link", async () => {
+  const {emit,events,banners,opened} = worker([],true);
+  assert.ok(!events.has("fetch"));
+  await emit("push",{data:{text:()=>"private message",json:()=>({url:"https://other.invalid/"})}});
+  assert.equal(banners.length,1);
+  assert.equal(banners[0].title,"AllMyStuff");
+  assert.equal(banners[0].silent,true);
+  assert.equal(banners[0].tag,"ams-chat");
+  assert.ok(!JSON.stringify(banners).includes("private message"));
+  let closed=false;
+  await emit("notificationclick",{notification:{...banners[0],close(){closed=true;}}});
+  assert.equal(closed,true);
+  assert.deepEqual(opened,["https://example.org/app/#push-chat"]);
+});
+
+test("clicks reuse an open app, skip other pages and resolve only local history IDs", async () => {
+  const messages=[];
+  let focused=false;
+  const {emit,opened}=worker([
+    {url:"https://example.org/",focus(){throw Error("wrong page");}},
+    {url:"https://example.org/app/index.html",async focus(){focused=true;},postMessage(m){messages.push(m);}},
+  ]);
+  const click=data=>emit("notificationclick",{notification:{data,close(){}}});
+  await click({id:123});
+  await click({id:"https://other.invalid"});
+  await click({chat:true});
+  assert.equal(focused,true);
+  assert.equal(opened.length,0);
+  assert.deepEqual(messages.map(m=>[m.type,m.id]),[
+    ["ams-notification",123],["ams-notification",0],["ams-chat",undefined],
+  ]);
 });

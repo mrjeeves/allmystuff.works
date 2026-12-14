@@ -11,7 +11,8 @@ the website and preview images. The browser stores device data by origin.
 ## Refresh the browser runtime
 
 The current browser build uses the [AllMyStuff v0.5.2](https://github.com/mrjeeves/AllMyStuff/pull/372)
-desktop interface with the browser backend. Keep the GUI package version and
+desktop interface with the browser backend and previews the changes in
+[AMS #373](https://github.com/mrjeeves/AllMyStuff/pull/373) through `98b8278`. Keep the GUI package version and
 Rust workspace version in sync. **This Device** displays the GUI version and
 the WebAssembly core sends the Rust version to peers.
 
@@ -74,6 +75,29 @@ rename, removal or leave fails to save, the previous fleet stays in place.
 A verified removal from another device takes effect even when storage
 is unavailable. Keep the tab open until the storage warning clears so the
 browser can finish saving the change.
+
+## Notifications
+
+Open **Settings → Notifications** from the bell. Chat and Support activity
+can appear in local history, the tab title and the installed app badge.
+System banners are opt-in. You can hide message text, silence banners,
+limit them to the background, change the history limit or send a test.
+On iPhone or iPad, open the installed Home Screen app before enabling alerts.
+
+For closed-app Chat alerts, enable system notifications and Chat. Choose a
+trusted desktop computer in your signed fleet, select **Check device** and
+then **Enable Web Push**. The computer needs the
+[AMS sender](https://github.com/mrjeeves/AllMyStuff/pull/374) and must be
+online. Use Always On to keep it running. **Turn off Web Push** revokes the
+browser subscription even when the sender is offline.
+
+The sender waits for normal delivery first. For recent messages queued to
+this browser, it can send an empty wake-up through the browser’s push
+provider. The provider sees request timing and the sender’s IP address.
+The app displays a generic alert, then syncs the messages over the fleet
+when opened. Support requests, live Support messages and room events
+outside that queue need an open app. The worker stays under `/app/` and
+has no fetch handler. The site hosts no subscriptions or signing keys.
 
 ## Chat and Sharing
 

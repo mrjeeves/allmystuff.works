@@ -17,6 +17,7 @@ async function start() {
   document.body.append(root);
   try {
     await stylesReady;
+    document.title = "AllMyStuff";
     await mountBrowserApp(root, {
       downloadUrl: new URL("../download/", import.meta.url).href,
       addToHomeScreen: canInstall ? addToHomeScreen : undefined,
@@ -25,7 +26,6 @@ async function start() {
     document.getElementById("startup").remove();
     root.hidden = false;
     enablePullRefresh(root);
-    document.title = "AllMyStuff";
   } catch (error) {
     nativeStyles.remove();
     root.remove();
