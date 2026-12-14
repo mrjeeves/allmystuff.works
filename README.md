@@ -10,7 +10,7 @@ the website and preview images. The browser stores device data by origin.
 
 ## Refresh the browser runtime
 
-The current browser build uses the [AllMyStuff v0.5.1](https://github.com/mrjeeves/AllMyStuff/pull/371)
+The current browser build uses the [AllMyStuff v0.5.2](https://github.com/mrjeeves/AllMyStuff/pull/372)
 desktop interface with the browser backend. Keep the GUI package version and
 Rust workspace version in sync. **This Device** displays the GUI version and
 the WebAssembly core sends the Rust version to peers.
@@ -77,11 +77,17 @@ browser can finish saving the change.
 
 ## Chat and Sharing
 
-Open **Chat** or **Sharing** and choose **Connect a fleet**. Enter the
-other device’s nine-digit number and compare the confirmation code before
-accepting. This creates a connection for Chat. Screen control, files and
-other resources still need separate permission. The browser can offer
-selected files read-only to one device while the tab is open.
+In **Chat**, compatible fleets on a shared mesh appear under **On your meshes**.
+Start a conversation there, or use **Connect by number** (**Connect a fleet**
+in Sharing) and compare the confirmation code before accepting. Neither
+method grants screen control or file access. The browser can offer selected
+files read-only to one device while the tab is open.
+
+**Sharing** lets recipients dismiss one resource or all current items from a
+fleet. **Dismissed** lets them restore items while the sender still grants
+access. These choices sync between verified members of the receiving fleet.
+The browser stores them separately from the grants, keyed by resource so
+the screen, input, audio and clipboard for a console stay together.
 
 Find conversations under **Chat**. The browser keeps history and pending
 deliveries in IndexedDB for the current identity and fleet. Delivery resumes

@@ -1,9 +1,13 @@
 // Exercise the shipped WASM and JS glue together, offline, with throwaway
 // device keys. No mesh, real profile, installed app or npm packages needed.
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
-import { BrowserTls, browser_chat_channel, browser_profile, initSync } from "../app/runtime/ams-browser-core.js";
+import {
+  BrowserTls, browser_chat, browser_chat_channel, browser_chat_proof,
+  browser_chat_thread, browser_incoming_key, browser_profile, initSync,
+} from "../app/runtime/ams-browser-core.js";
 
 const module = await readFile(new URL("../app/runtime/ams-browser-core_bg.wasm", import.meta.url));
 initSync({ module });
@@ -39,11 +43,49 @@ function pair(t, server = bob) {
 
 test("browser profile matches the homepage release and advertises Chat", async () => {
   const profile = JSON.parse(browser_profile(alice.id, "Browser", 1, Date.now(), JSON.stringify({capabilities: [], claimable: false})));
-  assert.equal(profile.version, "0.5.1");
+  assert.equal(profile.version, "0.5.2");
   const homepage = await readFile(new URL("../index.html", import.meta.url), "utf8");
   assert.ok(homepage.includes(`AllMyStuff v${profile.version} <span>MyOwnMesh`));
   assert.ok(profile.features.includes("chat"));
   assert.equal(browser_chat_channel(), "allmystuff/chat/v1");
+});
+
+test("mesh chat binds a shared thread to the two authenticated identities", () => {
+  const fleet = browser_chat_proof(alice.id, "sample fleet");
+  const sibling = browser_chat_proof(other.id, "sample fleet");
+  const solo = browser_chat_proof(bob.id);
+  const a = JSON.parse(fleet).key, b = JSON.parse(solo).key;
+  const thread = "fleet:mesh:" + [a, b].sort().join(".");
+  assert.equal(browser_chat_thread(b, alice.id, fleet), thread);
+  assert.equal(browser_chat_thread(b, other.id, sibling), thread);
+  assert.equal(browser_chat_thread(a, bob.id, solo), thread);
+  assert.equal(browser_chat_thread(a, other.id, sibling), undefined);
+  assert.equal(browser_chat_thread(b, other.id, fleet), undefined);
+  assert.equal(browser_chat_thread(a, other.id, solo), undefined);
+
+  const book = mesh_id => JSON.stringify({ me: other.id, mesh_id, peers: {}, now: Date.now(), name: "Phone" });
+  const line = { id: "ab".repeat(16), thread, at: 1, name: "Bob", author: bob.id, text: "Hi" };
+  const history = JSON.stringify({ action: "history", line });
+  assert.equal(JSON.parse(browser_chat(book(a), history)).allowed, true);
+  assert.equal(JSON.parse(browser_chat(book(JSON.parse(browser_chat_proof(other.id)).key), history)).allowed, false);
+  // Archive access alone cannot send a message without a live or remembered route.
+  const send = JSON.stringify({ action: "send", thread, text: "Hello", nonce: line.id });
+  assert.ok(JSON.parse(browser_chat(book(a), send)).error);
+});
+
+test("dismissals follow the desktop resource key across console grants and restarts", () => {
+  const key = (media, scope, role = "provide", peer = alice.id) => browser_incoming_key(JSON.stringify({
+    id: "grant", role, media, capability: peer + ":" + scope,
+  }));
+  const digest = scope => createHash("sha256").update(alice.id + "\0" + scope).digest("hex");
+  const consoleKey = digest("console");
+  assert.equal(key("display", "screen:1", "provide", alice.id + "-ABC12"), consoleKey);
+  assert.equal(key("input", "control", "consume"), consoleKey);
+  assert.equal(key("audio", "system-audio"), consoleKey);
+  assert.equal(key("clipboard", "clipboard", "both"), consoleKey);
+  assert.notEqual(key("display", "screen", "provide", bob.id), consoleKey);
+  assert.equal(key("generic", "terminal"), digest("Generic:Provide:terminal"));
+  assert.notEqual(key("storage", "folder:A"), key("storage", "folder:B"));
 });
 
 test("hybrid TLS rejects a device with a different signing key", t => {
