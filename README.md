@@ -14,19 +14,22 @@ The current browser build uses the [AllMyStuff v0.5.2](https://github.com/mrjeev
 release version with the browser backend. It includes notifications from
 [AMS #373](https://github.com/mrjeeves/AllMyStuff/pull/373), Chat attachments
 and emoji from [#375](https://github.com/mrjeeves/AllMyStuff/pull/375), and
-a preview of [#376](https://github.com/mrjeeves/AllMyStuff/pull/376) through
-`2c2a4fc`. Keep the GUI package version and
+the merged [#376](https://github.com/mrjeeves/AllMyStuff/pull/376)
+conversation sync and handoff changes. This draft also tracks the in-progress
+Chat v2 work in [AMS #377](https://github.com/mrjeeves/AllMyStuff/pull/377)
+through `5b7429e`. Keep the GUI package version and
 Rust workspace version in sync. **This Device** displays the GUI version and
 the WebAssembly core sends the Rust version to peers.
 
 GitHub Pages serves the repository root on `main` directly. The deployable
-browser files live in `app/runtime/`. The JS modules and WebAssembly binary
+browser files live in `app/runtime/`. The JS modules and both WebAssembly binaries
 must come from the same build. No separate build runs on the Pages server.
 
 1. In the AllMyStuff checkout that contains the browser client, install the
    Rust `wasm32-unknown-unknown` target and the `wasm-bindgen-cli` version
    pinned by `allmystuff-browser-core`. The build checks the version. The
-   Rust TLS provider needs a C compiler that targets wasm32, such as Clang.
+   Chat v2 has its own locked Cargo build in `crates/browser-chat-v2`.
+   The TLS provider needs a C compiler that targets wasm32, such as Clang.
 2. In `gui/`, run `pnpm install --frozen-lockfile` and `pnpm run build:browser`.
 3. Replace the contents of the website's `app/runtime/` with the fresh
    `gui/dist-browser-graph/` output, omitting TypeScript declarations. Keep
@@ -90,7 +93,7 @@ On iPhone or iPad, open the installed Home Screen app before enabling alerts.
 For closed-app Chat alerts, enable system notifications and Chat. Choose a
 trusted desktop computer in your signed fleet, select **Check device** and
 then **Enable Web Push**. The computer needs the
-[AMS sender](https://github.com/mrjeeves/AllMyStuff/pull/375) and must be
+[AMS sender](https://github.com/mrjeeves/AllMyStuff/pull/375) with the new Chat v2 protocol and must be
 online. Use Always On to keep it running. **Turn off Web Push** revokes the
 browser subscription even when the sender is offline.
 
@@ -104,6 +107,23 @@ has no fetch handler. The site hosts no subscriptions or signing keys.
 
 ## Chat and Sharing
 
+**Chat v2 preview.** Use a matching build on both devices, including any
+Always On device you pair for notifications. Older clients cannot exchange
+these messages. Chat waits for an authenticated connection and a signed
+key introduction. This browser remembers the first keys for each device
+in that workspace. Compare codes under **Details → People** if needed.
+An unexpected key change stops delivery. There is no plaintext fallback.
+
+The browser wraps its private Chat seed with a non-exportable Web Crypto
+key in IndexedDB. Local history, the search index and attachment copies
+remain in the browser profile without desktop database encryption.
+
+**Details** includes People, Media, Files, Links, Resources and Saved.
+Owners can update group membership and transfer ownership. A resource
+card points to a device or service. Opening it checks existing access.
+The browser offers device, screen and Support cards and can browse
+authorized folders. Binding a local port still needs desktop AMS.
+
 **Messages.** Use the message menu to reply, react, copy, save, forward,
 edit or delete. Search indexes message text and attachment names locally.
 Conversation settings, bookmarks, exact read IDs and text drafts sync with
@@ -115,7 +135,8 @@ copy alone does not count as a destination receipt.
 stores outgoing copies in IndexedDB. Keep the sending app open while others
 download. The browser has no native Fleetfiles replication or OS trash.
 Set a local limit in **Settings → Chat**. Downloads use the shared file
-route, verify size and SHA-256, and only request a message token. Removing
+route with a separate encrypted key for each request. The receiver checks
+chunk order, size and SHA-256. Removing
 a sent attachment deletes the browser copy and withdraws the offer.
 Recipients keep copies already downloaded. Clearing site data also removes
 local messages and attachment bodies.

@@ -87,7 +87,7 @@ const $e = "allmystuff-local-claim-v1";
 function Bo(e) {
   return e.label?.trim() || e.network_id?.trim() || e.config_id || "";
 }
-const Fo = "rooms", Oo = "chat";
+const Fo = "rooms", Oo = "chat-v2";
 function Lo(e) {
   const t = e.hostname?.trim();
   return t && t !== e.label ? `${e.label} (${t})` : e.label;

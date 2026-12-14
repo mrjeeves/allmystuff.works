@@ -10,6 +10,9 @@ import {
   browser_chat_thread, browser_incoming_key, browser_profile, initSync,
 } from "../app/runtime/ams-browser-core.js";
 
+import { ChatDevice, initSync as initChat } from "../app/runtime/ams-chat-v2.js";
+
+initChat({module:await readFile(new URL("../app/runtime/ams-chat-v2_bg.wasm",import.meta.url))});
 const module = await readFile(new URL("../app/runtime/ams-browser-core_bg.wasm", import.meta.url));
 initSync({ module });
 
@@ -47,8 +50,8 @@ test("browser profile matches the homepage release and advertises Chat", async (
   assert.equal(profile.version, "0.5.2");
   const homepage = await readFile(new URL("../index.html", import.meta.url), "utf8");
   assert.ok(homepage.includes(`AllMyStuff v${profile.version} <span>MyOwnMesh`));
-  assert.ok(profile.features.includes("chat"));
-  assert.equal(browser_chat_channel(), "allmystuff/chat/v1");
+  assert.ok(profile.features.includes("chat-v2"));
+  assert.equal(browser_chat_channel(), "allmystuff/chat/v2");
 });
 
 test("mesh chat binds a shared thread to the two authenticated identities", () => {
@@ -227,4 +230,101 @@ test("attachment metadata and replies round trip, but unsafe paths and mismatche
   assert.ok(send({...file,preview:"unsafe"}).error);
   assert.ok(send({...file,sha256:"short"}).error);
   assert.ok(send(file,{withdrawn:reply}).error);
+});
+
+// The exact JS and WASM modules served by Pages must interoperate, including
+// serialization of signed fields retained in the browser's delivery queue.
+function chatPair() {
+  const left = new ChatDevice(alice.id, crypto.getRandomValues(new Uint8Array(64)));
+  const right = new ChatDevice(bob.id, crypto.getRandomValues(new Uint8Array(64)));
+  const key = device => JSON.stringify(JSON.parse(device.hello(false)).public);
+  left.pin(bob.id, left.authenticate(bob.id,right.hello(false)));
+  right.pin(alice.id, right.authenticate(alice.id,left.hello(true)));
+  const book = (me, peer) => JSON.stringify({me, peers:{[peer]:{thread:"fleet:direct",name:"Peer"}}});
+  return {left,right,key,a:book(alice.id,bob.id),b:book(bob.id,alice.id)};
+}
+
+test("Chat locks keys and binds ciphertext to sender, recipient and network", () => {
+  const {left,right,key} = chatPair();
+  const replace = new ChatDevice(bob.id, crypto.getRandomValues(new Uint8Array(64)));
+  try {
+    assert.throws(()=>left.pin(bob.id,key(replace)));
+    const intro=JSON.parse(right.hello(false));
+    assert.throws(()=>left.authenticate(other.id,JSON.stringify(intro)));
+    assert.throws(()=>left.authenticate(bob.id,JSON.stringify({...intro,proof:""})));
+    const code=(d,me,peer)=>d.line("compare_keys",JSON.stringify({me,peers:{[peer]:{thread:"own"}}}),JSON.stringify({device:peer}));
+    assert.equal(code(left,alice.id,bob.id),code(right,bob.id,alice.id));
+    const wire = JSON.stringify({type:"push",request:"pair privately",action:"prepare"});
+    assert.throws(()=>left.seal(other.id,"home",wire));
+    const frame = left.seal(bob.id,"home",wire);
+    assert.equal(JSON.parse(frame).type,"sealed_v2");
+    assert.ok(!frame.includes("pair privately"));
+    assert.deepEqual(JSON.parse(right.open(alice.id,"home",frame)),JSON.parse(wire));
+    assert.throws(()=>right.open(alice.id,"other",frame));
+    assert.throws(()=>right.open(other.id,"home",frame));
+    assert.throws(()=>right.open(alice.id,"home",wire));
+    for(const field of ["enc","body","signature"]) {
+      const broken=JSON.parse(frame);
+      broken[field]=(broken[field][0]==="A"?"B":"A")+broken[field].slice(1);
+      assert.throws(()=>right.open(alice.id,"home",JSON.stringify(broken)));
+    }
+  } finally { left.free();right.free();replace.free(); }
+});
+
+test("signed messages keep their author through handoff and bind edits to their target", () => {
+  const {left,right,a,b}=chatPair();
+  try {
+    const message = {author:alice.id,id:"1".repeat(32),thread:"fleet:direct",
+      name:"Original",text:"Good morning",at:12345};
+    const sign = (line,context="")=>JSON.parse(left.line("sign",a,JSON.stringify({line,context})));
+    const valid = (line,context="")=>right.line("verify",b,JSON.stringify({peer:alice.id,line,context}))==="true";
+    const line = sign(message);
+    assert.ok(valid({...line,handoff:[bob.id]}));
+    assert.ok(!valid({...line,text:"altered"}));
+    assert.ok(!valid({...line,name:"different"}));
+    assert.ok(!valid(message));
+    const edit = sign(message,"edit:"+message.id);
+    assert.ok(valid(edit,"edit:"+message.id));
+    assert.ok(!valid(edit,"delete:"+message.id));
+    const change={kind:"edit",target:message.id,line:edit,revision:line.signature};
+    const payload=JSON.parse(browser_chat(JSON.stringify({...JSON.parse(a),name:"Alice",now:12345}),
+      JSON.stringify({action:"wire",wire:{type:"changes",changes:[change]}})));
+    assert.equal(payload.changes[0].revision,line.signature);
+    assert.ok(!valid(edit,"edit:"+"2".repeat(32)));
+    assert.throws(()=>sign({...message,author:bob.id}));
+    const card={kind:"device",device:alice.id,item:"",title:"This device"};
+    assert.ok(valid(sign({...message,card})));
+    assert.throws(()=>sign({...message,card:{...card,device:bob.id}}));
+  } finally { left.free();right.free(); }
+});
+
+test("group revisions require the owner, resist rollback and deliver removal notices", () => {
+  const {left,right,a,b}=chatPair();
+  try {
+    const first = {id:"1".repeat(32),name:"Alice",author:alice.id,
+      thread:"group:"+alice.id+":"+"1".repeat(32),at:10,text:"Hello",
+      group:{host:alice.id,title:"Project",members:[alice.id,bob.id]}};
+    const intro=JSON.parse(left.line("sign",a,JSON.stringify({line:first,issue:true})));
+    const valid=(line,known)=>right.line("verify",b,JSON.stringify({line,known,peer:alice.id}))==="true";
+    assert.ok(valid(intro));
+    const manage={thread:first.thread,nonce:"2".repeat(32),now:20,name:"Alice",known:intro.group,operation:"rename",title:"Build"};
+    assert.throws(()=>right.line("group",b,JSON.stringify(manage)));
+    const next=JSON.parse(left.line("group",a,JSON.stringify(manage)));
+    assert.ok(valid(next,intro.group));
+    const transfer=JSON.parse(left.line("group",a,JSON.stringify({...manage,known:next.group,
+      operation:"transfer",device:bob.id,nonce:"4".repeat(32)})));
+    assert.ok(valid(transfer,next.group));
+    assert.ok(valid(transfer));
+    assert.throws(()=>left.line("group",a,JSON.stringify({...manage,known:transfer.group})));
+    const successor=JSON.parse(right.line("group",b,JSON.stringify({...manage,known:transfer.group,
+      name:"Bob",title:"New owner",nonce:"5".repeat(32)})));
+    assert.equal(left.line("verify",a,JSON.stringify({line:successor,peer:bob.id,known:transfer.group})),"true");
+    assert.ok(!valid(intro,next.group));
+    const removed=JSON.parse(left.line("group",a,JSON.stringify({...manage,known:next.group,
+      operation:"remove",device:bob.id,nonce:"3".repeat(32)})));
+    assert.ok(valid(removed,next.group));
+    const result=JSON.parse(browser_chat(JSON.stringify({...JSON.parse(a),name:"Alice",now:30}),
+      JSON.stringify({action:"pending",line:removed})));
+    assert.deepEqual(result.recipients,[bob.id]);
+  } finally { left.free();right.free(); }
 });
