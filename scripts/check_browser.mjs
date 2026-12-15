@@ -129,20 +129,20 @@ test("hybrid TLS carries fragmented frames in both directions and rejects tamper
 });
 
 const workerCode = await readFile(new URL("../app/notifications-sw.js", import.meta.url), "utf8");
-function worker(windows = [], silent = false, suffix = "") {
+function worker(windows = [], silent = false, suffix = "", cache) {
   const events = new Map(), banners = [], opened = [];
   const scope = "https://example.org/app/";
   const self = {
     location:{ href:scope + "notifications-sw.js" },
     registration:{ scope:scope + suffix, async showNotification(title,opts) { banners.push({ title,...opts }); } },
-    caches:{ async match(url) { return silent && url === scope + "silent"; } },
+    caches:{ open:cache && (async()=>cache), async match(url) { return silent && url === scope + "silent"; } },
     clients:{
       async matchAll() { return windows; },
       async openWindow(url) { opened.push(url); },
     },
     addEventListener(type,handler) { events.set(type,handler); },
   };
-  runInNewContext(workerCode,{self,URL});
+  runInNewContext(workerCode,{self,URL,Response});
   async function emit(type,event) {
     let operation;
     events.get(type)({...event,waitUntil(p) { operation=p; }});
@@ -160,6 +160,8 @@ test("a closed browser gets a generic Chat notification, never peer-controlled c
   assert.equal(banners[0].title,"AllMyStuff");
   assert.equal(banners[0].silent,true);
   assert.equal(banners[0].tag,"ams-chat");
+  assert.equal(banners[0].data.chat,true);
+  assert.ok(Number.isSafeInteger(banners[0].data.at));
   assert.ok(!JSON.stringify(banners).includes("private message"));
   let closed=false;
   await emit("notificationclick",{notification:{...banners[0],close(){closed=true;}}});
@@ -359,4 +361,22 @@ test("group revisions require the owner, resist rollback and deliver removal not
       JSON.stringify({action:"pending",line:removed})));
     assert.deepEqual(result.recipients,[bob.id]);
   } finally { left.free();right.free(); }
+});
+
+test("push wakes open apps without a click, and backup senders share one audible alert",async()=>{
+  const messages=[],state=new Map();
+  const cache={async match(key){return state.get(key)?.clone()},async put(key,value){state.set(key,value)}};
+  const windows=["https://elsewhere.example/app/", "https://example.org/", "https://example.org/app/", "https://example.org/app/index.html"]
+    .map(url=>({url,postMessage(data){messages.push([url,data.type])}}));
+  const a=worker(windows,false,"push/a/",cache), b=worker(windows,false,"push/b/",cache);
+  await a.emit("push",{});
+  assert.deepEqual(messages,[
+    ["https://example.org/app/","ams-chat-wake"],
+    ["https://example.org/app/index.html","ams-chat-wake"],
+  ]);
+  assert.equal(a.opened.length,0);
+  await b.emit("push",{});
+  assert.equal(!!a.banners[0].silent,false);
+  assert.equal(b.banners[0].silent,true);
+  assert.equal(b.banners[0].tag,a.banners[0].tag);
 });
