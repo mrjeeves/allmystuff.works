@@ -37,13 +37,40 @@ must come from the same build. No separate build runs on the Pages server.
    join a test mesh. Reload and confirm **This Device** still shows the same
    device ID. Include the runtime files in the site change.
 
-On first opening `/app/`, the browser creates a device identity with a
-random name. You can use it immediately. Overview first shows the extra
-screen space you get by installing the web app. Open the new icon or choose
-**Continue in browser**, then keep or change the name and create a mesh
-to meet your PC. Installed web apps start with the name step.
-You can skip setup or reopen it from **Settings → Fleet** before joining a
-fleet. Renaming in **This Device** keeps the device ID and grants.
+### Link a phone
+
+1. **PC** — Choose **Start a fleet** in AllMyStuff. If you’re past setup,
+   choose **Overview → Add phone** on your fleet’s owner computer.
+2. **Phone** — Scan the first square with your Camera app, or visit
+   [allmystuff.works/app](https://allmystuff.works/app/). Tap **Add to Home
+   Screen**. On iPhone leave **Open as Web App** on if shown. Open the
+   new AllMyStuff icon, name the phone and tap **Next · Link to PC**.
+   Linking a tab can leave you without alerts when you close it.
+3. **PC** — Click **I opened the app**. If prompted, name your computer
+   and choose **Show PC code**.
+4. **Phone** — Tap **Scan PC code** in AllMyStuff, allow the camera and
+   scan the new square. Only do this on your own PC.
+5. **PC** — Type the six digits shown on the phone. Click **Add this phone**.
+   This gives your phone access to your devices.
+6. **Phone** — Tap **Turn on notifications**, then **Allow**. Leave the app
+   open until you see the name of an online PC under **Ready for Chat alerts**.
+   Keep that PC awake, online and running AllMyStuff. **Settings → Always On**
+   can keep it running after the window closes.
+
+Both devices need internet. A call invitation uses the same generic alert
+as a Chat message. Open the conversation and tap **Join** to enter the
+room’s text chat. Voice and video require the desktop app.
+
+**No camera?** Choose **Use an ID instead** in both apps. Enter the whole
+private ID on your PC. If the computer doesn’t have **Add phone**, use
+**Settings → Fleet → Claim a remote device → Claim device** and choose
+**Allow once and claim** if asked. Keep both codes private. The offer
+expires after five minutes. You can start again with **New code**.
+
+**Skipped setup?** Open **Settings → Fleet** on the phone to resume.
+The web app gives each browser a device name. Rename it in **This Device**
+without changing its ID or grants. Camera frames stay on the phone.
+The QR scanner loads on demand. [jsQR license](app/jsQR-LICENSE.txt).
 
 Devices is a task in the sidebar. The app restores the last task or tab,
 including the device graph from an older browser session. On mobile, pull
@@ -57,14 +84,6 @@ The Home Screen icon opens `/app/` in standalone mode. On iPhone and iPad,
 leave **Open as Web App** on for a window without browser tabs. Open the
 icon before claiming. The installed app can have its own browser storage
 and identity. Installing does not transfer a private key or fleet membership.
-
-On the PC that will claim this browser, join the same mesh at **Public
-(MyOwnMesh)**. In the browser, choose **Publish for 5 minutes** only when
-ready. Anyone on that mesh can claim the browser while the offer is active.
-On the PC, find the browser under **Settings → Fleet → Ready to claim**.
-Check the device name, select **Claim**, then **Allow once and claim** if
-prompted. This leaves the saved public claiming setting alone. Reloading the
-page never republishes a claim offer.
 
 In **Devices**, open a device's gear menu to find Files and Support when
 available. **Devices** and **Sharing** use the same fleet groups. On 0.4.6
