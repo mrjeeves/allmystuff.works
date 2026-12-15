@@ -177,7 +177,11 @@ signed siblings. A helper that receives an outstanding delivery from the
 original sender can finish it when it has its own verified route. A fleet
 copy alone does not count as a destination receipt.
 
-**Files.** Choose the paperclip, drop files or paste a screenshot. The browser
+**Photos and files.** On a phone, tap the paperclip in Chat. Choose
+**Take photo** to use the camera inside Chat, **Photo library** to add
+several pictures, or **Choose files**. Review the attachments, remove any
+you don't want, then tap **Send**. The caption goes with the first item.
+You can also drop files or paste a screenshot. The browser
 stores outgoing copies in IndexedDB. Keep the sending app open while others
 download. The browser has no native Fleetfiles replication or OS trash.
 Set a local limit in **Settings → Chat**. Downloads use the shared file
@@ -188,8 +192,9 @@ Recipients keep copies already downloaded. Clearing site data also removes
 local messages and attachment bodies.
 
 In **Chat**, compatible fleets on a shared mesh appear under **On your meshes**.
-Start a conversation there, or use **Connect by number** (**Connect a fleet**
-in Sharing) and compare the confirmation code before accepting. Neither
+Choose **Can’t see a fleet?** to turn on or join a mesh, or to connect
+using the other device’s **Connect Number**. In **Sharing**, choose
+**Connect a fleet**. Compare the confirmation code before accepting. Neither
 method grants screen control or file access. The browser can offer selected
 files read-only to one device while the tab is open.
 
