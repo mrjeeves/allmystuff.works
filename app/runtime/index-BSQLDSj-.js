@@ -246,7 +246,7 @@ async function Po(e) {
   return n ? await n({ payload: e }) : t("sharing_connection", { payload: e });
 }
 async function qo() {
-  return await x("host_wifi_scan", {}) ?? { supported: !1, current: null, networks: [], note: null };
+  return await S("host_wifi_scan", {}) ?? { supported: !1, current: null, networks: [], note: null };
 }
 async function Vo(e, t, n) {
   if (!c()) throw new Error("not available in the browser preview");
@@ -543,7 +543,7 @@ async function Li(e) {
       console.warn("set window title failed:", t);
     }
 }
-async function x(e, t) {
+async function S(e, t) {
   const n = z(e);
   if (n) return await n(t ?? {});
   if (!c()) return null;
@@ -555,10 +555,10 @@ async function x(e, t) {
   }
 }
 function Ci(e) {
-  console.info(e), x("client_log", { line: e });
+  console.info(e), S("client_log", { line: e });
 }
 function Ni() {
-  return x("scan_self");
+  return S("scan_self");
 }
 let M;
 function Di(e) {
@@ -568,7 +568,7 @@ function Ii(e) {
   M = e;
 }
 function Ui(e, t, n, r, o, i) {
-  return M ? Promise.resolve(M.connect(e, t, n, o ?? void 0, r)) : x("connect_route", {
+  return M ? Promise.resolve(M.connect(e, t, n, o ?? void 0, r, i ?? void 0)) : S("connect_route", {
     from: e,
     to: t,
     media: n,
@@ -578,7 +578,7 @@ function Ui(e, t, n, r, o, i) {
   });
 }
 function Mi(e, t) {
-  return M ? (M.tune(e, t), Promise.resolve(null)) : x("tune_route", {
+  return M ? (M.tune(e, t), Promise.resolve(null)) : S("tune_route", {
     routeId: e,
     maxEdge: t.maxEdge ?? null,
     bitrate: t.bitrate ?? null,
@@ -588,16 +588,16 @@ function Mi(e, t) {
   });
 }
 function Pi(e) {
-  return x("route_dials", { routeId: e });
+  return S("route_dials", { routeId: e });
 }
 function qi(e, t) {
-  return x("labs_set", { on: e, feature: null });
+  return S("labs_set", { on: e, feature: null });
 }
 function Vi(e) {
-  return M ? (M.refresh(e), Promise.resolve(null)) : x("video_refresh", { routeId: e });
+  return M ? (M.refresh(e), Promise.resolve(null)) : S("video_refresh", { routeId: e });
 }
 function Wi(e, t, n, r) {
-  return M ? (M.feedback(e, t, n, r), Promise.resolve(null)) : x("video_feedback", {
+  return M ? (M.feedback(e, t, n, r), Promise.resolve(null)) : S("video_feedback", {
     routeId: e,
     recvFps: t,
     decodeFails: n,
@@ -605,10 +605,10 @@ function Wi(e, t, n, r) {
   });
 }
 function $i(e, t = !1) {
-  return M ? (M.disconnect(e, t), Promise.resolve(null)) : x("disconnect_route", { routeId: e, closeApplication: t });
+  return M ? (M.disconnect(e, t), Promise.resolve(null)) : S("disconnect_route", { routeId: e, closeApplication: t });
 }
 function zi(e) {
-  return x("retain_route", { routeId: e });
+  return S("retain_route", { routeId: e });
 }
 async function Hi(e, t, n, r) {
   if (!c()) return null;
@@ -756,7 +756,7 @@ async function vs(e) {
   );
 }
 function _s() {
-  return x("session_snapshot");
+  return S("session_snapshot");
 }
 async function Es(e, t, n = !1) {
   if (!c()) return;
@@ -767,7 +767,7 @@ function ar() {
   return typeof window > "u" ? null : new URLSearchParams(window.location.search).get("console");
 }
 function ks(e, t) {
-  return M ? (M.input(e, t), Promise.resolve(null)) : x("send_input", { routeId: e, action: t });
+  return M ? (M.input(e, t), Promise.resolve(null)) : S("send_input", { routeId: e, action: t });
 }
 async function xs(e) {
   if (M) return h("clipboard_paste", { routeId: e });
@@ -799,7 +799,7 @@ async function Rs(e) {
   });
 }
 function As(e) {
-  return M ? h("clipboard_pull", { routeId: e }) : x("clipboard_pull", { routeId: e });
+  return M ? h("clipboard_pull", { routeId: e }) : S("clipboard_pull", { routeId: e });
 }
 function cr(e, t, n) {
   if (n < 28) return null;
@@ -937,7 +937,7 @@ async function Us(e) {
   );
 }
 async function Ms(e) {
-  return M ? (M.requestTerminalSessions(e), null) : x("terminal_sessions", { node: e });
+  return M ? (M.requestTerminalSessions(e), null) : S("terminal_sessions", { node: e });
 }
 async function Ps(e) {
   if (M) return M.onTerminalSessions(e);
@@ -950,7 +950,7 @@ async function Ps(e) {
   );
 }
 async function qs(e) {
-  c() && await x("open_files_window", { node: e });
+  c() && await S("open_files_window", { node: e });
 }
 function Vs() {
   return typeof window > "u" ? null : new URLSearchParams(window.location.search).get("files");
@@ -1124,22 +1124,22 @@ async function ia(e) {
   );
 }
 async function sa(e, t) {
-  return await x("room_share_files", {
+  return await S("room_share_files", {
     members: e,
     paths: t
   }) ?? [];
 }
 function aa(e, t) {
-  return x("room_set_share_peers", { tokens: e, members: t });
+  return S("room_set_share_peers", { tokens: e, members: t });
 }
 function ca(e) {
-  return x("room_unshare", { tokens: e });
+  return S("room_unshare", { tokens: e });
 }
 function la(e, t) {
-  return x("room_scope_set", { room: e, members: t });
+  return S("room_scope_set", { room: e, members: t });
 }
 function fa(e) {
-  return x("room_scope_leave", { room: e });
+  return S("room_scope_leave", { room: e });
 }
 async function ua(e = "Share files with the room") {
   if (!c()) return [];
@@ -1204,7 +1204,7 @@ async function ya(e) {
   });
 }
 function ga() {
-  return x("owned_roster");
+  return S("owned_roster");
 }
 async function ba(e) {
   if (!c()) return () => {
@@ -1284,7 +1284,7 @@ function Ca(e) {
   return h("agent_skill_install", { harness: e });
 }
 function Na() {
-  return x("machine_specs");
+  return S("machine_specs");
 }
 function Da(e, t = "status", n, r) {
   return h("device_support", { node: e, action: t, technician: n, sessionId: r });
@@ -1300,7 +1300,7 @@ async function Ua(e, t) {
   return n("cec_dial_node", { node: e, agentName: t });
 }
 async function Ma() {
-  const e = await x("cec_pending");
+  const e = await S("cec_pending");
   return Array.isArray(e) ? e : null;
 }
 async function Pa(e, t, n, r) {
@@ -1319,15 +1319,15 @@ async function Va(e) {
   await t("cec_revoke", { tech: e });
 }
 async function Wa() {
-  const e = await x("cec_grants");
+  const e = await S("cec_grants");
   return Array.isArray(e) ? e : null;
 }
 async function $a() {
-  const e = await x("cec_dialed");
+  const e = await S("cec_dialed");
   return Array.isArray(e) ? e : null;
 }
 async function za() {
-  await x("cec_cancel_dial");
+  await S("cec_cancel_dial");
 }
 async function Ha(e) {
   !c() && !z("forget_node") || await h("forget_node", { node: e });
@@ -1360,10 +1360,10 @@ async function Ya(e) {
   );
 }
 async function Ga(e, t) {
-  return x("cec_chat_send", { peer: e, text: t });
+  return S("cec_chat_send", { peer: e, text: t });
 }
 async function Xa(e) {
-  const t = await x("cec_chat_history", {
+  const t = await S("cec_chat_history", {
     peer: e
   });
   return t && Array.isArray(t.messages) ? t.messages : null;
@@ -1378,7 +1378,7 @@ async function Ja(e) {
   );
 }
 async function Qa(e, t) {
-  return await x("room_send", { members: e, message: t }) ?? 0;
+  return await S("room_send", { members: e, message: t }) ?? 0;
 }
 async function ec(e) {
   if (!c()) return () => {
@@ -1390,7 +1390,7 @@ async function ec(e) {
   );
 }
 async function tc(e) {
-  c() && await x("open_room_window", { room: e });
+  c() && await S("open_room_window", { room: e });
 }
 function nc() {
   return typeof window > "u" ? null : new URLSearchParams(window.location.search).get("room");
@@ -1440,7 +1440,7 @@ async function sc(e, t) {
 async function ac() {
   if (!c()) return !1;
   const { getCurrentWindow: e } = await import("./window-BiBi3NFn.js"), t = e(), n = !await t.isFullscreen();
-  return await t.setFullscreen(n), (ar() || fr()?.startsWith("cap:")) && x("record_console_window"), window.dispatchEvent(new Event("allmystuff:window-fullscreen")), n;
+  return await t.setFullscreen(n), (ar() || fr()?.startsWith("cap:")) && S("record_console_window"), window.dispatchEvent(new Event("allmystuff:window-fullscreen")), n;
 }
 async function lr() {
   if (!c()) return document.fullscreenElement != null;
@@ -1465,10 +1465,10 @@ function cc(e) {
   };
 }
 async function lc(e, t, n = "automatic", r) {
-  return await x("open_video_window", { key: e, title: t, decoder: n, console: r }) === !0;
+  return await S("open_video_window", { key: e, title: t, decoder: n, console: r }) === !0;
 }
 async function fc(e) {
-  return await x("saved_console_popouts", { node: e }) ?? [];
+  return await S("saved_console_popouts", { node: e }) ?? [];
 }
 function fr() {
   return typeof window > "u" ? null : new URLSearchParams(window.location.search).get("video");
@@ -1518,7 +1518,7 @@ function Rc() {
   return typeof window > "u" ? !1 : new URLSearchParams(window.location.search).get("cec") === "1";
 }
 async function Ac(e) {
-  c() && await x("open_chat_window", { peer: e });
+  c() && await S("open_chat_window", { peer: e });
 }
 function Tc() {
   return typeof window > "u" ? null : new URLSearchParams(window.location.search).get("chat");
@@ -1538,11 +1538,11 @@ async function Fc(e) {
   );
 }
 async function Oc() {
-  const e = await x("site_scan");
+  const e = await S("site_scan");
   return Array.isArray(e) ? e : null;
 }
 async function Lc() {
-  const e = await x("site_exposed");
+  const e = await S("site_exposed");
   return e && typeof e == "object" ? e : {};
 }
 async function Cc(e) {
@@ -1551,7 +1551,7 @@ async function Cc(e) {
   return t("site_set_exposed", { exposed: e });
 }
 function Nc(e, t, n = !0, r = n) {
-  return x("site_map", { node: e, port: t, userInitiated: n, remember: r });
+  return S("site_map", { node: e, port: t, userInitiated: n, remember: r });
 }
 async function Dc(e, t, n = !0) {
   if (!c()) return;
@@ -1559,14 +1559,14 @@ async function Dc(e, t, n = !0) {
   await r("site_unmap", { node: e, port: t, forget: n });
 }
 async function Ic() {
-  const e = await x("site_mappings");
+  const e = await S("site_mappings");
   return Array.isArray(e) ? e : [];
 }
 function Uc(e) {
-  return x("site_remote_list", { node: e });
+  return S("site_remote_list", { node: e });
 }
 function Mc(e, t) {
-  return x("site_remote_set_exposed", { node: e, exposed: t });
+  return S("site_remote_set_exposed", { node: e, exposed: t });
 }
 async function Pc(e) {
   if (!c()) return () => {
@@ -1578,10 +1578,10 @@ async function Pc(e) {
   );
 }
 function qc() {
-  return x("update_status");
+  return S("update_status");
 }
 function Vc() {
-  return x("component_status");
+  return S("component_status");
 }
 async function Wc(e) {
   if (!c()) throw new Error("component repair needs the desktop app");
@@ -1595,10 +1595,10 @@ async function $c(e) {
   return t("update://checked", (n) => e(n.payload));
 }
 function zc() {
-  return x("update_check");
+  return S("update_check");
 }
 function Hc() {
-  return x("update_apply");
+  return S("update_apply");
 }
 async function jc() {
   if (!c()) return;
@@ -1606,13 +1606,13 @@ async function jc() {
   await e("update_relaunch");
 }
 function Zc(e) {
-  return x("update_set_prefs", { prefs: e });
+  return S("update_set_prefs", { prefs: e });
 }
 function Kc() {
-  return x("update_latest_version");
+  return S("update_latest_version");
 }
 function Yc() {
-  return x("service_status");
+  return S("service_status");
 }
 async function Ue(e) {
   if (!c())
@@ -1639,7 +1639,7 @@ function el() {
   return Ue("service_uninstall");
 }
 function tl() {
-  return x("debug_logging_get");
+  return S("debug_logging_get");
 }
 async function nl(e) {
   if (!c()) return !1;
@@ -1647,10 +1647,10 @@ async function nl(e) {
   return await t("debug_logging_set", { enabled: e });
 }
 function rl() {
-  return x("window_behavior_get");
+  return S("window_behavior_get");
 }
 function ol(e) {
-  return x("window_behavior_set", {
+  return S("window_behavior_set", {
     closeToTray: e.close_to_tray,
     minimizeToTray: e.minimize_to_tray,
     startMinimized: e.start_minimized,
@@ -1665,7 +1665,7 @@ async function sl(e) {
   return me(await t("allmystuff://auto-hide-mouse-changed", e));
 }
 function al() {
-  return x("autostart_get");
+  return S("autostart_get");
 }
 async function cl(e) {
   if (!c()) return !1;
@@ -1927,42 +1927,42 @@ function Xt(e) {
   const t = Ke.encode("myownmesh-hybrid-tls-v1:"), n = new Uint8Array(t.length + e.length);
   return n.set(t), n.set(e, t.length), n;
 }
-function oe(e) {
+function ie(e) {
   return typeof e == "string" ? e.trim().slice(0, 96) : "";
 }
 function Jt(e) {
   if (!(typeof e?.os != "string" || typeof e.cpu != "string" || !Number.isSafeInteger(e.ram_bytes) || e.ram_bytes < 0 || !Number.isSafeInteger(e.device_count) || e.device_count < 0))
     return {
-      os: oe(e.os),
-      cpu: oe(e.cpu),
+      os: ie(e.os),
+      cpu: ie(e.cpu),
       ram_bytes: e.ram_bytes,
       device_count: e.device_count,
-      product: oe(e.product)
+      product: ie(e.product)
     };
 }
 function mr({ mesh: e, identity: t, boot: n, peerId: r, iceServers: o, direct: i, onDevice: s, onChannel: a, onMeshFrame: l, onClose: u, initiate: f = !1, governance: p = !1, denial: y }) {
   const d = new RTCPeerConnection({ iceServers: o }), b = /* @__PURE__ */ new Map();
   function T(w, g) {
-    const B = w === "video" ? "video/h264" : "audio/opus", W = globalThis.RTCRtpReceiver?.getCapabilities?.(w)?.codecs?.filter((Y) => Y.mimeType.toLowerCase() === B && (w !== "video" || /packetization-mode=1/.test(Y.sdpFmtpLine ?? "")));
-    if (!(!W?.length || !d.addTransceiver))
+    const B = w === "video" ? "video/h264" : "audio/opus", P = globalThis.RTCRtpReceiver?.getCapabilities?.(w)?.codecs?.filter((Y) => Y.mimeType.toLowerCase() === B && (w !== "video" || /packetization-mode=1/.test(Y.sdpFmtpLine ?? "")));
+    if (!(!P?.length || !d.addTransceiver))
       try {
-        const Y = g ?? d.addTransceiver(w, { direction: "recvonly" });
-        Y.setCodecPreferences?.(W), b.set(w, Y);
+        const Y = g ?? d.addTransceiver(w, { direction: "sendrecv" });
+        g && (Y.direction = "sendrecv"), Y.setCodecPreferences?.(P), b.set(w, Y);
       } catch {
       }
   }
-  function R(w) {
-    const g = b.get(w);
-    if (!_ || S || U === "browser" || !g?.currentDirection?.includes("recv")) return;
-    const B = g.receiver, W = w === "video" ? "video/h264" : "audio/opus";
-    if (B.track.readyState === "live" && B.getParameters?.()?.codecs?.some((Y) => Y.mimeType.toLowerCase() === W)) return B;
+  function R(w, g) {
+    const B = g === void 0 || g === 0 ? b.get(w) : d.getTransceivers().filter((ee) => ee.receiver.track.kind === w)[g];
+    if (!_ || x || N === "browser" && g === void 0 || !B?.currentDirection?.includes("recv")) return;
+    const P = B.receiver, Y = w === "video" ? "video/h264" : "audio/opus";
+    if (P.track.readyState === "live" && P.getParameters?.()?.codecs?.some((ee) => ee.mimeType.toLowerCase() === Y)) return P;
   }
-  const F = Se(crypto.getRandomValues(new Uint8Array(32))), $ = Se(crypto.getRandomValues(new Uint8Array(4))).slice(0, 6), D = [];
-  let P, E, v = 0, L, S = !1, ae = !1, ce = !1, H = !1, m, k = !1, _ = !1, O = "", q = "", I = "", C = "", A = !1, U, N, J, j, V, ee = [], te = [], ne, K, re = 0, Dt = Promise.resolve(), It = Promise.resolve();
+  const F = Se(crypto.getRandomValues(new Uint8Array(32))), $ = Se(crypto.getRandomValues(new Uint8Array(4))).slice(0, 6), I = [];
+  let q, E, v = 0, L, x = !1, ce = !1, le = !1, H = !1, m, k = !1, _ = !1, O = "", V = "", U = "", C = "", A = !1, N, D, J, j, W, te = [], ne = [], re, K, oe = 0, Dt = Promise.resolve(), It = Promise.resolve();
   const Ut = setTimeout(Q, 45e3);
   function Q(w = !1) {
-    if (!S) {
-      if (S = !0, m?.free(), m = void 0, clearTimeout(Ut), clearTimeout(E), clearInterval(K), at(new Error("The device disconnected.")), w === !0 && L?.readyState === "open") {
+    if (!x) {
+      if (x = !0, m?.free(), m = void 0, clearTimeout(Ut), clearTimeout(E), clearInterval(K), at(new Error("The device disconnected.")), w === !0 && L?.readyState === "open") {
         const g = setTimeout(() => d.close(), 1e3);
         L.addEventListener("close", () => {
           clearTimeout(g), d.close();
@@ -1980,13 +1980,13 @@ function mr({ mesh: e, identity: t, boot: n, peerId: r, iceServers: o, direct: i
     if (!w) return;
     const g = 65535, B = 8;
     L.send(w.subarray(0, g));
-    for (let W = g; W < w.length; W += g - B) {
-      const Y = w.subarray(W, W + g - B), le = new Uint8Array(B + Y.length);
-      le.set(w.subarray(0, B)), le.set(Y, B), L.send(le);
+    for (let P = g; P < w.length; P += g - B) {
+      const Y = w.subarray(P, P + g - B), ee = new Uint8Array(B + Y.length);
+      ee.set(w.subarray(0, B)), ee.set(Y, B), L.send(ee);
     }
   }
   function Mt() {
-    ce = !0;
+    le = !0;
     const w = y?.(r);
     if (w) {
       ye(w), Q(!0);
@@ -1996,27 +1996,27 @@ function mr({ mesh: e, identity: t, boot: n, peerId: r, iceServers: o, direct: i
   }
   let Pt;
   function Me(w) {
-    s({ id: r, dataProtection: m ? "hybrid_tls" : "classical", name: O, hostname: q, appVersion: I, os: C, app: A, runtime: U, presence: Pt, summary: N, owner: J, fleetName: j, fleetOwner: V, capabilities: ee, features: te, roundTripMs: w });
+    s({ id: r, dataProtection: m ? "hybrid_tls" : "classical", name: O, hostname: V, appVersion: U, os: C, app: A, runtime: N, presence: Pt, summary: D, owner: J, fleetName: j, fleetOwner: W, capabilities: te, features: ne, roundTripMs: w });
   }
   function at(w) {
-    if (!ne) return;
-    const { start: g, timer: B, resolve: W, reject: Y } = ne;
-    if (clearTimeout(B), ne = void 0, w) {
+    if (!re) return;
+    const { start: g, timer: B, resolve: P, reject: Y } = re;
+    if (clearTimeout(B), re = void 0, w) {
       Y(w);
       return;
     }
-    const le = Math.max(1, Math.round(performance.now() - g));
-    Me(le), W(le);
+    const ee = Math.max(1, Math.round(performance.now() - g));
+    Me(ee), P(ee);
   }
   function ct() {
-    if (!_ || S) return Promise.reject(new Error("The device is offline."));
-    if (ne) return ne.result;
+    if (!_ || x) return Promise.reject(new Error("The device is offline."));
+    if (re) return re.result;
     const w = Date.now(), g = {
       t: w,
       start: performance.now(),
       timer: setTimeout(() => at(new Error("No reply from the device.")), 5e3)
     };
-    g.result = new Promise((B, W) => Object.assign(g, { resolve: B, reject: W })), ne = g;
+    g.result = new Promise((B, P) => Object.assign(g, { resolve: B, reject: P })), re = g;
     try {
       ye({ kind: "ping", t: w });
     } catch {
@@ -2026,7 +2026,7 @@ function mr({ mesh: e, identity: t, boot: n, peerId: r, iceServers: o, direct: i
   }
   let qt = t.capabilities;
   function lt(w = qt) {
-    if (qt = w, !_ || S) return;
+    if (qt = w, !_ || x) return;
     const g = t.screenFor?.(r), B = g ? [...w ?? [], g] : w;
     try {
       ye(or({ ...t, capabilities: B }, n));
@@ -2035,41 +2035,41 @@ function mr({ mesh: e, identity: t, boot: n, peerId: r, iceServers: o, direct: i
     }
   }
   function Vt() {
-    _ || !ce || !k || (_ = !0, clearTimeout(Ut), re = performance.now(), K = setInterval(() => {
-      performance.now() - re > 75e3 ? Q() : ct().catch(() => {
+    _ || !le || !k || (_ = !0, clearTimeout(Ut), oe = performance.now(), K = setInterval(() => {
+      performance.now() - oe > 75e3 ? Q() : ct().catch(() => {
       });
     }, hr), Me(), lt(), ct().catch(() => {
     }));
   }
   function Wt(w) {
-    Array.isArray(w?.tags) && w.tags.includes(yn) && (A = !0, U = w.extra?.runtime === "browser" ? "browser" : void 0, I = oe(w.app_version), N = Jt(w.extra?.summary) ?? N, C = oe(w.extra?.summary?.os) || C);
+    Array.isArray(w?.tags) && w.tags.includes(yn) && (A = !0, N = w.extra?.runtime === "browser" ? "browser" : void 0, U = ie(w.app_version), D = Jt(w.extra?.summary) ?? D, C = ie(w.extra?.summary?.os) || C);
   }
   async function Jn(w) {
-    if (S || typeof w != "string" && !(w instanceof ArrayBuffer)) return;
+    if (x || typeof w != "string" && !(w instanceof ArrayBuffer)) return;
     if ((w.byteLength ?? w.length) > 65535) throw new Error("Oversize mesh packet.");
     if (m) {
       if (typeof w == "string") throw new Error("Unprotected mesh frame.");
-      if (w = m.open(new Uint8Array(w)), st(m.flight()), !ce && m.ready() && Mt(), !w || S) return;
+      if (w = m.open(new Uint8Array(w)), st(m.flight()), !le && m.ready() && Mt(), !w || x) return;
     }
     const g = JSON.parse(typeof w == "string" ? w : wr.decode(w));
-    switch (e && g && Kt(e, g, "received", typeof w == "string" ? Ke.encode(w).byteLength : w.byteLength), _ && (re = performance.now()), g.kind) {
+    switch (e && g && Kt(e, g, "received", typeof w == "string" ? Ke.encode(w).byteLength : w.byteLength), _ && (oe = performance.now()), g.kind) {
       case "hello": {
-        if (ae || g.protocol !== 1 || g.device_id !== r) throw new Error("Unexpected hello.");
-        Re(g.nonce, 32), ae = !0, H = Array.isArray(g.features) && g.features.includes("hybrid_tls_v1"), O = oe(g.label), Wt(g.capabilities);
-        const B = Gt(g.nonce, t.id, r, d.localDescription), [W, Y] = await Promise.all([B, Xt(B)].map(
-          (le) => crypto.subtle.sign("Ed25519", t.privateKey, le)
+        if (ce || g.protocol !== 1 || g.device_id !== r) throw new Error("Unexpected hello.");
+        Re(g.nonce, 32), ce = !0, H = Array.isArray(g.features) && g.features.includes("hybrid_tls_v1"), O = ie(g.label), Wt(g.capabilities);
+        const B = Gt(g.nonce, t.id, r, d.localDescription), [P, Y] = await Promise.all([B, Xt(B)].map(
+          (ee) => crypto.subtle.sign("Ed25519", t.privateKey, ee)
         ));
-        S || ye({
+        x || ye({
           kind: "auth_response",
-          signature: Se(new Uint8Array(W)),
+          signature: Se(new Uint8Array(P)),
           hybrid_signature: Se(new Uint8Array(Y))
         });
         break;
       }
       case "auth_response": {
-        if (!ae || ce || m) throw new Error("Unexpected authentication response.");
-        const B = await crypto.subtle.importKey("raw", Re(r, 32), "Ed25519", !1, ["verify"]), W = Gt(F, r, t.id, d.remoteDescription);
-        if (!await crypto.subtle.verify("Ed25519", B, Re(g.signature, 64), W) || S) {
+        if (!ce || le || m) throw new Error("Unexpected authentication response.");
+        const B = await crypto.subtle.importKey("raw", Re(r, 32), "Ed25519", !1, ["verify"]), P = Gt(F, r, t.id, d.remoteDescription);
+        if (!await crypto.subtle.verify("Ed25519", B, Re(g.signature, 64), P) || x) {
           Q();
           return;
         }
@@ -2077,16 +2077,16 @@ function mr({ mesh: e, identity: t, boot: n, peerId: r, iceServers: o, direct: i
           Mt();
           break;
         }
-        if (typeof g.hybrid_signature != "string" || !await crypto.subtle.verify("Ed25519", B, Re(g.hybrid_signature, 64), Xt(W)))
+        if (typeof g.hybrid_signature != "string" || !await crypto.subtle.verify("Ed25519", B, Re(g.hybrid_signature, 64), Xt(P)))
           throw new Error("Missing or invalid hybrid proof.");
-        if (S) return;
+        if (x) return;
         k = !1;
-        const { BrowserTls: Y } = await _n(), le = new Uint8Array(await crypto.subtle.exportKey("pkcs8", t.privateKey));
+        const { BrowserTls: Y } = await _n(), ee = new Uint8Array(await crypto.subtle.exportKey("pkcs8", t.privateKey));
         try {
-          if (S) return;
-          m = new Y(le, r, d.localDescription.type === "offer");
+          if (x) return;
+          m = new Y(ee, r, d.localDescription.type === "offer");
         } finally {
-          le.fill(0);
+          ee.fill(0);
         }
         st(m.flight());
         break;
@@ -2095,20 +2095,20 @@ function mr({ mesh: e, identity: t, boot: n, peerId: r, iceServers: o, direct: i
         k = !0, Vt();
         break;
       case "deny":
-        ce && l?.(r, g), Q();
+        le && l?.(r, g), Q();
         break;
       case "ping":
         _ && Number.isSafeInteger(g.t) && ye({ kind: "pong", t: g.t });
         break;
       case "pong":
-        _ && ne?.t === g.t && at();
+        _ && re?.t === g.t && at();
         break;
       case "capabilities_update":
         _ && (Wt(g.capabilities), Me());
         break;
       case "channel": {
         const B = g.payload;
-        _ && g.channel === bn && typeof B?.node == "string" && B.node.split("-")[0] === r ? (Pt = B, O = oe(B.label) || O, q = oe(B.hostname), C = oe(B.summary?.os) || C, A = !0, I = oe(B.version) || I, N = Jt(B.summary) ?? N, J = oe(B.owner) || void 0, j = oe(B.fleet_name) || void 0, V = oe(B.fleet_owner) || void 0, ee = (Array.isArray(B.capabilities) ? B.capabilities : []).filter((W) => typeof W?.id == "string" && typeof W.node == "string" && typeof W.label == "string" && typeof W.origin == "string" && W.node.split("-")[0] === r && W.id.split(":")[0].split("-")[0] === r && ["display", "input", "video", "audio"].includes(W.media) && ["source", "sink", "duplex"].includes(W.flow)), te = (Array.isArray(B.features) ? B.features : []).filter((W) => typeof W == "string"), Me()) : _ && g.channel === "allmystuff/control/v1" && B?.t === "profile_request" ? lt() : _ && typeof g.channel == "string" && a?.(r, g.channel, g.payload);
+        _ && g.channel === bn && typeof B?.node == "string" && B.node.split("-")[0] === r ? (Pt = B, O = ie(B.label) || O, V = ie(B.hostname), C = ie(B.summary?.os) || C, A = !0, U = ie(B.version) || U, D = Jt(B.summary) ?? D, J = ie(B.owner) || void 0, j = ie(B.fleet_name) || void 0, W = ie(B.fleet_owner) || void 0, te = (Array.isArray(B.capabilities) ? B.capabilities : []).filter((P) => typeof P?.id == "string" && typeof P.node == "string" && typeof P.label == "string" && typeof P.origin == "string" && P.node.split("-")[0] === r && P.id.split(":")[0].split("-")[0] === r && ["display", "input", "video", "audio"].includes(P.media) && ["source", "sink", "duplex"].includes(P.flow)), ne = (Array.isArray(B.features) ? B.features : []).filter((P) => typeof P == "string"), Me()) : _ && g.channel === "allmystuff/control/v1" && B?.t === "profile_request" ? lt() : _ && typeof g.channel == "string" && a?.(r, g.channel, g.payload);
         break;
       }
       default:
@@ -2141,33 +2141,33 @@ function mr({ mesh: e, identity: t, boot: n, peerId: r, iceServers: o, direct: i
   }
   async function zt(w) {
     await d.setRemoteDescription(w);
-    for (const g of D.splice(0)) await d.addIceCandidate(g).catch(() => {
+    for (const g of I.splice(0)) await d.addIceCandidate(g).catch(() => {
     });
   }
   async function Qn(w) {
-    if (!S)
+    if (!x)
       switch (w.kind) {
         case "announce":
-          if (P) {
+          if (q) {
             d.signalingState === "have-local-offer" && !E && v < 2 && (E = setTimeout(() => {
-              E = void 0, !(S || d.signalingState !== "have-local-offer") && (v++, i("offer", { offer_id: P, sdp: d.localDescription.sdp }));
+              E = void 0, !(x || d.signalingState !== "have-local-offer") && (v++, i("offer", { offer_id: q, sdp: d.localDescription.sdp }));
             }, 200));
             break;
           }
           if (!f && t.id >= r) break;
-          P = crypto.randomUUID(), T("video"), T("audio"), $t(d.createDataChannel(Yt)), await d.setLocalDescription(await d.createOffer()), await i("offer", { offer_id: P, sdp: d.localDescription.sdp });
+          q = crypto.randomUUID(), T("video"), T("audio"), $t(d.createDataChannel(Yt)), await d.setLocalDescription(await d.createOffer()), await i("offer", { offer_id: q, sdp: d.localDescription.sdp });
           break;
         case "offer":
-          if (P || typeof w.offer_id != "string") break;
-          P = w.offer_id, await zt({ type: "offer", sdp: w.sdp });
+          if (q || typeof w.offer_id != "string") break;
+          q = w.offer_id, await zt({ type: "offer", sdp: w.sdp });
           for (const g of d.getTransceivers?.() ?? []) {
             const B = g.receiver.track.kind;
             b.has(B) || T(B, g);
           }
-          await d.setLocalDescription(await d.createAnswer()), await i("answer", { offer_id: P, sdp: d.localDescription.sdp });
+          await d.setLocalDescription(await d.createAnswer()), await i("answer", { offer_id: q, sdp: d.localDescription.sdp });
           break;
         case "answer":
-          P === w.offer_id && d.signalingState === "have-local-offer" && await zt({ type: "answer", sdp: w.sdp });
+          q === w.offer_id && d.signalingState === "have-local-offer" && await zt({ type: "answer", sdp: w.sdp });
           break;
         case "candidate": {
           if (typeof w.candidate != "string") break;
@@ -2178,13 +2178,13 @@ function mr({ mesh: e, identity: t, boot: n, peerId: r, iceServers: o, direct: i
             usernameFragment: w.username_fragment
           };
           d.remoteDescription ? await d.addIceCandidate(g).catch(() => {
-          }) : D.length < 32 && D.push(g);
+          }) : I.length < 32 && I.push(g);
           break;
         }
       }
   }
   return d.addEventListener("datachannel", (w) => $t(w.channel)), d.addEventListener("icecandidate", ({ candidate: w }) => {
-    !S && w && i("candidate", {
+    !x && w && i("candidate", {
       candidate: w.candidate,
       sdp_mid: w.sdpMid,
       sdp_mline_index: w.sdpMLineIndex,
@@ -2197,7 +2197,7 @@ function mr({ mesh: e, identity: t, boot: n, peerId: r, iceServers: o, direct: i
     // still waiting for ICE. Reuse retries of the same offer, and never
     // replace an outgoing offer or an established transport via signaling.
     supersededBy(w) {
-      return w.kind === "offer" && typeof w.offer_id == "string" && !!w.offer_id && w.offer_id !== P && typeof w.sdp == "string" && d.remoteDescription?.type === "offer" && !L && (d.connectionState === "new" || d.connectionState === "connecting");
+      return w.kind === "offer" && typeof w.offer_id == "string" && !!w.offer_id && w.offer_id !== q && typeof w.sdp == "string" && d.remoteDescription?.type === "offer" && !L && (d.connectionState === "new" || d.connectionState === "connecting");
     },
     handle(w) {
       It = It.then(() => Qn(w)).catch(Q);
@@ -2206,14 +2206,19 @@ function mr({ mesh: e, identity: t, boot: n, peerId: r, iceServers: o, direct: i
     ping: ct,
     publishPresence: lt,
     receiver: R,
+    callSender(w) {
+      const g = b.get(w);
+      if (!(!_ || x || N !== "browser" || g?.currentDirection !== "sendrecv") && R(w, 0))
+        return g.sender;
+    },
     canSendMedia() {
-      return _ && !S && L.readyState === "open" && L.bufferedAmount <= 65536;
+      return _ && !x && L.readyState === "open" && L.bufferedAmount <= 65536;
     },
     sendChannel(w, g) {
       return this.sendMeshFrame({ kind: "channel", channel: w, payload: g });
     },
     sendMeshFrame(w) {
-      if (!_ || S) return !1;
+      if (!_ || x) return !1;
       try {
         return ye(w), !0;
       } catch {
@@ -2250,13 +2255,13 @@ function yr({ identity: e, nearby: t, signal: n, onMessage: r, onClose: o }) {
               if (F.ready !== $e) throw new Error();
               clearTimeout(T), f = !0, a({
                 announce: () => d({ kind: "announce" }),
-                direct: ($, D, P) => d({ ...P, to: $, kind: D })
+                direct: ($, I, q) => d({ ...q, to: $, kind: I })
               });
             }
           else {
             Re(F.challenge, 32), u = !0;
-            const $ = new TextEncoder().encode("allmystuff/local-discovery/v1|" + F.challenge + "|" + e.id), D = new Uint8Array(await crypto.subtle.sign("Ed25519", e.privateKey, $));
-            p || s.send(JSON.stringify({ device: e.id, signature: Se(D) }));
+            const $ = new TextEncoder().encode("allmystuff/local-discovery/v1|" + F.challenge + "|" + e.id), I = new Uint8Array(await crypto.subtle.sign("Ed25519", e.privateKey, $));
+            p || s.send(JSON.stringify({ device: e.id, signature: Se(I) }));
           }
         } catch {
           f || y("AMS could not verify the local discovery connection.");
@@ -2576,7 +2581,7 @@ const tn = /* @__PURE__ */ Er(
   /* @__PURE__ */ kr(1)
 );
 /*! noble-curves - MIT License (c) 2022 Paul Miller (paulmillr.com) */
-const se = (e, t, n) => Oe(e, t, n), Fn = Tt, Fr = Bt, Ye = (...e) => _r(...e), Or = (e) => Tn(e), Ge = /* @__PURE__ */ BigInt(0), Et = /* @__PURE__ */ BigInt(1);
+const ae = (e, t, n) => Oe(e, t, n), Fn = Tt, Fr = Bt, Ye = (...e) => _r(...e), Or = (e) => Tn(e), Ge = /* @__PURE__ */ BigInt(0), Et = /* @__PURE__ */ BigInt(1);
 function kt(e, t = "") {
   if (typeof e != "boolean") {
     const n = t && `"${t}" `;
@@ -2630,7 +2635,7 @@ function Cn(e, t) {
   return Ot(e, t).reverse();
 }
 function Lr(e) {
-  return Uint8Array.from(se(e));
+  return Uint8Array.from(ae(e));
 }
 function Cr(e) {
   if (typeof e != "string")
@@ -2683,7 +2688,7 @@ function fe(e, t) {
   const n = e % t;
   return n >= G ? n : t + n;
 }
-function ie(e, t, n) {
+function se(e, t, n) {
   if (t < G)
     throw new Error("pow2: expected non-negative exponent, got " + t);
   let r = e;
@@ -2918,7 +2923,7 @@ class zn {
     return this.isLE ? Cn(t, this.BYTES) : Ot(t, this.BYTES);
   }
   fromBytes(t, n = !1) {
-    se(t);
+    ae(t);
     const { _lengths: r, BYTES: o, isLE: i, ORDER: s, _mod: a } = this;
     if (r) {
       if (t.length < 1 || !r.includes(t.length) || t.length > o)
@@ -2960,7 +2965,7 @@ function Hr(e) {
   return t + Math.ceil(t / 2);
 }
 function jr(e, t, n = !1) {
-  se(e);
+  ae(e);
   const r = e.length, o = Hn(t), i = Math.max(Hr(t), 16);
   if (r < i || r > 1024)
     throw new Error("expected " + i + "-1024 bytes of input, got " + r);
@@ -3170,7 +3175,7 @@ const he = {
     // v - value, l - left bytes (unparsed)
     decode(e, t) {
       const { Err: n } = he;
-      t = se(t, void 0, "DER data");
+      t = ae(t, void 0, "DER data");
       let r = 0;
       if (e < 0 || e > 255)
         throw new n("tlv.encode: wrong tag");
@@ -3228,7 +3233,7 @@ const he = {
     }
   },
   toSig(e) {
-    const { Err: t, _int: n, _tlv: r } = he, o = se(e, void 0, "signature"), { v: i, l: s } = r.decode(48, o);
+    const { Err: t, _int: n, _tlv: r } = he, o = ae(e, void 0, "signature"), { v: i, l: s } = r.decode(48, o);
     if (s.length)
       throw new t("invalid signature: left bytes after parsing");
     const { v: a, l } = r.decode(2, i), { v: u, l: f } = r.decode(2, l);
@@ -3268,24 +3273,24 @@ function to(e, t = {}) {
   function y(H, m, k) {
     if (u && m.is0())
       return Uint8Array.of(0);
-    const { x: _, y: O } = m.toAffine(), q = r.toBytes(_);
+    const { x: _, y: O } = m.toAffine(), V = r.toBytes(_);
     if (kt(k, "isCompressed"), k) {
       p();
-      const I = !r.isOdd(O);
-      return Ye(no(I), q);
+      const U = !r.isOdd(O);
+      return Ye(no(U), V);
     } else
-      return Ye(Uint8Array.of(4), q, r.toBytes(O));
+      return Ye(Uint8Array.of(4), V, r.toBytes(O));
   }
   function d(H) {
-    se(H, void 0, "Point");
-    const { publicKey: m, publicKeyUncompressed: k } = f, _ = H.length, O = H[0], q = H.subarray(1);
+    ae(H, void 0, "Point");
+    const { publicKey: m, publicKeyUncompressed: k } = f, _ = H.length, O = H[0], V = H.subarray(1);
     if (u && _ === 1 && O === 0)
       return { x: r.ZERO, y: r.ZERO };
     if (_ === m && (O === 2 || O === 3)) {
-      const I = r.fromBytes(q);
-      if (!r.isValid(I))
+      const U = r.fromBytes(V);
+      if (!r.isValid(U))
         throw new Error("bad point: is not on curve, wrong x");
-      const C = R(I);
+      const C = R(U);
       let A;
       try {
         A = r.sqrt(C);
@@ -3294,10 +3299,10 @@ function to(e, t = {}) {
         throw new Error("bad point: is not on curve, sqrt error" + j);
       }
       p();
-      const U = r.isOdd(A);
-      return (O & 1) === 1 !== U && (A = r.neg(A)), { x: I, y: A };
+      const N = r.isOdd(A);
+      return (O & 1) === 1 !== N && (A = r.neg(A)), { x: U, y: A };
     } else if (_ === k && O === 4) {
-      const I = r.BYTES, C = r.fromBytes(q.subarray(0, I)), A = r.fromBytes(q.subarray(I, I * 2));
+      const U = r.BYTES, C = r.fromBytes(V.subarray(0, U)), A = r.fromBytes(V.subarray(U, U * 2));
       if (!F(C, A))
         throw new Error("bad point: is not on curve");
       return { x: C, y: A };
@@ -3315,16 +3320,16 @@ function to(e, t = {}) {
   }
   if (!F(i.Gx, i.Gy))
     throw new Error("bad curve params: generator point");
-  const $ = r.mul(r.pow(i.a, Ve), eo), D = r.mul(r.sqr(i.b), BigInt(27));
-  if (r.is0(r.add($, D)))
+  const $ = r.mul(r.pow(i.a, Ve), eo), I = r.mul(r.sqr(i.b), BigInt(27));
+  if (r.is0(r.add($, I)))
     throw new Error("bad curve params: a or b");
-  function P(H, m, k = !1) {
+  function q(H, m, k = !1) {
     if (!r.isValid(m) || k && r.is0(m))
       throw new Error(`bad point coordinate ${H}`);
     return m;
   }
   function E(H) {
-    if (!(H instanceof S))
+    if (!(H instanceof x))
       throw new Error("Weierstrass Point expected");
   }
   function v(H) {
@@ -3333,13 +3338,13 @@ function to(e, t = {}) {
     return Xr(H, l.basises, o.ORDER);
   }
   function L(H, m, k, _, O) {
-    return k = new S(r.mul(k.X, H), k.Y, k.Z), m = Xe(_, m), k = Xe(O, k), m.add(k);
+    return k = new x(r.mul(k.X, H), k.Y, k.Z), m = Xe(_, m), k = Xe(O, k), m.add(k);
   }
-  class S {
+  class x {
     // base / generator point
-    static BASE = new S(i.Gx, i.Gy, r.ONE);
+    static BASE = new x(i.Gx, i.Gy, r.ONE);
     // zero / infinity / identity point
-    static ZERO = new S(r.ZERO, r.ONE, r.ZERO);
+    static ZERO = new x(r.ZERO, r.ONE, r.ZERO);
     // 0, 1, 0
     // math field
     static Fp = r;
@@ -3350,7 +3355,7 @@ function to(e, t = {}) {
     Z;
     /** Does NOT validate if the point is valid. Use `.assertValidity()`. */
     constructor(m, k, _) {
-      this.X = P("x", m), this.Y = P("y", k, !0), this.Z = P("z", _), Object.freeze(this);
+      this.X = q("x", m), this.Y = q("y", k, !0), this.Z = q("z", _), Object.freeze(this);
     }
     static CURVE() {
       return i;
@@ -3360,16 +3365,16 @@ function to(e, t = {}) {
       const { x: k, y: _ } = m || {};
       if (!m || !r.isValid(k) || !r.isValid(_))
         throw new Error("invalid affine point");
-      if (m instanceof S)
+      if (m instanceof x)
         throw new Error("projective point not allowed");
-      return r.is0(k) && r.is0(_) ? S.ZERO : new S(k, _, r.ONE);
+      return r.is0(k) && r.is0(_) ? x.ZERO : new x(k, _, r.ONE);
     }
     static fromBytes(m) {
-      const k = S.fromAffine(T(se(m, void 0, "point")));
+      const k = x.fromAffine(T(ae(m, void 0, "point")));
       return k.assertValidity(), k;
     }
     static fromHex(m) {
-      return S.fromBytes(Or(m));
+      return x.fromBytes(Or(m));
     }
     get x() {
       return this.toAffine().x;
@@ -3384,7 +3389,7 @@ function to(e, t = {}) {
      * @returns
      */
     precompute(m = 8, k = !0) {
-      return ce.createCache(this, m), k || this.multiply(Ve), this;
+      return le.createCache(this, m), k || this.multiply(Ve), this;
     }
     // TODO: return `this`
     /** A point on curve is valid if it conforms to equation. */
@@ -3412,21 +3417,21 @@ function to(e, t = {}) {
     /** Compare one point to another. */
     equals(m) {
       E(m);
-      const { X: k, Y: _, Z: O } = this, { X: q, Y: I, Z: C } = m, A = r.eql(r.mul(k, C), r.mul(q, O)), U = r.eql(r.mul(_, C), r.mul(I, O));
-      return A && U;
+      const { X: k, Y: _, Z: O } = this, { X: V, Y: U, Z: C } = m, A = r.eql(r.mul(k, C), r.mul(V, O)), N = r.eql(r.mul(_, C), r.mul(U, O));
+      return A && N;
     }
     /** Flips point to one corresponding to (x, -y) in Affine coordinates. */
     negate() {
-      return new S(this.X, r.neg(this.Y), this.Z);
+      return new x(this.X, r.neg(this.Y), this.Z);
     }
     // Renes-Costello-Batina exception-free doubling formula.
     // There is 30% faster Jacobian formula, but it is not complete.
     // https://eprint.iacr.org/2015/1060, algorithm 3
     // Cost: 8M + 3S + 3*a + 2*b3 + 15add.
     double() {
-      const { a: m, b: k } = i, _ = r.mul(k, Ve), { X: O, Y: q, Z: I } = this;
-      let C = r.ZERO, A = r.ZERO, U = r.ZERO, N = r.mul(O, O), J = r.mul(q, q), j = r.mul(I, I), V = r.mul(O, q);
-      return V = r.add(V, V), U = r.mul(O, I), U = r.add(U, U), C = r.mul(m, U), A = r.mul(_, j), A = r.add(C, A), C = r.sub(J, A), A = r.add(J, A), A = r.mul(C, A), C = r.mul(V, C), U = r.mul(_, U), j = r.mul(m, j), V = r.sub(N, j), V = r.mul(m, V), V = r.add(V, U), U = r.add(N, N), N = r.add(U, N), N = r.add(N, j), N = r.mul(N, V), A = r.add(A, N), j = r.mul(q, I), j = r.add(j, j), N = r.mul(j, V), C = r.sub(C, N), U = r.mul(j, J), U = r.add(U, U), U = r.add(U, U), new S(C, A, U);
+      const { a: m, b: k } = i, _ = r.mul(k, Ve), { X: O, Y: V, Z: U } = this;
+      let C = r.ZERO, A = r.ZERO, N = r.ZERO, D = r.mul(O, O), J = r.mul(V, V), j = r.mul(U, U), W = r.mul(O, V);
+      return W = r.add(W, W), N = r.mul(O, U), N = r.add(N, N), C = r.mul(m, N), A = r.mul(_, j), A = r.add(C, A), C = r.sub(J, A), A = r.add(J, A), A = r.mul(C, A), C = r.mul(W, C), N = r.mul(_, N), j = r.mul(m, j), W = r.sub(D, j), W = r.mul(m, W), W = r.add(W, N), N = r.add(D, D), D = r.add(N, D), D = r.add(D, j), D = r.mul(D, W), A = r.add(A, D), j = r.mul(V, U), j = r.add(j, j), D = r.mul(j, W), C = r.sub(C, D), N = r.mul(j, J), N = r.add(N, N), N = r.add(N, N), new x(C, A, N);
     }
     // Renes-Costello-Batina exception-free addition formula.
     // There is 30% faster Jacobian formula, but it is not complete.
@@ -3434,19 +3439,19 @@ function to(e, t = {}) {
     // Cost: 12M + 0S + 3*a + 3*b3 + 23add.
     add(m) {
       E(m);
-      const { X: k, Y: _, Z: O } = this, { X: q, Y: I, Z: C } = m;
-      let A = r.ZERO, U = r.ZERO, N = r.ZERO;
+      const { X: k, Y: _, Z: O } = this, { X: V, Y: U, Z: C } = m;
+      let A = r.ZERO, N = r.ZERO, D = r.ZERO;
       const J = i.a, j = r.mul(i.b, Ve);
-      let V = r.mul(k, q), ee = r.mul(_, I), te = r.mul(O, C), ne = r.add(k, _), K = r.add(q, I);
-      ne = r.mul(ne, K), K = r.add(V, ee), ne = r.sub(ne, K), K = r.add(k, O);
-      let re = r.add(q, C);
-      return K = r.mul(K, re), re = r.add(V, te), K = r.sub(K, re), re = r.add(_, O), A = r.add(I, C), re = r.mul(re, A), A = r.add(ee, te), re = r.sub(re, A), N = r.mul(J, K), A = r.mul(j, te), N = r.add(A, N), A = r.sub(ee, N), N = r.add(ee, N), U = r.mul(A, N), ee = r.add(V, V), ee = r.add(ee, V), te = r.mul(J, te), K = r.mul(j, K), ee = r.add(ee, te), te = r.sub(V, te), te = r.mul(J, te), K = r.add(K, te), V = r.mul(ee, K), U = r.add(U, V), V = r.mul(re, K), A = r.mul(ne, A), A = r.sub(A, V), V = r.mul(ne, ee), N = r.mul(re, N), N = r.add(N, V), new S(A, U, N);
+      let W = r.mul(k, V), te = r.mul(_, U), ne = r.mul(O, C), re = r.add(k, _), K = r.add(V, U);
+      re = r.mul(re, K), K = r.add(W, te), re = r.sub(re, K), K = r.add(k, O);
+      let oe = r.add(V, C);
+      return K = r.mul(K, oe), oe = r.add(W, ne), K = r.sub(K, oe), oe = r.add(_, O), A = r.add(U, C), oe = r.mul(oe, A), A = r.add(te, ne), oe = r.sub(oe, A), D = r.mul(J, K), A = r.mul(j, ne), D = r.add(A, D), A = r.sub(te, D), D = r.add(te, D), N = r.mul(A, D), te = r.add(W, W), te = r.add(te, W), ne = r.mul(J, ne), K = r.mul(j, K), te = r.add(te, ne), ne = r.sub(W, ne), ne = r.mul(J, ne), K = r.add(K, ne), W = r.mul(te, K), N = r.add(N, W), W = r.mul(oe, K), A = r.mul(re, A), A = r.sub(A, W), W = r.mul(re, te), D = r.mul(oe, D), D = r.add(D, W), new x(A, N, D);
     }
     subtract(m) {
       return E(m), this.add(m.negate());
     }
     is0() {
-      return this.equals(S.ZERO);
+      return this.equals(x.ZERO);
     }
     /**
      * Constant time multiplication.
@@ -3462,15 +3467,15 @@ function to(e, t = {}) {
       if (!o.isValidNot0(m))
         throw new RangeError("invalid scalar: out of range");
       let _, O;
-      const q = (I) => ce.cached(this, I, (C) => sn(S, C));
+      const V = (U) => le.cached(this, U, (C) => sn(x, C));
       if (k) {
-        const { k1neg: I, k1: C, k2neg: A, k2: U } = v(m), { p: N, f: J } = q(C), { p: j, f: V } = q(U);
-        O = J.add(V), _ = L(k.beta, N, j, I, A);
+        const { k1neg: U, k1: C, k2neg: A, k2: N } = v(m), { p: D, f: J } = V(C), { p: j, f: W } = V(N);
+        O = J.add(W), _ = L(k.beta, D, j, U, A);
       } else {
-        const { p: I, f: C } = q(m);
-        _ = I, O = C;
+        const { p: U, f: C } = V(m);
+        _ = U, O = C;
       }
-      return sn(S, [_, O])[0];
+      return sn(x, [_, O])[0];
     }
     /**
      * Non-constant-time multiplication. Uses double-and-add algorithm.
@@ -3482,16 +3487,16 @@ function to(e, t = {}) {
       if (!o.isValid(O))
         throw new RangeError("invalid scalar: out of range");
       if (O === xe || _.is0())
-        return S.ZERO;
+        return x.ZERO;
       if (O === Ne)
         return _;
-      if (ce.hasCache(this))
+      if (le.hasCache(this))
         return this.multiply(O);
       if (k) {
-        const { k1neg: q, k1: I, k2neg: C, k2: A } = v(O), { p1: U, p2: N } = Kr(S, _, I, A);
-        return L(k.beta, U, N, q, C);
+        const { k1neg: V, k1: U, k2neg: C, k2: A } = v(O), { p1: N, p2: D } = Kr(x, _, U, A);
+        return L(k.beta, N, D, V, C);
       } else
-        return ce.unsafe(_, O);
+        return le.unsafe(_, O);
     }
     /**
      * Converts Projective point to affine (x, y) coordinates.
@@ -3501,17 +3506,17 @@ function to(e, t = {}) {
     toAffine(m) {
       const k = this;
       let _ = m;
-      const { X: O, Y: q, Z: I } = k;
-      if (r.eql(I, r.ONE))
-        return { x: O, y: q };
+      const { X: O, Y: V, Z: U } = k;
+      if (r.eql(U, r.ONE))
+        return { x: O, y: V };
       const C = k.is0();
-      _ == null && (_ = C ? r.ONE : r.inv(I));
-      const A = r.mul(O, _), U = r.mul(q, _), N = r.mul(I, _);
+      _ == null && (_ = C ? r.ONE : r.inv(U));
+      const A = r.mul(O, _), N = r.mul(V, _), D = r.mul(U, _);
       if (C)
         return { x: r.ZERO, y: r.ZERO };
-      if (!r.eql(N, r.ONE))
+      if (!r.eql(D, r.ONE))
         throw new Error("invZ was invalid");
-      return { x: A, y: U };
+      return { x: A, y: N };
     }
     /**
      * Checks whether Point is free of torsion elements (is in prime subgroup).
@@ -3519,17 +3524,17 @@ function to(e, t = {}) {
      */
     isTorsionFree() {
       const { isTorsionFree: m } = t;
-      return s === Ne ? !0 : m ? m(S, this) : ce.unsafe(this, a).is0();
+      return s === Ne ? !0 : m ? m(x, this) : le.unsafe(this, a).is0();
     }
     clearCofactor() {
       const { clearCofactor: m } = t;
-      return s === Ne ? this : m ? m(S, this) : this.multiplyUnsafe(s);
+      return s === Ne ? this : m ? m(x, this) : this.multiplyUnsafe(s);
     }
     isSmallOrder() {
       return s === Ne ? this.is0() : this.clearCofactor().is0();
     }
     toBytes(m = !0) {
-      return kt(m, "isCompressed"), this.assertValidity(), b(S, this, m);
+      return kt(m, "isCompressed"), this.assertValidity(), b(x, this, m);
     }
     toHex(m = !0) {
       return Fr(this.toBytes(m));
@@ -3538,8 +3543,8 @@ function to(e, t = {}) {
       return `<Point ${this.is0() ? "ZERO" : this.toHex()}>`;
     }
   }
-  const ae = o.BITS, ce = new Zr(S, t.endo ? Math.ceil(ae / 2) : ae);
-  return ae >= 8 && S.BASE.precompute(8), Object.freeze(S.prototype), Object.freeze(S), S;
+  const ce = o.BITS, le = new Zr(x, t.endo ? Math.ceil(ce / 2) : ce);
+  return ce >= 8 && x.BASE.precompute(8), Object.freeze(x.prototype), Object.freeze(x), x;
 }
 function no(e) {
   return Uint8Array.of(e ? 2 : 3);
@@ -3572,7 +3577,7 @@ const nt = {
   ]
 }, io = /* @__PURE__ */ BigInt(0), St = /* @__PURE__ */ BigInt(2);
 function so(e) {
-  const t = nt.p, n = BigInt(3), r = BigInt(6), o = BigInt(11), i = BigInt(22), s = BigInt(23), a = BigInt(44), l = BigInt(88), u = e * e * e % t, f = u * u * e % t, p = ie(f, n, t) * f % t, y = ie(p, n, t) * f % t, d = ie(y, St, t) * u % t, b = ie(d, o, t) * d % t, T = ie(b, i, t) * b % t, R = ie(T, a, t) * T % t, F = ie(R, l, t) * R % t, $ = ie(F, a, t) * T % t, D = ie($, n, t) * f % t, P = ie(D, s, t) * b % t, E = ie(P, r, t) * u % t, v = ie(E, St, t);
+  const t = nt.p, n = BigInt(3), r = BigInt(6), o = BigInt(11), i = BigInt(22), s = BigInt(23), a = BigInt(44), l = BigInt(88), u = e * e * e % t, f = u * u * e % t, p = se(f, n, t) * f % t, y = se(p, n, t) * f % t, d = se(y, St, t) * u % t, b = se(d, o, t) * d % t, T = se(b, i, t) * b % t, R = se(T, a, t) * T % t, F = se(R, l, t) * R % t, $ = se(F, a, t) * T % t, I = se($, n, t) * f % t, q = se(I, s, t) * b % t, E = se(q, r, t) * u % t, v = se(E, St, t);
   if (!Je.eql(Je.sqr(v), e))
     throw new Error("Cannot find square root");
   return v;
@@ -3612,7 +3617,7 @@ function dn(e) {
   return Kn(e).bytes;
 }
 function ao(e, t, n = Bn(32)) {
-  const { Fn: r, BASE: o } = Le, i = se(e, void 0, "message"), { bytes: s, scalar: a } = Kn(t), l = se(n, 32, "auxRand"), u = r.toBytes(a ^ Be(Qe("BIP0340/aux", l))), f = Qe("BIP0340/nonce", u, s, i), p = r.create(Be(f));
+  const { Fn: r, BASE: o } = Le, i = ae(e, void 0, "message"), { bytes: s, scalar: a } = Kn(t), l = ae(n, 32, "auxRand"), u = r.toBytes(a ^ Be(Qe("BIP0340/aux", l))), f = Qe("BIP0340/nonce", u, s, i), p = r.create(Be(f));
   if (p === 0n)
     throw new Error("sign failed: k is zero");
   const y = o.multiply(p), d = ot(y.y) ? p : r.neg(p), b = rt(y), T = Gn(b, s, i), R = new Uint8Array(64);
@@ -3621,7 +3626,7 @@ function ao(e, t, n = Bn(32)) {
   return R;
 }
 function Xn(e, t, n) {
-  const { Fp: r, Fn: o, BASE: i } = Le, s = se(e, 64, "signature"), a = se(t, void 0, "message"), l = se(n, 32, "publicKey");
+  const { Fp: r, Fn: o, BASE: i } = Le, s = ae(e, 64, "signature"), a = ae(t, void 0, "message"), l = ae(n, 32, "publicKey");
   try {
     const u = Yn(Be(l)), f = Be(s.subarray(0, 32));
     if (!r.isValidNot0(f))
@@ -3677,16 +3682,16 @@ async function lo({ mesh: e, relay: t, deviceId: n, signal: r, onMessage: o, onC
   function T(R, F, $ = {}) {
     return d = d.then(async () => {
       if (r.aborted || f.readyState !== WebSocket.OPEN) return;
-      const D = R === "announce", P = [["r", a]];
-      F && P.push(["p", F]);
+      const I = R === "announce", q = [["r", a]];
+      F && q.push(["p", F]);
       const E = {
         pubkey: u,
         created_at: Math.floor(Date.now() / 1e3),
-        kind: D ? ht : mt,
-        tags: P,
+        kind: I ? ht : mt,
+        tags: q,
         content: JSON.stringify({ from: n, to: F, peer_id: n, kind: R, ...$ })
       }, v = await hn(E);
-      !r.aborted && f.readyState === WebSocket.OPEN && (Ze(e, D, "sent"), f.send(JSON.stringify(["EVENT", {
+      !r.aborted && f.readyState === WebSocket.OPEN && (Ze(e, I, "sent"), f.send(JSON.stringify(["EVENT", {
         ...E,
         id: Ce(v),
         sig: Ce(We.sign(v, l))
@@ -3696,12 +3701,12 @@ async function lo({ mesh: e, relay: t, deviceId: n, signal: r, onMessage: o, onC
   return f.addEventListener("message", (R) => {
     typeof R.data != "string" || R.data.length > co || (y = y.then(async () => {
       if (r.aborted) return;
-      const [F, $, D] = JSON.parse(R.data), P = $ === "presence" && D?.kind === ht, E = $ === "negotiation" && D?.kind === mt;
-      if (F !== "EVENT" || !P && !E || D.pubkey === u || p.has(D.id) || !Array.isArray(D.tags) || !D.tags.some((S) => S[0] === "r" && S[1] === a) || !Number.isInteger(D.created_at) || Math.abs(Date.now() / 1e3 - D.created_at) > pn) return;
-      const v = JSON.parse(D.content);
-      if (v.peer_id !== v.from || v.from === n || (P ? v.kind !== "announce" || v.to != null : !["offer", "answer", "candidate"].includes(v.kind) || v.to !== n)) return;
-      const L = await hn(D);
-      D.id !== Ce(L) || !We.verify(wn(D.sig, 64), L, wn(D.pubkey, 32)) || (p.add(D.id), p.size > 256 && p.delete(p.values().next().value), r.aborted || (Ze(e, P, "received"), o(v)));
+      const [F, $, I] = JSON.parse(R.data), q = $ === "presence" && I?.kind === ht, E = $ === "negotiation" && I?.kind === mt;
+      if (F !== "EVENT" || !q && !E || I.pubkey === u || p.has(I.id) || !Array.isArray(I.tags) || !I.tags.some((x) => x[0] === "r" && x[1] === a) || !Number.isInteger(I.created_at) || Math.abs(Date.now() / 1e3 - I.created_at) > pn) return;
+      const v = JSON.parse(I.content);
+      if (v.peer_id !== v.from || v.from === n || (q ? v.kind !== "announce" || v.to != null : !["offer", "answer", "candidate"].includes(v.kind) || v.to !== n)) return;
+      const L = await hn(I);
+      I.id !== Ce(L) || !We.verify(wn(I.sig, 64), L, wn(I.pubkey, 32)) || (p.add(I.id), p.size > 256 && p.delete(p.values().next().value), r.aborted || (Ze(e, q, "received"), o(v)));
     }).catch(() => {
     }));
   }), r.addEventListener("abort", () => f.close(), { once: !0 }), await new Promise((R, F) => {
@@ -3713,17 +3718,17 @@ async function lo({ mesh: e, relay: t, deviceId: n, signal: r, onMessage: o, onC
         F(r.reason);
         return;
       }
-      const D = Math.floor(Date.now() / 1e3) - pn;
+      const I = Math.floor(Date.now() / 1e3) - pn;
       f.send(JSON.stringify(["REQ", "presence", {
         kinds: [ht],
         "#r": [a],
-        since: D,
+        since: I,
         limit: s ? 512 : 32
       }])), s || f.send(JSON.stringify(["REQ", "negotiation", {
         kinds: [mt],
         "#r": [a],
         "#p": [n],
-        since: D
+        since: I
       }])), b = !0, R();
     }, { once: !0 }), f.addEventListener("close", () => {
       l.fill(0), clearTimeout($), b ? r.aborted || i("The venue disconnected.") : F(new Error("Couldn't open the venue. Check its address and TLS certificate."));
@@ -3757,14 +3762,14 @@ function Gl(e, t) {
 function Xl(e, t, { onStatus: n, onDevices: r, onChannel: o, onMeshFrame: i }, { targetPeer: s, mode: a, allowPeer: l, denial: u, local: f, directPeers: p } = {}) {
   const y = new AbortController(), d = /* @__PURE__ */ new Map(), b = /* @__PURE__ */ new Map(), T = { ...t };
   let R, F, $;
-  function D(E = "Disconnected") {
+  function I(E = "Disconnected") {
     if (!y.signal.aborted) {
       y.abort(), clearInterval(F), clearTimeout($);
       for (const v of d.values()) v.close(!0);
       n("idle", E), r([]);
     }
   }
-  function P(E) {
+  function q(E) {
     const v = E.from;
     if (a === "announce" || a === "answer" && E.kind === "announce" || s && v !== s || l && !l(v)) return;
     let L = d.get(v);
@@ -3784,11 +3789,11 @@ function Xl(e, t, { onStatus: n, onDevices: r, onChannel: o, onMeshFrame: i }, {
         initiate: !!(s || p?.includes(v)),
         governance: !!i,
         denial: u,
-        direct: (S, ae) => R.direct(v, S, ae),
-        onDevice: (S) => {
+        direct: (x, ce) => R.direct(v, x, ce),
+        onDevice: (x) => {
           if (y.signal.aborted) return;
-          const ae = b.get(v);
-          b.set(v, { ...S, roundTripMs: S.roundTripMs ?? ae?.roundTripMs }), r(Array.from(b.values()));
+          const ce = b.get(v);
+          b.set(v, { ...x, roundTripMs: x.roundTripMs ?? ce?.roundTripMs }), r(Array.from(b.values()));
         },
         onChannel: o,
         onMeshFrame: i,
@@ -3807,26 +3812,26 @@ function Xl(e, t, { onStatus: n, onDevices: r, onChannel: o, onMeshFrame: i }, {
         identity: t,
         nearby: f === "nearby",
         signal: y.signal,
-        onMessage: P,
-        onClose: D
+        onMessage: q,
+        onClose: I
       }) : lo({
         ...e,
         deviceId: t.id,
         signal: y.signal,
-        onMessage: P,
-        onClose: D,
+        onMessage: q,
+        onClose: I,
         discoveryOnly: a === "announce"
       });
   }).then((E) => {
     if (!(!E || y.signal.aborted))
       if (R = E, n("joined", "Joined " + e.mesh), p) {
         const v = () => {
-          for (const L of p) d.has(L) || P({ kind: "announce", from: L });
+          for (const L of p) d.has(L) || q({ kind: "announce", from: L });
         };
         v(), p.length && (F = setInterval(v, 3e4));
       } else s || (R.announce(), F = setInterval(() => void R.announce(), 3e4));
-  }).catch((E) => D(E.message)), {
-    close: D,
+  }).catch((E) => I(E.message)), {
+    close: I,
     rename(E) {
       if (!(y.signal.aborted || E === T.name)) {
         T.name = E;
@@ -3852,8 +3857,11 @@ function Xl(e, t, { onStatus: n, onDevices: r, onChannel: o, onMeshFrame: i }, {
     hasPeer(E) {
       return !y.signal.aborted && b.has(E);
     },
-    receiver(E, v) {
-      return d.get(E.split("-")[0])?.receiver(v);
+    callSender(E, v) {
+      return d.get(E)?.callSender(v);
+    },
+    receiver(E, v, L) {
+      return d.get(E.split("-")[0])?.receiver(v, L);
     },
     canSendMedia(E) {
       return d.get(E)?.canSendMedia() ?? !1;
@@ -3863,7 +3871,7 @@ function Xl(e, t, { onStatus: n, onDevices: r, onChannel: o, onMeshFrame: i }, {
     },
     reconnectPeer(E) {
       const v = d.get(E);
-      return !v || !R || y.signal.aborted ? !1 : (v.close(!0), p ? p.includes(E) && P({ kind: "announce", from: E }) : R.announce(), !0);
+      return !v || !R || y.signal.aborted ? !1 : (v.close(!0), p ? p.includes(E) && q({ kind: "announce", from: E }) : R.announce(), !0);
     },
     probe(E) {
       return d.get(E)?.ping() ?? Promise.reject(new Error("The device is offline."));
@@ -4178,27 +4186,27 @@ export {
   Vi as d7,
   Di as d8,
   fc as d9,
-  Ko as dA,
-  ei as dB,
-  wi as dC,
-  Ho as dD,
-  jo as dE,
-  ii as dF,
-  si as dG,
-  ni as dH,
-  ri as dI,
-  Bi as dJ,
-  Si as dK,
-  Zo as dL,
-  ti as dM,
-  Qo as dN,
-  ai as dO,
-  Ws as dP,
-  Jo as dQ,
-  Xo as dR,
-  fi as dS,
-  ci as dT,
-  yi as dU,
+  Go as dA,
+  li as dB,
+  Ko as dC,
+  ei as dD,
+  Ho as dE,
+  jo as dF,
+  ii as dG,
+  si as dH,
+  ni as dI,
+  ri as dJ,
+  Bi as dK,
+  Si as dL,
+  Zo as dM,
+  ti as dN,
+  Qo as dO,
+  ai as dP,
+  Ws as dQ,
+  Jo as dR,
+  Xo as dS,
+  fi as dT,
+  ci as dU,
   bi as dV,
   gi as dW,
   Yo as dX,
@@ -4220,16 +4228,16 @@ export {
   yc as dm,
   $o as dn,
   Zi as dp,
-  hi as dq,
-  mi as dr,
-  Fi as ds,
-  zo as dt,
-  Ri as du,
-  oi as dv,
-  ui as dw,
-  di as dx,
-  Go as dy,
-  li as dz,
+  wi as dq,
+  hi as dr,
+  yi as ds,
+  mi as dt,
+  Fi as du,
+  zo as dv,
+  Ri as dw,
+  oi as dx,
+  ui as dy,
+  di as dz,
   _e as e,
   Al as e0,
   Tl as e1,

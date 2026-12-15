@@ -63,8 +63,11 @@ must come from the same build. No separate build runs on the Pages server.
    can keep it running after the window closes.
 
 Both devices need internet. A call invitation uses the same generic alert
-as a Chat message. Open the conversation and tap **Join** to enter the
-room’s text chat. Voice and video require the desktop app.
+as a Chat message. Open the conversation and tap **Join**, or choose
+**Start Call** to invite the people in a conversation. You join muted with
+your camera off. Choose **Unmute**, **Camera** or **Share screen** to send
+media. Screen sharing appears only in browsers with a display picker.
+Minimizing keeps the call active. Choose **Leave** to hang up.
 
 **No camera?** Choose **Use an ID instead** in both apps. Enter the whole
 private ID on your PC. If the computer doesn’t have **Add phone**, use
