@@ -65,9 +65,9 @@
 }
 #home-screen p strong { color: var(--ink); }
 #home-screen form {
-  justify-content: space-between;
+  justify-content: flex-end;
   flex-wrap: wrap;
   margin-top: 1.15rem;
 }
-#home-screen a { color: var(--accent-ink); font-size: .83rem; }
+#home-screen summary { color: var(--accent-ink); cursor: pointer; }
 #home-screen button { min-height: 42px; padding-inline: 1.2rem; }
