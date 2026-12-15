@@ -10,11 +10,13 @@ the website and preview images. The browser stores device data by origin.
 
 ## Refresh the browser runtime
 
-The browser targets [AllMyStuff v0.5.3](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.3)
+The browser targets [AllMyStuff v0.5.4](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.4)
 with MyOwnMesh v0.4.1. It includes [notifications](https://github.com/mrjeeves/AllMyStuff/pull/373),
 [Chat attachments, emoji and push delivery](https://github.com/mrjeeves/AllMyStuff/pull/375),
 [conversation sync and handoff](https://github.com/mrjeeves/AllMyStuff/pull/376),
-and [encrypted Chat v2 and resource cards](https://github.com/mrjeeves/AllMyStuff/pull/377).
+[encrypted Chat v2 and resource cards](https://github.com/mrjeeves/AllMyStuff/pull/377),
+[Chat delivery recovery](https://github.com/mrjeeves/AllMyStuff/pull/378),
+and [phone setup, invitations and Connect Number](https://github.com/mrjeeves/AllMyStuff/pull/380).
 The browser build checks that the GUI version displayed in **This Device**
 matches the version WebAssembly sends to peers.
 
@@ -41,6 +43,9 @@ must come from the same build. No separate build runs on the Pages server.
 
 1. **PC** — Choose **Start a fleet** in AllMyStuff. If you’re past setup,
    choose **Overview → Add phone** on your fleet’s owner computer.
+   The desktop app and a PC browser can both do this. If the browser starts
+   the fleet, clearing its site data removes the owner identity. For alerts
+   while the phone app is closed, include a computer running desktop AMS.
 2. **Phone** — Scan the first square with your Camera app, or visit
    [allmystuff.works/app](https://allmystuff.works/app/). Tap **Add to Home
    Screen**. On iPhone leave **Open as Web App** on if shown. Open the
@@ -153,9 +158,8 @@ has no fetch handler. The site hosts no subscriptions or signing keys.
 
 ## Chat and Sharing
 
-**Chat v2.** Use AllMyStuff 0.5.3 or later on both devices, including any
-Always On device you pair for notifications. Older clients cannot exchange
-these messages. Chat waits for an authenticated connection and a signed
+**Chat v2.** Chat requires 0.5.3 or later. For delivery recovery, use 0.5.4
+on all devices, including your Always On notification sender. Chat waits for an authenticated connection and a signed
 key introduction. This browser remembers the first keys for each device
 in that workspace. Compare codes under **Details → People** if needed.
 An unexpected key change stops delivery. There is no plaintext fallback.

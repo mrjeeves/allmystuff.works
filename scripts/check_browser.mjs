@@ -47,7 +47,7 @@ function pair(t, server = bob) {
 
 test("browser UI, peer profile and homepage agree on the Chat release", async () => {
   const profile = JSON.parse(browser_profile(alice.id, "Browser", 1, Date.now(), JSON.stringify({capabilities: [], claimable: false})));
-  assert.equal(profile.version, "0.5.3");
+  assert.equal(profile.version, "0.5.4");
   // Check the actual UI imports so an old chunk left on disk cannot mask
   // a newer WASM profile being shipped with an outdated version label.
   const runtime = new URL("../app/runtime/", import.meta.url);
