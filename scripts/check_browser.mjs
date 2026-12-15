@@ -6,7 +6,7 @@ import { readFile } from "node:fs/promises";
 import { runInNewContext } from "node:vm";
 import { test } from "node:test";
 import {
-  BrowserTls, browser_chat, browser_chat_channel, browser_chat_proof,
+  BrowserRouteSession, BrowserTls, browser_chat, browser_chat_channel, browser_chat_proof,
   browser_chat_thread, browser_incoming_key, browser_profile, initSync,
 } from "../app/runtime/ams-browser-core.js";
 
@@ -379,4 +379,55 @@ test("push wakes open apps without a click, and backup senders share one audible
   assert.equal(!!a.banners[0].silent,false);
   assert.equal(b.banners[0].silent,true);
   assert.equal(b.banners[0].tag,a.banners[0].tag);
+});
+
+test("call offers are bound to the authenticated sender, room and viewer", t => {
+  const caller = new BrowserRouteSession(alice.id);
+  const viewer = new BrowserRouteSession(bob.id);
+  t.after(() => { caller.free(); viewer.free(); });
+  const room = "room:" + alice.id + ":test";
+  const mic = alice.id + ":call-mic";
+  const sink = bob.id + ":audio-out";
+  assert.equal(caller.offer_call(bob.id, room, mic, other.id + ":audio-out", false), undefined);
+  assert.equal(caller.offer_call(bob.id, room, alice.id + ":files", sink, false), undefined);
+  const offer = caller.offer_call(bob.id, room, mic, sink, false);
+  const { route } = JSON.parse(offer);
+  assert.equal(viewer.accept_call(other.id, room, offer), undefined);
+  assert.equal(viewer.accept_call(alice.id, room + "2", offer), undefined);
+  assert.equal(viewer.accept_call(alice.id, room, offer.replaceAll(sink, bob.id + ":call-mic")), undefined);
+  const samples = new Int16Array([5, -16, 20]);
+  assert.equal(caller.call_audio(route.id, 1, 24000, samples), undefined);
+  const accept = viewer.accept_call(alice.id, room, offer);
+  assert.equal(caller.receive_control(other.id, accept), undefined);
+  caller.receive_control(bob.id, accept);
+  const frame = caller.call_audio(route.id, 2, 24000, samples);
+  assert.equal(viewer.audio(other.id, frame), undefined);
+  assert.deepEqual(viewer.audio(alice.id, frame).samples(), samples);
+  viewer.receive_control(alice.id, caller.teardown(route.id));
+  assert.equal(viewer.audio(alice.id, frame), undefined);
+  assert.equal(caller.call_audio(route.id, 3, 24000, samples), undefined);
+});
+
+test("camera and screen offers use different routes and reassemble channel frames", t => {
+  const sender = new BrowserRouteSession(alice.id);
+  const receiver = new BrowserRouteSession(bob.id);
+  t.after(() => { sender.free(); receiver.free(); });
+  const room = "room:" + alice.id + ":test";
+  const legs = [["camera", "video-in"], ["screen", "display-in"]].map(([kind, sink]) => {
+    const offer = sender.offer_call(bob.id, room, alice.id + ":call-" + kind, bob.id + ":" + sink, false);
+    sender.receive_control(bob.id, receiver.accept_call(alice.id, room, offer));
+    return JSON.parse(offer).route.id;
+  });
+  assert.notEqual(legs[0], legs[1]);
+  const bytes = new Uint8Array(53_000).fill(101);
+  const packets = legs.map(id => JSON.parse(sender.call_video(id, 1, 640, 480, bytes)));
+  for (const parts of packets) {
+    assert.equal(parts.length, 2);
+    assert.equal(receiver.video(alice.id, JSON.stringify(parts[0])), undefined);
+  }
+  for (const parts of packets) {
+    const f = receiver.video(alice.id, JSON.stringify(parts[1]));
+    assert.equal(f.width(), 640);
+    assert.deepEqual(f.jpeg(), bytes);
+  }
 });
