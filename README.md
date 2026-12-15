@@ -39,8 +39,8 @@ must come from the same build. No separate build runs on the Pages server.
 
 ### Link a phone
 
-1. **PC** — Open AllMyStuff on the computer that owns your fleet. Choose
-   **Overview → Add phone** if the guide isn’t open yet.
+1. **PC** — Choose **Start a fleet** in AllMyStuff. If you’re past setup,
+   choose **Overview → Add phone** on your fleet’s owner computer.
 2. **Phone** — Scan the first square with your Camera app, or visit
    [allmystuff.works/app](https://allmystuff.works/app/). Tap **Add to Home
    Screen**. On iPhone leave **Open as Web App** on if shown. Open the
