@@ -408,6 +408,29 @@ test("call offers are bound to the authenticated sender, room and viewer", t => 
   assert.equal(caller.call_audio(route.id, 3, 24000, samples), undefined);
 });
 
+test("Chat negotiates H.264 and Opus with desktop endpoints in both directions", t => {
+  const web = new BrowserRouteSession(alice.id);
+  const desktop = new BrowserRouteSession(bob.id);
+  t.after(() => { web.free(); desktop.free(); });
+  const room = "room:" + alice.id + ":codecs";
+  for (const [source, sink, field, codec] of [
+    ["camera", "video-in", "video", "h264"],
+    ["mic", "audio-out", "audio", "opus"],
+  ]) {
+    const send = web.offer_call(bob.id, room, alice.id + ":call-" + source, bob.id + ":" + sink, true);
+    assert.deepEqual(JSON.parse(send)[field], [codec]);
+    const accept = desktop.accept_call(alice.id, room, send);
+    assert.equal(JSON.parse(accept).kind, "accept");
+    web.receive_control(bob.id, accept);
+
+    // Desktop publishes a scanned device ID, unlike the web call source.
+    const receive = desktop.offer_call(alice.id, room, bob.id + ":call-" + source, alice.id + ":" + sink, true)
+      .replaceAll(bob.id + ":call-" + source, bob.id + ":" + source + ":device-1");
+    assert.deepEqual(JSON.parse(receive)[field], [codec]);
+    assert.equal(JSON.parse(web.accept_call(bob.id, room, receive)).kind, "accept");
+  }
+});
+
 test("camera and screen offers use different routes and reassemble channel frames", t => {
   const sender = new BrowserRouteSession(alice.id);
   const receiver = new BrowserRouteSession(bob.id);

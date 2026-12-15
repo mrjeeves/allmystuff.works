@@ -69,6 +69,11 @@ your camera off. Choose **Unmute**, **Camera** or **Share screen** to send
 media. Screen sharing appears only in browsers with a display picker.
 Minimizing keeps the call active. Choose **Leave** to hang up.
 
+Chat uses H.264 video and Opus audio over the existing WebRTC connection
+when both devices support them. Older desktop senders can still send PCM
+audio. If a compatible track is unavailable or already carries another
+source, the call can use MJPEG or PCM over the AMS media channel.
+
 **No camera?** Choose **Use an ID instead** in both apps. Enter the whole
 private ID on your PC. If the computer doesn’t have **Add phone**, use
 **Settings → Fleet → Claim a remote device → Claim device** and choose
