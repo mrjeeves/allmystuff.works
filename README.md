@@ -177,7 +177,11 @@ signed siblings. A helper that receives an outstanding delivery from the
 original sender can finish it when it has its own verified route. A fleet
 copy alone does not count as a destination receipt.
 
-**Files.** Choose the paperclip, drop files or paste a screenshot. The browser
+**Photos and files.** On a phone, tap the paperclip in Chat. Choose
+**Take photo** to use the camera inside Chat, **Photo library** to add
+several pictures, or **Choose files**. Review the attachments, remove any
+you don't want, then tap **Send**. The caption goes with the first item.
+You can also drop files or paste a screenshot. The browser
 stores outgoing copies in IndexedDB. Keep the sending app open while others
 download. The browser has no native Fleetfiles replication or OS trash.
 Set a local limit in **Settings → Chat**. Downloads use the shared file
