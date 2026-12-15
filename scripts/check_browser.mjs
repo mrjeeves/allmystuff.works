@@ -160,6 +160,8 @@ test("a closed browser gets a generic Chat notification, never peer-controlled c
   assert.equal(banners[0].title,"AllMyStuff");
   assert.equal(banners[0].silent,true);
   assert.equal(banners[0].tag,"ams-chat");
+  assert.equal(banners[0].data.chat,true);
+  assert.ok(Number.isSafeInteger(banners[0].data.at));
   assert.ok(!JSON.stringify(banners).includes("private message"));
   let closed=false;
   await emit("notificationclick",{notification:{...banners[0],close(){closed=true;}}});

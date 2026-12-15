@@ -53,7 +53,7 @@ async function showChat() {
     body:"New Chat activity. Open AllMyStuff to sync messages.",
     // Every push must produce a visible notice. Replace the same Chat
     // alert without requesting another sound when multiple PCs report it.
-    tag:"ams-chat", renotify:false, data:{chat:true},
+    tag:"ams-chat", renotify:false, data:{chat:true, at:Date.now()},
     icon:new URL("icon-192.png",appRoot).href,
   });
 }
