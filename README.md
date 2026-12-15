@@ -40,12 +40,14 @@ must come from the same build. No separate build runs on the Pages server.
 ### Link a phone
 
 1. **PC** — Open AllMyStuff on the computer that owns your fleet. Choose
-   **Overview → Add phone**. Keep this window open.
+   **Overview → Add phone** if the guide isn’t open yet.
 2. **Phone** — Scan the first square with your Camera app, or visit
    [allmystuff.works/app](https://allmystuff.works/app/). Tap **Add to Home
    Screen**. On iPhone leave **Open as Web App** on if shown. Open the
-   new AllMyStuff icon.
-3. **PC** — Click **I opened the app**. A new square appears.
+   new AllMyStuff icon, name the phone and tap **Next · Link to PC**.
+   Linking a tab can leave you without alerts when you close it.
+3. **PC** — Click **I opened the app**. If prompted, name your computer
+   and choose **Show PC code**.
 4. **Phone** — Tap **Scan PC code** in AllMyStuff, allow the camera and
    scan the new square. Only do this on your own PC.
 5. **PC** — Type the six digits shown on the phone. Click **Add this phone**.
@@ -54,6 +56,10 @@ must come from the same build. No separate build runs on the Pages server.
    open until you see the name of an online PC under **Ready for Chat alerts**.
    Keep that PC awake, online and running AllMyStuff. **Settings → Always On**
    can keep it running after the window closes.
+
+Both devices need internet. A call invitation uses the same generic alert
+as a Chat message. Open the conversation and tap **Join** to enter the
+room’s text chat. Voice and video require the desktop app.
 
 **No camera?** Choose **Use an ID instead** in both apps. Enter the whole
 private ID on your PC. If the computer doesn’t have **Add phone**, use
