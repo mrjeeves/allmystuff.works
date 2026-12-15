@@ -170,6 +170,18 @@
           <summary>What happens if my internet goes out?</summary>
           <p>Your devices are on your local network, so they keep talking to each other: consoles, terminals, files, all of it. Discovery stays local too: peers on the same LAN find each other over mDNS, no server involved, so you can even claim a new device with the internet down. You lose reach from outside the house, and it comes back the moment the internet does.</p>
         </details>
+        <details id="add-phone">
+          <summary>How do I link my phone and get Chat alerts?</summary>
+          <ol>
+            <li>On your PC, open AllMyStuff. Choose <strong>Overview → Add phone</strong>.</li>
+            <li>Use your phone’s Camera to scan the first square or <a href="../app/">open the web app</a>. Choose <strong>Add to Home Screen</strong>. Open the new AllMyStuff icon.</li>
+            <li>On the PC, click <strong>I opened the app</strong>.</li>
+            <li>In AllMyStuff on the phone, tap <strong>Scan PC code</strong> and scan the new square. Only scan your own PC.</li>
+            <li>Type the six digits from your phone on the PC. Click <strong>Add this phone</strong> to give it access to your devices.</li>
+            <li>On the phone, tap <strong>Turn on notifications</strong>, then <strong>Allow</strong>. Wait for the PC’s name. Keep that computer awake and online. <strong>Settings → Always On</strong> keeps AllMyStuff running after you close the window.</li>
+          </ol>
+          <p>No camera? Choose <strong>Use an ID instead</strong> on both devices. On an older PC app, enter the full private ID in <strong>Settings → Fleet → Claim a remote device</strong>. Choose <strong>Claim device</strong> and allow once if asked.</p>
+        </details>
         <details>
           <summary>How does a new device get claimed?</summary>
           <p>It announces itself over mDNS on a claim channel that never leaves your LAN: no IPs to type, no cloud round-trip, and it works before the device even has the right time. On a computer, choose Make claimable first. On the owning computer, open <a href="../features/private-networking/#fleet-setup">Private networking → Fleet setup</a>, find the computer under Ready to claim and select Claim. Claiming over the internet is off by default; turn it on for a device and you claim it with a one-time ID that's only shown while it's claimable, instead of an open door. <a href="../layers/">The same-room shortcut, explained →</a></p>
