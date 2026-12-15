@@ -117,8 +117,11 @@ their alerts. Providers may still deliver more than one alert.
 The sender waits for normal delivery first. For recent messages queued to
 this browser, it can send an empty wake-up through the browser’s push
 provider. The provider sees request timing and the sender’s IP address.
-The app displays a generic alert, then syncs the messages over the fleet
-when opened. Support requests, live Support messages and room events
+An open app requests pending messages on a push, reconnect or return to
+the foreground. The app uses a signed Chat introduction with bounded retries,
+so it can catch up without sending a message. When closed, the app syncs on
+reopening. Push alerts share a 15-second sound cooldown across paired
+senders where browser storage is available. Support requests, live Support messages and room events
 outside that queue need an open app. The worker stays under `/app/` and
 has no fetch handler. The site hosts no subscriptions or signing keys.
 
