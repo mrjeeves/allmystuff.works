@@ -27,39 +27,34 @@ In 0.5.5, **Settings → Devices** groups computers by fleet and remembers
 names across disconnects. Pending connections stay separate until the signed
 roster admits them. Saved names never grant access.
 
-In Fleetfiles, **Details** shows which files need an online computer.
-Open **Activity** from the file menu to check the last refresh, retry it
-or see transfers. The browser saves the file list for offline browsing.
-Keeping files synced to a local folder requires the desktop app.
+Fleetfiles uses the desktop canvas badges, Details view, Activity button and
+Files settings. **Listed** means a fleet computer reported the version during
+the last refresh. **Saved list** means the browser has a record of the file.
+Neither guarantees an offline copy. Use the desktop app to sync a local folder.
 
-The browser client supplies the release number for **This Device** and the
-outgoing presence profile. This release reuses the 0.5.5 WebAssembly codecs.
-The MyOwnMesh changes are in the native engine. The browser uses the same
-signed events and its own persistence layer.
+### Build and publish
 
-GitHub Pages serves the repository root on `main` directly. The deployable
-browser files live in `app/runtime/`. The JS modules and both WebAssembly binaries
-must come from the same build. No separate build runs on the Pages server.
+The source for this browser build is
+[AllMyStuff commit 6eb89c0](https://github.com/mrjeeves/AllMyStuff/tree/6eb89c0665a49fac1e386e2b2498a2569233b8ce).
+It incorporates the browser source from [AMS #387](https://github.com/mrjeeves/AllMyStuff/pull/387)
+after the v0.5.6 tag. To reproduce this build, use that commit. For future
+releases use the AMS release tag containing the browser source.
 
-The 0.5.6 changes live in this site checkout. Before replacing the runtime
-with another browser build, carry over the verified proof save on restore,
-the Agents setup prompt, and the shared UI and presence version. Run the
-roster regression tests below against the replacement build.
-
-1. In the AllMyStuff checkout that contains the browser client, install the
-   Rust `wasm32-unknown-unknown` target and the `wasm-bindgen-cli` version
-   pinned by `allmystuff-browser-core`. The build checks the version. The
-   Chat v2 has its own locked Cargo build in `crates/browser-chat-v2`.
-   The TLS provider needs a C compiler that targets wasm32, such as Clang.
-2. In `gui/`, run `pnpm install --frozen-lockfile` and `pnpm run build:browser`.
-3. Replace the contents of the website's `app/runtime/` with the fresh
-   `gui/dist-browser-graph/` output, omitting TypeScript declarations. Keep
-   the generated filenames. Do not copy older chunks from a preview folder.
-4. Run `just check` and `node --test scripts/check_browser.mjs` (Node 24).
-   Test `/app/` and `/app/#remote-control` locally.
-   Check `/app/#private-networking` and use **Meshes → Manage Meshes** to
-   join a test mesh. Reload and confirm **This Device** still shows the same
-   device ID. Include the runtime files in the site change.
+1. Follow the [AMS browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/main/gui/BROWSER.md).
+   Build and test the selected revision, or download its tested
+   `allmystuff-browser` artifact from AMS CI.
+2. On a website branch, replace `app/runtime/` in full with
+   `gui/dist-browser/app/runtime/`. Copy the remaining output to the
+   matching site paths, including the installation shell, notification
+   worker and refresh assets. Keep unrelated site files and any newer
+   feature screenshots. The artifact has the same directory layout.
+3. Check the compiled release against the homepage, Chat guide and
+   `scripts/check_browser.mjs`. Run `just build` and
+   `node --test scripts/check_browser.mjs` with Node 24. Use `just dev`
+   to check `/app/` in a disposable profile. Verify the device ID
+   survives a reload and the displayed version matches the release.
+4. Open a website PR. Merging it into `main` publishes the checked-in
+   files through GitHub Pages. The site does not build or patch AMS.
 
 ### Link a phone
 

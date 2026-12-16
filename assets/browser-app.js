@@ -19,7 +19,7 @@ async function start() {
     await stylesReady;
     document.title = "AllMyStuff";
     await mountBrowserApp(root, {
-      downloadUrl: new URL("../download/", import.meta.url).href,
+      downloadUrl: "https://allmystuff.works/download/",
       addToHomeScreen: canInstall ? addToHomeScreen : undefined,
     });
     startupStyle.remove();

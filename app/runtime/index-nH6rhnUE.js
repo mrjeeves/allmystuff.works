@@ -1,27 +1,10 @@
-import { browserVersion as sr, browserPresence } from "./browser-release.js";
-const er = "allmystuff-browser", yt = "identity", je = "current", gt = "abcdefghijklmnopqrstuvwxyz234567";
+const er = "allmystuff-browser", yt = "identity", je = "current", gt = "abcdefghijklmnopqrstuvwxyz234567", At = async (e) => new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(e)));
 function Se(e) {
   let t = 0, n = 0, r = "";
   for (const o of e)
     for (n = n << 8 | o, t += 8; t >= 5; )
       t -= 5, r += gt[n >>> t & 31];
   return t && (r += gt[n << 5 - t & 31]), r;
-}
-function Re(e, t) {
-  if (typeof e != "string" || e.length !== Math.ceil(t * 8 / 5))
-    throw new Error("Invalid MyOwnMesh key.");
-  const n = new Uint8Array(t);
-  let r = 0, o = 0, i = 0;
-  for (const s of e) {
-    const a = gt.indexOf(s);
-    if (a < 0) throw new Error("Invalid MyOwnMesh key.");
-    o = o << 5 | a, r += 5, r >= 8 && (r -= 8, n[i++] = o >>> r & 255);
-  }
-  if (Se(n) !== e) throw new Error("Invalid MyOwnMesh key.");
-  return n;
-}
-async function At(e) {
-  return new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(e)));
 }
 function tr() {
   return new Promise((e, t) => {
@@ -73,6 +56,19 @@ async function bo(e, { suggested: t = !1 } = {}) {
     if (!a) throw s;
     return a;
   }
+}
+function Re(e, t) {
+  if (typeof e != "string" || e.length !== Math.ceil(t * 8 / 5))
+    throw new Error("Invalid MyOwnMesh key.");
+  const n = new Uint8Array(t);
+  let r = 0, o = 0, i = 0;
+  for (const s of e) {
+    const a = gt.indexOf(s);
+    if (a === -1) throw new Error("Invalid MyOwnMesh key.");
+    o = o << 5 | a, r += 5, r >= 8 && (r -= 8, n[i++] = o >>> r & 255);
+  }
+  if (Se(n) !== e) throw new Error("Invalid MyOwnMesh key.");
+  return n;
 }
 const yn = "allmystuff", vo = "terminal", _o = "files", Eo = "camera", ko = "sites", xo = "kvm", So = "kvm_host_power", Ro = "device-support-v1";
 function Ao(e) {
@@ -188,7 +184,9 @@ function or(e, t) {
     fleet_id: e.fleetId,
     fleet_name: e.fleetName
   }));
-  return { kind: "channel", channel: bn, payload: browserPresence(n, e.chatFleet) };
+  if (!n) throw new Error("Could not generate the browser device profile.");
+  const r = JSON.parse(n);
+  return e.chatFleet && (r.chat_fleet = e.chatFleet), { kind: "channel", channel: bn, payload: r };
 }
 function ir(e) {
   let t = !1, n = !1, r = !1;
@@ -239,6 +237,7 @@ function me(e, t = (n) => {
     }
   };
 }
+const sr = "0.5.6";
 async function qo(e) {
   const { invoke: t } = await import("./core-BGGCaPHL.js").then((r) => r.c), n = z("sharing_connection");
   return n ? await n({ payload: e }) : t("sharing_connection", { payload: e });
@@ -4141,7 +4140,7 @@ export {
   Pl as by,
   ql as bz,
   Bt as c,
-  Oi as c$,
+  Wi as c$,
   Kc as c0,
   Yc as c1,
   Gc as c2,
@@ -4152,33 +4151,33 @@ export {
   nl as c7,
   rl as c8,
   ol as c9,
-  kc as cA,
-  gc as cB,
-  bc as cC,
-  Gs as cD,
-  No as cE,
-  Mo as cF,
-  Io as cG,
-  Do as cH,
-  lc as cI,
-  Os as cJ,
-  fc as cK,
-  cc as cL,
-  ma as cM,
-  va as cN,
-  Di as cO,
-  Da as cP,
-  Ia as cQ,
-  Ni as cR,
-  Ca as cS,
-  Na as cT,
-  Ai as cU,
-  ki as cV,
-  xi as cW,
-  wi as cX,
-  Ri as cY,
-  Si as cZ,
-  Fi as c_,
+  Gs as cA,
+  No as cB,
+  Mo as cC,
+  Io as cD,
+  Do as cE,
+  lc as cF,
+  Os as cG,
+  fc as cH,
+  cc as cI,
+  ma as cJ,
+  va as cK,
+  Di as cL,
+  Da as cM,
+  Ia as cN,
+  Ni as cO,
+  Ca as cP,
+  Na as cQ,
+  Ai as cR,
+  ki as cS,
+  xi as cT,
+  wi as cU,
+  Ri as cV,
+  Si as cW,
+  Fi as cX,
+  Oi as cY,
+  ll as cZ,
+  cl as c_,
   il as ca,
   sl as cb,
   al as cc,
@@ -4207,16 +4206,16 @@ export {
   vl as cz,
   gn as d,
   Bl as d$,
-  ll as d0,
-  cl as d1,
-  Wi as d2,
-  uc as d3,
-  Bs as d4,
-  Hi as d5,
-  Ls as d6,
-  zi as d7,
-  Mi as d8,
-  pc as d9,
+  uc as d0,
+  Bs as d1,
+  Hi as d2,
+  Ls as d3,
+  zi as d4,
+  Mi as d5,
+  pc as d6,
+  kc as d7,
+  gc as d8,
+  bc as d9,
   Xo as dA,
   fi as dB,
   Yo as dC,

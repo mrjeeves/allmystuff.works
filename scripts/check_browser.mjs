@@ -11,7 +11,6 @@ import {
   browser_chat_thread, browser_incoming_key, browser_profile, initSync,
 } from "../app/runtime/ams-browser-core.js";
 
-import { browserPresence, browserVersion, restoreBrowserFleet } from "../app/runtime/browser-release.js";
 import { ChatDevice, initSync as initChat } from "../app/runtime/ams-chat-v2.js";
 
 initChat({module:await readFile(new URL("../app/runtime/ams-chat-v2_bg.wasm",import.meta.url))});
@@ -49,13 +48,8 @@ function pair(t, server = bob) {
 
 test("browser UI, peer profile and website agree on the AMS release", async () => {
   const encoded = browser_profile(alice.id, "Browser", 1, Date.now(), JSON.stringify({capabilities: [], claimable: false}));
-  // Pin the codec separately so replacing it requires reviewing the adapter.
-  assert.equal(JSON.parse(encoded).version, "0.5.5");
-  assert.equal(browserVersion, "0.5.6");
-  const profile = browserPresence(encoded);
-  assert.deepEqual(profile, {...JSON.parse(encoded), version: browserVersion});
-  assert.equal(browserPresence(encoded, "test").chat_fleet, "test");
-  assert.throws(() => browserPresence(undefined), /profile/);
+  const profile = JSON.parse(encoded);
+  assert.equal(profile.version, "0.5.6");
   // Follow the imports in the shipped app so a stale chunk cannot satisfy this check.
   const runtime = new URL("../app/runtime/", import.meta.url);
   const app = await readFile(new URL("ams-app.js", runtime), "utf8");
@@ -64,7 +58,6 @@ test("browser UI, peer profile and website agree on the AMS release", async () =
   const entry = new URL(chunk[1], runtime);
   const ui = await import(entry.href);
   assert.ok(Object.values(ui).includes(profile.version), "UI must export the advertised version");
-  assert.match(await readFile(entry, "utf8"), /payload:\s*browserPresence\(/);
   const homepage = await readFile(new URL("../index.html", import.meta.url), "utf8");
   assert.ok(homepage.includes(`AllMyStuff v${profile.version} <span>MyOwnMesh v0.4.2</span>`));
   const chat = await readFile(new URL("../features/chat/index.html", import.meta.url), "utf8");
@@ -116,27 +109,28 @@ test("a duplicate cannot hide a missing signed grant or eviction at equal log le
   }
 });
 
-test("restore saves canonical membership once and never trusts a modified grant", async () => {
-  const { secret, first } = await signedFleet();
-  const protocol = { network: browser_fleet_network, verify: browser_verify_fleet };
-  const original = { key: secret, owner: alice.id, name: "Test", labels: { [bob.id]: "Laptop" }, proof: first };
-  const writes = [];
-  const save = async record => writes.push(record);
-  const restored = await restoreBrowserFleet({ ...original, proof: duplicateGrant(first) }, protocol, save);
+// Persistence and retry behavior are tested with the source in AMS. Verify
+// the deployed WASM itself using the same untrusted input as browser startup.
+test("the shipped verifier repairs saved membership and rejects tampering", async () => {
+  const { network, first } = await signedFleet();
+  const verify = proof => {
+    const encoded = browser_verify_fleet(network, alice.id, undefined, JSON.stringify(proof));
+    return encoded && JSON.parse(encoded);
+  };
+  const restored = verify(duplicateGrant(first));
   assert.equal(restored.roles[bob.id], "member");
-  assert.deepEqual(writes, [original]);
-  await restoreBrowserFleet(writes[0], protocol, save);
-  const invalid = structuredClone(original);
-  invalid.proof.member_log[0].variant.target = other.id;
-  const filtered = await restoreBrowserFleet(invalid, protocol, save);
+  assert.deepEqual(restored.proof, first);
+  assert.deepEqual(verify(restored.proof), restored);
+
+  const invalid = structuredClone(first);
+  invalid.member_log[0].variant.target = other.id;
+  const filtered = verify(invalid);
   assert.equal(filtered.roles[other.id], undefined);
   assert.deepEqual(filtered.proof.member_log, []);
-  assert.deepEqual(writes[1].proof, filtered.proof);
 
-  const broken = structuredClone(original);
-  broken.proof.transitions[0].signatures[0] = "invalid";
-  assert.equal(await restoreBrowserFleet(broken, protocol, save), undefined);
-  assert.equal(writes.length, 2);
+  const broken = structuredClone(first);
+  broken.transitions[0].signatures[0] = "invalid";
+  assert.equal(verify(broken), undefined);
 });
 
 test("mesh chat binds a shared thread to the two authenticated identities", () => {

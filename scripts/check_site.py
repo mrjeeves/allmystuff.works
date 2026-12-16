@@ -59,7 +59,13 @@ def check_browser_runtime() -> list[str]:
     """Pages serves the checked-in build, including modules loaded on demand."""
     runtime = ROOT / "app/runtime"
     errors = []
-    required = {"ams-app.js", "ams-app.css", "ams-browser-core.js", "ams-browser-core_bg.wasm"}
+    required = {
+        "ams-app.js", "ams-app.css", "ams-browser.js",
+        "ams-browser-core.js", "ams-browser-core_bg.wasm",
+        "ams-chat-v2.js", "ams-chat-v2_bg.wasm",
+    }
+    refresh = (ROOT / "assets/pull-refresh.js").read_text(encoding="utf-8")
+    required.update(re.findall(r'"app/runtime/([\w.-]+)"', refresh))
     # Check static and dynamic module imports as well as wasm-bindgen's URL.
     modules = re.compile(r"""(?:\bfrom\s+|\bimport\s*\(?\s*|\bnew URL\(\s*)["']\./([\w.-]+\.(?:js|wasm))["']""")
     for script in runtime.glob("*.js"):
