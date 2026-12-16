@@ -1,5 +1,3 @@
-/* @ts-self-types="./ams-chat-v2.d.ts" */
-
 export class ChatDevice {
     __destroy_into_raw() {
         const ptr = this.__wbg_ptr;

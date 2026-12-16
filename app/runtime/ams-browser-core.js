@@ -1,5 +1,3 @@
-/* @ts-self-types="./ams-browser-core.d.ts" */
-
 export class BrowserAudioFrame {
     static __wrap(ptr) {
         const obj = Object.create(BrowserAudioFrame.prototype);
