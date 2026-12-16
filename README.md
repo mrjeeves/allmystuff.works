@@ -40,10 +40,10 @@ Neither guarantees an offline copy. Use the desktop app to sync a local folder.
 
 ### Build and publish
 
-This build comes directly from [the AMS v0.5.7 tag](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.7)
+The runtime is based on [the AMS v0.5.7 tag](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.7)
 at [9f94df6](https://github.com/mrjeeves/AllMyStuff/commit/9f94df61b79ac2423fcd88e4f85486f144194057).
-It is the first release tag to include the browser source restored in
-[AMS #387](https://github.com/mrjeeves/AllMyStuff/pull/387).
+The web UI includes [the hosted agent skill URL](https://github.com/mrjeeves/AllMyStuff/commit/de7e805660a0884107f77786e50818bb251feddc).
+The WebAssembly modules and their bindings are unchanged.
 
 1. Follow the [AMS browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/v0.5.7/gui/BROWSER.md).
    Build and test the selected revision, or download its tested
@@ -357,4 +357,28 @@ Notes:
 
 ## Agent skill
 
-Maintain the [skill](https://raw.githubusercontent.com/mrjeeves/AllMyStuff/refs/heads/main/skills/allmystuff/SKILL.md) in the app repository. The homepage offers the same Codex request by deep link and by copy, a general setup prompt matching the desktop app, and a terminal command. All point to `mrjeeves/AllMyStuff` and `skills/allmystuff`. The example picker changes only the task copied by **Copy request**. The default example and the install instructions also work without JavaScript.
+Give an agent [allmystuff.works/SKILL.md](https://allmystuff.works/SKILL.md)
+or install from a terminal with Node.js and the Skills CLI.
+
+```sh
+npx skills add https://allmystuff.works -g
+```
+
+The CLI discovers the file through
+[`.well-known/agent-skills/index.json`](.well-known/agent-skills/index.json).
+The index includes the description from the skill and a SHA-256 digest of
+the published bytes. Both files are static and work without JavaScript.
+
+Make edits in [the AMS source](https://github.com/mrjeeves/AllMyStuff/blob/main/skills/allmystuff/SKILL.md).
+The **Sync AllMyStuff skill** workflow checks AMS `main` every 15 minutes
+and can also be run manually on the website's `main` branch. Scheduled runs
+can be delayed. When the skill changes, the workflow validates the site,
+commits only the two generated files and requests a Pages build. It uses
+the website's built-in Actions token. Existing installations stay untouched.
+
+To preview a change locally, point the generator at your AMS checkout.
+
+```sh
+python scripts/sync_skill.py ../AllMyStuff/skills/allmystuff/SKILL.md
+just build
+```
