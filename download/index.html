@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Download AllMyStuff for Windows, Mac and Linux</title>
-<meta name="description" content="Download the free AllMyStuff desktop app for Windows, macOS or Linux. Choose your installer and connect your first two computers. No account needed.">
+<meta name="description" content="Download the free AllMyStuff desktop app for Windows, macOS or Linux. Use the Windows installer or run one command in Terminal on Mac and Linux. No account needed.">
 <meta name="theme-color" content="#070711">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="icon" sizes="48x48 32x32 16x16" href="../favicon.ico">
@@ -143,6 +143,13 @@
               </label>
             </fieldset>
 
+            <div id="terminal-install" hidden>
+              <h2>Install from Terminal <span>Recommended</span></h2>
+              <p id="terminal-help"></p>
+              <pre><code></code></pre>
+              <a href="#script">What does this install?</a>
+            </div>
+
             <div class="variants" data-platform="mac" hidden>
               <fieldset class="choices">
                 <legend class="sr-only">Mac processor</legend>
@@ -171,20 +178,22 @@
               </svg>
               <span>Get the latest release</span>
             </a>
-            <a class="web-app" href="../">Open the web app <span aria-hidden="true">→</span></a>
+            <button type="button" id="switch-method" hidden></button>
+            <a class="web-app" href="../app/">Open the web app <span aria-hidden="true">→</span></a>
           </div>
           <p id="fy-meta" role="status">For Windows, macOS and Linux. <a href="#packages">See all downloads</a></p>
-          <noscript><p>Choose a file for your computer from the Assets list on GitHub.</p></noscript>
+          <noscript><p>On macOS and Linux, we recommend the <a href="#oneliner">terminal installer</a>. For Windows, choose the .exe under Assets on GitHub.</p></noscript>
         </div>
       </div>
     </section>
 
     <div class="wrap guide">
       <section id="after" aria-labelledby="start-title">
-        <h2 id="start-title">After you download</h2>
+        <h2 id="start-title">Getting started</h2>
         <ol class="steps">
           <li>
             <h3 id="install-heading">Install AllMyStuff</h3>
+            <p id="launch-help" hidden>When installation finishes, open a new terminal window and run <code>allmystuff</code> to open the app.</p>
             <p id="install-help">Open the downloaded file on your computer and follow the setup instructions.</p>
             <a href="../linux/" data-platform="linux" hidden>Check Linux compatibility →</a>
           </li>
@@ -214,12 +223,14 @@
               <p><a data-asset-end="_x64-setup.exe" href="https://github.com/mrjeeves/AllMyStuff/releases/latest">Installer (.exe)</a>
                 <a href="https://github.com/mrjeeves/AllMyStuff/releases/latest/download/allmystuff-gui-windows-x86_64.zip">Portable app (.zip)</a></p>
               <h3>macOS 11 or later</h3>
+              <div>We recommend the <a href="#oneliner">terminal installer</a> for both Apple silicon and Intel.</div>
               <p>Apple hasn’t notarized these builds. macOS may show a warning when you open the app.</p>
               <p>Disk image <a data-asset-end="_aarch64.dmg" href="https://github.com/mrjeeves/AllMyStuff/releases/latest">Apple silicon</a>
                 <a data-asset-end="_x64.dmg" href="https://github.com/mrjeeves/AllMyStuff/releases/latest">Intel</a></p>
               <p>App bundle <a href="https://github.com/mrjeeves/AllMyStuff/releases/latest/download/AllMyStuff_aarch64.app.tar.gz">Apple silicon</a>
                 <a href="https://github.com/mrjeeves/AllMyStuff/releases/latest/download/AllMyStuff_x64.app.tar.gz">Intel</a></p>
               <h3>Linux</h3>
+              <div>We recommend the <a href="#oneliner">terminal installer</a> for both x86_64 and ARM64.</div>
               <p>AppImage <a data-asset-end="_amd64.AppImage" href="https://github.com/mrjeeves/AllMyStuff/releases/latest">x86_64</a>
                 <a data-asset-end="_aarch64.AppImage" href="https://github.com/mrjeeves/AllMyStuff/releases/latest">ARM64</a></p>
               <p>Debian / Ubuntu (.deb) <a data-asset-end="_amd64.deb" href="https://github.com/mrjeeves/AllMyStuff/releases/latest">amd64</a>
@@ -245,7 +256,7 @@
                 <pre><code>irm https://allmystuff.works/install.ps1 | iex</code></pre>
               </div>
               <div data-system="unix">
-                <h3>macOS or Linux · Terminal</h3>
+                <h3>macOS or Linux · Terminal (recommended)</h3>
                 <pre><code>curl -fsSL https://allmystuff.works/install.sh | sh</code></pre>
               </div>
             </div>
