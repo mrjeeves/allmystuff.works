@@ -10,13 +10,18 @@ the website and preview images. The browser stores device data by origin.
 
 ## Refresh the browser runtime
 
-The browser targets [AllMyStuff v0.5.5](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.5)
-with MyOwnMesh v0.4.1. It includes [notifications](https://github.com/mrjeeves/AllMyStuff/pull/373),
+The browser targets [AllMyStuff v0.5.6](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.6)
+with [MyOwnMesh v0.4.2](https://github.com/mrjeeves/MyOwnMesh/tree/v0.4.2). It includes [notifications](https://github.com/mrjeeves/AllMyStuff/pull/373),
 [Chat attachments, emoji and push delivery](https://github.com/mrjeeves/AllMyStuff/pull/375),
 [conversation sync and handoff](https://github.com/mrjeeves/AllMyStuff/pull/376),
 [encrypted Chat v2 and resource cards](https://github.com/mrjeeves/AllMyStuff/pull/377),
 [Chat delivery recovery](https://github.com/mrjeeves/AllMyStuff/pull/378),
 and [phone setup, invitations and Connect Number](https://github.com/mrjeeves/AllMyStuff/pull/380).
+
+Version 0.5.6 uses the [agent setup prompt](https://github.com/mrjeeves/AllMyStuff/pull/385)
+and mirrors [signed membership repair](https://github.com/mrjeeves/MyOwnMesh/pull/146).
+The browser verifies saved membership on startup and writes back a repaired
+proof only if it changed. A duplicate entry cannot hide a new grant or removal.
 
 In 0.5.5, **Settings → Devices** groups computers by fleet and remembers
 names across disconnects. Pending connections stay separate until the signed
@@ -27,12 +32,19 @@ Open **Activity** from the file menu to check the last refresh, retry it
 or see transfers. The browser saves the file list for offline browsing.
 Keeping files synced to a local folder requires the desktop app.
 
-The browser build checks that the GUI version displayed in **This Device**
-matches the version WebAssembly sends to peers.
+The browser client supplies the release number for **This Device** and the
+outgoing presence profile. This release reuses the 0.5.5 WebAssembly codecs.
+The MyOwnMesh changes are in the native engine. The browser uses the same
+signed events and its own persistence layer.
 
 GitHub Pages serves the repository root on `main` directly. The deployable
 browser files live in `app/runtime/`. The JS modules and both WebAssembly binaries
 must come from the same build. No separate build runs on the Pages server.
+
+The 0.5.6 changes live in this site checkout. Before replacing the runtime
+with another browser build, carry over the verified proof save on restore,
+the Agents setup prompt, and the shared UI and presence version. Run the
+roster regression tests below against the replacement build.
 
 1. In the AllMyStuff checkout that contains the browser client, install the
    Rust `wasm32-unknown-unknown` target and the `wasm-bindgen-cli` version
@@ -234,7 +246,7 @@ Room conversations still last for the session.
 ## Browser identity and data protection
 
 For connections to compatible peers, the browser uses
-[MyOwnMesh v0.4.1 framing](https://github.com/mrjeeves/MyOwnMesh/blob/v0.4.1/crates/myownmesh-core/src/transport/hybrid.rs)
+[MyOwnMesh v0.4.2 framing](https://github.com/mrjeeves/MyOwnMesh/blob/v0.4.2/crates/myownmesh-core/src/transport/hybrid.rs)
 and hybrid TLS 1.3 (X25519MLKEM768) for the ordered WebRTC data channel.
 The browser reuses the saved Ed25519 identity to authenticate the session.
 A peer that advertises hybrid support must supply a valid signed proof.

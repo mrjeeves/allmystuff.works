@@ -136,7 +136,7 @@ async function refreshAssets(signal) {
   const files = [
     "assets/browser-app.js", "assets/home-screen.js", "assets/pull-refresh.js",
     "assets/home-screen.css", "assets/pull-refresh.css",
-    "app/runtime/ams-app.js", "app/runtime/ams-app.css",
+    "app/runtime/ams-app.js", "app/runtime/ams-app.css", "app/runtime/browser-release.js",
     "app/runtime/ams-browser-core.js", "app/runtime/ams-browser-core_bg.wasm",
   ];
   await Promise.all(files.map(async file => {

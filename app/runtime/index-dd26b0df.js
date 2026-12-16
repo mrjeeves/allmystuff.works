@@ -1,3 +1,4 @@
+import { browserVersion as sr, browserPresence } from "./browser-release.js";
 const er = "allmystuff-browser", yt = "identity", je = "current", gt = "abcdefghijklmnopqrstuvwxyz234567";
 function Se(e) {
   let t = 0, n = 0, r = "";
@@ -187,9 +188,7 @@ function or(e, t) {
     fleet_id: e.fleetId,
     fleet_name: e.fleetName
   }));
-  if (!n) throw new Error("Could not generate the browser device profile.");
-  const r = JSON.parse(n);
-  return e.chatFleet && (r.chat_fleet = e.chatFleet), { kind: "channel", channel: bn, payload: r };
+  return { kind: "channel", channel: bn, payload: browserPresence(n, e.chatFleet) };
 }
 function ir(e) {
   let t = !1, n = !1, r = !1;
@@ -240,7 +239,6 @@ function me(e, t = (n) => {
     }
   };
 }
-const sr = "0.5.5";
 async function qo(e) {
   const { invoke: t } = await import("./core-BGGCaPHL.js").then((r) => r.c), n = z("sharing_connection");
   return n ? await n({ payload: e }) : t("sharing_connection", { payload: e });
