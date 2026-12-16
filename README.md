@@ -10,13 +10,23 @@ the website and preview images. The browser stores device data by origin.
 
 ## Refresh the browser runtime
 
-The browser targets [AllMyStuff v0.5.4](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.4)
+The browser targets [AllMyStuff v0.5.5](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.5)
 with MyOwnMesh v0.4.1. It includes [notifications](https://github.com/mrjeeves/AllMyStuff/pull/373),
 [Chat attachments, emoji and push delivery](https://github.com/mrjeeves/AllMyStuff/pull/375),
 [conversation sync and handoff](https://github.com/mrjeeves/AllMyStuff/pull/376),
 [encrypted Chat v2 and resource cards](https://github.com/mrjeeves/AllMyStuff/pull/377),
 [Chat delivery recovery](https://github.com/mrjeeves/AllMyStuff/pull/378),
 and [phone setup, invitations and Connect Number](https://github.com/mrjeeves/AllMyStuff/pull/380).
+
+In 0.5.5, **Settings → Devices** groups computers by fleet and remembers
+names across disconnects. Pending connections stay separate until the signed
+roster admits them. Saved names never grant access.
+
+In Fleetfiles, **Details** shows which files need an online computer.
+Open **Activity** from the file menu to check the last refresh, retry it
+or see transfers. The browser saves the file list for offline browsing.
+Keeping files synced to a local folder requires the desktop app.
+
 The browser build checks that the GUI version displayed in **This Device**
 matches the version WebAssembly sends to peers.
 
@@ -70,7 +80,7 @@ media. Screen sharing appears only in browsers with a display picker.
 Minimizing keeps the call active. Choose **Leave** to hang up.
 
 Chat uses H.264 video and Opus audio over the existing WebRTC connection
-when both devices support them. Older desktop senders can still send PCM
+when both devices support them. Desktop 0.5.5 can send Opus. Older versions can still send PCM
 audio. If a compatible track is unavailable or already carries another
 source, the call can use MJPEG or PCM over the AMS media channel.
 
@@ -166,7 +176,7 @@ has no fetch handler. The site hosts no subscriptions or signing keys.
 
 ## Chat and Sharing
 
-**Chat v2.** Chat requires 0.5.3 or later. For delivery recovery, use 0.5.4
+**Chat v2.** Chat requires 0.5.3 or later. For delivery recovery, use 0.5.4 or later
 on all devices, including your Always On notification sender. Chat waits for an authenticated connection and a signed
 key introduction. This browser remembers the first keys for each device
 in that workspace. Compare codes under **Details → People** if needed.

@@ -45,9 +45,9 @@ function pair(t, server = bob) {
   return { client, host };
 }
 
-test("browser UI, peer profile and homepage agree on the Chat release", async () => {
+test("browser UI, peer profile and website agree on the AMS release", async () => {
   const profile = JSON.parse(browser_profile(alice.id, "Browser", 1, Date.now(), JSON.stringify({capabilities: [], claimable: false})));
-  assert.equal(profile.version, "0.5.4");
+  assert.equal(profile.version, "0.5.5");
   // Check the actual UI imports so an old chunk left on disk cannot mask
   // a newer WASM profile being shipped with an outdated version label.
   const runtime = new URL("../app/runtime/", import.meta.url);
@@ -57,6 +57,8 @@ test("browser UI, peer profile and homepage agree on the Chat release", async ()
   assert.ok([app,...ui].some(js => js.includes(JSON.stringify(profile.version))), "missing UI version " + profile.version);
   const homepage = await readFile(new URL("../index.html", import.meta.url), "utf8");
   assert.ok(homepage.includes(`AllMyStuff v${profile.version} <span>MyOwnMesh`));
+  const chat = await readFile(new URL("../features/chat/index.html", import.meta.url), "utf8");
+  assert.ok(chat.includes("/blob/v" + profile.version + "/docs/CHAT.md"));
   assert.ok(profile.features.includes("chat-v2"));
   assert.equal(browser_chat_channel(), "allmystuff/chat/v2");
 });

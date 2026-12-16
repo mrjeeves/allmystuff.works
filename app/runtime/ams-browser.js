@@ -1,4 +1,4 @@
-import { b as s, e as o, ee as a, eg as t, ef as w, f as B, j as i, ep as d, ec as n, l as f, m as h, r as m, eo as y, ek as M } from "./index-d-Lnejvx.js";
+import { b as s, e as o, eg as a, ei as t, eh as w, f as B, j as i, er as d, ee as n, l as h, m, r as y, eq as M, em as b } from "./index-DdKcQ3H_.js";
 export {
   s as browserMeshConfig,
   o as browserMeshKey,
@@ -9,9 +9,9 @@ export {
   i as joinBrowserMesh,
   d as loadBrowserIdentity,
   n as loadBrowserMeshHistory,
-  f as loadBrowserRoster,
-  h as mergeBrowserRoster,
-  m as rememberBrowserPeers,
-  y as renameBrowserIdentity,
-  M as saveBrowserMeshSelection
+  h as loadBrowserRoster,
+  m as mergeBrowserRoster,
+  y as rememberBrowserPeers,
+  M as renameBrowserIdentity,
+  b as saveBrowserMeshSelection
 };
