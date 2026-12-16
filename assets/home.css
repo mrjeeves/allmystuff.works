@@ -419,7 +419,29 @@ main { padding-bottom: clamp(40px, 6vw, 84px); }
   color: var(--label);
   font: 500 12px var(--font-mono);
 }
-.agent-example blockquote { font-size: 15px; line-height: 1.5; }
+.request-choices:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block: 12px;
+}
+.request-choices button {
+  flex: 1;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--dim);
+  font: 600 14px var(--font-body);
+  padding: 7px 6px;
+  cursor: pointer;
+}
+.request-choices button:hover { color: var(--text); border-color: var(--label); }
+.request-choices button[aria-pressed="true"] {
+  color: #ffb2dd;
+  border-color: #de549f;
+  background: #34132d;
+}
+.agent-example blockquote { font-size: 16px; line-height: 1.5; }
 .codex-install {
   border-radius: 8px;
   gap: 8px;

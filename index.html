@@ -283,35 +283,47 @@
       <section class="agent-panel" id="agent-skill" aria-labelledby="agent-title">
         <div class="agent-intro">
           <h2 class="display-m" id="agent-title">Give AllMyStuff to your agent</h2>
-          <p>Ask for what you want. Your agent can install AllMyStuff and help connect your devices.</p>
+          <p>Start with the skill, even before you install the app. Your agent can help set up AllMyStuff, find the right computer and check that your task worked.</p>
 
-          <a class="btn btn-primary codex-install" href="codex://new?prompt=Use%20%24skill-installer%20to%20install%20the%20AllMyStuff%20skill%20from%20mrjeeves%2FAllMyStuff%2C%20path%20skills%2Fallmystuff.%0Ahttps%3A%2F%2Fraw.githubusercontent.com%2Fmrjeeves%2FAllMyStuff%2Frefs%2Fheads%2Fmain%2Fskills%2Fallmystuff%2FSKILL.md">Install skill in Codex <span aria-hidden="true">↗</span></a>
-          <p class="agent-note">Opens an install request in Codex. Review it and send it to install the skill.</p>
+          <a class="btn btn-primary codex-install" href="codex://new?prompt=Use%20%24skill-installer%20to%20install%20the%20AllMyStuff%20skill%20from%20mrjeeves%2FAllMyStuff%2C%20path%20skills%2Fallmystuff.%20If%20it%20is%20already%20installed%2C%20compare%20it%20with%20the%20source%20and%20preserve%20local%20edits.%20Tell%20me%20how%20to%20load%20it.%0Ahttps%3A%2F%2Fraw.githubusercontent.com%2Fmrjeeves%2FAllMyStuff%2Frefs%2Fheads%2Fmain%2Fskills%2Fallmystuff%2FSKILL.md">Install skill in Codex <span aria-hidden="true">↗</span></a>
+          <p class="agent-note">Review and send the request in Codex. Restart Codex to load the skill. Your device permissions stay the same.</p>
 
           <a class="source-link" href="https://raw.githubusercontent.com/mrjeeves/AllMyStuff/refs/heads/main/skills/allmystuff/SKILL.md">Read SKILL.md <span aria-hidden="true">↗</span></a>
         </div>
         <div class="agent-steps">
           <div class="agent-example">
             <div class="example-heading">
-              <h3>What to ask</h3>
+              <h3>Try a request</h3>
               <button class="copy-action" type="button" data-copy="first-request" hidden>Copy request</button>
             </div>
-            <blockquote id="first-request" tabindex="-1">Use AllMyStuff to set up this computer so I can open files on my studio PC.</blockquote>
+            <div class="request-choices" role="group" aria-label="Example task" hidden>
+              <button type="button" aria-pressed="true">Access</button>
+              <button type="button" aria-pressed="false" data-request="Use AllMyStuff to keep my Projects folder available offline on this laptop. Check for pending transfers and tell me when the files are ready.">Files</button>
+              <button type="button" aria-pressed="false" data-request="Use AllMyStuff to open my studio dashboard on this laptop. Check that the dashboard can read its mapped drive, then test the connection and give me the local address.">Services</button>
+            </div>
+            <blockquote id="first-request" tabindex="-1" aria-live="polite">Use AllMyStuff to check which computers I can reach from here. Tell me which one I’m on and what you verified. Leave access settings alone.</blockquote>
           </div>
 
           <details class="install-options">
-            <summary>Copy a prompt or terminal command</summary>
+            <summary>Setup prompts and other agents</summary>
             <div class="install-option">
               <div class="example-heading">
                 <h3>Paste into Codex</h3>
                 <button class="copy-action" type="button" data-copy="install-prompt" hidden>Copy prompt</button>
               </div>
-              <pre id="install-prompt" tabindex="-1">Use $skill-installer to install the AllMyStuff skill from mrjeeves/AllMyStuff, path skills/allmystuff.
+              <pre id="install-prompt" tabindex="-1">Use $skill-installer to install the AllMyStuff skill from mrjeeves/AllMyStuff, path skills/allmystuff. If it is already installed, compare it with the source and preserve local edits. Tell me how to load it.
 https://raw.githubusercontent.com/mrjeeves/AllMyStuff/refs/heads/main/skills/allmystuff/SKILL.md</pre>
             </div>
             <div class="install-option">
               <div class="example-heading">
-                <h3>Install for other agents</h3>
+                <h3>Paste into another agent</h3>
+                <button class="copy-action" type="button" data-copy="agent-prompt" hidden>Copy prompt</button>
+              </div>
+              <pre id="agent-prompt" tabindex="-1">Install the AllMyStuff skill from https://github.com/mrjeeves/AllMyStuff/blob/main/skills/allmystuff/SKILL.md for this agent. If already installed, compare it with the source and preserve local edits. Once loaded, check which devices I can reach from here. Ask before installing software or changing access.</pre>
+            </div>
+            <div class="install-option">
+              <div class="example-heading">
+                <h3>Install from a terminal</h3>
                 <button class="copy-action" type="button" data-copy="install-command" hidden>Copy command</button>
               </div>
               <p>Run with Node.js 22.20 or later and select your agent when prompted.</p>
