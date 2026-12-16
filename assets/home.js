@@ -55,6 +55,23 @@ for (const link of document.querySelectorAll('a[href="#features"]')) {
 }
 
 const copyStatus = document.getElementById("copy-status");
+const choices = document.querySelector(".request-choices");
+const request = document.getElementById("first-request");
+const initialRequest = request.textContent;
+const copyRequest = document.querySelector('[data-copy="first-request"]');
+const copyLabel = copyRequest.textContent;
+
+for (const choice of choices.querySelectorAll("button")) {
+  choice.addEventListener("click", () => {
+    if (choice.getAttribute("aria-pressed") === "true") return;
+    choices.querySelector('[aria-pressed="true"]').setAttribute("aria-pressed", "false");
+    choice.setAttribute("aria-pressed", "true");
+    request.textContent = choice.dataset.request || initialRequest;
+    copyRequest.textContent = copyLabel;
+    copyStatus.textContent = "";
+  });
+}
+choices.hidden = false;
 
 for (const button of document.querySelectorAll("[data-copy]")) {
   const source = document.getElementById(button.dataset.copy);
