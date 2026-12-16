@@ -8,6 +8,7 @@ from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 
 from sync_navigation import navigation_updates
+from sync_skill import INDEX, SKILL, discovery_index
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -108,8 +109,32 @@ def check_app_manifest() -> list[str]:
     return errors
 
 
+def check_skill() -> list[str]:
+    """Keep the CLI, agent prompts and served Markdown in sync offline."""
+    errors = []
+    try:
+        if INDEX.read_bytes() != discovery_index(SKILL.read_bytes()):
+            errors.append("Stale agent skill index. Run python scripts/sync_skill.py SKILL.md.")
+        homepage = (ROOT / "index.html").read_text(encoding="utf-8")
+        url = "https://allmystuff.works/SKILL.md"
+        if f'href="{url}"' not in homepage or f"Install the AllMyStuff skill from {url}" not in homepage:
+            errors.append("Homepage must link the hosted skill and include it in the agent prompt.")
+        if "npx skills add https://allmystuff.works -g" not in homepage:
+            errors.append("The Skills CLI should install from the site root.")
+        for path in ("features/agents/index.html", "app/runtime/ams-app.js"):
+            if url not in (ROOT / path).read_text(encoding="utf-8"):
+                errors.append(f"{path}: missing the hosted skill URL")
+        link = re.search(r'href="codex://new\?prompt=([^"]+)"', homepage)
+        prompt = re.search(r'<pre id="install-prompt"[^>]*>(.*?)</pre>', homepage, re.S)
+        if not link or not prompt or url not in prompt[1] or unquote(link[1]) != prompt[1]:
+            errors.append("The Codex deep link and copyable skill prompt must match.")
+    except (OSError, ValueError) as error:
+        errors.append(f"Invalid agent skill distribution: {error}")
+    return errors
+
+
 def main() -> int:
-    errors = check_browser_runtime() + check_app_manifest()
+    errors = check_browser_runtime() + check_app_manifest() + check_skill()
     try:
         for page in navigation_updates():
             errors.append(f"{page.relative_to(ROOT)}: navigation out of sync. Run python scripts/sync_navigation.py.")

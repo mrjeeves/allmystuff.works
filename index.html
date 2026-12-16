@@ -285,10 +285,10 @@
           <h2 class="display-m" id="agent-title">Give AllMyStuff to your agent</h2>
           <p>Start with the skill, even before you install the app. Your agent can help set up AllMyStuff, find the right computer and check that your task worked.</p>
 
-          <a class="btn btn-primary codex-install" href="codex://new?prompt=Use%20%24skill-installer%20to%20install%20the%20AllMyStuff%20skill%20from%20mrjeeves%2FAllMyStuff%2C%20path%20skills%2Fallmystuff.%20If%20it%20is%20already%20installed%2C%20compare%20it%20with%20the%20source%20and%20preserve%20local%20edits.%20Tell%20me%20how%20to%20load%20it.%0Ahttps%3A%2F%2Fraw.githubusercontent.com%2Fmrjeeves%2FAllMyStuff%2Frefs%2Fheads%2Fmain%2Fskills%2Fallmystuff%2FSKILL.md">Install skill in Codex <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-primary codex-install" href="codex://new?prompt=Install%20the%20AllMyStuff%20skill%20for%20Codex%20from%20https%3A%2F%2Fallmystuff.works%2FSKILL.md.%20If%20I%20already%20have%20a%20copy%2C%20compare%20it%20and%20preserve%20my%20edits.%20Otherwise%20save%20it%20as%20~%2F.agents%2Fskills%2Fallmystuff%2FSKILL.md.%20Tell%20me%20how%20to%20load%20it.">Install skill in Codex <span aria-hidden="true">↗</span></a>
           <p class="agent-note">Review and send the request in Codex. Restart Codex to load the skill. Your device permissions stay the same.</p>
 
-          <a class="source-link" href="https://raw.githubusercontent.com/mrjeeves/AllMyStuff/refs/heads/main/skills/allmystuff/SKILL.md">Read SKILL.md <span aria-hidden="true">↗</span></a>
+          <a class="source-link" href="https://allmystuff.works/SKILL.md">Read SKILL.md <span aria-hidden="true">↗</span></a>
         </div>
         <div class="agent-steps">
           <div class="agent-example">
@@ -311,15 +311,14 @@
                 <h3>Paste into Codex</h3>
                 <button class="copy-action" type="button" data-copy="install-prompt" hidden>Copy prompt</button>
               </div>
-              <pre id="install-prompt" tabindex="-1">Use $skill-installer to install the AllMyStuff skill from mrjeeves/AllMyStuff, path skills/allmystuff. If it is already installed, compare it with the source and preserve local edits. Tell me how to load it.
-https://raw.githubusercontent.com/mrjeeves/AllMyStuff/refs/heads/main/skills/allmystuff/SKILL.md</pre>
+              <pre id="install-prompt" tabindex="-1">Install the AllMyStuff skill for Codex from https://allmystuff.works/SKILL.md. If I already have a copy, compare it and preserve my edits. Otherwise save it as ~/.agents/skills/allmystuff/SKILL.md. Tell me how to load it.</pre>
             </div>
             <div class="install-option">
               <div class="example-heading">
                 <h3>Paste into another agent</h3>
                 <button class="copy-action" type="button" data-copy="agent-prompt" hidden>Copy prompt</button>
               </div>
-              <pre id="agent-prompt" tabindex="-1">Install the AllMyStuff skill from https://github.com/mrjeeves/AllMyStuff/blob/main/skills/allmystuff/SKILL.md for this agent. If already installed, compare it with the source and preserve local edits. Once loaded, check which devices I can reach from here. Ask before installing software or changing access.</pre>
+              <pre id="agent-prompt" tabindex="-1">Install the AllMyStuff skill from https://allmystuff.works/SKILL.md for this agent. If already installed, compare it with the source and preserve local edits. Once loaded, check which devices I can reach from here. Ask before installing software or changing access.</pre>
             </div>
             <div class="install-option">
               <div class="example-heading">
@@ -327,7 +326,7 @@ https://raw.githubusercontent.com/mrjeeves/AllMyStuff/refs/heads/main/skills/all
                 <button class="copy-action" type="button" data-copy="install-command" hidden>Copy command</button>
               </div>
               <p>Run with Node.js 22.20 or later and select your agent when prompted.</p>
-              <pre id="install-command" tabindex="-1">npx skills add mrjeeves/AllMyStuff --skill allmystuff -g</pre>
+              <pre id="install-command" tabindex="-1">npx skills add https://allmystuff.works -g</pre>
             </div>
           </details>
 

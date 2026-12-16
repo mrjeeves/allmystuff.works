@@ -1,1 +1,3 @@
 app/runtime/** -text linguist-generated=true
+/SKILL.md text eol=lf
+/.well-known/agent-skills/index.json text eol=lf

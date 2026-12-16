@@ -1,0 +1,57 @@
+name: Sync AllMyStuff skill
+
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/sync-skill.yml
+      - scripts/sync_skill.py
+      - SKILL.md
+      - .well-known/agent-skills/index.json
+
+concurrency:
+  group: sync-ams-skill
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'mrjeeves/allmystuff.works' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Mirror the public AMS skill
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -H 'Accept: application/vnd.github.raw+json' \
+            'repos/mrjeeves/AllMyStuff/contents/skills/allmystuff/SKILL.md?ref=main' > "$RUNNER_TEMP/SKILL.md"
+          python3 scripts/sync_skill.py "$RUNNER_TEMP/SKILL.md"
+          python3 scripts/check_site.py
+          git add -- SKILL.md .well-known/agent-skills/index.json
+          message='Sync AllMyStuff skill from AMS main'
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "$message"
+            git push origin HEAD:main
+          elif [[ "$(git log -1 --format=%s)" != "$message" ]]; then
+            exit 0
+          else
+            # Retry a missed build request without another commit.
+            built=$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq 'select(.status != "errored") | .commit')
+            if [[ "$built" == "$(git rev-parse HEAD)" ]]; then
+              exit 0
+            fi
+          fi
+
+          # A GITHUB_TOKEN push alone does not trigger branch-based Pages.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
