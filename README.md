@@ -10,13 +10,19 @@ the website and preview images. The browser stores device data by origin.
 
 ## Refresh the browser runtime
 
-The browser targets [AllMyStuff v0.5.6](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.6)
+The browser targets [AllMyStuff v0.5.7](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.7)
 with [MyOwnMesh v0.4.2](https://github.com/mrjeeves/MyOwnMesh/tree/v0.4.2). It includes [notifications](https://github.com/mrjeeves/AllMyStuff/pull/373),
 [Chat attachments, emoji and push delivery](https://github.com/mrjeeves/AllMyStuff/pull/375),
 [conversation sync and handoff](https://github.com/mrjeeves/AllMyStuff/pull/376),
 [encrypted Chat v2 and resource cards](https://github.com/mrjeeves/AllMyStuff/pull/377),
 [Chat delivery recovery](https://github.com/mrjeeves/AllMyStuff/pull/378),
 and [phone setup, invitations and Connect Number](https://github.com/mrjeeves/AllMyStuff/pull/380).
+
+[Remote Control in 0.5.7](https://github.com/mrjeeves/AllMyStuff/pull/388)
+reconnects open consoles and popouts when an authorized device returns.
+Click the active monitor to retry video, or hover over another monitor for
+one second to reveal its Popout icon. The browser can ask for permission to
+place the window on another display or require a click to restore fullscreen.
 
 Version 0.5.6 uses the [agent setup prompt](https://github.com/mrjeeves/AllMyStuff/pull/385)
 and mirrors [signed membership repair](https://github.com/mrjeeves/MyOwnMesh/pull/146).
@@ -34,13 +40,12 @@ Neither guarantees an offline copy. Use the desktop app to sync a local folder.
 
 ### Build and publish
 
-The source for this browser build is
-[AllMyStuff commit 6eb89c0](https://github.com/mrjeeves/AllMyStuff/tree/6eb89c0665a49fac1e386e2b2498a2569233b8ce).
-It incorporates the browser source from [AMS #387](https://github.com/mrjeeves/AllMyStuff/pull/387)
-after the v0.5.6 tag. To reproduce this build, use that commit. For future
-releases use the AMS release tag containing the browser source.
+This build comes directly from [the AMS v0.5.7 tag](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.7)
+at [9f94df6](https://github.com/mrjeeves/AllMyStuff/commit/9f94df61b79ac2423fcd88e4f85486f144194057).
+It is the first release tag to include the browser source restored in
+[AMS #387](https://github.com/mrjeeves/AllMyStuff/pull/387).
 
-1. Follow the [AMS browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/main/gui/BROWSER.md).
+1. Follow the [AMS browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/v0.5.7/gui/BROWSER.md).
    Build and test the selected revision, or download its tested
    `allmystuff-browser` artifact from AMS CI.
 2. On a website branch, replace `app/runtime/` in full with
