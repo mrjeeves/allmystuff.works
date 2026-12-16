@@ -9,6 +9,11 @@
   const meta = select("#fy-meta");
   const heading = select("#install-heading");
   const help = select("#install-help");
+  const terminal = select("#terminal-install");
+  const switchMethod = select("#switch-method");
+  // Share the exact command with the static, bookmarkable instructions.
+  select("#terminal-install code").textContent = select('[data-system="unix"] code').textContent;
+  let manual = false;
   const mac = {
     label: "Mac", title: "Move AllMyStuff to Applications",
     step: "Open the .dmg file and drag AllMyStuff into Applications. Open it from there. You may see a warning because Apple hasn’t notarized this build.",
@@ -50,16 +55,35 @@
     const arch = os && select(`input[name="${os}"]:checked`)?.value;
     const format = formats[arch || os];
     const digest = select("#digest");
+    const unix = os === "mac" || os === "linux";
+    const recommend = unix && !manual;
 
     select("#for-you").classList.toggle("unselected", !os);
     select("#platform-prompt").classList.toggle("sr-only", !!os);
-    root.querySelectorAll("[data-platform]").forEach(el => { el.hidden = el.dataset.platform !== os; });
+    root.querySelectorAll("[data-platform]").forEach(el => {
+      el.hidden = el.dataset.platform !== os || (recommend && el.classList.contains("variants"));
+    });
     root.querySelectorAll("[data-system]").forEach(el => {
       el.toggleAttribute("data-first", el.dataset.system === (os === "windows" ? "windows" : "unix"));
     });
-    button.hidden = !os;
+    button.hidden = !os || recommend;
+    terminal.hidden = !recommend;
+    switchMethod.hidden = !unix;
+    switchMethod.textContent = manual ? "Use Terminal (recommended)" :
+      os === "mac" ? "Download a .dmg instead" : "Download a Linux package instead";
+    select("#launch-help").hidden = !recommend;
+    help.hidden = recommend;
     web.classList.toggle("get-app", !os);
     digest.hidden = true;
+    if (recommend) {
+      select("#terminal-help").textContent = os === "mac"
+        ? "Paste this command into Terminal and press Return. The installer detects your Mac’s chip."
+        : "Paste this command into your terminal and press Enter. The installer detects your processor.";
+      heading.textContent = "Open AllMyStuff";
+      meta.textContent = [os === "mac" ? "macOS 11+ · Apple silicon or Intel" : "Linux · x86_64 or ARM64", release?.tag_name]
+        .filter(Boolean).join(" · ");
+      return;
+    }
     if (!format) {
       meta.textContent = "Use AllMyStuff here, or choose a computer above to get the desktop app.";
       return;
@@ -88,10 +112,20 @@
     }
   }
 
-  const detected = detectPlatform();
+  const platform = new URLSearchParams(location.search).get("platform");
+  const detected = ["windows", "mac", "linux"].includes(platform) ? platform : detectPlatform();
   if (detected) select(`input[value="${detected}"]`).checked = true;
   if (/aarch64|arm64/i.test(navigator.userAgent)) select("input[value=arm64]").checked = true;
-  select("#picker").addEventListener("change", render);
+  select("#picker").addEventListener("change", event => {
+    if (event.target.name === "platform") manual = false;
+    render();
+  });
+  switchMethod.addEventListener("click", () => {
+    manual = !manual;
+    render();
+    if (manual) select(".variants:not([hidden]) input:checked").focus();
+    else select("#terminal-install button").focus();
+  });
   render();
   select("#picker").hidden = false;
 
@@ -140,6 +174,7 @@
   for (const code of root.querySelectorAll("pre code")) {
     const copy = document.createElement("button");
     copy.type = "button";
+    if (terminal.contains(code)) copy.className = "get-app";
     copy.textContent = "Copy";
     copy.setAttribute("aria-live", "polite");
     let timer;
