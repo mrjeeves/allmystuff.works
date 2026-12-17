@@ -40,11 +40,11 @@ Neither guarantees an offline copy. Use the desktop app to sync a local folder.
 
 ### Build and publish
 
-The runtime was built from [AMS 27c83397](https://github.com/mrjeeves/AllMyStuff/commit/27c833975cd6ba0d4bd4f0f66af8034652223327),
+The runtime was built from [AMS ee794060](https://github.com/mrjeeves/AllMyStuff/commit/ee7940607cefc3ed4accc20cf6cd618ec29877cc),
 which includes [the phone notification setup fix](https://github.com/mrjeeves/AllMyStuff/pull/395)
 on top of v0.5.8. Use that commit to reproduce the browser build.
 
-1. Follow the [AMS browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/27c833975cd6ba0d4bd4f0f66af8034652223327/gui/BROWSER.md).
+1. Follow the [AMS browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/ee7940607cefc3ed4accc20cf6cd618ec29877cc/gui/BROWSER.md).
    Build and test the selected revision, or download its tested
    `allmystuff-browser` artifact from AMS CI.
 2. On a website branch, replace `app/runtime/` in full with
@@ -69,7 +69,9 @@ on top of v0.5.8. Use that commit to reproduce the browser build.
    while the phone app is closed, include a computer running desktop AMS.
 2. **Phone** — Scan the first square with your Camera app, or visit
    [allmystuff.works/app](https://allmystuff.works/app/). Tap **Add to Home
-   Screen**. On iPhone leave **Open as Web App** on if shown. Open the
+   Screen**. On Android, open the link in Chrome before installing if you
+   want Chat alerts. Samsung Internet can fail to show a notification prompt
+   in an installed app. On iPhone leave **Open as Web App** on if shown. Open the
    new AllMyStuff icon, name the phone and tap **Next · Link to PC**.
    Linking a tab can leave you without alerts when you close it.
 3. **PC** — Click **I opened the app**. If prompted, name your computer
@@ -86,6 +88,13 @@ on top of v0.5.8. Use that commit to reproduce the browser build.
    You can tap **Not now** at any point and keep using your linked phone.
    If you’ve already allowed alerts, pairing can finish in the background.
    Open **Settings → Notifications** to check the sender or try again.
+
+   If Android never asks, check **Android Settings → Apps → AllMyStuff →
+   Notifications**, then return to the web app. If you switch browsers, the
+   new browser needs its own link. Keep the existing one until delivery works.
+   To check delivery, close the phone app and have someone send a new Chat
+   message while the paired PC is online. The local test button only checks
+   whether this browser can display a notification.
 
 Both devices need internet. A call invitation uses the same generic alert
 as a Chat message. Open the conversation and tap **Join**, or choose
