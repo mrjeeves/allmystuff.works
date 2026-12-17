@@ -10,7 +10,7 @@ the website and preview images. The browser stores device data by origin.
 
 ## Refresh the browser runtime
 
-The browser targets [AllMyStuff v0.5.7](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.7)
+The browser targets [AllMyStuff v0.5.8](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.8)
 with [MyOwnMesh v0.4.2](https://github.com/mrjeeves/MyOwnMesh/tree/v0.4.2). It includes [notifications](https://github.com/mrjeeves/AllMyStuff/pull/373),
 [Chat attachments, emoji and push delivery](https://github.com/mrjeeves/AllMyStuff/pull/375),
 [conversation sync and handoff](https://github.com/mrjeeves/AllMyStuff/pull/376),
@@ -40,12 +40,11 @@ Neither guarantees an offline copy. Use the desktop app to sync a local folder.
 
 ### Build and publish
 
-The runtime is based on [the AMS v0.5.7 tag](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.7)
-at [9f94df6](https://github.com/mrjeeves/AllMyStuff/commit/9f94df61b79ac2423fcd88e4f85486f144194057).
-The web UI includes [the hosted agent skill URL](https://github.com/mrjeeves/AllMyStuff/commit/de7e805660a0884107f77786e50818bb251feddc).
-The WebAssembly modules and their bindings are unchanged.
+The runtime was built from [AMS 27c83397](https://github.com/mrjeeves/AllMyStuff/commit/27c833975cd6ba0d4bd4f0f66af8034652223327),
+which includes [the phone notification setup fix](https://github.com/mrjeeves/AllMyStuff/pull/395)
+on top of v0.5.8. Use that commit to reproduce the browser build.
 
-1. Follow the [AMS browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/v0.5.7/gui/BROWSER.md).
+1. Follow the [AMS browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/27c833975cd6ba0d4bd4f0f66af8034652223327/gui/BROWSER.md).
    Build and test the selected revision, or download its tested
    `allmystuff-browser` artifact from AMS CI.
 2. On a website branch, replace `app/runtime/` in full with
@@ -79,10 +78,14 @@ The WebAssembly modules and their bindings are unchanged.
    scan the new square. Only do this on your own PC.
 5. **PC** — Type the six digits shown on the phone. Click **Add this phone**.
    This gives your phone access to your devices.
-6. **Phone** — Tap **Turn on notifications**, then **Allow**. Leave the app
-   open until you see the name of an online PC under **Ready for Chat alerts**.
-   Keep that PC awake, online and running AllMyStuff. **Settings → Always On**
-   can keep it running after the window closes.
+6. **Phone** — Your device is linked. For Chat alerts, tap **Turn on
+   notifications**, then **Allow**. **Ready for Chat alerts** shows the
+   name of a paired PC. Keep that PC awake, online and running AllMyStuff.
+   **Settings → Always On** can keep it running after the window closes.
+
+   You can tap **Not now** at any point and keep using your linked phone.
+   If you’ve already allowed alerts, pairing can finish in the background.
+   Open **Settings → Notifications** to check the sender or try again.
 
 Both devices need internet. A call invitation uses the same generic alert
 as a Chat message. Open the conversation and tap **Join**, or choose
