@@ -10,7 +10,7 @@ the website and preview images. The browser stores device data by origin.
 
 ## Refresh the browser runtime
 
-The browser targets [AllMyStuff v0.5.9](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.9)
+The browser targets [AllMyStuff v0.5.10](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.10)
 with [MyOwnMesh v0.4.5](https://github.com/mrjeeves/MyOwnMesh/tree/v0.4.5). It includes [notifications](https://github.com/mrjeeves/AllMyStuff/pull/373),
 [Chat attachments, emoji and push delivery](https://github.com/mrjeeves/AllMyStuff/pull/375),
 [conversation sync and handoff](https://github.com/mrjeeves/AllMyStuff/pull/376),
@@ -18,7 +18,7 @@ with [MyOwnMesh v0.4.5](https://github.com/mrjeeves/MyOwnMesh/tree/v0.4.5). It i
 [Chat delivery recovery](https://github.com/mrjeeves/AllMyStuff/pull/378),
 and [phone setup, invitations and Connect Number](https://github.com/mrjeeves/AllMyStuff/pull/380).
 
-In 0.5.9 the browser runs the [shared MyOwnMesh protocol](https://github.com/mrjeeves/AllMyStuff/pull/399)
+The browser runs the [shared MyOwnMesh protocol](https://github.com/mrjeeves/AllMyStuff/pull/399)
 in WebAssembly. Browser APIs handle WebRTC, storage and device permissions.
 An established peer connection can keep working through a signaling outage.
 New connections still need signaling.
@@ -45,12 +45,12 @@ Neither guarantees an offline copy. Use the desktop app to sync a local folder.
 
 ### Build and publish
 
-This browser build uses [AMS v0.5.9](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.9)
-with [browser updates, mesh recovery and shared Fleet settings](https://github.com/mrjeeves/AllMyStuff/commit/efa071a2aa4cc8dfbf85fe22045275978eeddd70).
+This browser build uses [AMS v0.5.10](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.10)
+with [browser updates, mesh recovery and shared Fleet settings](https://github.com/mrjeeves/AllMyStuff/pull/403).
 It includes the [Android notification setup fix](https://github.com/mrjeeves/AllMyStuff/pull/395).
 Both WebAssembly modules and the UI come from the same build.
 
-1. Follow the [AMS browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/efa071a2aa4cc8dfbf85fe22045275978eeddd70/gui/BROWSER.md).
+1. Follow the [AMS browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/v0.5.10/gui/BROWSER.md).
    Build and test the selected revision, or download its tested
    `allmystuff-browser` artifact from AMS CI.
 2. On a website branch, replace `app/runtime/` in full with

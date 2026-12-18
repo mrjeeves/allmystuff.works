@@ -379,7 +379,7 @@ function X(e, t = (n) => {
     }
   };
 }
-const Nt = "0.5.9";
+const Nt = "0.5.10";
 async function On(e) {
   const { invoke: t } = await import("./core-BGGCaPHL.js").then((r) => r.c), n = R("sharing_connection");
   return n ? await n({ payload: e }) : t("sharing_connection", { payload: e });
