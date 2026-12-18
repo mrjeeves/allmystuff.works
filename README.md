@@ -10,13 +10,18 @@ the website and preview images. The browser stores device data by origin.
 
 ## Refresh the browser runtime
 
-The browser targets [AllMyStuff v0.5.8](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.8)
-with [MyOwnMesh v0.4.2](https://github.com/mrjeeves/MyOwnMesh/tree/v0.4.2). It includes [notifications](https://github.com/mrjeeves/AllMyStuff/pull/373),
+The browser targets [AllMyStuff v0.5.9](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.9)
+with [MyOwnMesh v0.4.5](https://github.com/mrjeeves/MyOwnMesh/tree/v0.4.5). It includes [notifications](https://github.com/mrjeeves/AllMyStuff/pull/373),
 [Chat attachments, emoji and push delivery](https://github.com/mrjeeves/AllMyStuff/pull/375),
 [conversation sync and handoff](https://github.com/mrjeeves/AllMyStuff/pull/376),
 [encrypted Chat v2 and resource cards](https://github.com/mrjeeves/AllMyStuff/pull/377),
 [Chat delivery recovery](https://github.com/mrjeeves/AllMyStuff/pull/378),
 and [phone setup, invitations and Connect Number](https://github.com/mrjeeves/AllMyStuff/pull/380).
+
+In 0.5.9 the browser runs the [shared MyOwnMesh protocol](https://github.com/mrjeeves/AllMyStuff/pull/399)
+in WebAssembly. Browser APIs handle WebRTC, storage and device permissions.
+An established peer connection can keep working through a signaling outage.
+New connections still need signaling.
 
 [Remote Control in 0.5.7](https://github.com/mrjeeves/AllMyStuff/pull/388)
 reconnects open consoles and popouts when an authorized device returns.
@@ -40,11 +45,12 @@ Neither guarantees an offline copy. Use the desktop app to sync a local folder.
 
 ### Build and publish
 
-The runtime was built from [AMS ee794060](https://github.com/mrjeeves/AllMyStuff/commit/ee7940607cefc3ed4accc20cf6cd618ec29877cc),
-which includes [the phone notification setup fix](https://github.com/mrjeeves/AllMyStuff/pull/395)
-on top of v0.5.8. Use that commit to reproduce the browser build.
+The runtime comes directly from the [AMS v0.5.9 tag](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.9)
+at [13348fcd](https://github.com/mrjeeves/AllMyStuff/commit/13348fcd83a12de667e197d92a22588b125f4576).
+It includes the [Android notification setup fix](https://github.com/mrjeeves/AllMyStuff/pull/395).
+Both WebAssembly modules and the UI come from the same build.
 
-1. Follow the [AMS browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/ee7940607cefc3ed4accc20cf6cd618ec29877cc/gui/BROWSER.md).
+1. Follow the [AMS browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/v0.5.9/gui/BROWSER.md).
    Build and test the selected revision, or download its tested
    `allmystuff-browser` artifact from AMS CI.
 2. On a website branch, replace `app/runtime/` in full with
@@ -227,7 +233,8 @@ copy alone does not count as a destination receipt.
 **Take photo** to use the camera inside Chat, **Photo library** to add
 several pictures, or **Choose files**. Review the attachments, remove any
 you don't want, then tap **Send**. The caption goes with the first item.
-You can also drop files or paste a screenshot. The browser
+You can also drop files or paste a screenshot. Open a photo to zoom and
+pan, then choose **Fit** to reset the view. The browser
 stores outgoing copies in IndexedDB. Keep the sending app open while others
 download. The browser has no native Fleetfiles replication or OS trash.
 Set a local limit in **Settings → Chat**. Downloads use the shared file
@@ -258,7 +265,7 @@ Room conversations still last for the session.
 ## Browser identity and data protection
 
 For connections to compatible peers, the browser uses
-[MyOwnMesh v0.4.2 framing](https://github.com/mrjeeves/MyOwnMesh/blob/v0.4.2/crates/myownmesh-core/src/transport/hybrid.rs)
+[MyOwnMesh v0.4.5 framing](https://github.com/mrjeeves/MyOwnMesh/blob/v0.4.5/crates/myownmesh-protocol/src/hybrid.rs)
 and hybrid TLS 1.3 (X25519MLKEM768) for the ordered WebRTC data channel.
 The browser reuses the saved Ed25519 identity to authenticate the session.
 A peer that advertises hybrid support must supply a valid signed proof.
@@ -285,6 +292,12 @@ with MJPEG if no picture arrives within five seconds in a visible tab.
 The browser uses one video track and one audio track per peer. Additional
 sources and devices without a matching track use the existing MJPEG and
 PCM channels. Browser screen sharing still uses the browser picker below.
+
+With control permission on a compatible desktop, choose **Open Toolbox**
+under **Remote Control**. On a phone, remote tools and dialogs stack in the
+same tab. Use **Close** to dismiss the front window and **Back** in Toolbox
+to return to the app. During a support session, switch between **Toolbox**
+and **Chat** without leaving the session.
 
 To view a claimed desktop browser, leave its AMS tab open and choose the
 browser device in **Remote Control** on another device in the same fleet.
