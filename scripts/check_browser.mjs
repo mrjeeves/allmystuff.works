@@ -8,7 +8,7 @@ import { test } from "node:test";
 import {
   BrowserRouteSession, BrowserTls, browser_chat, browser_chat_channel, browser_chat_proof,
   browser_fleet_commit, browser_fleet_network, browser_fleet_payload, browser_verify_fleet,
-  browser_chat_thread, browser_incoming_key, browser_profile, initSync,
+  browser_chat_thread, browser_incoming_key, browser_profile, initSync, mesh_display_id,
 } from "../app/runtime/ams-browser-core.js";
 
 import { ChatDevice, initSync as initChat } from "../app/runtime/ams-chat-v2.js";
@@ -36,6 +36,11 @@ async function identity() {
 
 const [alice, bob, other] = await Promise.all([identity(), identity(), identity()]);
 
+test("existing browser device IDs keep their display suffix", () => {
+  const suffix = createHash("sha256").update(alice.id).digest("hex").slice(0, 5).toUpperCase();
+  assert.equal(mesh_display_id(alice.id), alice.id + "-" + suffix);
+});
+
 function pair(t, server = bob) {
   const client = new BrowserTls(alice.pkcs8.slice(), bob.id, true);
   const host = new BrowserTls(server.pkcs8.slice(), alice.id, false);
@@ -49,7 +54,7 @@ function pair(t, server = bob) {
 test("browser UI, peer profile and website agree on the AMS release", async () => {
   const encoded = browser_profile(alice.id, "Browser", 1, Date.now(), JSON.stringify({capabilities: [], claimable: false}));
   const profile = JSON.parse(encoded);
-  assert.equal(profile.version, "0.5.8");
+  assert.equal(profile.version, "0.5.9");
   // Follow the imports in the shipped app so a stale chunk cannot satisfy this check.
   const runtime = new URL("../app/runtime/", import.meta.url);
   const app = await readFile(new URL("ams-app.js", runtime), "utf8");
@@ -59,7 +64,10 @@ test("browser UI, peer profile and website agree on the AMS release", async () =
   const ui = await import(entry.href);
   assert.ok(Object.values(ui).includes(profile.version), "UI must export the advertised version");
   const homepage = await readFile(new URL("../index.html", import.meta.url), "utf8");
-  assert.ok(homepage.includes(`AllMyStuff v${profile.version} <span>MyOwnMesh v0.4.2</span>`));
+  const mesh = "v0.4.5";
+  assert.ok(homepage.includes(`AllMyStuff v${profile.version} <span>MyOwnMesh ${mesh}</span>`));
+  const layers = await readFile(new URL("../layers/index.html", import.meta.url), "utf8");
+  assert.ok(layers.includes(`/blob/${mesh}/crates/myownmesh-protocol/src/hybrid.rs`));
   const chat = await readFile(new URL("../features/chat/index.html", import.meta.url), "utf8");
   assert.ok(chat.includes("/blob/v" + profile.version + "/docs/CHAT.md"));
   assert.ok(profile.features.includes("chat-v2"));
@@ -71,11 +79,11 @@ async function signedFleet() {
   const secret = "ab".repeat(32);
   const network = browser_fleet_network(secret);
   let at = 100;
-  const change = async (previous, action, target = "") => {
+  const change = async (previous, action, target = "", now = at++) => {
     const payload = browser_fleet_payload(network, action, target);
     const signature = new Uint8Array(await crypto.subtle.sign("Ed25519", key, payload));
     const result = browser_fleet_commit(network, alice.id, previous && JSON.stringify(previous),
-      action, target, at++, signature);
+      action, target, now, signature);
     assert.ok(result, "Could not sign " + action);
     return JSON.parse(result).proof;
   };
@@ -84,6 +92,22 @@ async function signedFleet() {
   const second = await change(first, "admit", other.id);
   return { secret, network, first, second, change };
 }
+
+test("an immediate removal and re-admission converge across stale fleet snapshots", async () => {
+  const { network, first, change } = await signedFleet();
+  const at = first.member_log[0].at;
+  const removed = await change(first, "remove", bob.id, at);
+  const rejoined = await change(removed, "admit", bob.id, at - 1);
+  const merge = (a, b) => JSON.parse(browser_verify_fleet(network, alice.id, JSON.stringify(a), JSON.stringify(b)));
+  assert.deepEqual(removed.member_log.map(t => t.at).sort((a, b) => a - b), [at, at + 1]);
+  assert.deepEqual(merge(first, removed).removed, [bob.id]);
+  assert.deepEqual(merge(removed, first).proof, removed);
+  assert.deepEqual(rejoined.member_log.map(t => t.at).sort((a, b) => a - b), [at, at + 1, at + 2]);
+  for (const stale of [removed, first]) {
+    assert.equal(merge(stale, rejoined).roles[bob.id], "member");
+    assert.deepEqual(merge(rejoined, stale).proof, rejoined);
+  }
+});
 
 function duplicateGrant(proof) {
   return { ...proof, member_log: [...proof.member_log, proof.member_log[0]] };
@@ -185,15 +209,18 @@ test("hybrid TLS carries fragmented frames in both directions and rejects tamper
   const prefix = Uint8Array.of(0, 77, 79, 77, 84, 76, 83, 1);
   const data = new Uint8Array(256 * 1024).fill(65);
   for (const [sender, receiver] of [[client, host], [host, client]]) {
-    const wire = sender.seal(data);
-    assert.deepEqual(wire.slice(0, prefix.length), prefix);
-    assert.equal(Buffer.from(wire).includes(data.subarray(0, 128)), false);
-    for (let i = prefix.length; i < wire.length; i += 65535 - prefix.length) {
-      const payload = wire.subarray(i, i + 65535 - prefix.length);
-      const frame = receiver.open(Buffer.concat([prefix, payload]));
-      if (i + payload.length < wire.length) assert.equal(frame, undefined);
-      else assert.deepEqual(frame, data);
+    let count = 0;
+    let received;
+    for (let packet = sender.seal(data); packet; packet = sender.flight()) {
+      count++;
+      assert.ok(packet.length <= 65535);
+      assert.deepEqual(packet.slice(0, prefix.length), prefix);
+      assert.equal(Buffer.from(packet).includes(data.subarray(0, 128)), false);
+      assert.equal(received, undefined);
+      received = receiver.open(packet);
     }
+    assert.ok(count > 1);
+    assert.deepEqual(received, data);
   }
   const altered = client.seal(data.subarray(0, 128));
   altered[altered.length - 1] ^= 1;

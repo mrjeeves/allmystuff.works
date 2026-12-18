@@ -56,6 +56,185 @@ export class BrowserAudioFrame {
 }
 if (Symbol.dispose) BrowserAudioFrame.prototype[Symbol.dispose] = BrowserAudioFrame.prototype.free;
 
+export class BrowserHandshake {
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        BrowserHandshakeFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_browserhandshake_free(ptr, 0);
+    }
+    /**
+     * @param {string} raw
+     * @param {string} fingerprint
+     * @param {Uint8Array} pkcs8
+     * @returns {string}
+     */
+    answer(raw, fingerprint, pkcs8) {
+        let deferred5_0;
+        let deferred5_1;
+        try {
+            const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
+            const ptr0 = passStringToWasm0(raw, wasm.__wbindgen_export2, wasm.__wbindgen_export3);
+            const len0 = WASM_VECTOR_LEN;
+            const ptr1 = passStringToWasm0(fingerprint, wasm.__wbindgen_export2, wasm.__wbindgen_export3);
+            const len1 = WASM_VECTOR_LEN;
+            var ptr2 = passArray8ToWasm0(pkcs8, wasm.__wbindgen_export2);
+            var len2 = WASM_VECTOR_LEN;
+            wasm.browserhandshake_answer(retptr, this.__wbg_ptr, ptr0, len0, ptr1, len1, ptr2, len2, addHeapObject(pkcs8));
+            var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
+            var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
+            var r2 = getDataViewMemory0().getInt32(retptr + 4 * 2, true);
+            var r3 = getDataViewMemory0().getInt32(retptr + 4 * 3, true);
+            var ptr4 = r0;
+            var len4 = r1;
+            if (r3) {
+                ptr4 = 0; len4 = 0;
+                throw takeObject(r2);
+            }
+            deferred5_0 = ptr4;
+            deferred5_1 = len4;
+            return getStringFromWasm0(ptr4, len4);
+        } finally {
+            wasm.__wbindgen_add_to_stack_pointer(16);
+            wasm.__wbindgen_export4(deferred5_0, deferred5_1, 1);
+        }
+    }
+    /**
+     * @param {string} label
+     * @param {string} code
+     * @param {string} capabilities
+     * @param {boolean} governance
+     * @returns {string}
+     */
+    hello(label, code, capabilities, governance) {
+        let deferred5_0;
+        let deferred5_1;
+        try {
+            const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
+            const ptr0 = passStringToWasm0(label, wasm.__wbindgen_export2, wasm.__wbindgen_export3);
+            const len0 = WASM_VECTOR_LEN;
+            const ptr1 = passStringToWasm0(code, wasm.__wbindgen_export2, wasm.__wbindgen_export3);
+            const len1 = WASM_VECTOR_LEN;
+            const ptr2 = passStringToWasm0(capabilities, wasm.__wbindgen_export2, wasm.__wbindgen_export3);
+            const len2 = WASM_VECTOR_LEN;
+            wasm.browserhandshake_hello(retptr, this.__wbg_ptr, ptr0, len0, ptr1, len1, ptr2, len2, governance);
+            var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
+            var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
+            var r2 = getDataViewMemory0().getInt32(retptr + 4 * 2, true);
+            var r3 = getDataViewMemory0().getInt32(retptr + 4 * 3, true);
+            var ptr4 = r0;
+            var len4 = r1;
+            if (r3) {
+                ptr4 = 0; len4 = 0;
+                throw takeObject(r2);
+            }
+            deferred5_0 = ptr4;
+            deferred5_1 = len4;
+            return getStringFromWasm0(ptr4, len4);
+        } finally {
+            wasm.__wbindgen_add_to_stack_pointer(16);
+            wasm.__wbindgen_export4(deferred5_0, deferred5_1, 1);
+        }
+    }
+    /**
+     * @param {string} local
+     * @param {string} peer
+     * @param {string} nonce
+     */
+    constructor(local, peer, nonce) {
+        try {
+            const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
+            const ptr0 = passStringToWasm0(local, wasm.__wbindgen_export2, wasm.__wbindgen_export3);
+            const len0 = WASM_VECTOR_LEN;
+            const ptr1 = passStringToWasm0(peer, wasm.__wbindgen_export2, wasm.__wbindgen_export3);
+            const len1 = WASM_VECTOR_LEN;
+            const ptr2 = passStringToWasm0(nonce, wasm.__wbindgen_export2, wasm.__wbindgen_export3);
+            const len2 = WASM_VECTOR_LEN;
+            wasm.browserhandshake_new(retptr, ptr0, len0, ptr1, len1, ptr2, len2);
+            var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
+            var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
+            var r2 = getDataViewMemory0().getInt32(retptr + 4 * 2, true);
+            if (r2) {
+                throw takeObject(r1);
+            }
+            this.__wbg_ptr = r0;
+            BrowserHandshakeFinalization.register(this, this.__wbg_ptr, this);
+            return this;
+        } finally {
+            wasm.__wbindgen_add_to_stack_pointer(16);
+        }
+    }
+    /**
+     * @param {string} raw
+     * @param {string} fingerprint
+     * @param {boolean} offerer
+     * @returns {BrowserTls | undefined}
+     */
+    verify(raw, fingerprint, offerer) {
+        try {
+            const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
+            const ptr0 = passStringToWasm0(raw, wasm.__wbindgen_export2, wasm.__wbindgen_export3);
+            const len0 = WASM_VECTOR_LEN;
+            const ptr1 = passStringToWasm0(fingerprint, wasm.__wbindgen_export2, wasm.__wbindgen_export3);
+            const len1 = WASM_VECTOR_LEN;
+            wasm.browserhandshake_verify(retptr, this.__wbg_ptr, ptr0, len0, ptr1, len1, offerer);
+            var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
+            var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
+            var r2 = getDataViewMemory0().getInt32(retptr + 4 * 2, true);
+            if (r2) {
+                throw takeObject(r1);
+            }
+            return r0 === 0 ? undefined : BrowserTls.__wrap(r0);
+        } finally {
+            wasm.__wbindgen_add_to_stack_pointer(16);
+        }
+    }
+}
+if (Symbol.dispose) BrowserHandshake.prototype[Symbol.dispose] = BrowserHandshake.prototype.free;
+
+export class BrowserRelayRetry {
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        BrowserRelayRetryFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_browserrelayretry_free(ptr, 0);
+    }
+    /**
+     * @param {string} mesh
+     * @param {string} device
+     * @param {string} relay
+     */
+    constructor(mesh, device, relay) {
+        const ptr0 = passStringToWasm0(mesh, wasm.__wbindgen_export2, wasm.__wbindgen_export3);
+        const len0 = WASM_VECTOR_LEN;
+        const ptr1 = passStringToWasm0(device, wasm.__wbindgen_export2, wasm.__wbindgen_export3);
+        const len1 = WASM_VECTOR_LEN;
+        const ptr2 = passStringToWasm0(relay, wasm.__wbindgen_export2, wasm.__wbindgen_export3);
+        const len2 = WASM_VECTOR_LEN;
+        const ret = wasm.browserrelayretry_new(ptr0, len0, ptr1, len1, ptr2, len2);
+        this.__wbg_ptr = ret;
+        BrowserRelayRetryFinalization.register(this, this.__wbg_ptr, this);
+        return this;
+    }
+    /**
+     * @param {number} admitted_ms
+     * @returns {number}
+     */
+    retry_ms(admitted_ms) {
+        const ret = wasm.browserrelayretry_retry_ms(this.__wbg_ptr, admitted_ms);
+        return ret >>> 0;
+    }
+}
+if (Symbol.dispose) BrowserRelayRetry.prototype[Symbol.dispose] = BrowserRelayRetry.prototype.free;
+
 export class BrowserRouteSession {
     __destroy_into_raw() {
         const ptr = this.__wbg_ptr;
@@ -705,6 +884,12 @@ export class BrowserTerminalFrame {
 if (Symbol.dispose) BrowserTerminalFrame.prototype[Symbol.dispose] = BrowserTerminalFrame.prototype.free;
 
 export class BrowserTls {
+    static __wrap(ptr) {
+        const obj = Object.create(BrowserTls.prototype);
+        obj.__wbg_ptr = ptr;
+        BrowserTlsFinalization.register(obj, obj.__wbg_ptr, obj);
+        return obj;
+    }
     __destroy_into_raw() {
         const ptr = this.__wbg_ptr;
         this.__wbg_ptr = 0;
@@ -820,6 +1005,101 @@ export class BrowserTls {
     }
 }
 if (Symbol.dispose) BrowserTls.prototype[Symbol.dispose] = BrowserTls.prototype.free;
+
+export class BrowserVenue {
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        BrowserVenueFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_browservenue_free(ptr, 0);
+    }
+    /**
+     * @param {string} mesh
+     * @param {string} device
+     */
+    constructor(mesh, device) {
+        const ptr0 = passStringToWasm0(mesh, wasm.__wbindgen_export2, wasm.__wbindgen_export3);
+        const len0 = WASM_VECTOR_LEN;
+        const ptr1 = passStringToWasm0(device, wasm.__wbindgen_export2, wasm.__wbindgen_export3);
+        const len1 = WASM_VECTOR_LEN;
+        const ret = wasm.browservenue_new(ptr0, len0, ptr1, len1);
+        this.__wbg_ptr = ret;
+        BrowserVenueFinalization.register(this, this.__wbg_ptr, this);
+        return this;
+    }
+    /**
+     * @param {string | null | undefined} to
+     * @param {string} json
+     * @param {number} now
+     * @returns {string | undefined}
+     */
+    publish(to, json, now) {
+        try {
+            const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
+            var ptr0 = isLikeNone(to) ? 0 : passStringToWasm0(to, wasm.__wbindgen_export2, wasm.__wbindgen_export3);
+            var len0 = WASM_VECTOR_LEN;
+            const ptr1 = passStringToWasm0(json, wasm.__wbindgen_export2, wasm.__wbindgen_export3);
+            const len1 = WASM_VECTOR_LEN;
+            wasm.browservenue_publish(retptr, this.__wbg_ptr, ptr0, len0, ptr1, len1, now);
+            var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
+            var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
+            let v3;
+            if (r0 !== 0) {
+                v3 = getStringFromWasm0(r0, r1).slice();
+                wasm.__wbindgen_export4(r0, r1 * 1, 1);
+            }
+            return v3;
+        } finally {
+            wasm.__wbindgen_add_to_stack_pointer(16);
+        }
+    }
+    /**
+     * @param {string} raw
+     * @param {number} now
+     * @returns {string | undefined}
+     */
+    receive(raw, now) {
+        try {
+            const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
+            const ptr0 = passStringToWasm0(raw, wasm.__wbindgen_export2, wasm.__wbindgen_export3);
+            const len0 = WASM_VECTOR_LEN;
+            wasm.browservenue_receive(retptr, this.__wbg_ptr, ptr0, len0, now);
+            var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
+            var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
+            let v2;
+            if (r0 !== 0) {
+                v2 = getStringFromWasm0(r0, r1).slice();
+                wasm.__wbindgen_export4(r0, r1 * 1, 1);
+            }
+            return v2;
+        } finally {
+            wasm.__wbindgen_add_to_stack_pointer(16);
+        }
+    }
+    /**
+     * @param {number} now
+     * @param {boolean} discovery
+     * @returns {string[]}
+     */
+    subscriptions(now, discovery) {
+        try {
+            const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
+            wasm.browservenue_subscriptions(retptr, this.__wbg_ptr, now, discovery);
+            var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
+            var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
+            var v1 = getArrayJsValueFromWasm0(r0, r1).slice();
+            wasm.__wbindgen_export4(r0, r1 * 4, 4);
+            return v1;
+        } finally {
+            wasm.__wbindgen_add_to_stack_pointer(16);
+        }
+    }
+}
+if (Symbol.dispose) BrowserVenue.prototype[Symbol.dispose] = BrowserVenue.prototype.free;
 
 export class BrowserVideoFrame {
     static __wrap(ptr) {
@@ -1151,8 +1431,6 @@ export function browser_fleet_commit(network, signer, previous, action, target, 
 }
 
 /**
- * Mirrors Ownership::fleet_display_id. This is public grouping metadata,
- * separate from the network identifier and the signed membership proof.
  * @param {string} key
  * @returns {string}
  */
@@ -1748,6 +2026,54 @@ export function browser_verify_fleet(network, claimer, previous, incoming) {
         wasm.__wbindgen_add_to_stack_pointer(16);
     }
 }
+
+/**
+ * @param {string} raw
+ * @returns {string}
+ */
+export function mesh_display_id(raw) {
+    let deferred3_0;
+    let deferred3_1;
+    try {
+        const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
+        const ptr0 = passStringToWasm0(raw, wasm.__wbindgen_export2, wasm.__wbindgen_export3);
+        const len0 = WASM_VECTOR_LEN;
+        wasm.mesh_display_id(retptr, ptr0, len0);
+        var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
+        var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
+        var r2 = getDataViewMemory0().getInt32(retptr + 4 * 2, true);
+        var r3 = getDataViewMemory0().getInt32(retptr + 4 * 3, true);
+        var ptr2 = r0;
+        var len2 = r1;
+        if (r3) {
+            ptr2 = 0; len2 = 0;
+            throw takeObject(r2);
+        }
+        deferred3_0 = ptr2;
+        deferred3_1 = len2;
+        return getStringFromWasm0(ptr2, len2);
+    } finally {
+        wasm.__wbindgen_add_to_stack_pointer(16);
+        wasm.__wbindgen_export4(deferred3_0, deferred3_1, 1);
+    }
+}
+
+/**
+ * @returns {number}
+ */
+export function mesh_heartbeat_ms() {
+    const ret = wasm.mesh_heartbeat_ms();
+    return ret >>> 0;
+}
+
+/**
+ * @param {number} silence_ms
+ * @returns {boolean}
+ */
+export function mesh_peer_timed_out(silence_ms) {
+    const ret = wasm.mesh_peer_timed_out(silence_ms);
+    return ret !== 0;
+}
 function __wbg_get_imports() {
     const import0 = {
         __proto__: null,
@@ -1870,6 +2196,12 @@ function __wbg_get_imports() {
 const BrowserAudioFrameFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_browseraudioframe_free(ptr, 1));
+const BrowserHandshakeFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_browserhandshake_free(ptr, 1));
+const BrowserRelayRetryFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_browserrelayretry_free(ptr, 1));
 const BrowserRouteSessionFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_browserroutesession_free(ptr, 1));
@@ -1882,6 +2214,9 @@ const BrowserTerminalFrameFinalization = (typeof FinalizationRegistry === 'undef
 const BrowserTlsFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_browsertls_free(ptr, 1));
+const BrowserVenueFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_browservenue_free(ptr, 1));
 const BrowserVideoFrameFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_browservideoframe_free(ptr, 1));
@@ -1904,6 +2239,16 @@ function dropObject(idx) {
 function getArrayI16FromWasm0(ptr, len) {
     ptr = ptr >>> 0;
     return getInt16ArrayMemory0().subarray(ptr / 2, ptr / 2 + len);
+}
+
+function getArrayJsValueFromWasm0(ptr, len) {
+    ptr = ptr >>> 0;
+    const mem = getDataViewMemory0();
+    const result = [];
+    for (let i = ptr; i < ptr + 4 * len; i += 4) {
+        result.push(takeObject(mem.getUint32(i, true)));
+    }
+    return result;
 }
 
 function getArrayU8FromWasm0(ptr, len) {
