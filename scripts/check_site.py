@@ -65,8 +65,21 @@ def check_browser_runtime() -> list[str]:
         "ams-browser-core.js", "ams-browser-core_bg.wasm",
         "ams-chat-v2.js", "ams-chat-v2_bg.wasm",
     }
-    refresh = (ROOT / "assets/pull-refresh.js").read_text(encoding="utf-8")
-    required.update(re.findall(r'"app/runtime/([\w.-]+)"', refresh))
+    # Stable entry points use the launch page's build id, including web-only
+    # rebuilds of the same desktop release. Never publish an unstamped shell.
+    launch = (ROOT / "app/index.html").read_text(encoding="utf-8")
+    loader = (ROOT / "assets/browser-app.js").read_text(encoding="utf-8")
+    stamp = re.search(r'<meta name="ams-build" content="([\w.-]+\+[0-9a-f]{16})">', launch)
+    if not stamp:
+        errors.append("Missing browser build id")
+    else:
+        for source, names in [
+            (launch, ("browser-app.js", "home-screen.css", "pull-refresh.css", "app-start.css")),
+            (loader, ("ams-app.js", "ams-app.css", "home-screen.js", "pull-refresh.js")),
+        ]:
+            for name in names:
+                if f'{name}?build={stamp[1]}"' not in source:
+                    errors.append(f"Stale browser asset reference: {name}")
     # Check static and dynamic module imports as well as wasm-bindgen's URL.
     modules = re.compile(r"""(?:\bfrom\s+|\bimport\s*\(?\s*|\bnew URL\(\s*)["']\./([\w.-]+\.(?:js|wasm))["']""")
     for script in runtime.glob("*.js"):
@@ -153,7 +166,7 @@ def main() -> int:
         # Resolve document-relative resources like browser app screenshots from <base>.
         base = resolve_reference(page, parser.base) or page
         loader = "assets/browser-app.js"
-        mounts_app = ("src", loader) in parser.references
+        mounts_app = any(attr == "src" and urlsplit(value).path == loader for attr, value in parser.references)
         if mounts_app != (page == ROOT / "app/index.html"):
             errors.append(f"{page.relative_to(ROOT)}: only /app/ should load the browser app.")
         if mounts_app:
