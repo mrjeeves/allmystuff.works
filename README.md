@@ -46,11 +46,11 @@ Neither guarantees an offline copy. Use the desktop app to sync a local folder.
 ### Build and publish
 
 This browser build uses [AMS v0.5.9](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.9)
-with the [web updater and mesh recovery changes](https://github.com/mrjeeves/AllMyStuff/commit/ef4e0465e4816088ded6f72d234654fdfd325322).
+with [browser updates, mesh recovery and shared Fleet settings](https://github.com/mrjeeves/AllMyStuff/commit/efa071a2aa4cc8dfbf85fe22045275978eeddd70).
 It includes the [Android notification setup fix](https://github.com/mrjeeves/AllMyStuff/pull/395).
 Both WebAssembly modules and the UI come from the same build.
 
-1. Follow the [AMS browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/ef4e0465e4816088ded6f72d234654fdfd325322/gui/BROWSER.md).
+1. Follow the [AMS browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/efa071a2aa4cc8dfbf85fe22045275978eeddd70/gui/BROWSER.md).
    Build and test the selected revision, or download its tested
    `allmystuff-browser` artifact from AMS CI.
 2. On a website branch, replace `app/runtime/` in full with
@@ -133,7 +133,9 @@ drafts first. The ↻ button checks for app updates, refreshes saved meshes,
 restarts connections and rebuilds the device list without reloading the page.
 A completed refresh does not mean every peer is online.
 
-**Settings → Updates** shows the version, browser build and last check.
+On phones, Settings shows all eight sections in two rows. **Fleet** uses
+the desktop owner and device list, with browser-specific options for linking
+this device. **Updates** shows the version, browser build and last check.
 The app also checks on launch and when it returns to the foreground.
 Choose **Reload & update** to load the latest build. This ends active
 sessions and keeps your identity, meshes, files and notification settings.
