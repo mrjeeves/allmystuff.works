@@ -45,12 +45,12 @@ Neither guarantees an offline copy. Use the desktop app to sync a local folder.
 
 ### Build and publish
 
-The runtime comes directly from the [AMS v0.5.9 tag](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.9)
-at [13348fcd](https://github.com/mrjeeves/AllMyStuff/commit/13348fcd83a12de667e197d92a22588b125f4576).
+This browser build uses [AMS v0.5.9](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.9)
+with the [web updater and mesh recovery changes](https://github.com/mrjeeves/AllMyStuff/commit/ef4e0465e4816088ded6f72d234654fdfd325322).
 It includes the [Android notification setup fix](https://github.com/mrjeeves/AllMyStuff/pull/395).
 Both WebAssembly modules and the UI come from the same build.
 
-1. Follow the [AMS browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/v0.5.9/gui/BROWSER.md).
+1. Follow the [AMS browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/ef4e0465e4816088ded6f72d234654fdfd325322/gui/BROWSER.md).
    Build and test the selected revision, or download its tested
    `allmystuff-browser` artifact from AMS CI.
 2. On a website branch, replace `app/runtime/` in full with
@@ -129,9 +129,15 @@ Devices is a task in the sidebar. The app restores the last task or tab,
 including the device graph from an older browser session. On mobile, pull
 down from the top of a task or the device list and release to reload
 the web app. This checks for updated app files before reloading. Save any
-drafts first. The ↻ button refreshes the saved mesh list, restarts the
-connections and rebuilds the device list without reloading the page.
+drafts first. The ↻ button checks for app updates, refreshes saved meshes,
+restarts connections and rebuilds the device list without reloading the page.
 A completed refresh does not mean every peer is online.
+
+**Settings → Updates** shows the version, browser build and last check.
+The app also checks on launch and when it returns to the foreground.
+Choose **Reload & update** to load the latest build. This ends active
+sessions and keeps your identity, meshes, files and notification settings.
+Do not clear website data to update the app.
 
 The Home Screen icon opens `/app/` in standalone mode. On iPhone and iPad,
 leave **Open as Web App** on for a window without browser tabs. Open the
