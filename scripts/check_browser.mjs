@@ -54,7 +54,7 @@ function pair(t, server = bob) {
 test("browser UI, peer profile and website agree on the AMS release", async () => {
   const encoded = browser_profile(alice.id, "Browser", 1, Date.now(), JSON.stringify({capabilities: [], claimable: false}));
   const profile = JSON.parse(encoded);
-  assert.equal(profile.version, "0.5.12");
+  assert.equal(profile.version, "0.5.13");
   // Follow the imports in the shipped app so a stale chunk cannot satisfy this check.
   const runtime = new URL("../app/runtime/", import.meta.url);
   const app = await readFile(new URL("ams-app.js", runtime), "utf8");
@@ -64,12 +64,16 @@ test("browser UI, peer profile and website agree on the AMS release", async () =
   const ui = await import(entry.href);
   assert.ok(Object.values(ui).includes(profile.version), "UI must export the advertised version");
   const homepage = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const launch = await readFile(new URL("../app/index.html", import.meta.url), "utf8");
+  assert.ok(launch.includes(`<meta name="ams-build" content="${profile.version}+`), "update check must advertise the shipped version");
   const mesh = "v0.4.7";
   assert.ok(homepage.includes(`AllMyStuff v${profile.version} <span>MyOwnMesh ${mesh}</span>`));
   const layers = await readFile(new URL("../layers/index.html", import.meta.url), "utf8");
   assert.ok(layers.includes(`/blob/${mesh}/crates/myownmesh-protocol/src/hybrid.rs`));
   const chat = await readFile(new URL("../features/chat/index.html", import.meta.url), "utf8");
   assert.ok(chat.includes("/blob/v" + profile.version + "/docs/CHAT.md"));
+  const networking = await readFile(new URL("../features/private-networking/index.html", import.meta.url), "utf8");
+  assert.ok(networking.includes("/blob/v" + profile.version + "/docs/external-managers.md"));
   assert.ok(profile.features.includes("chat-v2"));
   assert.equal(browser_chat_channel(), "allmystuff/chat/v2");
 });

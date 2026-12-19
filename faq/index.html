@@ -173,7 +173,7 @@
         <details id="add-phone">
           <summary>How do I link my phone and get Chat alerts?</summary>
           <ol>
-            <li>On your PC, choose <strong>Start a fleet</strong> in the desktop app or <a href="../app/">web app</a>. Already set up? Choose <strong>Overview → Add phone</strong>.</li>
+            <li>On your PC, choose <strong>Start a fleet</strong> in the desktop app or <a href="../app/">web app</a>. Already have a fleet? On an owner or manager device, choose <strong>Overview → Add device → Phone or tablet</strong>.</li>
             <li>Use your phone’s Camera to scan the first square or <a href="../app/">open the web app</a>. Choose <strong>Add to Home Screen</strong>. Open the new AllMyStuff icon and name your phone. If you link the tab instead, you may miss alerts when it closes.</li>
             <li>On the PC, click <strong>I opened the app</strong>. If asked, name the PC and click <strong>Show PC code</strong>.</li>
             <li>In AllMyStuff on the phone, tap <strong>Scan PC code</strong> and scan the new square. Only scan your own PC.</li>
@@ -184,7 +184,8 @@
         </details>
         <details>
           <summary>How does a new device get claimed?</summary>
-          <p>It announces itself over mDNS on a claim channel that never leaves your LAN: no IPs to type, no cloud round-trip, and it works before the device even has the right time. On a computer, choose Make claimable first. On the owning computer, open <a href="../features/private-networking/#fleet-setup">Private networking → Fleet setup</a>, find the computer under Ready to claim and select Claim. Claiming over the internet is off by default; turn it on for a device and you claim it with a one-time ID that's only shown while it's claimable, instead of an open door. <a href="../layers/">The same-room shortcut, explained →</a></p>
+          <p>Choose <strong>Make claimable</strong> on the new computer. On an owner or manager device, open <strong>Overview → Add device → Other device</strong>. If both computers run the desktop app on the same network, local discovery uses mDNS. Choose <strong>Claim</strong> next to the new computer. In a browser or on another network, use the <a href="../features/private-networking/#fleet-setup">remote claim ID</a>. The new computer must allow remote claiming first.</p>
+          <p>If both choices are disabled, check the message in <strong>Add device</strong>. If your device is a member, ask an owner to make it a manager or use an owner or manager device. <a href="../layers/">Learn how devices connect →</a></p>
         </details>
         <details>
           <summary>Am I locked in?</summary>

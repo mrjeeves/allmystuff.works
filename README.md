@@ -10,7 +10,7 @@ the website and preview images. The browser stores device data by origin.
 
 ## Refresh the browser runtime
 
-The browser targets [AllMyStuff v0.5.12](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.12)
+The browser targets [AllMyStuff v0.5.13](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.13)
 with [MyOwnMesh v0.4.7](https://github.com/mrjeeves/MyOwnMesh/tree/v0.4.7). It includes [notifications](https://github.com/mrjeeves/AllMyStuff/pull/373),
 [Chat attachments, emoji and push delivery](https://github.com/mrjeeves/AllMyStuff/pull/375),
 [conversation sync and handoff](https://github.com/mrjeeves/AllMyStuff/pull/376),
@@ -49,12 +49,14 @@ Neither guarantees an offline copy. Use the desktop app to sync a local folder.
 
 ### Build and publish
 
-This browser build uses [AMS v0.5.12](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.12)
-with [browser updates, mesh recovery and shared Fleet settings](https://github.com/mrjeeves/AllMyStuff/pull/403).
+This browser build uses [AMS v0.5.13](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.13).
+[Owners and managers can add devices](https://github.com/mrjeeves/AllMyStuff/pull/406)
+from the browser. Members see both options and an explanation of how to request access.
+The build keeps [browser updates, mesh recovery and shared Fleet settings](https://github.com/mrjeeves/AllMyStuff/pull/403).
 It includes the [Android notification setup fix](https://github.com/mrjeeves/AllMyStuff/pull/395).
 Both WebAssembly modules and the UI come from the same build.
 
-1. Follow the [AMS browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/v0.5.12/gui/BROWSER.md).
+1. Follow the [AMS browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/v0.5.13/gui/BROWSER.md).
    Build and test the selected revision, or download its tested
    `allmystuff-browser` artifact from AMS CI.
 2. On a website branch, replace `app/runtime/` in full with
@@ -72,8 +74,8 @@ Both WebAssembly modules and the UI come from the same build.
 
 ### Link a phone
 
-1. **PC** — Choose **Start a fleet** in AllMyStuff. If you’re past setup,
-   choose **Overview → Add phone** on your fleet’s owner computer.
+1. **PC** — Choose **Start a fleet** in AllMyStuff. If you already have a fleet,
+   use an owner or manager device and choose **Overview → Add device → Phone or tablet**.
    The desktop app and a PC browser can both do this. If the browser starts
    the fleet, clearing its site data removes the owner identity. For alerts
    while the phone app is closed, include a computer running desktop AMS.
@@ -119,7 +121,7 @@ audio. If a compatible track is unavailable or already carries another
 source, the call can use MJPEG or PCM over the AMS media channel.
 
 **No camera?** Choose **Use an ID instead** in both apps. Enter the whole
-private ID on your PC. If the computer doesn’t have **Add phone**, use
+private ID on your PC. If an older app doesn’t have **Phone or tablet**, use
 **Settings → Fleet → Claim a remote device → Claim device** and choose
 **Allow once and claim** if asked. Keep both codes private. The offer
 expires after five minutes. You can start again with **New code**.
