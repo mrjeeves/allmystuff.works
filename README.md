@@ -10,8 +10,8 @@ the website and preview images. The browser stores device data by origin.
 
 ## Refresh the browser runtime
 
-The browser targets [AllMyStuff v0.5.10](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.10)
-with [MyOwnMesh v0.4.5](https://github.com/mrjeeves/MyOwnMesh/tree/v0.4.5). It includes [notifications](https://github.com/mrjeeves/AllMyStuff/pull/373),
+The browser targets [AllMyStuff v0.5.11](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.11)
+with [MyOwnMesh v0.4.6](https://github.com/mrjeeves/MyOwnMesh/tree/v0.4.6). It includes [notifications](https://github.com/mrjeeves/AllMyStuff/pull/373),
 [Chat attachments, emoji and push delivery](https://github.com/mrjeeves/AllMyStuff/pull/375),
 [conversation sync and handoff](https://github.com/mrjeeves/AllMyStuff/pull/376),
 [encrypted Chat v2 and resource cards](https://github.com/mrjeeves/AllMyStuff/pull/377),
@@ -21,7 +21,11 @@ and [phone setup, invitations and Connect Number](https://github.com/mrjeeves/Al
 The browser runs the [shared MyOwnMesh protocol](https://github.com/mrjeeves/AllMyStuff/pull/399)
 in WebAssembly. Browser APIs handle WebRTC, storage and device permissions.
 An established peer connection can keep working through a signaling outage.
-New connections still need signaling.
+New connections still need signaling. [Browser recovery in 0.5.11](https://github.com/mrjeeves/AllMyStuff/pull/407)
+keeps the retry history when a connection drops soon after joining. When the
+app returns to the foreground, it checks the existing connection and refreshes
+presence. Up to eight meshes can share a connection to a compatible venue.
+Older venues keep a separate connection for each mesh.
 
 [Remote Control in 0.5.7](https://github.com/mrjeeves/AllMyStuff/pull/388)
 reconnects open consoles and popouts when an authorized device returns.
@@ -45,12 +49,12 @@ Neither guarantees an offline copy. Use the desktop app to sync a local folder.
 
 ### Build and publish
 
-This browser build uses [AMS v0.5.10](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.10)
+This browser build uses [AMS v0.5.11](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.11)
 with [browser updates, mesh recovery and shared Fleet settings](https://github.com/mrjeeves/AllMyStuff/pull/403).
 It includes the [Android notification setup fix](https://github.com/mrjeeves/AllMyStuff/pull/395).
 Both WebAssembly modules and the UI come from the same build.
 
-1. Follow the [AMS browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/v0.5.10/gui/BROWSER.md).
+1. Follow the [AMS browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/v0.5.11/gui/BROWSER.md).
    Build and test the selected revision, or download its tested
    `allmystuff-browser` artifact from AMS CI.
 2. On a website branch, replace `app/runtime/` in full with
@@ -273,7 +277,7 @@ Room conversations still last for the session.
 ## Browser identity and data protection
 
 For connections to compatible peers, the browser uses
-[MyOwnMesh v0.4.5 framing](https://github.com/mrjeeves/MyOwnMesh/blob/v0.4.5/crates/myownmesh-protocol/src/hybrid.rs)
+[MyOwnMesh v0.4.6 framing](https://github.com/mrjeeves/MyOwnMesh/blob/v0.4.6/crates/myownmesh-protocol/src/hybrid.rs)
 and hybrid TLS 1.3 (X25519MLKEM768) for the ordered WebRTC data channel.
 The browser reuses the saved Ed25519 identity to authenticate the session.
 A peer that advertises hybrid support must supply a valid signed proof.
