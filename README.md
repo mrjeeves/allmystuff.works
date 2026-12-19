@@ -10,7 +10,7 @@ the website and preview images. The browser stores device data by origin.
 
 ## Refresh the browser runtime
 
-The browser targets [AllMyStuff v0.5.13](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.13)
+The browser targets [AllMyStuff v0.5.14](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.14)
 with [MyOwnMesh v0.4.7](https://github.com/mrjeeves/MyOwnMesh/tree/v0.4.7). It includes [notifications](https://github.com/mrjeeves/AllMyStuff/pull/373),
 [Chat attachments, emoji and push delivery](https://github.com/mrjeeves/AllMyStuff/pull/375),
 [conversation sync and handoff](https://github.com/mrjeeves/AllMyStuff/pull/376),
@@ -49,14 +49,22 @@ Neither guarantees an offline copy. Use the desktop app to sync a local folder.
 
 ### Build and publish
 
-This browser build uses [AMS v0.5.13](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.13).
+This browser build uses [AMS v0.5.14](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.14).
 [Owners and managers can add devices](https://github.com/mrjeeves/AllMyStuff/pull/406)
 from the browser. Members see both options and an explanation of how to request access.
 The build keeps [browser updates, mesh recovery and shared Fleet settings](https://github.com/mrjeeves/AllMyStuff/pull/403).
 It includes the [Android notification setup fix](https://github.com/mrjeeves/AllMyStuff/pull/395).
 Both WebAssembly modules and the UI come from the same build.
 
-1. Follow the [AMS browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/v0.5.13/gui/BROWSER.md).
+The [0.5.14 setup and control changes](https://github.com/mrjeeves/AllMyStuff/pull/413)
+add illustrated **Help & tips**, phone mouse controls and a shared fleet
+finder in Chat and Sharing. To preview a device icon, open **Icon and colors**
+on its card. Cancel to keep the previous appearance.
+[Chat calls](https://github.com/mrjeeves/AllMyStuff/pull/412) now last only for
+the session. On startup the app clears the old Rooms directory on this device.
+Groups, messages, downloaded files and the browser identity stay in place.
+
+1. Follow the [AMS browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/v0.5.14/gui/BROWSER.md).
    Build and test the selected revision, or download its tested
    `allmystuff-browser` artifact from AMS CI.
 2. On a website branch, replace `app/runtime/` in full with
@@ -214,7 +222,7 @@ An open app requests pending messages on a push, reconnect or return to
 the foreground. The app uses a signed Chat introduction with bounded retries,
 so it can catch up without sending a message. When closed, the app syncs on
 reopening. Push alerts share a 15-second sound cooldown across paired
-senders where browser storage is available. Support requests, live Support messages and room events
+senders where browser storage is available. Support requests, live Support messages and in-call events
 outside that queue need an open app. The worker stays under `/app/` and
 has no fetch handler. The site hosts no subscriptions or signing keys.
 
@@ -259,11 +267,11 @@ Recipients keep copies already downloaded. Clearing site data also removes
 local messages and attachment bodies.
 
 In **Chat**, compatible fleets on a shared mesh appear under **On your meshes**.
-Choose **Can’t see a fleet?** to turn on or join a mesh, or to connect
-using the other device’s **Connect Number**. In **Sharing**, choose
-**Connect a fleet**. Compare the confirmation code before accepting. Neither
-method grants screen control or file access. The browser can offer selected
-files read-only to one device while the tab is open.
+Choose **Can’t see a fleet?** in Chat or **Connect a fleet** in Sharing.
+Both open **Find a fleet**. Use a shared mesh or enter the other person’s
+nine-digit **Connect Number**. For a direct connection, compare codes
+before accepting. Grant screen control or file access separately.
+The browser can offer selected files read-only while the tab is open.
 
 **Sharing** lets recipients dismiss one resource or all current items from a
 fleet. **Dismissed** lets them restore items while the sender still grants
@@ -273,8 +281,9 @@ the screen, input, audio and clipboard for a console stay together.
 
 Find conversations under **Chat**. The browser keeps history and pending
 deliveries in IndexedDB for the current identity and fleet. Delivery resumes
-after reconnecting. The device that creates a group relays group messages.
-Room conversations still last for the session.
+after reconnecting. Choose **Start Call** in a fleet or group conversation.
+Others can use **Join** while the host is present. Use the original conversation
+for messages or attachments you want to keep after the call.
 
 ## Browser identity and data protection
 
@@ -299,6 +308,10 @@ using the normal AMS grant. Keyboard and mouse input still require control
 permission. The viewer uses the existing MyOwnMesh connection to receive
 H.264 video and Opus audio after the host accepts each route. This requires
 no local camera or microphone access.
+
+On a phone in **Control** mode, slide a finger on the picture or use the
+thumb stick. Hold **Left** while moving the stick to drag. Swipe with two
+fingers to scroll. **Reverse scroll** changes the vertical direction.
 
 On a compatible connection, use the **Video menu** to change mode, frame
 rate, resolution, bitrate or codec. Auto prefers WebRTC and retries once
