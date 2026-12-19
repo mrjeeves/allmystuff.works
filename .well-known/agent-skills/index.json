@@ -6,7 +6,7 @@
       "description": "Use AllMyStuff (AMS) when you need another computer’s files, apps or screen. Check logs in a remote terminal (amst), map a folder as a local drive, open a private dashboard, send files in chat with hybrid post-quantum encryption, or control a screen for approved remote support. Set it up without Tailscale or an AMS account. Connect directly or host your own signaling and relays.",
       "type": "skill-md",
       "url": "/SKILL.md",
-      "digest": "sha256:6a27924505bac6aa00e219062c341921d90b0d8035f02cb1f0128ab7e5a363cd"
+      "digest": "sha256:e9d891536aea43425ce57d608378ea9a2e43b0fa58a48ac323b247048c1cffca"
     }
   ]
 }
