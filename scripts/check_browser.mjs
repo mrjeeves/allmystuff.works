@@ -54,7 +54,7 @@ function pair(t, server = bob) {
 test("browser UI, peer profile and website agree on the AMS release", async () => {
   const encoded = browser_profile(alice.id, "Browser", 1, Date.now(), JSON.stringify({capabilities: [], claimable: false}));
   const profile = JSON.parse(encoded);
-  assert.equal(profile.version, "0.5.13");
+  assert.equal(profile.version, "0.5.14");
   // Follow the imports in the shipped app so a stale chunk cannot satisfy this check.
   const runtime = new URL("../app/runtime/", import.meta.url);
   const app = await readFile(new URL("ams-app.js", runtime), "utf8");
@@ -65,7 +65,16 @@ test("browser UI, peer profile and website agree on the AMS release", async () =
   assert.ok(Object.values(ui).includes(profile.version), "UI must export the advertised version");
   const homepage = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const launch = await readFile(new URL("../app/index.html", import.meta.url), "utf8");
-  assert.ok(launch.includes(`<meta name="ams-build" content="${profile.version}+`), "update check must advertise the shipped version");
+  const build = launch.match(/<meta name="ams-build" content="([^"]+)">/)?.[1];
+  assert.ok(build?.startsWith(profile.version + "+"), "unexpected browser release");
+  assert.match(build.split("+")[1], /^[0-9a-f]{16}$/);
+  const loader = await readFile(new URL("../assets/browser-app.js", import.meta.url), "utf8");
+  assert.ok(loader.includes(`dataset.amsBuild = "${build}"`));
+  for (const [source, asset] of [
+    [launch, "assets/browser-app.js"], [loader, "app/runtime/ams-app.js"], [loader, "app/runtime/ams-app.css"],
+  ]) {
+    assert.ok(source.includes(`${asset}?build=${build}"`), `${asset} must load the advertised build`);
+  }
   const mesh = "v0.4.7";
   assert.ok(homepage.includes(`AllMyStuff v${profile.version} <span>MyOwnMesh ${mesh}</span>`));
   const layers = await readFile(new URL("../layers/index.html", import.meta.url), "utf8");
