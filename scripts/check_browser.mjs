@@ -54,7 +54,7 @@ function pair(t, server = bob) {
 test("browser UI, peer profile and website agree on the AMS release", async () => {
   const encoded = browser_profile(alice.id, "Browser", 1, Date.now(), JSON.stringify({capabilities: [], claimable: false}));
   const profile = JSON.parse(encoded);
-  assert.equal(profile.version, "0.5.14");
+  assert.equal(profile.version, "0.5.15");
   // Follow the imports in the shipped app so a stale chunk cannot satisfy this check.
   const runtime = new URL("../app/runtime/", import.meta.url);
   const app = await readFile(new URL("ams-app.js", runtime), "utf8");
@@ -75,7 +75,7 @@ test("browser UI, peer profile and website agree on the AMS release", async () =
   ]) {
     assert.ok(source.includes(`${asset}?build=${build}"`), `${asset} must load the advertised build`);
   }
-  const mesh = "v0.4.7";
+  const mesh = "v0.4.8";
   assert.ok(homepage.includes(`AllMyStuff v${profile.version} <span>MyOwnMesh ${mesh}</span>`));
   const layers = await readFile(new URL("../layers/index.html", import.meta.url), "utf8");
   assert.ok(layers.includes(`/blob/${mesh}/crates/myownmesh-protocol/src/hybrid.rs`));
