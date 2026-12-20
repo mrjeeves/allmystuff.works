@@ -18,6 +18,11 @@ with [MyOwnMesh v0.4.10](https://github.com/mrjeeves/MyOwnMesh/tree/v0.4.10). It
 [Chat delivery recovery](https://github.com/mrjeeves/AllMyStuff/pull/378),
 and [phone setup, invitations and Connect Number](https://github.com/mrjeeves/AllMyStuff/pull/380).
 
+The [browser build for 0.5.17](https://github.com/mrjeeves/AllMyStuff/commit/d3238d1fda4a172c19d8a4655e54bef9f580eb8e)
+includes the [Home Screen resume fix](https://github.com/mrjeeves/AllMyStuff/pull/426)
+and [keeps the reply box visible](https://github.com/mrjeeves/AllMyStuff/pull/427)
+in long chats while the phone keyboard opens and closes.
+
 The browser runs the [shared MyOwnMesh protocol](https://github.com/mrjeeves/AllMyStuff/pull/399)
 in WebAssembly. Browser APIs handle WebRTC, storage and device permissions.
 An established peer connection can keep working through a signaling outage.
