@@ -92,14 +92,14 @@
     <div class="wrap">
       <header class="feature-hero">
         <h1 class="display-xl">Private networking</h1>
-        <p class="lede">Claim the computers you own, connect them over encrypted meshes, and choose the venue that coordinates their connections.</p>
+        <p class="lede">Connect your devices across one or more venues. Choose where they can find each other and who can use them.</p>
       </header>
       <div class="workspace-guide">
         <figure class="workspace-shot">
           <a href="../../assets/features/workspaces/private-networking.webp" aria-label="View full-size Private networking screenshot">
             <img src="../../assets/features/workspaces/private-networking.webp" width="2320" height="1250" alt="Home and Work meshes switched on at the Public venue in Networking." decoding="async">
           </a>
-          <figcaption><span>Choose Meshes → Manage Meshes in the sidebar to open Networking. Join a mesh by name or paste an invite.</span> <a href="../../assets/features/workspaces/private-networking.webp">View full-size sample <span aria-hidden="true">↗</span></a></figcaption>
+          <figcaption><span>Open Networking in the sidebar. On a phone, tap Networking and choose Manage Networking.</span> <a href="../../assets/features/workspaces/private-networking.webp">View full-size sample <span aria-hidden="true">↗</span></a></figcaption>
         </figure>
         <section class="quick-start" id="fleet-setup" aria-labelledby="start-title">
           <h2 class="display-s" id="start-title">Connect a device</h2>
@@ -109,8 +109,8 @@
             <li>On the new computer, choose <strong>Join my fleet</strong>, give it a name and select <strong>Make claimable</strong>. Leave the app open.</li>
             <li>When the device appears on the first computer, choose <strong>Review</strong>. Check the name and destination fleet, then choose <strong>Claim</strong>.</li>
           </ol>
-          <p><strong>Using a browser or a different network?</strong> Open <strong>Don’t see the device you’re looking for?</strong> to join the same mesh. On the new computer, open <strong>Settings → Fleet → Offer on joined meshes…</strong>. Anyone on those meshes can claim it. If you trust everyone there, choose <strong>Offer for 5 minutes</strong>.</p>
-          <p>You can also enter a <a href="https://github.com/mrjeeves/AllMyStuff/blob/v0.5.16/docs/USING-ALLMYSTUFF.md#claim-a-remote-computer">remote claim ID</a> under <strong>Other device</strong>. Keep the ID private and turn off public claiming when you’re done.</p>
+          <p><strong>Can’t see the computer?</strong> Choose <strong>Don’t see the device you’re looking for?</strong> to check that both devices share a mesh at the same venue.</p>
+          <p>To claim across networks, choose <strong>Settings → Fleet → Create private ID</strong> on the new computer. Enter the <a href="https://github.com/mrjeeves/AllMyStuff/blob/v0.5.17/docs/USING-ALLMYSTUFF.md#claim-a-remote-computer">remote claim ID</a> under <strong>Other device</strong> on your owner or manager device. Anyone with the ID can claim and control the computer. It expires after five minutes or one claim.</p>
           <a class="detail-link" href="../../layers/">See how connections work <span aria-hidden="true">→</span></a>
           <a class="detail-link" href="https://github.com/mrjeeves/AllMyStuff/blob/main/docs/USING-ALLMYSTUFF.md#claim-a-remote-computer">Remote device claiming guide <span aria-hidden="true">→</span></a>
         </section>
@@ -119,8 +119,12 @@
         <h2 class="display-s" id="uses-title">What you can do</h2>
         <div class="feature-uses">
           <div>
-            <h3>Manage a fleet and its meshes</h3>
-            <p>Open This Device to see your device ID and active connections. Use Meshes in the sidebar to switch connections on or off. Open Settings → Fleet to review the devices you own.</p>
+            <h3>Choose where a mesh is visible</h3>
+            <p>In <strong>Networking → Join a mesh</strong>, enter a name and select one or more venues. An invite supplies its own venues. Under <strong>Venues &amp; meshes</strong>, Sync Lock keeps matching switches together. Unlock one to change just that venue.</p>
+          </div>
+          <div>
+            <h3>Check your connections</h3>
+            <p>Open <strong>This Device → Network</strong> to see which devices are online and which connections are in use. Select the fleet diagram in <strong>Networking</strong> to explore Full Mesh, Ring and Hub. An owner can change the connection type in the desktop app.</p>
           </div>
           <div>
             <h3>Keep access tied to ownership or shares</h3>
@@ -128,7 +132,7 @@
           </div>
           <div id="external-managers">
             <h3>Let another fleet help manage yours</h3>
-            <p>On desktop, an owner can use <strong>Settings → Fleet → External managers</strong> to grant another fleet ongoing access to computers, files and terminals. Before you <a class="inline-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.5.16/docs/external-managers.md#move-a-bridge-to-another-computer">move the bridge</a>, AllMyStuff checks the current host, the replacement and the other fleet’s host. You can update outdated computers there if you have permission. The grant stays in place.</p>
+            <p>On desktop, an owner can use <strong>Settings → Fleet → External managers</strong> to grant another fleet ongoing access to computers, files and terminals. Before you <a class="inline-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.5.17/docs/external-managers.md#move-a-bridge-to-another-computer">move the bridge</a>, AllMyStuff checks the current host, the replacement and the other fleet’s host. You can update outdated computers there if you have permission. The grant stays in place.</p>
           </div>
           <div>
             <h3>Choose your infrastructure</h3>
