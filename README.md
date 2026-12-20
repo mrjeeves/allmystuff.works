@@ -10,7 +10,7 @@ the website and preview images. The browser stores device data by origin.
 
 ## Refresh the browser runtime
 
-The browser targets [AllMyStuff v0.5.15](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.15)
+The browser targets [AllMyStuff v0.5.16](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.16)
 with [MyOwnMesh v0.4.8](https://github.com/mrjeeves/MyOwnMesh/tree/v0.4.8). It includes [notifications](https://github.com/mrjeeves/AllMyStuff/pull/373),
 [Chat attachments, emoji and push delivery](https://github.com/mrjeeves/AllMyStuff/pull/375),
 [conversation sync and handoff](https://github.com/mrjeeves/AllMyStuff/pull/376),
@@ -49,12 +49,19 @@ Neither guarantees an offline copy. Use the desktop app to sync a local folder.
 
 ### Build and publish
 
-This browser build uses [AMS v0.5.15](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.15).
+This browser build uses [AMS v0.5.16](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.16).
 [Owners and managers can add devices](https://github.com/mrjeeves/AllMyStuff/pull/406)
 from the browser. Members see both options and an explanation of how to request access.
 The build keeps [browser updates, mesh recovery and shared Fleet settings](https://github.com/mrjeeves/AllMyStuff/pull/403).
 It includes the [Android notification setup fix](https://github.com/mrjeeves/AllMyStuff/pull/395).
 Both WebAssembly modules and the UI come from the same build.
+
+In 0.5.16, [Add device](https://github.com/mrjeeves/AllMyStuff/pull/423)
+shows live offers and includes mesh setup and remote claim IDs. Fleet settings
+start with the device list collapsed. Chat keeps the
+[composer above the phone keyboard](https://github.com/mrjeeves/AllMyStuff/pull/420)
+and supports [inline video](https://github.com/mrjeeves/AllMyStuff/pull/421)
+and a [photo and video gallery](https://github.com/mrjeeves/AllMyStuff/pull/422).
 
 [Chat replies](https://github.com/mrjeeves/AllMyStuff/pull/414) can follow the sender's fleet.
 [MyOwnMesh 0.4.8](https://github.com/mrjeeves/MyOwnMesh/pull/153) reduces repeated
@@ -68,7 +75,7 @@ on its card. Cancel to keep the previous appearance.
 the session. On startup the app clears the old Rooms directory on this device.
 Groups, messages, downloaded files and the browser identity stay in place.
 
-1. Follow the [AMS browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/v0.5.15/gui/BROWSER.md).
+1. Follow the [AMS browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/v0.5.16/gui/BROWSER.md).
    Build and test the selected revision, or download its tested
    `allmystuff-browser` artifact from AMS CI.
 2. On a website branch, replace `app/runtime/` in full with
