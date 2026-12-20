@@ -10,8 +10,8 @@ the website and preview images. The browser stores device data by origin.
 
 ## Refresh the browser runtime
 
-The browser targets [AllMyStuff v0.5.16](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.16)
-with [MyOwnMesh v0.4.8](https://github.com/mrjeeves/MyOwnMesh/tree/v0.4.8). It includes [notifications](https://github.com/mrjeeves/AllMyStuff/pull/373),
+The browser targets [AllMyStuff v0.5.17](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.17)
+with [MyOwnMesh v0.4.10](https://github.com/mrjeeves/MyOwnMesh/tree/v0.4.10). It includes [notifications](https://github.com/mrjeeves/AllMyStuff/pull/373),
 [Chat attachments, emoji and push delivery](https://github.com/mrjeeves/AllMyStuff/pull/375),
 [conversation sync and handoff](https://github.com/mrjeeves/AllMyStuff/pull/376),
 [encrypted Chat v2 and resource cards](https://github.com/mrjeeves/AllMyStuff/pull/377),
@@ -49,7 +49,14 @@ Neither guarantees an offline copy. Use the desktop app to sync a local folder.
 
 ### Build and publish
 
-This browser build uses [AMS v0.5.16](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.16).
+[AMS 0.5.17](https://github.com/mrjeeves/AllMyStuff/pull/424) groups meshes
+by venue in **Networking**. Select venues when joining, then use Sync Lock
+to keep matching switches together or unlock one venue to control it separately.
+Fleet owners can review changes to Fleet Venues before applying them.
+Changing the fleet connection type requires an owner using the desktop app.
+On phones, selecting a device in Remote Control, Services, Sharing or Terminal
+opens its details directly below the selected row.
+
 [Owners and managers can add devices](https://github.com/mrjeeves/AllMyStuff/pull/406)
 from the browser. Members see both options and an explanation of how to request access.
 The build keeps [browser updates, mesh recovery and shared Fleet settings](https://github.com/mrjeeves/AllMyStuff/pull/403).
@@ -75,7 +82,7 @@ on its card. Cancel to keep the previous appearance.
 the session. On startup the app clears the old Rooms directory on this device.
 Groups, messages, downloaded files and the browser identity stay in place.
 
-1. Follow the [AMS browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/v0.5.16/gui/BROWSER.md).
+1. Follow the [AMS browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/v0.5.17/gui/BROWSER.md).
    Build and test the selected revision, or download its tested
    `allmystuff-browser` artifact from AMS CI.
 2. On a website branch, replace `app/runtime/` in full with
@@ -299,7 +306,7 @@ for messages or attachments you want to keep after the call.
 ## Browser identity and data protection
 
 For connections to compatible peers, the browser uses
-[MyOwnMesh v0.4.8 framing](https://github.com/mrjeeves/MyOwnMesh/blob/v0.4.8/crates/myownmesh-protocol/src/hybrid.rs)
+[MyOwnMesh v0.4.10 framing](https://github.com/mrjeeves/MyOwnMesh/blob/v0.4.10/crates/myownmesh-protocol/src/hybrid.rs)
 and hybrid TLS 1.3 (X25519MLKEM768) for the ordered WebRTC data channel.
 The browser reuses the saved Ed25519 identity to authenticate the session.
 A peer that advertises hybrid support must supply a valid signed proof.
