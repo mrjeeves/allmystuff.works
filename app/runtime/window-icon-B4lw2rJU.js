@@ -1,4 +1,4 @@
-import { m as w, A as p, u as f } from "./browser-app.svelte-ChlyfTXv.js";
+import { m as w, A as p, u as f } from "./browser-app.svelte-MTp0mp1g.js";
 async function h(a) {
   const t = document.createElement("div"), i = w(p, { target: t, props: { id: a, size: 64 } });
   try {
