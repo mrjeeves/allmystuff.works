@@ -3,10 +3,10 @@
   "skills": [
     {
       "name": "allmystuff",
-      "description": "Use AllMyStuff (AMS) when you need another computer’s files, apps or screen. Check logs in a remote terminal (amst), map a folder as a local drive, open a private dashboard, send files in chat with hybrid post-quantum encryption, or control a screen for approved remote support. Set it up without Tailscale or an AMS account. Connect directly or host your own signaling and relays.",
+      "description": "Use AllMyStuff (AMS) to create, install, launch or share AMS apps in Chat, connect existing native programs and custom web apps to fleet services, map drives, and send deep links. Use for access across devices, remote commands with amst, Fleetfiles, private dashboards, encrypted Chat, support, hardware KVMs, setup and mesh troubleshooting.",
       "type": "skill-md",
       "url": "/SKILL.md",
-      "digest": "sha256:070d02ceaa884c5b06ca81144b84d2126fc172d3f304d9f1f49af4fbc5527337"
+      "digest": "sha256:0e061a86c32b99746d3b62bf6e11f660ed4b0bea700264f168657fd76414685f"
     }
   ]
 }
