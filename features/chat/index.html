@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Chat · Encrypted messages, files and calls · AllMyStuff</title>
-  <meta name="description" content="Send encrypted messages and files between devices, start group calls, and open shared screens from Chat in AllMyStuff.">
+  <title>Chat · AllMyStuff</title>
+  <meta name="description" content="Send an app invitation right in the conversation. A link can take your teammate straight to a specific item.">
   <link rel="canonical" href="https://allmystuff.works/features/chat/">
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
   <link rel="stylesheet" href="../../ds/cec/tokens/fonts.css">
@@ -25,7 +25,7 @@
         <span>allmystuff<span>.works</span></span>
       </a>
       <div class="site-links">
-        <a href="../../#features">Features</a>
+        <a href="../../#features">Apps</a>
         <a href="../../layers/">How it works</a>
         <a href="../../download/">Download</a>
         <a href="../../#agent-skill">Agent skill</a>
@@ -33,57 +33,23 @@
       </div>
       <a class="btn btn-ghost btn-sm nav-install" href="../../app/">Open app <span aria-hidden="true">→</span></a>
     </nav>
-    <nav class="feature-subnav" aria-label="All features">
+    <nav class="feature-subnav" aria-label="App guides">
       <ul class="wrap feature-jump-list" role="list">
-        <li><a class="features-home" href="../../#features">Features</a></li>
-        <li><a href="../../features/remote-control/">
-          Remote control
-          <img class="feature-preview" src="../../assets/features/remote-control.webp" alt="" loading="lazy" decoding="async">
-        </a></li>
-        <li><a href="../../features/private-networking/">
-          Private networking
-          <img class="feature-preview" src="../../assets/features/private-networking.webp" alt="" loading="lazy" decoding="async">
-        </a></li>
-        <li><a href="../../features/always-on/">
-          Always On
-          <img class="feature-preview" src="../../assets/features/always-on.webp" alt="" loading="lazy" decoding="async">
-        </a></li>
-        <li><a href="../../features/support/">
-          Support
-          <img class="feature-preview" src="../../assets/features/support.webp" alt="" loading="lazy" decoding="async">
-        </a></li>
-        <li><a href="../../features/sites/">
-          Sites
-          <img class="feature-preview" src="../../assets/features/sites.webp" alt="" loading="lazy" decoding="async">
-        </a></li>
-        <li><a href="../../features/mapped-drives/">
-          Mapped drives
-          <img class="feature-preview" src="../../assets/features/mapped-drives.webp" alt="" loading="lazy" decoding="async">
-        </a></li>
-        <li><a href="../../features/files/">
-          Files
-          <img class="feature-preview" src="../../assets/features/files.webp" alt="" loading="lazy" decoding="async">
-        </a></li>
-        <li><a href="../../features/terminal/">
-          Terminal
-          <img class="feature-preview" src="../../assets/features/terminal.webp" alt="" loading="lazy" decoding="async">
-        </a></li>
-        <li><a href="../../features/sharing/">
-          Sharing
-          <img class="feature-preview" src="../../assets/features/sharing.webp" alt="" loading="lazy" decoding="async">
-        </a></li>
-        <li><a href="../../features/chat/" aria-current="page">
-          Chat
-          <img class="feature-preview" src="../../assets/features/chat.webp" alt="" loading="lazy" decoding="async">
-        </a></li>
-        <li><a href="../../features/agents/">
-          Agents
-          <img class="feature-preview" src="../../assets/features/agents.webp" alt="" loading="lazy" decoding="async">
-        </a></li>
-        <li><a href="../../features/performance/">
-          Performance
-          <img class="feature-preview" src="../../assets/features/performance.webp" alt="" loading="lazy" decoding="async">
-        </a></li>
+        <li><a href="../../features/apps/">Apps</a></li>
+        <li><a href="../../features/remote-control/">Remote control</a></li>
+        <li><a href="../../features/files/">Files &amp; drives</a></li>
+        <li><a href="../../features/chat/" aria-current="page">Chat</a></li>
+        <li><a href="../../features/support/">Support</a></li>
+        <li><a href="../../features/devices/">Devices</a></li>
+        <li><a href="../../features/sites/">Services</a></li>
+        <li><a href="../../features/sharing/">Sharing</a></li>
+        <li><a href="../../features/terminal/">Terminal</a></li>
+        <li><a href="../../features/agents/">Agents</a></li>
+        <li><a href="../../features/performance/">Performance</a></li>
+        <li><a href="../../features/settings/">Settings</a></li>
+        <li><a href="../../features/private-networking/">Networking</a></li>
+        <li><a href="../../features/mapped-drives/">Mapped drives</a></li>
+        <li><a href="../../features/always-on/">Always On</a></li>
       </ul>
     </nav>
   </header>
@@ -93,8 +59,9 @@
     <div class="wrap">
       <header class="feature-hero chat-intro">
         <div>
-          <h1 class="display-xl">Chat</h1>
-          <p class="lede">Send a file to your laptop or open a teammate’s screen right from an encrypted conversation.</p>
+          <a class="app-origin" href="../../#built-in"><img width="34" height="34" src="../../assets/apps/icon-rooms.webp" alt="">Quick launch</a>
+        <h1 class="display-xl">Chat</h1>
+          <p class="lede">Send an app invitation right in the conversation. A link can take your teammate straight to a specific item.</p>
         </div>
         <a class="btn btn-primary" href="../../app/#chat">Open Chat <span aria-hidden="true">→</span></a>
       </header>
@@ -106,52 +73,36 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-7l-6 4zM7 8h10M7 13h6"/></svg>
             Messages
           </span>
-          <span class="explain">Reply to a specific message, react with emoji, or pin it to <strong>Saved</strong>. Your drafts and saved messages sync across your fleet.</span>
+          <span class="explain">Choose <strong>Share app in Chat</strong> in a fleet conversation. The other fleet can review the invitation and open a specific item.</span>
         </label>
         <figure class="workspace-shot">
-          <a href="../../assets/features/workspaces/chat.webp" aria-label="View the full Studio review conversation screenshot">
+          <a href="../../assets/features/workspaces/chat.webp" aria-label="View the full app invitation">
             <picture>
-              <source media="(max-width: 540px)" srcset="../../assets/features/workspaces/chat-narrow.webp">
-              <img src="../../assets/features/workspaces/chat.webp" width="2320" height="1540" alt="In Studio review, Alex asks about an edit at 0:42. Morgan sends a card to view the Editing PC screen." decoding="async">
+              <source media="(max-width: 540px)" srcset="../../assets/apps/delivery-chat.webp">
+              <img src="../../assets/features/workspaces/chat.webp" width="1620" height="1050" alt="A private Studio clock invitation in Chat, ready for review." decoding="async">
             </picture>
           </a>
-          <figcaption>Sample group conversation <a href="../../assets/features/workspaces/chat.webp">View full size <span aria-hidden="true">↗</span></a></figcaption>
+          <figcaption>Private invitation in Chat <a href="../../assets/features/workspaces/chat.webp">View full size <span aria-hidden="true">↗</span></a></figcaption>
         </figure>
 
         <input type="radio" name="preview" id="cards">
         <label for="cards">
-          <span class="choice">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg>
-            <span><span class="long">Resource </span>cards</span>
-          </span>
-          <span class="explain">Send a shortcut to a screen, shared folder, or service. Everyone in the chat can see the card. Existing permissions decide who can open it.</span>
+          <span class="choice">Share</span>
+          <span class="explain">Before granting access, check which services and folders the other fleet will receive. An ordinary resource card uses existing permissions.</span>
         </label>
-        <figure class="workspace-shot">
-          <a href="../../assets/features/workspaces/chat-cards.webp" aria-label="View the full resource picker screenshot">
-            <picture>
-              <source media="(max-width: 540px)" srcset="../../assets/features/workspaces/chat-cards-narrow.webp">
-              <img src="../../assets/features/workspaces/chat-cards.webp" width="2320" height="1540" alt="The desktop resource picker with View screen selected and buttons to review sharing or send the card." decoding="async" loading="lazy">
-            </picture>
-          </a>
-          <figcaption>Desktop resource picker <a href="../../assets/features/workspaces/chat-cards.webp">View full size <span aria-hidden="true">↗</span></a></figcaption>
+        <figure class="workspace-shot chat-example">
+          <a href="../../assets/apps/share.webp"><img src="../../assets/apps/share.webp" width="1128" height="1276" alt="Review access before sending" loading="lazy"></a>
+          <figcaption>Review access before sending <a href="../../assets/apps/share.webp">View full size ↗</a></figcaption>
         </figure>
 
         <input type="radio" name="preview" id="files">
         <label for="files">
-          <span class="choice">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8zm0 2h18"/></svg>
-            <span><span class="long">Shared </span>files</span>
-          </span>
-          <span class="explain">Drop a file into the conversation or paste a screenshot. Open <strong>Details</strong> to find files, photos, links, and cards without scrolling back.</span>
+          <span class="choice">Open</span>
+          <span class="explain">Choose <strong>Review app</strong>, check access on this device and install. An existing installation can open the linked item directly.</span>
         </label>
-        <figure class="workspace-shot">
-          <a href="../../assets/features/workspaces/chat-files.webp" aria-label="View the full conversation files screenshot">
-            <picture>
-              <source media="(max-width: 540px)" srcset="../../assets/features/workspaces/chat-files-narrow.webp">
-              <img src="../../assets/features/workspaces/chat-files.webp" width="2320" height="1540" alt="Files in Conversation details lists the edit notes, end credits, and shot list with links back to the original messages." decoding="async" loading="lazy">
-            </picture>
-          </a>
-          <figcaption>Conversation details <a href="../../assets/features/workspaces/chat-files.webp">View full size <span aria-hidden="true">↗</span></a></figcaption>
+        <figure class="workspace-shot chat-example">
+          <a href="../../assets/apps/delivery-open.webp"><img src="../../assets/apps/delivery-open.webp" width="390" height="844" alt="Break opens on the phone" loading="lazy"></a>
+          <figcaption>Break opens on the phone <a href="../../assets/apps/delivery-open.webp">View full size ↗</a></figcaption>
         </figure>
       </div>
 
@@ -188,7 +139,7 @@
           <details>
             <summary>How do I send an app or a specific item?</summary>
             <p>Update both sides to AllMyStuff 0.6.0 or later. Choose <strong>Share app in Chat</strong> in a fleet conversation. If the app offers <strong>Open at</strong>, choose where to start. The recipient can select <strong>Review app</strong>, check permissions and install it, or open the destination if the app is already installed.</p>
-            <p>On desktop, <strong>Grant &amp; send</strong> gives the receiving fleet access to each listed service or folder in full. If delivery fails, check <strong>Tools → Sharing</strong> for access already granted. Removing the app or deleting the message leaves that access in place. <a class="inline-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.0/docs/APPS.md#share-in-chat">Read the app sharing guide</a>.</p>
+            <p>On desktop, <strong>Grant &amp; send</strong> gives the receiving fleet access to each listed service or folder in full. If delivery fails, check <strong>Tools → Sharing</strong> for access already granted. Removing the app or deleting the message leaves that access in place. <a class="inline-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.1/docs/APPS.md#share-in-chat">Read the app sharing guide</a>.</p>
           </details>
           <details>
             <summary>How do I open someone’s screen from Chat?</summary>
@@ -227,7 +178,7 @@
             <summary>Who can read messages, and how do I verify a device?</summary>
             <p>Fleet and group messages are encrypted between participating devices. Devices in the conversation can read messages they forward. Network relays outside the conversation cannot read the message contents.</p>
             <p>Open <strong>Details → People → Compare keys</strong> on both devices. Compare every group of digits in person or over a call. If they differ, stop and verify the devices before sending sensitive information.</p>
-            <p>Desktop encrypts its local Chat archive. The browser keeps history and files in site storage. Clearing site data removes those local copies. <a class="inline-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.0/docs/CHAT.md">Read the security and compatibility notes</a>.</p>
+            <p>Desktop encrypts its local Chat archive. The browser keeps history and files in site storage. Clearing site data removes those local copies. <a class="inline-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.1/docs/CHAT.md">Read the security and compatibility notes</a>.</p>
           </details>
         </div>
       </section>
@@ -235,6 +186,7 @@
       <nav class="feature-related" aria-label="Related features">
         <h2 class="display-s">Related features</h2>
         <ul>
+          <li><a href="../apps/">Apps →</a></li>
           <li><a href="../sharing/">Sharing <span aria-hidden="true">→</span></a></li>
           <li><a href="../files/">Files <span aria-hidden="true">→</span></a></li>
           <li><a href="../remote-control/">Remote control <span aria-hidden="true">→</span></a></li>
@@ -258,7 +210,7 @@
           <div>
             <h2>Explore</h2>
             <ul>
-              <li><a href="../../#features">All features</a></li>
+              <li><a href="../../#features">Apps and guides</a></li>
               <li><a href="../../hardware/">Hardware KVM</a></li>
               <li><a href="../../layers/">How it works</a></li>
               <li><a href="../../service/#private-line">Private Line</a></li>

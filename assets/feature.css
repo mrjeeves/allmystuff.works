@@ -8,6 +8,10 @@
 }
 .feature-hero h1 { font-size: clamp(40px, 5.5vw, 68px); }
 .feature-hero .lede { margin-top: 8px; }
+.app-origin { display: inline-flex; gap: 10px; align-items: center; color: var(--label); margin-bottom: 14px; }
+.app-origin img { border-radius: 24%; }
+.app-origin:hover { text-decoration: underline; }
+#whats-new { scroll-margin-top: 24px; }
 .workspace-guide {
   display: grid;
   grid-template-columns: minmax(0, 1.9fr) minmax(280px, 1fr);

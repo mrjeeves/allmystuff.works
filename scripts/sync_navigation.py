@@ -14,47 +14,19 @@ ROOT = Path(__file__).resolve().parents[1]
 class Feature:
     href: str
     title: str
-    image: str
-    image_class: str
 
 
 class FeatureGrid(HTMLParser):
+    """Guide links double as the site's navigation, even without JavaScript."""
+
     def __init__(self) -> None:
         super().__init__()
         self.features: list[Feature] = []
-        self.href = ""
-        self.image = ""
-        self.image_class = ""
-        self.title: list[str] = []
-        self.in_title = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attributes = dict(attrs)
-        classes = (attributes.get("class") or "").split()
-        if tag == "a" and "feature-card" in classes:
-            self.href = attributes.get("href") or ""
-            self.image = ""
-            self.image_class = ""
-            self.title = []
-        elif self.href and tag == "img":
-            self.image = attributes.get("src") or ""
-            self.image_class = (attributes.get("class") or "").replace("feature-thumb", "feature-preview")
-        elif self.href and tag == "h3":
-            self.in_title = True
-
-    def handle_data(self, data: str) -> None:
-        if self.in_title:
-            self.title.append(data)
-
-    def handle_endtag(self, tag: str) -> None:
-        if tag == "h3":
-            self.in_title = False
-        if self.href and tag == "a":
-            title = "".join(self.title).strip()
-            if not (title and self.image and self.image_class):
-                raise ValueError(f"Feature card {self.href} needs a title and thumbnail.")
-            self.features.append(Feature(self.href, title, self.image, self.image_class))
-            self.href = ""
+        if tag == "a" and attributes.get("data-guide"):
+            self.features.append(Feature(attributes["href"], attributes["data-guide"]))
 
 
 def header(prefix: str, current: str, features: list[Feature]) -> str:
@@ -66,7 +38,7 @@ def header(prefix: str, current: str, features: list[Feature]) -> str:
         <span>allmystuff<span>.works</span></span>
       </a>
       <div class="site-links">
-        <a href="{prefix}#features">Features</a>
+        <a href="{prefix}#features">Apps</a>
         <a href="{prefix}layers/">How it works</a>
         <a href="{prefix}download/">Download</a>
         <a href="{prefix}#agent-skill">Agent skill</a>
@@ -95,7 +67,7 @@ def footer(prefix: str) -> str:
           <div>
             <h2>Explore</h2>
             <ul>
-              <li><a href="{prefix}#features">All features</a></li>
+              <li><a href="{prefix}#features">Apps and guides</a></li>
               <li><a href="{prefix}hardware/">Hardware KVM</a></li>
               <li><a href="{prefix}layers/">How it works</a></li>
               <li><a href="{prefix}service/#private-line"{private_line_id}>Private Line</a></li>
@@ -139,16 +111,11 @@ def feature_nav(prefix: str, current: str, features: list[Feature]) -> str:
     for feature in features:
         active = ' aria-current="page"' if feature.href == current else ""
         items.append(
-            f'        <li><a href="{escape(prefix + feature.href)}"{active}>'
-            f'\n          {escape(feature.title)}'
-            f'\n          <img class="{escape(feature.image_class)}" src="{escape(prefix + feature.image)}"'
-            ' alt="" loading="lazy" decoding="async">'
-            '\n        </a></li>'
+            f'        <li><a href="{escape(prefix + feature.href)}"{active}>{escape(feature.title)}</a></li>'
         )
     links = "\n".join(items)
-    return f"""    <nav class="feature-subnav" aria-label="All features">
+    return f"""    <nav class="feature-subnav" aria-label="App guides">
       <ul class="wrap feature-jump-list" role="list">
-        <li><a class="features-home" href="{prefix}#features">Features</a></li>
 {links}
       </ul>
     </nav>"""
