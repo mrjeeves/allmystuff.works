@@ -10,13 +10,20 @@ the website and preview images. The browser stores device data by origin.
 
 ## Refresh the browser runtime
 
-The browser targets [AllMyStuff v0.5.17](https://github.com/mrjeeves/AllMyStuff/tree/v0.5.17)
+The browser targets [AllMyStuff v0.6.0](https://github.com/mrjeeves/AllMyStuff/tree/v0.6.0)
 with [MyOwnMesh v0.4.10](https://github.com/mrjeeves/MyOwnMesh/tree/v0.4.10). It includes [notifications](https://github.com/mrjeeves/AllMyStuff/pull/373),
 [Chat attachments, emoji and push delivery](https://github.com/mrjeeves/AllMyStuff/pull/375),
 [conversation sync and handoff](https://github.com/mrjeeves/AllMyStuff/pull/376),
 [encrypted Chat v2 and resource cards](https://github.com/mrjeeves/AllMyStuff/pull/377),
 [Chat delivery recovery](https://github.com/mrjeeves/AllMyStuff/pull/378),
 and [phone setup, invitations and Connect Number](https://github.com/mrjeeves/AllMyStuff/pull/380).
+
+The [0.6.0 release](https://github.com/mrjeeves/AllMyStuff/releases/tag/v0.6.0)
+opens on Home. The menu beside the page controls lets you install, create,
+share and arrange apps and add widgets. The dock starts with Chat, Devices,
+Settings and Support. Sharing starts in Tools. Review access in **Settings → Apps**.
+The browser includes the [iPhone Chat fixes](https://github.com/mrjeeves/AllMyStuff/pull/427)
+and supports [app invitations with a destination](https://github.com/mrjeeves/AllMyStuff/blob/v0.6.0/docs/APPS.md#share-in-chat).
 
 The browser runs the [shared MyOwnMesh protocol](https://github.com/mrjeeves/AllMyStuff/pull/399)
 in WebAssembly. Browser APIs handle WebRTC, storage and device permissions.
@@ -82,7 +89,7 @@ on its card. Cancel to keep the previous appearance.
 the session. On startup the app clears the old Rooms directory on this device.
 Groups, messages, downloaded files and the browser identity stay in place.
 
-1. Follow the [AMS browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/v0.5.17/gui/BROWSER.md).
+1. Follow the [AMS browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/v0.6.0/gui/BROWSER.md).
    Build and test the selected revision, or download its tested
    `allmystuff-browser` artifact from AMS CI.
 2. On a website branch, replace `app/runtime/` in full with
@@ -101,7 +108,7 @@ Groups, messages, downloaded files and the browser identity stay in place.
 ### Link a phone
 
 1. **PC** — Choose **Start a fleet** in AllMyStuff. If you already have a fleet,
-   use an owner or manager device and choose **Overview → Add device → Phone or tablet**.
+   use an owner or manager device and choose **Home → Add device → Phone or tablet**.
    The desktop app and a PC browser can both do this. If the browser starts
    the fleet, clearing its site data removes the owner identity. For alerts
    while the phone app is closed, include a computer running desktop AMS.
@@ -157,15 +164,14 @@ The web app gives each browser a device name. Rename it in **This Device**
 without changing its ID or grants. Camera frames stay on the phone.
 The QR scanner loads on demand. [jsQR license](app/jsQR-LICENSE.txt).
 
-Devices is a task in the sidebar. The app restores the last task or tab,
-including the device graph from an older browser session. On mobile, pull
+Open **Devices** from the dock. On mobile, pull
 down from the top of a task or the device list and release to reload
 the web app. This checks for updated app files before reloading. Save any
 drafts first. The ↻ button checks for app updates, refreshes saved meshes,
 restarts connections and rebuilds the device list without reloading the page.
 A completed refresh does not mean every peer is online.
 
-On phones, Settings shows all eight sections in two rows. **Fleet** uses
+On phones, expand the Settings sidebar to see section names. **Fleet** uses
 the desktop owner and device list, with browser-specific options for linking
 this device. **Updates** shows the version, browser build and last check.
 The app also checks on launch and when it returns to the foreground.
@@ -193,11 +199,10 @@ browser can finish saving the change.
 
 ## Notifications
 
-The third default card on **Overview** lets you enable notifications or
+Choose **Home menu → Add widget → Notifications** to enable notifications or
 review delivery. Green means system alerts and Chat are enabled and at
 least one paired fleet PC is online. Amber points to a missing step or an
-offline sender. Red means system alerts are off or unavailable. Editing
-Quick access to pin a different card overrides this default.
+offline sender. Red means system alerts are off or unavailable.
 
 Open **Settings → Notifications** from the bell. Chat and Support activity
 can appear in local history, the tab title and the installed app badge.
@@ -277,7 +282,7 @@ You can also drop files or paste a screenshot. Open a photo to zoom and
 pan, then choose **Fit** to reset the view. The browser
 stores outgoing copies in IndexedDB. Keep the sending app open while others
 download. The browser has no native Fleetfiles replication or OS trash.
-Set a local limit in **Settings → Chat**. Downloads use the shared file
+Set a local limit in **Settings → Apps → Chat**. Downloads use the shared file
 route with a separate encrypted key for each request. The receiver checks
 chunk order, size and SHA-256. Removing
 a sent attachment deletes the browser copy and withdraws the offer.
