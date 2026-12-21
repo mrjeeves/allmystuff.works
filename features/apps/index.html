@@ -46,6 +46,7 @@
         <li><a href="../../features/agents/">Agents</a></li>
         <li><a href="../../features/performance/">Performance</a></li>
         <li><a href="../../features/settings/">Settings</a></li>
+        <li><a href="../../features/security/">Security</a></li>
         <li><a href="../../features/private-networking/">Networking</a></li>
         <li><a href="../../features/mapped-drives/">Mapped drives</a></li>
         <li><a href="../../features/always-on/">Always On</a></li>
@@ -71,7 +72,7 @@
         <section class="quick-start" aria-labelledby="start-title">
           <h2 class="display-s" id="start-title">Get started</h2>
           <ol>
-            <li>Open the menu to the left of <strong>Home</strong>. Choose <strong>Create app</strong> for a new setup or <strong>Install app</strong> for a file you received.</li>
+            <li>Open the Home menu beside <strong>Add device</strong>. Choose <strong>Create app</strong> for a new setup or <strong>Install app</strong> for a file you received.</li>
             <li>Start with <strong>Private</strong>. Name your app and choose a symbol or upload a PNG or JPEG up to 2 MiB and 2048 × 2048 pixels.</li>
             <li>Choose a web address, fleet service or installed program. Review device requirements before you add a drive or another app.</li>
           </ol>
@@ -93,17 +94,33 @@
           <div><h3>Check the audience</h3><p>On desktop, <strong>Grant &amp; send</strong> grants the other fleet access to the listed services and folders in full. Sharing a public app doesn’t automatically grant access. Manage grants separately in <a class="inline-link" href="../sharing/">Sharing</a>, even after uninstalling.</p></div>
           <div><h3>Review and open</h3><p>Choose <strong>Review app</strong> in Chat. Check permissions and durations, then choose <strong>Install &amp; open</strong>. If you already have it, choose <strong>Open destination</strong>.</p></div>
         </div>
-        <a class="detail-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.1/docs/APPS.md#try-a-real-service">Run the Studio clock example →</a>
+        <a class="detail-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.2/docs/APPS.md#try-a-real-service">Run the Studio clock example →</a>
       </section>
       <section id="whats-new" aria-labelledby="release-title">
-        <h2 class="display-s" id="release-title">What’s new in 0.6.1</h2>
-        <p>Home follows your fleet. Move apps, change groups, resize widgets or rearrange Quick launch. Connected devices update right away. Separate offline edits merge when you reconnect, and removed widgets stay removed.</p>
-        <div class="feature-uses">
-          <div><h3>Five shortcuts</h3><p>Quick launch starts with Chat, Devices, Settings, Remote control and Support. Use the top-left Home menu to arrange them. On a phone, dragging an app pauses pull to refresh.</p></div>
-          <div><h3>Your own look</h3><p>Sunset is the starting background when you haven’t chosen one. Pick your own in the Home menu. Custom icons travel with apps and appear on separate AMS windows where the operating system supports it.</p></div>
-          <div><h3>A clean change of fleet</h3><p>Leaving restores Home defaults. Joining loads the new fleet’s layout. Shortcuts to previous machines stay in a local <strong>Fleet: Name</strong> group. Reconnect them or ask for access. Received private apps need a new invitation.</p></div>
+        <h2 class="display-s" id="release-title">What’s new in 0.6.2</h2>
+        <p>Give your desktop and phone different layouts while keeping a favorite page in sync.</p>
+        <div class="workspace-guide">
+          <figure class="workspace-shot">
+            <a href="../../assets/apps/sync-page.webp" aria-label="View the full Sync Page dialog">
+              <img src="../../assets/apps/sync-page.webp" width="1620" height="1050" alt="Sync Page on Home with the Studio layout selected." loading="lazy" decoding="async">
+            </a>
+            <figcaption>Edits in Home or Studio update this page in both layouts. Each keeps its own Quick launch and background.</figcaption>
+          </figure>
+          <div class="quick-start">
+            <h3>Keep a page together</h3>
+            <ol>
+              <li>Open the menu beside <strong>Add device</strong> on Home. Choose <strong>Layouts → Save current layout</strong>. Give it a name, like Studio. Pick a default layout on each device.</li>
+              <li>Go to the page you want to share. Choose <strong>Sync Page…</strong> in the Home menu. Check the layouts to link and save.</li>
+              <li>Apps, groups and widgets stay together in a frame. Scroll down on a phone to see the rest. Uncheck a layout to keep a separate copy there.</li>
+            </ol>
+          </div>
         </div>
-        <a class="detail-link" href="https://github.com/mrjeeves/AllMyStuff/releases/tag/v0.6.1">Get the release →</a>
+        <div class="feature-uses">
+          <div><h3>Find your favorites</h3><p>Quick launch starts with Settings, Files, Devices, Remote and Chat. Support is on the grid. Your customized shortcuts stay in place.</p></div>
+          <div><h3>Lock idle windows</h3><p>Set a fleet PIN in <a class="inline-link" href="../security/">Security</a>. AllMyStuff windows lock after 30 minutes of inactivity by default. Choose your own delay and review failed attempts in Notifications.</p></div>
+          <div><h3>Send a shortcut</h3><p>In <a class="inline-link" href="../chat/">Chat</a>, send someone straight to their own Remote control app or a Settings panel. They can open the card without installing anything or granting you access.</p></div>
+        </div>
+        <a class="detail-link" href="https://github.com/mrjeeves/AllMyStuff/releases/tag/v0.6.2">Get the release →</a>
       </section>
 
       <nav class="feature-related" aria-label="Related features">

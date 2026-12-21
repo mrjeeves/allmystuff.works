@@ -10,7 +10,7 @@ the website and preview images. The browser stores device data by origin.
 
 ## Refresh the browser runtime
 
-The browser targets [AllMyStuff v0.6.1](https://github.com/mrjeeves/AllMyStuff/tree/v0.6.1)
+The browser targets [AllMyStuff v0.6.2](https://github.com/mrjeeves/AllMyStuff/tree/v0.6.2)
 with [MyOwnMesh v0.4.10](https://github.com/mrjeeves/MyOwnMesh/tree/v0.4.10). It includes [notifications](https://github.com/mrjeeves/AllMyStuff/pull/373),
 [Chat attachments, emoji and push delivery](https://github.com/mrjeeves/AllMyStuff/pull/375),
 [conversation sync and handoff](https://github.com/mrjeeves/AllMyStuff/pull/376),
@@ -18,14 +18,15 @@ with [MyOwnMesh v0.4.10](https://github.com/mrjeeves/MyOwnMesh/tree/v0.4.10). It
 [Chat delivery recovery](https://github.com/mrjeeves/AllMyStuff/pull/378),
 and [phone setup, invitations and Connect Number](https://github.com/mrjeeves/AllMyStuff/pull/380).
 
-The [0.6.1 release](https://github.com/mrjeeves/AllMyStuff/releases/tag/v0.6.1)
-syncs Home, groups, widgets and Quick launch across a fleet. The top-left
-Home menu lets you install, create, share and arrange apps and add widgets.
-Quick launch starts with Chat, Devices, Settings, Remote control and Support.
-Sharing starts in Tools. Review access in **Settings → Apps**.
+The [0.6.2 release](https://github.com/mrjeeves/AllMyStuff/releases/tag/v0.6.2)
+adds saved layouts, shared page frames, a [fleet PIN](features/security/)
+and built-in app shortcuts in Chat. Use the menu beside **Add device**
+to select a default layout on this device or sync the current page.
+Quick launch starts with Settings, Files, Devices, Remote control and Chat.
+Support starts on Home. Sharing starts in Tools. Review access in **Settings → Apps**.
 See the [Apps guide](features/apps/) for icons and changing fleets.
 The browser includes the [iPhone Chat fixes](https://github.com/mrjeeves/AllMyStuff/pull/427)
-and supports [app invitations with a destination](https://github.com/mrjeeves/AllMyStuff/blob/v0.6.1/docs/APPS.md#share-in-chat).
+and supports [app invitations with a destination](https://github.com/mrjeeves/AllMyStuff/blob/v0.6.2/docs/APPS.md#share-in-chat).
 
 The browser runs the [shared MyOwnMesh protocol](https://github.com/mrjeeves/AllMyStuff/pull/399)
 in WebAssembly. Browser APIs handle WebRTC, storage and device permissions.
@@ -91,7 +92,7 @@ on its card. Cancel to keep the previous appearance.
 the session. On startup the app clears the old Rooms directory on this device.
 Groups, messages, downloaded files and the browser identity stay in place.
 
-1. Follow the [AMS browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/v0.6.1/gui/BROWSER.md).
+1. Follow the [AMS browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/v0.6.2/gui/BROWSER.md).
    Build and test the selected revision, or download its tested
    `allmystuff-browser` artifact from AMS CI.
 2. On a website branch, replace `app/runtime/` in full with

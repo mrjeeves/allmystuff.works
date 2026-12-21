@@ -12,6 +12,8 @@
 .app-origin img { border-radius: 24%; }
 .app-origin:hover { text-decoration: underline; }
 #whats-new { scroll-margin-top: 24px; }
+#whats-new .workspace-guide { margin-top: 20px; }
+#whats-new h3 { margin-top: 0; }
 .workspace-guide {
   display: grid;
   grid-template-columns: minmax(0, 1.9fr) minmax(280px, 1fr);
