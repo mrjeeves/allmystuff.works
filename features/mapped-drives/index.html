@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mapped drives · AllMyStuff</title>
-  <meta name="description" content="Open a shared folder from another computer as a native Windows drive letter, macOS volume, or Linux mount point.">
+  <meta name="description" content="Give a desktop app a local path to a folder on another computer. Mark a drive as required if the app depends on it.">
   <link rel="canonical" href="https://allmystuff.works/features/mapped-drives/">
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
   <link rel="stylesheet" href="../../ds/cec/tokens/fonts.css">
@@ -24,7 +24,7 @@
         <span>allmystuff<span>.works</span></span>
       </a>
       <div class="site-links">
-        <a href="../../#features">Features</a>
+        <a href="../../#features">Apps</a>
         <a href="../../layers/">How it works</a>
         <a href="../../download/">Download</a>
         <a href="../../#agent-skill">Agent skill</a>
@@ -32,57 +32,23 @@
       </div>
       <a class="btn btn-ghost btn-sm nav-install" href="../../app/">Open app <span aria-hidden="true">→</span></a>
     </nav>
-    <nav class="feature-subnav" aria-label="All features">
+    <nav class="feature-subnav" aria-label="App guides">
       <ul class="wrap feature-jump-list" role="list">
-        <li><a class="features-home" href="../../#features">Features</a></li>
-        <li><a href="../../features/remote-control/">
-          Remote control
-          <img class="feature-preview" src="../../assets/features/remote-control.webp" alt="" loading="lazy" decoding="async">
-        </a></li>
-        <li><a href="../../features/private-networking/">
-          Private networking
-          <img class="feature-preview" src="../../assets/features/private-networking.webp" alt="" loading="lazy" decoding="async">
-        </a></li>
-        <li><a href="../../features/always-on/">
-          Always On
-          <img class="feature-preview" src="../../assets/features/always-on.webp" alt="" loading="lazy" decoding="async">
-        </a></li>
-        <li><a href="../../features/support/">
-          Support
-          <img class="feature-preview" src="../../assets/features/support.webp" alt="" loading="lazy" decoding="async">
-        </a></li>
-        <li><a href="../../features/sites/">
-          Sites
-          <img class="feature-preview" src="../../assets/features/sites.webp" alt="" loading="lazy" decoding="async">
-        </a></li>
-        <li><a href="../../features/mapped-drives/" aria-current="page">
-          Mapped drives
-          <img class="feature-preview" src="../../assets/features/mapped-drives.webp" alt="" loading="lazy" decoding="async">
-        </a></li>
-        <li><a href="../../features/files/">
-          Files
-          <img class="feature-preview" src="../../assets/features/files.webp" alt="" loading="lazy" decoding="async">
-        </a></li>
-        <li><a href="../../features/terminal/">
-          Terminal
-          <img class="feature-preview" src="../../assets/features/terminal.webp" alt="" loading="lazy" decoding="async">
-        </a></li>
-        <li><a href="../../features/sharing/">
-          Sharing
-          <img class="feature-preview" src="../../assets/features/sharing.webp" alt="" loading="lazy" decoding="async">
-        </a></li>
-        <li><a href="../../features/chat/">
-          Chat
-          <img class="feature-preview" src="../../assets/features/chat.webp" alt="" loading="lazy" decoding="async">
-        </a></li>
-        <li><a href="../../features/agents/">
-          Agents
-          <img class="feature-preview" src="../../assets/features/agents.webp" alt="" loading="lazy" decoding="async">
-        </a></li>
-        <li><a href="../../features/performance/">
-          Performance
-          <img class="feature-preview" src="../../assets/features/performance.webp" alt="" loading="lazy" decoding="async">
-        </a></li>
+        <li><a href="../../features/apps/">Apps</a></li>
+        <li><a href="../../features/remote-control/">Remote control</a></li>
+        <li><a href="../../features/files/">Files &amp; drives</a></li>
+        <li><a href="../../features/chat/">Chat</a></li>
+        <li><a href="../../features/support/">Support</a></li>
+        <li><a href="../../features/devices/">Devices</a></li>
+        <li><a href="../../features/sites/">Services</a></li>
+        <li><a href="../../features/sharing/">Sharing</a></li>
+        <li><a href="../../features/terminal/">Terminal</a></li>
+        <li><a href="../../features/agents/">Agents</a></li>
+        <li><a href="../../features/performance/">Performance</a></li>
+        <li><a href="../../features/settings/">Settings</a></li>
+        <li><a href="../../features/private-networking/">Networking</a></li>
+        <li><a href="../../features/mapped-drives/" aria-current="page">Mapped drives</a></li>
+        <li><a href="../../features/always-on/">Always On</a></li>
       </ul>
     </nav>
   </header>
@@ -91,15 +57,16 @@
   <main class="feature-story">
     <div class="wrap">
       <header class="feature-hero">
+        <a class="app-origin" href="../../#built-in"><img width="34" height="34" src="../../assets/apps/icon-files.webp" alt="">Files &amp; drives → Drives</a>
         <h1 class="display-xl">Mapped drives</h1>
-        <p class="lede">Open a shared folder from another computer as a native Windows drive letter, macOS volume, or Linux mount point.</p>
+        <p class="lede">Give a desktop app a local path to a folder on another computer. Mark a drive as required if the app depends on it.</p>
       </header>
       <div class="workspace-guide">
         <figure class="workspace-shot">
           <a href="../../assets/features/workspaces/mapped-drives.webp" aria-label="View full-size Mapped drives screenshot">
-            <img src="../../assets/features/workspaces/mapped-drives.webp" width="2320" height="1940" alt="Drives showing Project files from Editing PC mounted as Z:, three available sources and a shared folder." decoding="async">
+            <img src="../../assets/features/workspaces/mapped-drives.webp" width="1620" height="1050" alt="Folders available to map from computers in Home Lab." decoding="async">
           </a>
-          <figcaption><span>Mapped here shows folders you can open or refresh. Available to map lists other sources. Shared by you shows what you share.</span> <a href="../../assets/features/workspaces/mapped-drives.webp">View full-size sample <span aria-hidden="true">↗</span></a></figcaption>
+          <figcaption><span>Folders available to map from computers in Home Lab.</span> <a href="../../assets/features/workspaces/mapped-drives.webp">View full-size sample <span aria-hidden="true">↗</span></a></figcaption>
         </figure>
         <section class="quick-start" aria-labelledby="start-title">
           <h2 class="display-s" id="start-title">Get started</h2>
@@ -132,9 +99,10 @@
       <nav class="feature-related" aria-label="Related features">
         <h2 class="display-s">Related features</h2>
         <ul>
+          <li><a href="../apps/">Apps →</a></li>
           <li><a href="../files/">Files <span aria-hidden="true">→</span></a></li>
           <li><a href="../sharing/">Sharing <span aria-hidden="true">→</span></a></li>
-          <li><a href="../sites/">Sites <span aria-hidden="true">→</span></a></li>
+          <li><a href="../sites/">Services <span aria-hidden="true">→</span></a></li>
         </ul>
       </nav>
     </div>
@@ -155,7 +123,7 @@
           <div>
             <h2>Explore</h2>
             <ul>
-              <li><a href="../../#features">All features</a></li>
+              <li><a href="../../#features">Apps and guides</a></li>
               <li><a href="../../hardware/">Hardware KVM</a></li>
               <li><a href="../../layers/">How it works</a></li>
               <li><a href="../../service/#private-line">Private Line</a></li>

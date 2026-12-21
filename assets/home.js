@@ -20,7 +20,7 @@ if (typeof preview.showModal === "function") {
       const image = preview.querySelector("img");
       image.src = shot.href;
       image.alt = shot.querySelector("img").alt;
-      preview.querySelector("form span").textContent = shot.closest("article").querySelector("h2").textContent;
+      preview.querySelector("form span").textContent = shot.closest("article").querySelector("h2, h3").textContent;
       preview.showModal();
     });
   }
@@ -29,30 +29,54 @@ if (typeof preview.showModal === "function") {
   });
 }
 
-const grid = document.querySelector(".feature-grid");
-const controls = document.querySelector(".switch");
-const cards = [...grid.querySelectorAll(".feature-card")].map(link => ({
-  link, guide: link.href, description: link.querySelector("p").textContent,
-}));
-function showShortcuts(enabled) {
-  grid.classList.toggle("shortcuts", enabled);
-  controls.firstElementChild.setAttribute("aria-pressed", String(!enabled));
-  controls.lastElementChild.setAttribute("aria-pressed", String(enabled));
-  for (const { link, guide, description } of cards) {
-    const { task, summary } = link.dataset;
-    link.closest("li").hidden = enabled && !task;
-    if (!task) continue;
-    link.href = enabled ? "app/#" + task : guide;
-    link.querySelector("p").textContent = enabled ? summary : description;
-    link.querySelector(".card-arrow").textContent = enabled ? "↗" : "→";
-  }
+// With JS disabled these are ordinary links to screenshots and guides.
+function makePicker(group, select) {
+  const links = [...group.querySelectorAll("a")];
+  const buttons = links.map(link => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.append(...link.childNodes);
+    link.replaceWith(button);
+    button.addEventListener("click", () => {
+      buttons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+      select(link, button);
+    });
+    return button;
+  });
+  buttons[0].click();
 }
-controls.firstElementChild.addEventListener("click", () => showShortcuts(false));
-controls.lastElementChild.addEventListener("click", () => showShortcuts(true));
-controls.hidden = false;
-for (const link of document.querySelectorAll('a[href="#features"]')) {
-  link.addEventListener("click", () => showShortcuts(false));
-}
+
+const stage = document.querySelector(".stage");
+const stepSummary = document.createElement("p");
+stepSummary.className = "step-summary";
+stepSummary.setAttribute("aria-live", "polite");
+stage.before(stepSummary);
+makePicker(document.querySelector(".steps"), (link, button) => {
+  const shot = stage.querySelector("a");
+  shot.href = link.href;
+  shot.querySelector("img").src = link.href;
+  shot.querySelector("img").alt = link.dataset.alt;
+  stage.querySelector("h3").textContent = button.querySelector("strong").textContent;
+  stepSummary.textContent = button.querySelector(".step-copy").textContent;
+});
+
+const workspace = document.querySelector(".workspace");
+makePicker(document.querySelector(".app-grid"), link => {
+  const { guide, task, summary, location, alt } = link.dataset;
+  const slug = link.getAttribute("href").split("/")[1];
+  const shot = workspace.querySelector(".product-shot");
+  shot.href = "assets/features/workspaces/" + slug + ".webp";
+  shot.querySelector("img").src = shot.href;
+  shot.querySelector("img").alt = alt;
+  workspace.querySelector("h3").textContent = guide;
+  workspace.querySelector("span").textContent = location;
+  workspace.querySelector("p").textContent = summary;
+  workspace.querySelector(".read-guide").href = link.href;
+  const open = workspace.querySelector(".open-task");
+  open.href = task ? "app/#" + task : "download/";
+  open.textContent = task ? "Open in web app ↗" : "Get desktop app ↓";
+  workspace.hidden = false;
+});
 
 const copyStatus = document.getElementById("copy-status");
 const choices = document.querySelector(".request-choices");

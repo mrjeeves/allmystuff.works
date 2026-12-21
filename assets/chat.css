@@ -78,7 +78,7 @@
 .chat-tour figure { grid-column: 1; grid-row: 1 / 4; align-self: center; }
 .chat-tour input:not(:checked) + label + figure { display: none; }
 .chat-tour picture { display: block; }
-.chat-tour .workspace-shot img { aspect-ratio: 1160 / 770; }
+.chat-tour .workspace-shot img { aspect-ratio: 1080 / 700; object-fit: contain; }
 .chat-start, .chat-guide {
   margin-top: clamp(32px, 4vw, 56px);
   padding-top: clamp(24px, 3vw, 40px);

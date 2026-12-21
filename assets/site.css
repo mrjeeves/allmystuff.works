@@ -49,7 +49,7 @@
   .site-links { grid-column: 1/-1; grid-row: 2; justify-content: space-between; gap: 6px 12px; }
 }
 @media (max-width: 415px) {
-  .site-nav .nav-install { padding: 7px 10px; gap: 5px; }
+  .site-nav .nav-install { padding: 7px 8px; gap: 5px; }
   .site-links { gap: 6px 8px; font-size: 12px; }
   .site-brand { font-size: 20px; }
 }
@@ -81,7 +81,6 @@
   font-size: 13px;
   white-space: nowrap;
 }
-.feature-jump-list .features-home { color: var(--text); font-weight: 700; }
 .feature-jump-list a[aria-current="page"] {
   border-color: var(--accent-line);
   background: var(--accent-soft);
@@ -91,38 +90,6 @@
   background: var(--surface);
   color: var(--text);
 }
-.feature-preview {
-  position: absolute;
-  z-index: 1;
-  top: calc(100% + 4px);
-  left: 50%;
-  width: 220px;
-  max-width: calc(100vw - 16px);
-  height: auto;
-  transform: translateX(-50%);
-  border: 1px solid var(--border-bright);
-  border-radius: 6px;
-  background: var(--bg);
-  box-shadow: 0 8px 20px rgb(0 0 0 / 0.35);
-  pointer-events: none;
-  visibility: hidden;
-  opacity: 0;
-  transition: opacity 120ms ease-out, visibility 120ms;
-}
-.feature-jump-list a:focus-visible .feature-preview {
-  visibility: visible;
-  opacity: 1;
-}
-@media (hover: hover) {
-  .feature-jump-list a:hover .feature-preview {
-    visibility: visible;
-    opacity: 1;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .feature-preview { transition: none; }
-}
-
 .site-footer {
   border-top: 1px solid var(--border);
   padding-block: clamp(32px, 5vw, 56px) 20px;
@@ -174,21 +141,10 @@
 }
 
 @media (max-width: 760px) {
-  .feature-jump-list a { position: static; }
+  .feature-jump-list { justify-content: start; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: thin; }
+  .feature-jump-list li:has([aria-current]) { order: -1; }
   .footer-grid { grid-template-columns: minmax(0, 1fr); }
   .footer-brand p { max-width: none; }
-}
-/* Anchor each preview to its own link and keep its edges inside the viewport. */
-@supports (left: anchor(center)) and (anchor-scope: --feature-link) {
-  .feature-jump-list li { anchor-scope: --feature-link; }
-  .feature-jump-list a { anchor-name: --feature-link; }
-  .feature-preview {
-    position: fixed;
-    position-anchor: --feature-link;
-    top: calc(anchor(bottom) + 4px);
-    left: clamp(8px, calc(anchor(center) - 110px), calc(100vw - 228px));
-    transform: none;
-  }
 }
 @media (max-width: 620px) {
   .feature-jump-list a { padding-inline: 6px; }
