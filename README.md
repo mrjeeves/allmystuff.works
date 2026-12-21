@@ -1,4 +1,4 @@
-# allmystuff.works · GitHub Pages site
+# allmystuff.works Â· GitHub Pages site
 
 Static hosting for the AllMyStuff browser app and documentation.
 
@@ -10,7 +10,8 @@ the website and preview images. The browser stores device data by origin.
 
 ## Refresh the browser runtime
 
-The browser targets [AllMyStuff v0.6.3](https://github.com/mrjeeves/AllMyStuff/tree/v0.6.3)
+The browser uses [AllMyStuff v0.6.3](https://github.com/mrjeeves/AllMyStuff/tree/v0.6.3)
+plus the [WebKit connection fix](https://github.com/mrjeeves/AllMyStuff/commit/0facac941487895ad3220d494bb03c53140588d4)
 with [MyOwnMesh v0.4.10](https://github.com/mrjeeves/MyOwnMesh/tree/v0.4.10). It includes [notifications](https://github.com/mrjeeves/AllMyStuff/pull/373),
 [Chat attachments, emoji and push delivery](https://github.com/mrjeeves/AllMyStuff/pull/375),
 [conversation sync and handoff](https://github.com/mrjeeves/AllMyStuff/pull/376),
@@ -28,7 +29,7 @@ and built-in app shortcuts in Chat. Use the menu beside **Add device**
 to select a default layout on this device or sync the current page.
 Quick launch starts with Settings, Files, Devices, Remote control and Chat.
 Sharing and Performance start on Home alongside Support, Agents and Security.
-Tools contains Services and Terminal. Review access in **Settings → Apps**.
+Tools contains Services and Terminal. Review access in **Settings â†’ Apps**.
 See the [Apps guide](features/apps/) for icons and changing fleets.
 The browser includes the [iPhone Chat fixes](https://github.com/mrjeeves/AllMyStuff/pull/427)
 and supports [app invitations with a destination](https://github.com/mrjeeves/AllMyStuff/blob/v0.6.3/docs/APPS.md#share-in-chat).
@@ -53,7 +54,7 @@ and mirrors [signed membership repair](https://github.com/mrjeeves/MyOwnMesh/pul
 The browser verifies saved membership on startup and writes back a repaired
 proof only if it changed. A duplicate entry cannot hide a new grant or removal.
 
-In 0.5.5, **Settings → Devices** groups computers by fleet and remembers
+In 0.5.5, **Settings â†’ Devices** groups computers by fleet and remembers
 names across disconnects. Pending connections stay separate until the signed
 roster admits them. Saved names never grant access.
 
@@ -97,7 +98,7 @@ on its card. Cancel to keep the previous appearance.
 the session. On startup the app clears the old Rooms directory on this device.
 Groups, messages, downloaded files and the browser identity stay in place.
 
-1. Follow the [AMS browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/v0.6.3/gui/BROWSER.md).
+1. Follow the [AMS browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/0facac941487895ad3220d494bb03c53140588d4/gui/BROWSER.md).
    Build and test the selected revision, or download its tested
    `allmystuff-browser` artifact from AMS CI.
 2. On a website branch, replace `app/runtime/` in full with
@@ -115,34 +116,34 @@ Groups, messages, downloaded files and the browser identity stay in place.
 
 ### Link a phone
 
-1. **PC** — Choose **Start a fleet** in AllMyStuff. If you already have a fleet,
-   use an owner or manager device and choose **Home → Add device → Phone or tablet**.
+1. **PC** â€” Choose **Start a fleet** in AllMyStuff. If you already have a fleet,
+   use an owner or manager device and choose **Home â†’ Add device â†’ Phone or tablet**.
    The desktop app and a PC browser can both do this. If the browser starts
    the fleet, clearing its site data removes the owner identity. For alerts
    while the phone app is closed, include a computer running desktop AMS.
-2. **Phone** — Scan the first square with your Camera app, or visit
+2. **Phone** â€” Scan the first square with your Camera app, or visit
    [allmystuff.works/app](https://allmystuff.works/app/). Tap **Add to Home
    Screen**. On Android, open the link in Chrome before installing if you
    want Chat alerts. Samsung Internet can fail to show a notification prompt
    in an installed app. On iPhone leave **Open as Web App** on if shown. Open the
-   new AllMyStuff icon, name the phone and tap **Next · Link to PC**.
+   new AllMyStuff icon, name the phone and tap **Next Â· Link to PC**.
    Linking a tab can leave you without alerts when you close it.
-3. **PC** — Click **I opened the app**. If prompted, name your computer
+3. **PC** â€” Click **I opened the app**. If prompted, name your computer
    and choose **Show PC code**.
-4. **Phone** — Tap **Scan PC code** in AllMyStuff, allow the camera and
+4. **Phone** â€” Tap **Scan PC code** in AllMyStuff, allow the camera and
    scan the new square. Only do this on your own PC.
-5. **PC** — Type the six digits shown on the phone. Click **Add this phone**.
+5. **PC** â€” Type the six digits shown on the phone. Click **Add this phone**.
    This gives your phone access to your devices.
-6. **Phone** — Your device is linked. For Chat alerts, tap **Turn on
+6. **Phone** â€” Your device is linked. For Chat alerts, tap **Turn on
    notifications**, then **Allow**. **Ready for Chat alerts** shows the
    name of a paired PC. Keep that PC awake, online and running AllMyStuff.
-   **Settings → Always On** can keep it running after the window closes.
+   **Settings â†’ Always On** can keep it running after the window closes.
 
    You can tap **Not now** at any point and keep using your linked phone.
-   If you’ve already allowed alerts, pairing can finish in the background.
-   Open **Settings → Notifications** to check the sender or try again.
+   If youâ€™ve already allowed alerts, pairing can finish in the background.
+   Open **Settings â†’ Notifications** to check the sender or try again.
 
-   If Android never asks, check **Android Settings → Apps → AllMyStuff →
+   If Android never asks, check **Android Settings â†’ Apps â†’ AllMyStuff â†’
    Notifications**, then return to the web app. If you switch browsers, the
    new browser needs its own link. Keep the existing one until delivery works.
    To check delivery, close the phone app and have someone send a new Chat
@@ -162,12 +163,12 @@ audio. If a compatible track is unavailable or already carries another
 source, the call can use MJPEG or PCM over the AMS media channel.
 
 **No camera?** Choose **Use an ID instead** in both apps. Enter the whole
-private ID on your PC. If an older app doesn’t have **Phone or tablet**, use
-**Settings → Fleet → Claim a remote device → Claim device** and choose
+private ID on your PC. If an older app doesnâ€™t have **Phone or tablet**, use
+**Settings â†’ Fleet â†’ Claim a remote device â†’ Claim device** and choose
 **Allow once and claim** if asked. Keep both codes private. The offer
 expires after five minutes. You can start again with **New code**.
 
-**Skipped setup?** Open **Settings → Fleet** on the phone to resume.
+**Skipped setup?** Open **Settings â†’ Fleet** on the phone to resume.
 The web app gives each browser a device name. Rename it in **This Device**
 without changing its ID or grants. Camera frames stay on the phone.
 The QR scanner loads on demand. [jsQR license](app/jsQR-LICENSE.txt).
@@ -175,7 +176,7 @@ The QR scanner loads on demand. [jsQR license](app/jsQR-LICENSE.txt).
 Open **Devices** from the dock. On mobile, pull
 down from the top of a task or the device list and release to reload
 the web app. This checks for updated app files before reloading. Save any
-drafts first. The ↻ button checks for app updates, refreshes saved meshes,
+drafts first. The â†» button checks for app updates, refreshes saved meshes,
 restarts connections and rebuilds the device list without reloading the page.
 A completed refresh does not mean every peer is online.
 
@@ -207,12 +208,12 @@ browser can finish saving the change.
 
 ## Notifications
 
-Choose **Home menu → Add widget → Notifications** to enable notifications or
+Choose **Home menu â†’ Add widget â†’ Notifications** to enable notifications or
 review delivery. Green means system alerts and Chat are enabled and at
 least one paired fleet PC is online. Amber points to a missing step or an
 offline sender. Red means system alerts are off or unavailable.
 
-Open **Settings → Notifications** from the bell. Chat and Support activity
+Open **Settings â†’ Notifications** from the bell. Chat and Support activity
 can appear in local history, the tab title and the installed app badge.
 System banners require your permission. **Only alert in the background**
 and **Chat when the app is closed** default to on. Both switches remember
@@ -226,9 +227,9 @@ marks the matching alerts read here when this app next syncs, even on older
 history pages. Support alerts stay separate. A suspended phone may need to
 wake before the operating system can clear its Chat notification.
 
-Tap the **bell → Enable notifications** at any time, including after
-skipping setup. You can also enable alerts in **This Device → Notification
-history**, in **Settings → Notifications**, or after joining a fleet in the
+Tap the **bell â†’ Enable notifications** at any time, including after
+skipping setup. You can also enable alerts in **This Device â†’ Notification
+history**, in **Settings â†’ Notifications**, or after joining a fleet in the
 tour. Opening the app never prompts for permission. Without a fleet,
 system alerts work while the app is open.
 
@@ -247,8 +248,8 @@ Multiple senders use the same notification tag so the browser can group
 their alerts. Providers may still deliver more than one alert.
 
 The sender waits for normal delivery first. For recent messages queued to
-this browser, it can send an empty wake-up through the browser’s push
-provider. The provider sees request timing and the sender’s IP address.
+this browser, it can send an empty wake-up through the browserâ€™s push
+provider. The provider sees request timing and the senderâ€™s IP address.
 An open app requests pending messages on a push, reconnect or return to
 the foreground. The app uses a signed Chat introduction with bounded retries,
 so it can catch up without sending a message. When closed, the app syncs on
@@ -262,7 +263,7 @@ has no fetch handler. The site hosts no subscriptions or signing keys.
 **Chat v2.** Chat requires 0.5.3 or later. For delivery recovery, use 0.5.4 or later
 on all devices, including your Always On notification sender. Chat waits for an authenticated connection and a signed
 key introduction. This browser remembers the first keys for each device
-in that workspace. Compare codes under **Details → People** if needed.
+in that workspace. Compare codes under **Details â†’ People** if needed.
 An unexpected key change stops delivery. There is no plaintext fallback.
 
 The browser wraps its private Chat seed with a non-exportable Web Crypto
@@ -290,7 +291,7 @@ You can also drop files or paste a screenshot. Open a photo to zoom and
 pan, then choose **Fit** to reset the view. The browser
 stores outgoing copies in IndexedDB. Keep the sending app open while others
 download. The browser has no native Fleetfiles replication or OS trash.
-Set a local limit in **Settings → Apps → Chat**. Downloads use the shared file
+Set a local limit in **Settings â†’ Apps â†’ Chat**. Downloads use the shared file
 route with a separate encrypted key for each request. The receiver checks
 chunk order, size and SHA-256. Removing
 a sent attachment deletes the browser copy and withdraws the offer.
@@ -298,8 +299,8 @@ Recipients keep copies already downloaded. Clearing site data also removes
 local messages and attachment bodies.
 
 In **Chat**, compatible fleets on a shared mesh appear under **On your meshes**.
-Choose **Can’t see a fleet?** in Chat or **Connect a fleet** in Sharing.
-Both open **Find a fleet**. Use a shared mesh or enter the other person’s
+Choose **Canâ€™t see a fleet?** in Chat or **Connect a fleet** in Sharing.
+Both open **Find a fleet**. Use a shared mesh or enter the other personâ€™s
 nine-digit **Connect Number**. For a direct connection, compare codes
 before accepting. Grant screen control or file access separately.
 The browser can offer selected files read-only while the tab is open.
@@ -324,7 +325,7 @@ and hybrid TLS 1.3 (X25519MLKEM768) for the ordered WebRTC data channel.
 The browser reuses the saved Ed25519 identity to authenticate the session.
 A peer that advertises hybrid support must supply a valid signed proof.
 A failed handshake closes the connection. Older peers without hybrid support
-can connect using WebRTC’s existing encryption. Audio and video tracks use
+can connect using WebRTCâ€™s existing encryption. Audio and video tracks use
 their own DTLS-SRTP keys.
 
 The browser stores its identity, joined mesh addresses, and the last known
@@ -386,14 +387,14 @@ and file operations. The desktop host enforces the folder grant. Downloads
 stream to the selected file in browsers with a save-file picker. Other
 browsers use a bounded download path for files up to 64 MiB.
 
-On a phone, tap a folder to enter it or a file to preview it. Tap **…**
+On a phone, tap a folder to enter it or a file to preview it. Tap **â€¦**
 for available actions. **Up** and **Home** navigate the remote folders.
 **Files** closes a preview. **Back** returns to the previous AMS screen.
 
 ## Deploy
 
 1. Push the contents of this folder to a GitHub repo (the files, not the folder itself; `index.html` must be at the repo root).
-2. Repo → Settings → Pages → Source: **Deploy from a branch**, branch `main`, folder `/ (root)`.
+2. Repo â†’ Settings â†’ Pages â†’ Source: **Deploy from a branch**, branch `main`, folder `/ (root)`.
 3. Done. The site works from any subpath (all asset paths are relative).
 
 Every push to `main` (including a PR merge) triggers the automatic
@@ -432,7 +433,7 @@ add only if you need them. Each has a page of its own. The homepage presents the
 - `service/`: the upcoming Private Line, a managed VPS with its own cec.direct subdomain, automatic TLS, and signaling/STUN/TURN services. The page compares it with the free shared layer and links to the CEC contact form.
 - `linux/`: Linux in detail: remote control by desktop session (GNOME Wayland and X11 full control, other Wayland view-only via the portal, headless), native SMB drive mapping, packages, Always On, the honest limits of unattended access, and a troubleshooting checklist. Mirrors `AllMyStuff/docs/linux-remote-desktop.md`; keep the two in step. Plain HTML.
 - `faq/`: every question, grouped by topic.
-- `download/` suggests the desktop installer for the visitor’s operating system and includes setup instructions, alternative packages, shell commands and checksums. The platform picker is optional on mobile. Static links work without JavaScript. The GitHub releases API supplies versioned installer links, sizes and SHA-256 digests when available.
+- `download/` suggests the desktop installer for the visitorâ€™s operating system and includes setup instructions, alternative packages, shell commands and checksums. The platform picker is optional on mobile. Static links work without JavaScript. The GitHub releases API supplies versioned installer links, sizes and SHA-256 digests when available.
 - `install.sh` / `install.ps1`: the one-liner URLs the site advertises (`curl -fsSL https://allmystuff.works/install.sh | sh`). They are thin stubs that fetch and run the canonical installers maintained in the app repo (`AllMyStuff/scripts/install.{sh,ps1}`), forwarding all flags: one source of truth, zero drift.
 
 Notes:
