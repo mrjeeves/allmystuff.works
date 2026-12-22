@@ -113,7 +113,10 @@ Groups, messages, downloaded files and the browser identity stay in place.
 2. On a website branch, replace `app/runtime/` in full with
    `gui/dist-browser/app/runtime/`. Copy the remaining output to the
    matching site paths, including the installation shell, notification
-   worker and refresh assets. Keep unrelated site files and any newer
+   worker, refresh assets and `assets/releases.json`. The public
+   [timeline](changelog/) uses that export from the app’s release notes.
+   Make corrections in AMS under `gui/changes/` and refresh the export
+   with the matching web build. Keep unrelated site files and any newer
    feature screenshots. The artifact has the same directory layout.
 3. Check the compiled release against the homepage, Chat guide and
    `scripts/check_browser.mjs`. Run `just build` and

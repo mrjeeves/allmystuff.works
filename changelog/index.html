@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What’s changed · AllMyStuff release timeline</title>
+  <meta name="description" content="Explore AllMyStuff releases from the first device graph to the latest changes. Search for a feature, a version or a fix.">
+  <meta name="theme-color" content="#070711">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../ds/cec/tokens/fonts.css">
+  <link rel="stylesheet" href="../ds/cec/tokens/colors.css">
+  <link rel="stylesheet" href="../ds/cec/tokens/typography.css">
+  <link rel="stylesheet" href="../ds/cec/tokens/spacing.css">
+  <link rel="stylesheet" href="../ds/cec/tokens/base.css">
+  <link rel="stylesheet" href="../ds/cec/styles.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/changelog.css">
+  <script type="module" src="../assets/changelog.js"></script>
+</head>
+<body>
+  <!-- site-header:start -->
+  <header class="site-header">
+    <nav class="wrap site-nav" aria-label="Main navigation">
+      <a class="site-brand" href="../">
+        <img src="../favicon.svg" alt="" width="28" height="28">
+        <span>allmystuff<span>.works</span></span>
+      </a>
+      <div class="site-links">
+        <a href="../#features">Apps</a>
+        <a href="../layers/">How it works</a>
+        <a href="../download/">Download</a>
+        <a href="../#agent-skill">Agent skill</a>
+        <a href="../faq/">FAQ</a>
+      </div>
+      <a class="btn btn-ghost btn-sm nav-install" href="../app/">Open app <span aria-hidden="true">→</span></a>
+    </nav>
+    <nav class="feature-subnav" aria-label="App guides">
+      <ul class="wrap feature-jump-list" role="list">
+        <li><a href="../features/remote-control/">Remote control</a></li>
+        <li><a href="../features/files/">Files &amp; drives</a></li>
+        <li><a href="../features/chat/">Chat</a></li>
+        <li><a href="../features/support/">Support</a></li>
+        <li><a href="../features/devices/">Devices</a></li>
+        <li><a href="../features/sites/">Services</a></li>
+        <li><a href="../features/sharing/">Sharing</a></li>
+        <li><a href="../features/terminal/">Terminal</a></li>
+        <li><a href="../features/agents/">Agents</a></li>
+        <li><a href="../features/performance/">Performance</a></li>
+        <li><a href="../features/settings/">Settings</a></li>
+        <li><a href="../features/security/">Security</a></li>
+        <li><a href="../features/private-networking/">Networking</a></li>
+        <li><a href="../features/mapped-drives/">Mapped drives</a></li>
+        <li><a href="../features/always-on/">Always On</a></li>
+        <li><a href="../features/apps/">Apps</a></li>
+      </ul>
+    </nav>
+  </header>
+  <!-- site-header:end -->
+  <main class="wrap changelog">
+    <div class="intro">
+      <h1>What’s changed</h1>
+      <p>Explore the releases that shaped AllMyStuff, from the first device graph to apps you can share in Chat.</p>
+      <div class="shortcuts">
+        <button class="btn btn-ghost" type="button" id="highlights" hidden>Show milestones</button>
+        <a href="https://github.com/mrjeeves/AllMyStuff/releases">All releases on GitHub ↗</a>
+      </div>
+    </div>
+    <section aria-label="Release timeline">
+      <div id="filters" hidden>
+        <input type="search" aria-label="Search releases" placeholder="Search by feature, fix or version">
+        <select aria-label="Show releases">
+          <option value="all">All releases</option>
+          <option value="milestones">Milestones</option>
+        </select>
+      </div>
+      <p id="status" role="status"></p>
+      <noscript>Use the GitHub link to browse all releases with JavaScript turned off.</noscript>
+      <ol id="timeline"></ol>
+      <button class="btn btn-ghost" hidden id="more" type="button">Show older releases</button>
+    </section>
+  </main>
+  <!-- site-footer:start -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="site-brand" href="../">
+            <img src="../favicon.svg" alt="" width="28" height="28">
+            <span>allmystuff<span>.works</span></span>
+          </a>
+          <p>Free and open source. Use it in your browser or on Windows, macOS, and Linux.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <div>
+            <h2>Explore</h2>
+            <ul>
+              <li><a href="../#features">Apps and guides</a></li>
+              <li><a href="../hardware/">Hardware KVM</a></li>
+              <li><a href="../layers/">How it works</a></li>
+              <li><a href="../service/#private-line">Private Line</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Get started</h2>
+            <ul>
+              <li><a href="../app/">Open the browser app</a></li>
+              <li><a href="../download/">Download the desktop app</a></li>
+              <li><a href="../#agent-skill">Install the agent skill</a></li>
+              <li><a href="../features/private-networking/#fleet-setup">Connect a device</a></li>
+              <li><a href="../linux/">Linux compatibility</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Help and resources</h2>
+            <ul>
+              <li><a href="../features/support/">Using Support</a></li>
+              <li><a href="../faq/">FAQ</a></li>
+              <li><a href="../self-host/">Self-hosting guide</a></li>
+              <li><a href="../changelog/">What’s changed</a></li>
+              <li><a href="https://github.com/mrjeeves/AllMyStuff/releases/latest">Latest release</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <a href="https://www.criticalerrorcomputing.com/">A Critical Error Computing product</a>
+        <div class="footer-source">
+          <a href="../privacy/">Privacy</a>
+          <a href="../privacy/#license">License</a>
+          <a href="https://github.com/mrjeeves/AllMyStuff">App source</a>
+          <a href="https://github.com/mrjeeves/allmystuff.works">Website source</a>
+          <a href="https://myownmesh.net/">Built on MyOwnMesh</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- site-footer:end -->
+</body>
+</html>

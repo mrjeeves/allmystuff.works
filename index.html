@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AllMyStuff · One home for the apps on all your devices</title>
-  <meta name="description" content="Turn a service on your computer into an app on your phone. Share apps in Chat and keep Home in sync across your devices with AllMyStuff v0.6.5.">
+  <title>AllMyStuff · Remote access to your computers and files</title>
+  <meta name="description" content="Reach your computers and files from your phone or browser with AllMyStuff. Free and open source. No account needed.">
   <meta name="theme-color" content="#0a0914">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="AllMyStuff · One home for the apps on all your devices">
-  <meta property="og:description" content="Turn a service on your computer into an app on your phone. Share apps in Chat and keep Home in sync across your devices with AllMyStuff v0.6.5.">
+  <meta property="og:title" content="AllMyStuff · Remote access to your computers and files">
+  <meta property="og:description" content="Reach your computers and files from your phone or browser with AllMyStuff. Free and open source. No account needed.">
   <meta property="og:url" content="https://allmystuff.works/">
   <meta property="og:image" content="https://allmystuff.works/og.png">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -52,8 +52,8 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="1.5" width="13" height="21" rx="3"/><path d="M10 4h4m-3.5 15.5h3"/></svg>
               Free and open source · v0.6.5
             </div>
-            <h1 id="hero-title">Your apps.<br><em>Every screen.</em></h1>
-            <p>Turn a service on your computer into an app on your phone. Share it in Chat, grab a file or take control of your desktop.</p>
+            <h1 id="hero-title">Your devices.<br><em>Any browser.</em></h1>
+            <p>Install AllMyStuff on your computer. Then open the web app on your phone to grab a file, control your screen or help someone with theirs. No account needed.</p>
             <div class="launchers">
               <a class="launch primary" href="app/">Open web app <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               <a class="launch secondary" id="download" href="download/"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11M6 9l4 4 4-4M3 13.5V17h14v-3.5"/></svg><span class="get">Get desktop app</span><span class="short">Desktop app</span></a>
@@ -124,7 +124,7 @@
         </div>
         <div class="hero-notes">
           <a href="features/private-networking/#fleet-setup">Connecting your first computer? <strong>Start here <span aria-hidden="true">→</span></strong></a>
-          <a href="features/apps/#whats-new">What’s new in <strong>0.6.5</strong> <span aria-hidden="true">→</span></a>
+          <a href="changelog/">What’s new in <strong>0.6.5</strong> <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
@@ -134,50 +134,12 @@
       <img alt="">
     </dialog>
 
-    <div class="wrap directory">
-      <section id="features" aria-labelledby="features-title">
-        <div class="tour-intro">
-          <p class="eyebrow"><img src="assets/apps/icon-film.webp" width="32" height="32" alt=""> Make your own apps</p>
-          <h2 class="display-m" id="features-title">From a Mac in the studio to a phone on set.</h2>
-          <p>Studio clock is a web timer running on one computer. Here’s how to give the crew a shortcut to the exact cue they need.</p>
-        </div>
-        <div class="tour">
-          <div class="steps" role="group" aria-label="Studio clock walkthrough">
-            <a href="assets/apps/create.webp" data-alt="Create app with Private and Browser app selected for Studio clock.">
-              <span class="step-number">01</span>
-              <span><strong>Create the app</strong><span class="step-copy">Pick a name and icon. Connect Studio clock to the web service running on your Mac. Keep it private so only your fleet can invite others.</span></span>
-            </a>
-            <a href="assets/apps/share.webp" data-alt="Share Studio clock with Alex at cue/break. The review lists the service and Exports folder.">
-              <span class="step-number">02</span>
-              <span><strong>Send a cue in Chat</strong><span class="step-copy">Choose the Break cue. Check the server and folder access you’re giving Alex’s fleet before you send the invitation.</span></span>
-            </a>
-            <a href="assets/apps/install.webp" data-alt="Install app with separate permission choices for the clock and the optional folder, defaulting to six months.">
-              <span class="step-number">03</span>
-              <span><strong>Review access once</strong><span class="step-copy">Alex can allow the clock, skip the optional folder and change how long each choice lasts, all before tapping Install &amp; open.</span></span>
-            </a>
-            <a href="assets/apps/delivery-open.webp" data-alt="Studio clock running inside AllMyStuff, with Break selected and five minutes on the timer.">
-              <span class="step-number">04</span>
-              <span><strong>Open right at Break</strong><span class="step-copy">The five-minute timer opens on Alex’s phone. Back returns to Chat. The same card opens the cue again next time.</span></span>
-            </a>
-          </div>
-          <article class="stage">
-            <h3 class="visually-hidden" aria-live="polite">Create the app</h3>
-            <a class="product-shot" href="assets/apps/create.webp">
-              <img src="assets/apps/create.webp" alt="Create app with Private and Browser app selected for Studio clock." loading="lazy">
-            </a>
-          </article>
-        </div>
-        <div class="tour-links">
-          <a href="features/apps/" data-guide="Apps">Build your first app <span aria-hidden="true">→</span></a>
-          <a href="features/apps/#whats-new">See what changed on Home and in Remote control <span aria-hidden="true">→</span></a>
-        </div>
-      </section>
-
+    <div class="wrap directory" id="features">
       <section class="collection" id="built-in" aria-labelledby="built-in-title">
         <div class="collection-intro">
           <p class="eyebrow">Built into AllMyStuff</p>
           <h2 class="display-m" id="built-in-title">What will you open first?</h2>
-          <p>Start with these apps. Add your own, group them and pin your five favorites to Quick launch.</p>
+          <p>Choose an app to see it in action. You can open it in your browser or follow the guide to connect a computer.</p>
         </div>
         <div class="launcher-demo">
           <div class="app-grid" role="group" aria-label="Preview an app">
@@ -206,7 +168,7 @@
               <img src="assets/apps/icon-sites.webp" alt="" width="60" height="60" loading="lazy">Services
             </a>
             <a href="features/sharing/" data-guide="Sharing" data-location="Home" data-task="sharing"
-              data-summary="Check who can reach a server or folder. Change access even after you’ve sent an app in Chat." data-alt="Access choices for computers shared with Alex’s fleet.">
+              data-summary="Check who can reach a server or folder. Change access even after you’ve sent an app in Chat." data-alt="A project folder and Studio dashboard shared with Alex’s fleet.">
               <img src="assets/apps/icon-sharing.webp" alt="" width="60" height="60" loading="lazy">Sharing
             </a>
             <a href="features/terminal/" data-guide="Terminal" data-location="Tools" data-task="terminal"
@@ -248,6 +210,44 @@
         </div>
       </section>
 
+      <section id="make-apps" aria-labelledby="features-title">
+        <div class="tour-intro">
+          <p class="eyebrow"><img src="assets/apps/icon-film.webp" width="32" height="32" alt=""> Make your own apps</p>
+          <h2 class="display-m" id="features-title">From a Mac in the studio to a phone on set.</h2>
+          <p>Studio clock is a web timer running on one computer. Here’s how to give the crew a shortcut to the exact cue they need.</p>
+        </div>
+        <div class="tour">
+          <div class="steps" role="group" aria-label="Studio clock walkthrough">
+            <a href="assets/apps/create.webp" data-alt="Create app with Private and Browser app selected for Studio clock.">
+              <span class="step-number">01</span>
+              <span><strong>Create the app</strong><span class="step-copy">Pick a name and icon. Connect Studio clock to the web service running on your Mac. Keep it private so only your fleet can invite others.</span></span>
+            </a>
+            <a href="assets/apps/share.webp" data-alt="Share Studio clock with Alex at cue/break. The review lists the service and Exports folder.">
+              <span class="step-number">02</span>
+              <span><strong>Send a cue in Chat</strong><span class="step-copy">Choose the Break cue. Check the server and folder access you’re giving Alex’s fleet before you send the invitation.</span></span>
+            </a>
+            <a href="assets/apps/install.webp" data-alt="Install app with separate permission choices for the clock and the optional folder, defaulting to six months.">
+              <span class="step-number">03</span>
+              <span><strong>Review access once</strong><span class="step-copy">Alex can allow the clock, skip the optional folder and change how long each choice lasts, all before tapping Install &amp; open.</span></span>
+            </a>
+            <a href="assets/apps/delivery-open.webp" data-alt="Studio clock running inside AllMyStuff, with Break selected and five minutes on the timer.">
+              <span class="step-number">04</span>
+              <span><strong>Open right at Break</strong><span class="step-copy">The five-minute timer opens on Alex’s phone. Back returns to Chat. The same card opens the cue again next time.</span></span>
+            </a>
+          </div>
+          <article class="stage">
+            <h3 class="visually-hidden" aria-live="polite">Create the app</h3>
+            <a class="product-shot" href="assets/apps/create.webp">
+              <img src="assets/apps/create.webp" alt="Create app with Private and Browser app selected for Studio clock." loading="lazy">
+            </a>
+          </article>
+        </div>
+        <div class="tour-links">
+          <a href="features/apps/" data-guide="Apps">Build your first app <span aria-hidden="true">→</span></a>
+          <a href="features/apps/#whats-new">See what’s new in this release <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+
       <section class="agent-panel" id="agent-skill" aria-labelledby="agent-title">
         <div class="agent-intro">
           <h2 class="display-m" id="agent-title">Give your agent a project</h2>
@@ -266,7 +266,7 @@
             </div>
             <div class="request-choices" role="group" aria-label="Example task" hidden>
               <button type="button" aria-pressed="true">Create an app</button>
-              <button type="button" aria-pressed="false" data-request="Help me make a Studio layout in AllMyStuff. Group my editing apps and pin my Projects folder. Keep one page in sync with Home. Show me which layouts and devices will change before saving.">Arrange Home</button>
+              <button type="button" aria-pressed="false" data-request="Help me make a Studio layout in AllMyStuff. Group my editing apps and pin my Projects folder. Give it a different background from Home. Show me which layouts and devices will change before saving.">Arrange Home</button>
               <button type="button" aria-pressed="false" data-request="Prepare a private Studio clock invitation in AllMyStuff Chat for Alex’s fleet. Open at cue/break. Show me who will get access to the server and any folders. Wait for my approval before granting access or sending.">Share in Chat</button>
             </div>
             <blockquote id="first-request" tabindex="-1" aria-live="polite">Help me turn the dashboard running on my Mac into a private AllMyStuff app. Use my logo, check whether it works on my phone and ask before exposing a service.</blockquote>
@@ -354,6 +354,7 @@
               <li><a href="features/support/" id="support">Using Support</a></li>
               <li><a href="faq/" id="faq">FAQ</a></li>
               <li><a href="self-host/">Self-hosting guide</a></li>
+              <li><a href="changelog/">What’s changed</a></li>
               <li><a href="https://github.com/mrjeeves/AllMyStuff/releases/latest">Latest release</a></li>
             </ul>
           </div>
@@ -362,6 +363,8 @@
       <div class="footer-bottom">
         <a href="https://www.criticalerrorcomputing.com/">A Critical Error Computing product</a>
         <div class="footer-source">
+          <a href="privacy/">Privacy</a>
+          <a href="privacy/#license">License</a>
           <a href="https://github.com/mrjeeves/AllMyStuff">App source</a>
           <a href="https://github.com/mrjeeves/allmystuff.works">Website source</a>
           <a href="https://myownmesh.net/">Built on MyOwnMesh</a>

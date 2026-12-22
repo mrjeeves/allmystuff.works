@@ -55,6 +55,15 @@ test("browser UI, peer profile and website agree on the AMS release", async () =
   const encoded = browser_profile(alice.id, "Browser", 1, Date.now(), JSON.stringify({capabilities: [], claimable: false}));
   const profile = JSON.parse(encoded);
   assert.equal(profile.version, "0.6.5");
+  const history = JSON.parse(await readFile(new URL("../assets/releases.json", import.meta.url), "utf8"));
+  assert.equal(history[0].version, profile.version, "publish the matching AMS release history");
+  assert.equal(history.at(-1).version, "0.1.0");
+  assert.equal(new Set(history.map(r => r.version)).size, history.length);
+  for (const [i, release] of history.entries()) {
+    assert.match(release.date, /^\d{4}-\d{2}-\d{2}$/);
+    if (i) assert.ok(history[i - 1].date >= release.date);
+    assert.ok(release.items.every(item => item.title && item.detail));
+  }
   // Follow the imports in the shipped app so a stale chunk cannot satisfy this check.
   const runtime = new URL("../app/runtime/", import.meta.url);
   const app = await readFile(new URL("ams-app.js", runtime), "utf8");

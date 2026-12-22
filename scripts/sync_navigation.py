@@ -89,6 +89,7 @@ def footer(prefix: str) -> str:
               <li><a href="{prefix}features/support/"{support_id}>Using Support</a></li>
               <li><a href="{prefix}faq/"{faq_id}>FAQ</a></li>
               <li><a href="{prefix}self-host/">Self-hosting guide</a></li>
+              <li><a href="{prefix}changelog/">What’s changed</a></li>
               <li><a href="https://github.com/mrjeeves/AllMyStuff/releases/latest">Latest release</a></li>
             </ul>
           </div>
@@ -97,6 +98,8 @@ def footer(prefix: str) -> str:
       <div class="footer-bottom">
         <a href="https://www.criticalerrorcomputing.com/">A Critical Error Computing product</a>
         <div class="footer-source">
+          <a href="{prefix}privacy/">Privacy</a>
+          <a href="{prefix}privacy/#license">License</a>
           <a href="https://github.com/mrjeeves/AllMyStuff">App source</a>
           <a href="https://github.com/mrjeeves/allmystuff.works">Website source</a>
           <a href="https://myownmesh.net/">Built on MyOwnMesh</a>

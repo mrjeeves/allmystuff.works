@@ -45,7 +45,6 @@
     </nav>
     <nav class="feature-subnav" aria-label="App guides">
       <ul class="wrap feature-jump-list" role="list">
-        <li><a href="../features/apps/">Apps</a></li>
         <li><a href="../features/remote-control/">Remote control</a></li>
         <li><a href="../features/files/">Files &amp; drives</a></li>
         <li><a href="../features/chat/">Chat</a></li>
@@ -61,6 +60,7 @@
         <li><a href="../features/private-networking/">Networking</a></li>
         <li><a href="../features/mapped-drives/">Mapped drives</a></li>
         <li><a href="../features/always-on/">Always On</a></li>
+        <li><a href="../features/apps/">Apps</a></li>
       </ul>
     </nav>
   </header>
@@ -162,6 +162,8 @@
             <h3 id="install-heading">Install AllMyStuff</h3>
             <p id="launch-help" hidden>When installation finishes, open a new terminal window and run <code>allmystuff</code> to open the app.</p>
             <p id="install-help">Open the downloaded file on your computer and follow the setup instructions.</p>
+            <p data-platform="windows" hidden>The Windows installer has no publisher signature. SmartScreen may show a warning. <a href="#verify">Check your download</a> against the official release before opening it.</p>
+            <p data-platform="mac" hidden>Apple hasn’t notarized this build. If macOS can’t verify the developer, <a href="#verify">check the download and see the Mac instructions</a>.</p>
             <a href="../linux/" data-platform="linux" hidden>Check Linux compatibility →</a>
           </li>
           <li>
@@ -191,7 +193,7 @@
                 <a href="https://github.com/mrjeeves/AllMyStuff/releases/latest/download/allmystuff-gui-windows-x86_64.zip">Portable app (.zip)</a></p>
               <h3>macOS 11 or later</h3>
               <div>We recommend the <a href="#oneliner">terminal installer</a> for both Apple silicon and Intel.</div>
-              <p>Apple hasn’t notarized these builds. macOS may show a warning when you open the app.</p>
+              <p>Apple hasn’t notarized these builds. <a href="#verify">Check the download and see the Mac instructions</a>.</p>
               <p>Disk image <a data-asset-end="_aarch64.dmg" href="https://github.com/mrjeeves/AllMyStuff/releases/latest">Apple silicon</a>
                 <a data-asset-end="_x64.dmg" href="https://github.com/mrjeeves/AllMyStuff/releases/latest">Intel</a></p>
               <p>App bundle <a href="https://github.com/mrjeeves/AllMyStuff/releases/latest/download/AllMyStuff_aarch64.app.tar.gz">Apple silicon</a>
@@ -269,6 +271,11 @@ cargo install --path crates/allmystuff-cli</code></pre>
             <p>Compare your file’s SHA-256 checksum with its entry in the <a href="https://github.com/mrjeeves/AllMyStuff/releases/latest">GitHub release</a>. Use the release that matches your download.</p>
             <p id="digest" hidden></p>
             <p>On Windows, run <code>Get-FileHash</code> in PowerShell with the file path. On macOS, use <code>shasum -a 256</code>. On Linux, use <code>sha256sum</code>.</p>
+            <p>If the checksums differ, stop. Don’t run the file. A matching checksum confirms the download matches that release.</p>
+            <h3>Windows publisher warning</h3>
+            <p>The installer has no Windows publisher signature. <a href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/">SmartScreen</a> may flag an unfamiliar download. If you’re unsure of its origin, cancel and download it from the official release page.</p>
+            <h3>Mac developer warning</h3>
+            <p>If you trust the source and have verified the download, try opening the app once. For an unidentified developer warning, follow <a href="https://support.apple.com/en-us/102445">Apple’s instructions</a> under <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>. Stop if macOS reports malware or a damaged file.</p>
             <h3>Example for the latest Linux x86_64 CLI</h3>
             <p>Run these commands in the folder containing the archive.</p>
             <pre><code>curl -fsSLO https://github.com/mrjeeves/AllMyStuff/releases/latest/download/allmystuff-linux-x86_64.tar.gz.sha256
@@ -317,6 +324,7 @@ sha256sum -c allmystuff-linux-x86_64.tar.gz.sha256</code></pre>
               <li><a href="../features/support/">Using Support</a></li>
               <li><a href="../faq/">FAQ</a></li>
               <li><a href="../self-host/">Self-hosting guide</a></li>
+              <li><a href="../changelog/">What’s changed</a></li>
               <li><a href="https://github.com/mrjeeves/AllMyStuff/releases/latest">Latest release</a></li>
             </ul>
           </div>
@@ -325,6 +333,8 @@ sha256sum -c allmystuff-linux-x86_64.tar.gz.sha256</code></pre>
       <div class="footer-bottom">
         <a href="https://www.criticalerrorcomputing.com/">A Critical Error Computing product</a>
         <div class="footer-source">
+          <a href="../privacy/">Privacy</a>
+          <a href="../privacy/#license">License</a>
           <a href="https://github.com/mrjeeves/AllMyStuff">App source</a>
           <a href="https://github.com/mrjeeves/allmystuff.works">Website source</a>
           <a href="https://myownmesh.net/">Built on MyOwnMesh</a>
