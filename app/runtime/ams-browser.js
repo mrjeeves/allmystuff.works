@@ -1,4 +1,4 @@
-import { b as s, e as o, eL as a, eO as t, eN as w, f as B, j as i, eW as d, eG as n, g as h, m, r as y, eV as M, eS as b } from "./index-8Vi8C2B6.js";
+import { b as s, e as o, eM as a, eP as t, eO as w, f as B, j as i, eX as d, eH as n, g as M, m as h, r as m, eW as y, eT as b } from "./index-D5Flo3Bu.js";
 export {
   s as browserMeshConfig,
   o as browserMeshKey,
@@ -9,9 +9,9 @@ export {
   i as joinBrowserMesh,
   d as loadBrowserIdentity,
   n as loadBrowserMeshHistory,
-  h as loadBrowserRoster,
-  m as mergeBrowserRoster,
-  y as rememberBrowserPeers,
-  M as renameBrowserIdentity,
+  M as loadBrowserRoster,
+  h as mergeBrowserRoster,
+  m as rememberBrowserPeers,
+  y as renameBrowserIdentity,
   b as saveBrowserMeshSelection
 };
