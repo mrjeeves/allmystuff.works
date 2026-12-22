@@ -10,13 +10,18 @@ the website and preview images. The browser stores device data by origin.
 
 ## Refresh the browser runtime
 
-The browser uses [AllMyStuff v0.6.5](https://github.com/mrjeeves/AllMyStuff/tree/v0.6.5)
+The browser uses [AllMyStuff v0.6.6](https://github.com/mrjeeves/AllMyStuff/tree/v0.6.6)
 with [MyOwnMesh v0.4.10](https://github.com/mrjeeves/MyOwnMesh/tree/v0.4.10). It includes [notifications](https://github.com/mrjeeves/AllMyStuff/pull/373),
 [Chat attachments, emoji and push delivery](https://github.com/mrjeeves/AllMyStuff/pull/375),
 [conversation sync and handoff](https://github.com/mrjeeves/AllMyStuff/pull/376),
 [encrypted Chat v2 and resource cards](https://github.com/mrjeeves/AllMyStuff/pull/377),
 [Chat delivery recovery](https://github.com/mrjeeves/AllMyStuff/pull/378),
 and [phone setup, invitations and Connect Number](https://github.com/mrjeeves/AllMyStuff/pull/380).
+
+[0.6.6](https://github.com/mrjeeves/AllMyStuff/releases/tag/v0.6.6) adds
+searchable [Sharing maps](features/sharing/). Expand a fleet on a phone
+or compare several fleets with Map on a wider screen. Desktop hosts handle
+management sessions and retire the permissions they replace.
 
 [0.6.5](https://github.com/mrjeeves/AllMyStuff/releases/tag/v0.6.5) adds
 Chat themes, grouped Remote Control cards by default and clearer sharing
@@ -41,7 +46,7 @@ Sharing and Performance start on Home alongside Support, Agents and Security.
 Tools contains Services and Terminal. Review access in **Settings â†’ Apps**.
 See the [Apps guide](features/apps/) for icons and changing fleets.
 The browser includes the [iPhone Chat fixes](https://github.com/mrjeeves/AllMyStuff/pull/427)
-and supports [app invitations with a destination](https://github.com/mrjeeves/AllMyStuff/blob/v0.6.5/docs/APPS.md#share-in-chat).
+and supports [app invitations with a destination](https://github.com/mrjeeves/AllMyStuff/blob/v0.6.6/docs/APPS.md#share-in-chat).
 
 The browser runs the [shared MyOwnMesh protocol](https://github.com/mrjeeves/AllMyStuff/pull/399)
 in WebAssembly. Browser APIs handle WebRTC, storage and device permissions.
@@ -107,7 +112,7 @@ on its card. Cancel to keep the previous appearance.
 the session. On startup the app clears the old Rooms directory on this device.
 Groups, messages, downloaded files and the browser identity stay in place.
 
-1. Follow the [AMS browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/v0.6.5/gui/BROWSER.md).
+1. Follow the [AMS browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/v0.6.6/gui/BROWSER.md).
    Build and test the selected revision, or download its tested
    `allmystuff-browser` artifact from AMS CI.
 2. On a website branch, replace `app/runtime/` in full with
