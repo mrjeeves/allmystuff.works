@@ -1,5 +1,5 @@
-import { a as e } from "./browser-app.svelte-MTp0mp1g.js";
-import { eG as a } from "./index-CI9HiTpJ.js";
+import { a as e } from "./browser-app.svelte-J0QZ2N7N.js";
+import { eI as a } from "./index-B9dXwhiT.js";
 export {
   e as mountBrowserApp,
   a as reloadBrowserApp
