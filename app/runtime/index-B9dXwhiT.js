@@ -59,7 +59,7 @@ function Pn(e, t) {
     site: "🌐"
   }[e] ?? pt[t].icon;
 }
-function Cn(e) {
+function An(e) {
   switch (e) {
     case "http":
     case "https":
@@ -75,7 +75,7 @@ function Cn(e) {
       return "🔌";
   }
 }
-function At(e, t) {
+function Ct(e, t) {
   const n = (o) => {
     const l = o.indexOf("-"), d = (l >= 0 ? o.slice(0, l) : o).split(".").slice(0, 3).map((v) => Number.parseInt(v, 10) || 0);
     for (; d.length < 3; ) d.push(0);
@@ -85,8 +85,8 @@ function At(e, t) {
     if (r.core[o] !== a.core[o]) return r.core[o] < a.core[o] ? -1 : 1;
   return r.pre === a.pre ? 0 : r.pre === "" ? 1 : a.pre === "" || r.pre < a.pre ? -1 : 1;
 }
-function An(e, t) {
-  return !e || !t ? !1 : At(e, t) < 0;
+function Cn(e, t) {
+  return !e || !t ? !1 : Ct(e, t) < 0;
 }
 function Ln(e, t) {
   if (e === null) return "—";
@@ -387,7 +387,7 @@ function H(e, t = (n) => {
     }
   };
 }
-const It = "0.6.3";
+const It = "0.6.4";
 async function Jn(e) {
   const { invoke: t } = await import("./core-BGGCaPHL.js").then((r) => r.c), n = x("sharing_connection");
   return n ? await n({ payload: e }) : t("sharing_connection", { payload: e });
@@ -619,10 +619,10 @@ async function Pr(e) {
   const { listen: t } = await import("./event-BZd9QWXi.js");
   return H(await t("allmystuff://fleetfiles-changed", e));
 }
-function Cr(e, t, n = 128) {
+function Ar(e, t, n = 128) {
   return s("fleetfiles_version_history", { path: e, cursor: t, limit: n });
 }
-function Ar(e) {
+function Cr(e) {
   return s("fleetfiles_activity", { paths: e });
 }
 function Lr(e, t) {
@@ -899,10 +899,10 @@ async function Ta(e) {
 async function Pa(e) {
   !i() && !x("refresh_node") || await s("refresh_node", e ? { node: e } : {});
 }
-function Ca(e, t, n = !1) {
+function Aa(e, t, n = !1) {
   return i() || x("set_claimable") ? s("set_claimable", { claimable: e, publicMeshes: t, privateId: n }) : Promise.resolve(null);
 }
-function Aa(e) {
+function Ca(e) {
   return i() || x("set_public_claims") ? s("set_public_claims", { on: e }) : Promise.resolve(null);
 }
 async function La(e, t = !1) {
@@ -1220,15 +1220,18 @@ async function uo(e, t) {
     }), k;
   });
 }
-function fo(e, t, n) {
+function fo(e) {
+  return s("chat_action", { payload: { action: "attachment_sources", id: e } });
+}
+function po(e, t, n) {
   return s("chat_action", { payload: { action: "photo_cache", id: e, save: t, folder: n } });
 }
-async function po(e, t, n, r) {
+async function mo(e, t, n, r) {
   if (!i()) throw new Error("Downloads need the desktop app");
   const { invoke: a } = await import("./core-BGGCaPHL.js").then((o) => o.c);
   return await a("file_download", { routeId: e, req: t, name: n, folder: r });
 }
-async function mo(e, t, n, r, a) {
+async function wo(e, t, n, r, a) {
   if (!i()) throw new Error("Opening a fleet file needs the desktop app");
   return s("file_open_cache", {
     routeId: e,
@@ -1238,16 +1241,16 @@ async function mo(e, t, n, r, a) {
     expectedSize: a
   });
 }
-async function wo(e, t) {
+async function ho(e, t) {
   return i() ? s("file_download_cancel", { routeId: e, req: t }) : !1;
 }
-async function ho(e) {
+async function yo(e) {
   if (!i()) return () => {
   };
   const { listen: t } = await import("./event-BZd9QWXi.js");
   return H(await t("allmystuff://file-saved", (n) => e(n.payload)));
 }
-async function yo(e) {
+async function vo(e) {
   if (!i()) return () => {
   };
   const { listen: t } = await import("./event-BZd9QWXi.js");
@@ -1256,7 +1259,7 @@ async function yo(e) {
     (n) => e(n.payload)
   );
 }
-async function vo(e) {
+async function _o(e) {
   if (!i()) return () => {
   };
   const { listen: t } = await import("./event-BZd9QWXi.js");
@@ -1265,7 +1268,7 @@ async function vo(e) {
     (n) => e(n.payload)
   );
 }
-async function _o(e) {
+async function go(e) {
   if (!i()) return () => {
   };
   const { listen: t } = await import("./event-BZd9QWXi.js");
@@ -1274,13 +1277,13 @@ async function _o(e) {
     (n) => e(n.payload)
   );
 }
-async function go(e) {
+async function bo(e) {
   if (!i()) return () => {
   };
   const { listen: t } = await import("./event-BZd9QWXi.js");
   return t("allmystuff://upgrade-status", (n) => e(n.payload));
 }
-async function bo(e) {
+async function ko(e) {
   if (!i()) return () => {
   };
   const { listen: t } = await import("./event-BZd9QWXi.js");
@@ -1289,7 +1292,7 @@ async function bo(e) {
     (n) => e(n.payload.mappings ?? [])
   );
 }
-async function ko(e) {
+async function So(e) {
   if (!i()) return () => {
   };
   const { listen: t } = await import("./event-BZd9QWXi.js");
@@ -1298,7 +1301,7 @@ async function ko(e) {
     (n) => e(n.payload)
   );
 }
-async function So(e) {
+async function Eo(e) {
   if (!i()) return () => {
   };
   const { listen: t } = await import("./event-BZd9QWXi.js");
@@ -1307,7 +1310,7 @@ async function So(e) {
     (n) => e(n.payload)
   );
 }
-async function Eo(e) {
+async function To(e) {
   if (!i()) return () => {
   };
   const { listen: t } = await import("./event-BZd9QWXi.js");
@@ -1316,25 +1319,25 @@ async function Eo(e) {
     (n) => e(n.payload)
   );
 }
-async function To(e, t) {
+async function Po(e, t) {
   return await _("room_share_files", {
     members: e,
     paths: t
   }) ?? [];
 }
-function Po(e, t) {
+function Ao(e, t) {
   return _("room_set_share_peers", { tokens: e, members: t });
 }
 function Co(e) {
   return _("room_unshare", { tokens: e });
 }
-function Ao(e, t) {
+function Lo(e, t) {
   return _("room_scope_set", { room: e, members: t });
 }
-function Lo(e) {
+function xo(e) {
   return _("room_scope_leave", { room: e });
 }
-async function xo(e = "Share files with the call") {
+async function Ro(e = "Share files with the call") {
   if (!i()) return [];
   try {
     const { open: t } = await import("./index-CkROt015.js"), n = await t({
@@ -1347,7 +1350,7 @@ async function xo(e = "Share files with the call") {
     return console.warn("file picker failed:", t), [];
   }
 }
-async function Ro(e = "Choose a drive or folder to map") {
+async function Mo(e = "Choose a drive or folder to map") {
   if (!i()) return null;
   try {
     const { open: t } = await import("./index-CkROt015.js"), n = await t({
@@ -1360,7 +1363,7 @@ async function Ro(e = "Choose a drive or folder to map") {
     return console.warn("drive folder picker failed:", t), null;
   }
 }
-async function Mo(e) {
+async function Do(e) {
   if (i()) {
     const { writeText: t } = await import("./index-DGaht1uw.js");
     await t(e);
@@ -1368,14 +1371,14 @@ async function Mo(e) {
   }
   await navigator.clipboard.writeText(e);
 }
-async function Do() {
+async function Oo() {
   if (i()) {
     const { readText: e } = await import("./index-DGaht1uw.js");
     return await e() ?? "";
   }
   return navigator.clipboard.readText();
 }
-async function Oo(e) {
+async function No(e) {
   if (i()) {
     const { open: t } = await import("./index-D2kVRHeY.js");
     await t(e);
@@ -1383,12 +1386,12 @@ async function Oo(e) {
   }
   window.open(e, "_blank", "noopener");
 }
-async function No() {
+async function Fo() {
   if (!i()) return;
   const { getCurrentWindow: e } = await import("./window-BiBi3NFn.js");
   await e().destroy();
 }
-async function Fo(e) {
+async function Uo(e) {
   if (!i()) return () => {
   };
   const { getCurrentWindow: t } = await import("./window-BiBi3NFn.js");
@@ -1396,60 +1399,60 @@ async function Fo(e) {
     n.preventDefault(), e();
   });
 }
-function Uo() {
+function Wo() {
   return _("owned_roster");
 }
-async function Wo(e) {
+async function Bo(e) {
   if (!i()) return () => {
   };
   const { listen: t } = await import("./event-BZd9QWXi.js");
   return t("allmystuff://owned", (n) => e(n.payload));
 }
-async function Bo() {
+async function Vo() {
   if (x("fleet_leave")) return s("fleet_leave");
   if (!i()) return;
   const { invoke: e } = await import("./core-BGGCaPHL.js").then((t) => t.c);
   await e("fleet_leave");
 }
-async function Vo() {
+async function Io() {
   if (!i()) return;
   const { invoke: e } = await import("./core-BGGCaPHL.js").then((t) => t.c);
   await e("reset_networking");
 }
-async function Io() {
+async function zo() {
   if (!i()) return;
   const { invoke: e } = await import("./core-BGGCaPHL.js").then((t) => t.c);
   await e("factory_reset");
 }
-async function zo(e, t) {
+async function jo(e, t) {
   if (x("fleet_kick")) return s("fleet_kick", { device: e });
   if (!i()) return;
   const { invoke: n } = await import("./core-BGGCaPHL.js").then((r) => r.c);
   await n("fleet_kick", { device: e, code: t ?? null });
 }
-function jo(e) {
+function Ko(e) {
   return s("fleet_start", { name: e });
 }
-async function Ko(e) {
+async function qo(e) {
   if (x("fleet_set_name")) return s("fleet_set_name", { name: e });
   if (!i()) return;
   const { invoke: t } = await import("./core-BGGCaPHL.js").then((n) => n.c);
   await t("fleet_set_name", { name: e });
 }
-function qo(e) {
+function Jo(e) {
   return s("fleet_management", { input: e });
 }
-async function Jo(e, t, n) {
+async function $o(e, t, n) {
   if (!i()) return;
   const { invoke: r } = await import("./core-BGGCaPHL.js").then((a) => a.c);
   await r("fleet_grant_role", { device: e, role: t, code: n ?? null });
 }
-async function $o(e, t) {
+async function Ho(e, t) {
   if (!i()) return;
   const { invoke: n } = await import("./core-BGGCaPHL.js").then((r) => r.c);
   await n("fleet_revoke_role", { device: e, code: t ?? null });
 }
-async function Ho(e, t, n, r) {
+async function Go(e, t, n, r) {
   if (!i()) return;
   const { invoke: a } = await import("./core-BGGCaPHL.js").then((o) => o.c);
   await a("fleet_set_hubs", {
@@ -1459,95 +1462,95 @@ async function Ho(e, t, n, r) {
     code: r ?? null
   });
 }
-async function Go() {
+async function Yo() {
   if (!i()) return { enrolled: !1, no_fleet: !0 };
   const { invoke: e } = await import("./core-BGGCaPHL.js").then((t) => t.c);
   return await e("fleet_mfa_status");
 }
-async function Yo() {
+async function Qo() {
   if (!i()) throw new Error("desktop app only");
   const { invoke: e } = await import("./core-BGGCaPHL.js").then((t) => t.c);
   return await e("fleet_mfa_enroll");
 }
-async function Qo(e) {
+async function Xo(e) {
   if (!i()) return;
   const { invoke: t } = await import("./core-BGGCaPHL.js").then((n) => n.c);
   await t("fleet_mfa_disable", { code: e });
 }
-function Xo() {
+function Zo() {
   return s("agent_skill_integrations");
 }
-function Zo(e) {
+function ei(e) {
   return s("agent_skill_install", { harness: e });
 }
-function ei() {
+function ti() {
   return _("machine_specs");
 }
-function ti(e, t = "status", n, r) {
+function ni(e, t = "status", n, r) {
   return s("device_support", { node: e, action: t, technician: n, sessionId: r });
-}
-async function ni(e, t) {
-  if (!i()) return null;
-  const { invoke: n } = await import("./core-BGGCaPHL.js").then((r) => r.c);
-  return n("cec_dial", { number: e, agentName: t });
 }
 async function ri(e, t) {
   if (!i()) return null;
   const { invoke: n } = await import("./core-BGGCaPHL.js").then((r) => r.c);
+  return n("cec_dial", { number: e, agentName: t });
+}
+async function ai(e, t) {
+  if (!i()) return null;
+  const { invoke: n } = await import("./core-BGGCaPHL.js").then((r) => r.c);
   return n("cec_dial_node", { node: e, agentName: t });
 }
-async function ai() {
+async function oi() {
   const e = await _("cec_pending");
   return Array.isArray(e) ? e : null;
 }
-async function oi(e, t, n, r) {
+async function ii(e, t, n, r) {
   if (!i()) return;
   const { invoke: a } = await import("./core-BGGCaPHL.js").then((o) => o.c);
   await a("cec_approve", { tech: e, scope: t, sessionId: n, wantControl: r });
 }
-async function ii(e, t) {
+async function si(e, t) {
   if (!i()) return;
   const { invoke: n } = await import("./core-BGGCaPHL.js").then((r) => r.c);
   await n("cec_deny", { tech: e, sessionId: t });
 }
-async function si(e) {
+async function ci(e) {
   if (!i()) return;
   const { invoke: t } = await import("./core-BGGCaPHL.js").then((n) => n.c);
   await t("cec_revoke", { tech: e });
 }
-async function ci() {
+async function li() {
   const e = await _("cec_grants");
   return Array.isArray(e) ? e : null;
 }
-async function li() {
+async function ui() {
   const e = await _("cec_dialed");
   return Array.isArray(e) ? e : null;
 }
-async function ui() {
+async function fi() {
   await _("cec_cancel_dial");
 }
-async function fi(e) {
-  !i() && !x("forget_node") || await s("forget_node", { node: e });
-}
 async function di(e) {
-  if (!i()) return () => {
-  };
-  const { listen: t } = await import("./event-BZd9QWXi.js");
-  return t("cec://request", (n) => e(n.payload));
+  !i() && !x("forget_node") || await s("forget_node", { node: e });
 }
 async function pi(e) {
   if (!i()) return () => {
   };
   const { listen: t } = await import("./event-BZd9QWXi.js");
-  return t("cec://peer", (n) => e(n.payload));
+  return t("cec://request", (n) => e(n.payload));
 }
 async function mi(e) {
   if (!i()) return () => {
   };
   const { listen: t } = await import("./event-BZd9QWXi.js");
-  return t("cec://session", (n) => e(n.payload));
+  return t("cec://peer", (n) => e(n.payload));
 }
 async function wi(e) {
+  if (!i()) return () => {
+  };
+  const { listen: t } = await import("./event-BZd9QWXi.js");
+  return t("cec://session", (n) => e(n.payload));
+}
+async function hi(e) {
   if (!i()) return () => {
   };
   const { listen: t } = await import("./event-BZd9QWXi.js");
@@ -1556,16 +1559,16 @@ async function wi(e) {
     (n) => e(n.payload.grants)
   );
 }
-async function hi(e, t) {
+async function yi(e, t) {
   return _("cec_chat_send", { peer: e, text: t });
 }
-async function yi(e) {
+async function vi(e) {
   const t = await _("cec_chat_history", {
     peer: e
   });
   return t && Array.isArray(t.messages) ? t.messages : null;
 }
-async function vi(e) {
+async function _i(e) {
   if (!i()) return () => {
   };
   const { listen: t } = await import("./event-BZd9QWXi.js");
@@ -1574,10 +1577,10 @@ async function vi(e) {
     (n) => e(n.payload)
   );
 }
-async function _i(e, t) {
+async function gi(e, t) {
   return await _("room_send", { members: e, message: t }) ?? 0;
 }
-async function gi(e) {
+async function bi(e) {
   if (!i()) return () => {
   };
   const { listen: t } = await import("./event-BZd9QWXi.js");
@@ -1586,18 +1589,18 @@ async function gi(e) {
     (n) => e(n.payload)
   );
 }
-async function bi(e) {
+async function ki(e) {
   i() && await s("open_room_window", { room: e });
 }
-function ki() {
+function Si() {
   return typeof window > "u" ? null : new URLSearchParams(window.location.search).get("room");
 }
-async function Si(e) {
+async function Ei(e) {
   if (!i()) return;
   const { emit: t } = await import("./event-BZd9QWXi.js");
   await t("allmystuff://room-local", e);
 }
-async function Ei(e) {
+async function Ti(e) {
   if (!i()) return () => {
   };
   const { listen: t } = await import("./event-BZd9QWXi.js");
@@ -1606,7 +1609,7 @@ async function Ei(e) {
     (n) => e(n.payload)
   );
 }
-async function Ti() {
+async function Pi() {
   if (i())
     try {
       const { getCurrentWindow: e } = await import("./window-BiBi3NFn.js");
@@ -1615,7 +1618,7 @@ async function Ti() {
       console.warn("window focus failed:", e);
     }
 }
-async function Pi(e, t) {
+async function Ai(e, t) {
   if (!i() || typeof navigator > "u" || !/Macintosh|Mac OS X/.test(navigator.userAgent) || navigator.maxTouchPoints > 2)
     return !1;
   try {
@@ -1644,7 +1647,7 @@ async function qt() {
   const { getCurrentWindow: e } = await import("./window-BiBi3NFn.js");
   return e().isFullscreen();
 }
-function Ai(e) {
+function Li(e) {
   let t = !1, n = 0;
   const r = () => {
     const a = ++n;
@@ -1661,22 +1664,22 @@ function Ai(e) {
     t = !0, n++, window.removeEventListener("resize", r), window.removeEventListener("focus", r), window.removeEventListener("allmystuff:window-fullscreen", r), document.removeEventListener("fullscreenchange", r);
   };
 }
-async function Li(e, t, n = "automatic", r) {
+async function xi(e, t, n = "automatic", r) {
   return await _("open_video_window", { key: e, title: t, decoder: n, console: r }) === !0;
 }
-async function xi(e) {
+async function Ri(e) {
   return await _("saved_console_popouts", { node: e }) ?? [];
 }
 function Jt() {
   return typeof window > "u" ? null : new URLSearchParams(window.location.search).get("video");
 }
-function Ri() {
+function Mi() {
   return typeof window > "u" ? "automatic" : new URLSearchParams(window.location.search).get("decoder") === "software" ? "software" : "automatic";
 }
-function Mi(e, t = !1) {
+function Di(e, t = !1) {
   return s("open_toolbox_window", { peer: e, support: t });
 }
-async function Di(e) {
+async function Oi(e) {
   const [{ listen: t }, { getCurrentWindow: n }] = await Promise.all([
     import("./event-BZd9QWXi.js"),
     import("./window-BiBi3NFn.js")
@@ -1685,16 +1688,16 @@ async function Di(e) {
     target: n().label
   }));
 }
-const Oi = (e) => s("toolbox", { node: e, operation: { kind: "catalog" } }), Ni = (e) => s("toolbox", { node: e, operation: { kind: "health" } }), Fi = () => s("toolbox", { node: "local", operation: { kind: "cached_health" } }), Ui = (e) => s("toolbox", { node: e, operation: { kind: "fix_all" } }), Wi = (e) => s("toolbox", { node: e, operation: { kind: "fix_all_status" } }), Bi = (e) => s("toolbox", { node: e, operation: { kind: "recent_events" } });
-async function Vi(e) {
+const Ni = (e) => s("toolbox", { node: e, operation: { kind: "catalog" } }), Fi = (e) => s("toolbox", { node: e, operation: { kind: "health" } }), Ui = () => s("toolbox", { node: "local", operation: { kind: "cached_health" } }), Wi = (e) => s("toolbox", { node: e, operation: { kind: "fix_all" } }), Bi = (e) => s("toolbox", { node: e, operation: { kind: "fix_all_status" } }), Vi = (e) => s("toolbox", { node: e, operation: { kind: "recent_events" } });
+async function Ii(e) {
   const { listen: t } = await import("./event-BZd9QWXi.js");
   return t("allmystuff://toolbox-health", () => e());
 }
-const Ii = (e, t) => s("toolbox", { node: e, operation: { kind: "start", tool: t } }), zi = (e, t) => s("toolbox", { node: e, operation: { kind: "status", run: t } });
-async function ji(e) {
+const zi = (e, t) => s("toolbox", { node: e, operation: { kind: "start", tool: t } }), ji = (e, t) => s("toolbox", { node: e, operation: { kind: "status", run: t } });
+async function Ki(e) {
   await s("set_application_window_size", { fixed: e }), window.dispatchEvent(new Event("allmystuff:window-resizable"));
 }
-const Ki = (e, t, n, r, a) => s("toolbox", {
+const qi = (e, t, n, r, a) => s("toolbox", {
   node: e,
   operation: {
     kind: "resize_window",
@@ -1705,27 +1708,27 @@ const Ki = (e, t, n, r, a) => s("toolbox", {
     viewer_scale_milli: a
   }
 });
-async function qi(e) {
+async function Ji(e) {
   if (!i()) return () => {
   };
   const { getCurrentWindow: t } = await import("./window-BiBi3NFn.js");
   return t().onResized(e);
 }
-function Ji() {
+function $i() {
   return typeof window > "u" ? !1 : new URLSearchParams(window.location.search).get("cec") === "1";
 }
-async function $i(e) {
+async function Hi(e) {
   i() && await _("open_chat_window", { peer: e });
 }
-function Hi() {
+function Gi() {
   return typeof window > "u" ? null : new URLSearchParams(window.location.search).get("chat");
 }
-async function Gi(e) {
+async function Yi(e) {
   if (!i()) return;
   const { emit: t } = await import("./event-BZd9QWXi.js");
   await t("allmystuff://video-local", e);
 }
-async function Yi(e) {
+async function Qi(e) {
   if (!i()) return () => {
   };
   const { listen: t } = await import("./event-BZd9QWXi.js");
@@ -1734,38 +1737,38 @@ async function Yi(e) {
     (n) => e(n.payload)
   );
 }
-async function Qi() {
+async function Xi() {
   const e = await _("site_scan");
   return Array.isArray(e) ? e : null;
 }
-async function Xi() {
+async function Zi() {
   const e = await _("site_exposed");
   return e && typeof e == "object" ? e : {};
 }
-async function Zi(e) {
+async function es(e) {
   if (!i()) return e;
   const { invoke: t } = await import("./core-BGGCaPHL.js").then((n) => n.c);
   return t("site_set_exposed", { exposed: e });
 }
-function es(e, t, n = !0, r = n) {
+function ts(e, t, n = !0, r = n) {
   return _("site_map", { node: e, port: t, userInitiated: n, remember: r });
 }
-async function ts(e, t, n = !0) {
+async function ns(e, t, n = !0) {
   if (!i()) return;
   const { invoke: r } = await import("./core-BGGCaPHL.js").then((a) => a.c);
   await r("site_unmap", { node: e, port: t, forget: n });
 }
-async function ns() {
+async function rs() {
   const e = await _("site_mappings");
   return Array.isArray(e) ? e : [];
 }
-function rs(e) {
+function as(e) {
   return _("site_remote_list", { node: e });
 }
-function as(e, t) {
+function os(e, t) {
   return _("site_remote_set_exposed", { node: e, exposed: t });
 }
-async function os(e) {
+async function is(e) {
   if (!i()) return () => {
   };
   const { listen: t } = await import("./event-BZd9QWXi.js");
@@ -1774,41 +1777,41 @@ async function os(e) {
     (n) => e(n.payload)
   );
 }
-function is() {
+function ss() {
   return _("update_status");
 }
-function ss() {
+function cs() {
   return _("component_status");
 }
-async function cs(e) {
+async function ls(e) {
   if (!i()) throw new Error("component repair needs the desktop app");
   const { invoke: t } = await import("./core-BGGCaPHL.js").then((n) => n.c);
   return t("component_repair", { component: e });
 }
-async function ls(e) {
+async function us(e) {
   if (!i()) return () => {
   };
   const { listen: t } = await import("./event-BZd9QWXi.js");
   return t("update://checked", (n) => e(n.payload));
 }
-function us() {
+function fs() {
   return _("update_check");
 }
-function fs() {
+function ds() {
   return _("update_apply");
 }
-async function ds() {
+async function ps() {
   if (!i()) return;
   const { invoke: e } = await import("./core-BGGCaPHL.js").then((t) => t.c);
   await e("update_relaunch");
 }
-function ps(e) {
+function ms(e) {
   return _("update_set_prefs", { prefs: e });
 }
-function ms() {
+function ws() {
   return _("update_latest_version");
 }
-function ws() {
+function hs() {
   return _("service_status");
 }
 async function me(e) {
@@ -1820,33 +1823,33 @@ async function me(e) {
   const { invoke: t } = await import("./core-BGGCaPHL.js").then((n) => n.c);
   return await t(e);
 }
-function hs() {
+function ys() {
   return me("service_install");
 }
-function ys() {
+function vs() {
   return me("service_start");
 }
-function vs() {
+function _s() {
   return me("service_stop");
 }
-function _s() {
+function gs() {
   return me("service_restart");
 }
-function gs() {
+function bs() {
   return me("service_uninstall");
 }
-function bs() {
+function ks() {
   return _("debug_logging_get");
 }
-async function ks(e) {
+async function Ss(e) {
   if (!i()) return !1;
   const { invoke: t } = await import("./core-BGGCaPHL.js").then((n) => n.c);
   return await t("debug_logging_set", { enabled: e });
 }
-function Ss() {
+function Es() {
   return _("window_behavior_get");
 }
-function Es(e) {
+function Ts(e) {
   return _("window_behavior_set", {
     closeToTray: e.close_to_tray,
     minimizeToTray: e.minimize_to_tray,
@@ -1854,28 +1857,28 @@ function Es(e) {
     systemTitleBars: e.system_title_bars
   });
 }
-function Ts(e, t) {
+function Ps(e, t) {
   return s("auto_hide_mouse_preference", { enabled: e, previousBrowserChoice: t });
 }
-async function Ps(e) {
+async function As(e) {
   const { listen: t } = await import("./event-BZd9QWXi.js");
   return H(await t("allmystuff://auto-hide-mouse-changed", e));
 }
 function Cs() {
   return _("autostart_get");
 }
-async function As(e) {
+async function Ls(e) {
   if (!i()) return !1;
   const { invoke: t } = await import("./core-BGGCaPHL.js").then((n) => n.c);
   return await t("autostart_set", { enabled: e });
 }
-async function Ls(e) {
+async function xs(e) {
   if (!i()) return () => {
   };
   const { listen: t } = await import("./event-BZd9QWXi.js");
   return t("allmystuff://session", (n) => e(n.payload));
 }
-async function xs(e) {
+async function Rs(e) {
   if (!i()) return () => {
   };
   const { listen: t } = await import("./event-BZd9QWXi.js");
@@ -1884,7 +1887,7 @@ async function xs(e) {
     (n) => e(n.payload)
   );
 }
-async function Rs(e) {
+async function Ms(e) {
   if (!i()) return () => {
   };
   const { listen: t } = await import("./event-BZd9QWXi.js");
@@ -1893,27 +1896,27 @@ async function Rs(e) {
 async function W(e, t) {
   return s(e, t);
 }
-const Ms = () => W("mesh_identity"), Ds = (e) => W("mesh_identity_set_label", { label: e });
-async function Os() {
+const Ds = () => W("mesh_identity"), Os = (e) => W("mesh_identity_set_label", { label: e });
+async function Ns() {
   const e = await W("mesh_networks");
   return Array.isArray(e?.networks) ? e.networks : [];
 }
-const Ns = (e, t) => s("set_performance_foreground", { foreground: e, observedAt: t }), Fs = () => s("performance_history"), Us = (e = !1) => s("performance_temperatures", { refreshCpu: e }), Ws = () => s("performance_settings"), Bs = (e) => s("set_performance_settings", { settings: e }), Vs = (e) => s("performance_sampling", { patch: e });
-async function Is(e) {
+const Fs = (e, t) => s("set_performance_foreground", { foreground: e, observedAt: t }), Us = () => s("performance_history"), Ws = (e = !1) => s("performance_temperatures", { refreshCpu: e }), Bs = () => s("performance_settings"), Vs = (e) => s("set_performance_settings", { settings: e }), Is = (e) => s("performance_sampling", { patch: e });
+async function zs(e) {
   const { listen: t } = await import("./event-BZd9QWXi.js");
   return t(
     "allmystuff://performance-sampling",
     ({ payload: n }) => e(n)
   );
 }
-async function zs(e) {
+async function js(e) {
   const { listen: t } = await import("./event-BZd9QWXi.js");
   return t(
     "allmystuff://performance-settings",
     ({ payload: n }) => e(n)
   );
 }
-async function js(e) {
+async function Ks(e) {
   const { listen: t } = await import("./event-BZd9QWXi.js");
   return t(
     "allmystuff://performance-settings-saved",
@@ -1921,28 +1924,28 @@ async function js(e) {
     { target: "main" }
   );
 }
-const Ks = (e = !1) => s("performance_pawnio", { install: e }), qs = (e) => s("traffic_capture", { action: e });
-async function Js(e) {
+const qs = (e = !1) => s("performance_pawnio", { install: e }), Js = (e) => s("traffic_capture", { action: e });
+async function $s(e) {
   if (x("on_traffic_capture")) return s("on_traffic_capture", { callback: e });
   const { listen: t } = await import("./event-BZd9QWXi.js");
   return t("allmystuff://traffic-capture", ({ payload: n }) => e(n));
 }
-const $s = () => s("open_performance_window"), Hs = (e) => s("resize_performance_window", { compact: e }), Gs = (e) => s("open_performance_destination", { destination: e });
-async function Ys(e, t) {
+const Hs = () => s("open_performance_window"), Gs = (e) => s("resize_performance_window", { compact: e }), Ys = (e) => s("open_performance_destination", { destination: e });
+async function Qs(e, t) {
   const { listen: n } = await import("./event-BZd9QWXi.js");
   return n(
     "allmystuff://performance-observation",
     ({ payload: r }) => t(r)
   );
 }
-async function Qs(e, t) {
+async function Xs(e, t) {
   const { listen: n } = await import("./event-BZd9QWXi.js");
   return n(
     "allmystuff://performance-thermal",
     ({ payload: r }) => t(r)
   );
 }
-async function Xs(e) {
+async function Zs(e) {
   const { listen: t } = await import("./event-BZd9QWXi.js");
   return t(
     "allmystuff://performance-destination",
@@ -1950,33 +1953,33 @@ async function Xs(e) {
     { target: "main" }
   );
 }
-const Zs = (e) => W("mesh_network_add", { config: e }), ec = (e) => W("mesh_network_update", { config: e }), tc = (e) => W("mesh_network_remove", { network: e });
-async function nc() {
+const ec = (e) => W("mesh_network_add", { config: e }), tc = (e) => W("mesh_network_update", { config: e }), nc = (e) => W("mesh_network_remove", { network: e });
+async function rc() {
   const e = await W("disabled_networks");
   return Array.isArray(e) ? e : [];
 }
-const rc = (e, t) => W("network_set_enabled", { network: e, enabled: t }), ac = (e = {}) => W("network_reconnect", {
+const ac = (e, t) => W("network_set_enabled", { network: e, enabled: t }), oc = (e = {}) => W("network_reconnect", {
   network: e.network ?? null,
   peer: e.peer ?? null
 });
-async function oc() {
+async function ic() {
   const e = await W(
     "mesh_config_show"
   );
   return Array.isArray(e?.config?.networks) ? e.config.networks : [];
 }
-async function ic(e) {
+async function sc(e) {
   const t = await W("mesh_roster_list", {
     network: e
   });
   return Array.isArray(t?.roster) ? t.roster : [];
 }
-const sc = (e, t, n) => W("mesh_roster_approve", { network: e, deviceId: t, label: n }), cc = (e, t) => W("mesh_roster_remove", { network: e, deviceId: t });
-async function lc(e) {
+const cc = (e, t, n) => W("mesh_roster_approve", { network: e, deviceId: t, label: n }), lc = (e, t) => W("mesh_roster_remove", { network: e, deviceId: t });
+async function uc(e) {
   const t = await W("mesh_peers", { network: e });
   return Array.isArray(t?.peers) ? t.peers : [];
 }
-async function uc() {
+async function fc() {
   if (!i()) return null;
   try {
     const { invoke: e } = await import("./core-BGGCaPHL.js").then((t) => t.c);
@@ -1985,7 +1988,7 @@ async function uc() {
     return null;
   }
 }
-async function fc(e) {
+async function dc(e) {
   if (!i()) return () => {
   };
   const { listen: t } = await import("./event-BZd9QWXi.js");
@@ -1998,7 +2001,7 @@ const gt = "wss://myownmesh.com", bt = "stun:stun.myownmesh.com:3478", kt = "tur
 function $t() {
   return `net_${Math.random().toString(36).slice(2, 10)}_${Date.now().toString(36)}`;
 }
-function dc(e) {
+function pc(e) {
   const t = e.signaling ?? [gt], n = e.stun ?? [bt], r = e.turn ?? [
     {
       url: kt,
@@ -2020,7 +2023,7 @@ function dc(e) {
     auto_approve: e.autoApprove ?? !0
   };
 }
-async function pc(e, t) {
+async function mc(e, t) {
   if (x("mesh_network_export_file"))
     return W("mesh_network_export_file", { path: e, config: t });
   if (!i()) return null;
@@ -2141,12 +2144,12 @@ function Gt() {
 function Yt(e) {
   return e === "start" && q.status !== "running" && (Re = Date.now(), q = { status: "running", partial: !1, endsAt: Re + rt, meshes: [] }, at = setInterval(() => Yt(), 3e3)), q.status === "running" && (e === "stop" || Date.now() >= q.endsAt) && (clearInterval(at), q = { status: "complete", partial: !1, elapsedMs: Math.min(rt, Date.now() - Re), meshes: q.meshes }), Gt();
 }
-function mc(e) {
+function wc(e) {
   return Ne.add(e), () => {
     Ne.delete(e);
   };
 }
-function wc(e, t) {
+function hc(e, t) {
   const n = new Map(e.map((l) => [l.network_id, l])), r = /* @__PURE__ */ new Set([...n.keys(), ...oe.keys()]), a = Array.from(r, (l) => {
     const d = oe.get(l) ?? Fe(l), v = {};
     for (const p of ["app", "control", "keepalive", "gossip", "other"])
@@ -2200,27 +2203,27 @@ function Xt({ core: e, mesh: t, identity: n, boot: r, peerId: a, iceServers: o, 
     if (L.track.readyState === "live" && L.getParameters?.()?.codecs?.some((se) => se.mimeType.toLowerCase() === J)) return L;
   }
   const G = fe(crypto.getRandomValues(new Uint8Array(4))).slice(0, 6), N = [];
-  let D, F, K = 0, C, f = !1, g = !1, A, z = !1, R = !1, ee = "", we = "", te = "", Y = "", ce = !1, U, B, ne, le, ie, Ve = [], Ie = [], re, ze, Ee = 0, je = Promise.resolve(), Ke = Promise.resolve();
+  let D, F, K = 0, A, f = !1, g = !1, C, z = !1, R = !1, ee = "", we = "", te = "", Y = "", ce = !1, U, B, ne, le, ie, Ve = [], Ie = [], re, ze, Ee = 0, je = Promise.resolve(), Ke = Promise.resolve();
   const qe = setTimeout(V, 45e3);
   function V(c = !1) {
     if (!f) {
-      if (f = !0, E?.free(), E = void 0, A?.free(), A = void 0, clearTimeout(qe), clearTimeout(F), clearInterval(ze), Ce(new Error("The device disconnected.")), c === !0 && C?.readyState === "open") {
+      if (f = !0, E?.free(), E = void 0, C?.free(), C = void 0, clearTimeout(qe), clearTimeout(F), clearInterval(ze), Ae(new Error("The device disconnected.")), c === !0 && A?.readyState === "open") {
         const h = setTimeout(() => y.close(), 1e3);
-        C.addEventListener("close", () => {
+        A.addEventListener("close", () => {
           clearTimeout(h), y.close();
-        }, { once: !0 }), C.close();
+        }, { once: !0 }), A.close();
       } else y.close();
       k();
     }
   }
   function Q(c) {
-    if (C?.readyState !== "open") throw new Error("The peer channel is closed.");
+    if (A?.readyState !== "open") throw new Error("The peer channel is closed.");
     const h = it.encode(JSON.stringify(c));
-    A ? Te(A.seal(h)) : C.send(h), t && ot(t, c, "sent", h.byteLength);
+    C ? Te(C.seal(h)) : A.send(h), t && ot(t, c, "sent", h.byteLength);
   }
   function Te(c) {
-    for (; c && (C.send(c), !(c.byteLength < 65535)); )
-      c = A.flight();
+    for (; c && (A.send(c), !(c.byteLength < 65535)); )
+      c = C.flight();
   }
   function Je() {
     g = !0;
@@ -2233,9 +2236,9 @@ function Xt({ core: e, mesh: t, identity: n, boot: r, peerId: a, iceServers: o, 
   }
   let $e;
   function Pe() {
-    d({ id: a, dataProtection: A ? "hybrid_tls" : "classical", name: ee, hostname: we, appVersion: te, os: Y, app: ce, runtime: U, presence: $e, summary: B, owner: ne, fleetName: le, fleetOwner: ie, capabilities: Ve, features: Ie });
+    d({ id: a, dataProtection: C ? "hybrid_tls" : "classical", name: ee, hostname: we, appVersion: te, os: Y, app: ce, runtime: U, presence: $e, summary: B, owner: ne, fleetName: le, fleetOwner: ie, capabilities: Ve, features: Ie });
   }
-  function Ce(c) {
+  function Ae(c) {
     if (!re) return;
     const { start: h, timer: P, resolve: L, reject: J } = re;
     if (clearTimeout(P), re = void 0, c) {
@@ -2245,13 +2248,13 @@ function Xt({ core: e, mesh: t, identity: n, boot: r, peerId: a, iceServers: o, 
     const se = Math.max(1, Math.round(performance.now() - h));
     v?.(a, se), L(se);
   }
-  function Ae() {
+  function Ce() {
     if (!R || f) return Promise.reject(new Error("The device is offline."));
     if (re) return re.result;
     const c = Date.now(), h = {
       t: c,
       start: performance.now(),
-      timer: setTimeout(() => Ce(new Error("No reply from the device.")), 5e3)
+      timer: setTimeout(() => Ae(new Error("No reply from the device.")), 5e3)
     };
     h.result = new Promise((P, L) => Object.assign(h, { resolve: P, reject: L })), re = h;
     try {
@@ -2274,9 +2277,9 @@ function Xt({ core: e, mesh: t, identity: n, boot: r, peerId: a, iceServers: o, 
   }
   function Ge() {
     R || !g || !z || (R = !0, clearTimeout(qe), Ee = performance.now(), ze = setInterval(() => {
-      e.mesh_peer_timed_out(performance.now() - Ee) ? V() : Ae().catch(() => {
+      e.mesh_peer_timed_out(performance.now() - Ee) ? V() : Ce().catch(() => {
       });
-    }, e.mesh_heartbeat_ms()), Pe(), Le(), Ae().catch(() => {
+    }, e.mesh_heartbeat_ms()), Pe(), Le(), Ce().catch(() => {
     }));
   }
   function Ye(c) {
@@ -2285,9 +2288,9 @@ function Xt({ core: e, mesh: t, identity: n, boot: r, peerId: a, iceServers: o, 
   async function Pt(c) {
     if (f || typeof c != "string" && !(c instanceof ArrayBuffer)) return;
     if ((c.byteLength ?? c.length) > 65535) throw new Error("Oversize mesh packet.");
-    if (A) {
+    if (C) {
       if (typeof c == "string") throw new Error("Unprotected mesh frame.");
-      if (c = A.open(new Uint8Array(c)), Te(A.flight()), !g && A.ready() && Je(), !c || f) return;
+      if (c = C.open(new Uint8Array(c)), Te(C.flight()), !g && C.ready() && Je(), !c || f) return;
     }
     const h = JSON.parse(typeof c == "string" ? c : Qt.decode(c));
     switch (t && h && ot(t, h, "received", typeof c == "string" ? it.encode(c).byteLength : c.byteLength), R && (Ee = performance.now()), h.kind) {
@@ -2305,15 +2308,15 @@ function Xt({ core: e, mesh: t, identity: n, boot: r, peerId: a, iceServers: o, 
       }
       case "auth_response": {
         if (!E) throw new Error("Unexpected authentication response.");
-        if (A = E.verify(
+        if (C = E.verify(
           JSON.stringify(h),
           ct(y.remoteDescription),
           y.localDescription.type === "offer"
-        ), E.free(), E = void 0, !A) {
+        ), E.free(), E = void 0, !C) {
           Je();
           break;
         }
-        z = !1, Te(A.flight());
+        z = !1, Te(C.flight());
         break;
       }
       case "approve":
@@ -2326,7 +2329,7 @@ function Xt({ core: e, mesh: t, identity: n, boot: r, peerId: a, iceServers: o, 
         R && Number.isSafeInteger(h.t) && Q({ kind: "pong", t: h.t });
         break;
       case "pong":
-        R && re?.t === h.t && Ce();
+        R && re?.t === h.t && Ae();
         break;
       case "capabilities_update":
         R && (Ye(h.capabilities), Pe());
@@ -2341,26 +2344,26 @@ function Xt({ core: e, mesh: t, identity: n, boot: r, peerId: a, iceServers: o, 
     }
   }
   function Qe(c) {
-    if (C || c.label !== st) {
+    if (A || c.label !== st) {
       c.close();
       return;
     }
-    C = c, C.binaryType = "arraybuffer", C.addEventListener("open", () => {
+    A = c, A.binaryType = "arraybuffer", A.addEventListener("open", () => {
       try {
         Q(JSON.parse(E.hello(n.name ?? "", G, JSON.stringify(wt), w)));
       } catch {
         V();
       }
-    }), C.addEventListener("message", (h) => {
+    }), A.addEventListener("message", (h) => {
       je = je.then(() => Pt(h.data)).catch(V);
-    }), C.addEventListener("close", V), C.addEventListener("error", V);
+    }), A.addEventListener("close", V), A.addEventListener("error", V);
   }
   async function Xe(c) {
     await y.setRemoteDescription(Ht(c));
     for (const h of N.splice(0)) await y.addIceCandidate(h).catch(() => {
     });
   }
-  async function Ct(c) {
+  async function At(c) {
     if (!f)
       switch (c.kind) {
         case "announce":
@@ -2413,13 +2416,13 @@ function Xt({ core: e, mesh: t, identity: n, boot: r, peerId: a, iceServers: o, 
     // still waiting for ICE. Reuse retries of the same offer, and never
     // replace an outgoing offer or an established transport via signaling.
     supersededBy(c) {
-      return c.kind === "offer" && typeof c.offer_id == "string" && !!c.offer_id && c.offer_id !== D && typeof c.sdp == "string" && y.remoteDescription?.type === "offer" && !C && (y.connectionState === "new" || y.connectionState === "connecting");
+      return c.kind === "offer" && typeof c.offer_id == "string" && !!c.offer_id && c.offer_id !== D && typeof c.sdp == "string" && y.remoteDescription?.type === "offer" && !A && (y.connectionState === "new" || y.connectionState === "connecting");
     },
     handle(c) {
-      Ke = Ke.then(() => Ct(c)).catch(V);
+      Ke = Ke.then(() => At(c)).catch(V);
     },
     close: V,
-    ping: Ae,
+    ping: Ce,
     publishPresence: Le,
     receiver: j,
     callSender(c) {
@@ -2429,7 +2432,7 @@ function Xt({ core: e, mesh: t, identity: n, boot: r, peerId: a, iceServers: o, 
       if (L?.mimeType.toLowerCase() === P && (c !== "video" || /packetization-mode=1/.test(L.sdpFmtpLine ?? ""))) return h.sender;
     },
     canSendMedia() {
-      return R && !f && C.readyState === "open" && C.bufferedAmount <= 65536;
+      return R && !f && A.readyState === "open" && A.bufferedAmount <= 65536;
     },
     sendChannel(c, h) {
       return this.sendMeshFrame({ kind: "channel", channel: c, payload: h });
@@ -2633,7 +2636,7 @@ async function rn({
     if (M || !b.size) return;
     const K = m.publish(D, JSON.stringify({ ...F, kind: N, peer_id: r }), Me());
     if (K)
-      for (const C of b) C.send({ text: K, announce: N === "announce" });
+      for (const A of b) A.send({ text: K, announce: N === "announce" });
   }
   const G = {
     announce: () => j("announce"),
@@ -2647,8 +2650,8 @@ async function rn({
     for (const K of w) {
       let te = function() {
         if (M) return;
-        if (clearTimeout(f), b.delete(C), C = void 0, z || (z = !0, F--), !F && !b.size && !p()) {
-          const B = A || (y ? "The venue disconnected." : "Couldn't open the venue. Check its address and TLS certificate.");
+        if (clearTimeout(f), b.delete(A), A = void 0, z || (z = !0, F--), !F && !b.size && !p()) {
+          const B = C || (y ? "The venue disconnected." : "Couldn't open the venue. Check its address and TLS certificate.");
           if (!u) {
             O(), y ? l(B) : D(new Error(B));
             return;
@@ -2659,16 +2662,16 @@ async function rn({
         f = setTimeout(Y, ee.retry_ms(U));
       }, Y = function() {
         if (!M) {
-          g = void 0, R = !1, A = void 0;
+          g = void 0, R = !1, C = void 0;
           try {
-            C = nn({
+            A = nn({
               url: K,
               device: r,
               mesh: e,
               shared: !!u && !d,
               subscriptions: () => m.subscriptions(Me(), d),
               opened(U) {
-                M || C !== U || (z || (z = !0, F--), b.add(U), y || (y = !0, N(G)));
+                M || A !== U || (z || (z = !0, F--), b.add(U), y || (y = !0, N(G)));
               },
               sent: (U) => be(e, U, "sent"),
               lost: te,
@@ -2678,19 +2681,19 @@ async function rn({
             te();
             return;
           }
-          f = setTimeout(() => C?.close(), 1e4);
+          f = setTimeout(() => A?.close(), 1e4);
         }
       }, ce = function(U) {
-        if (M || !C) return;
+        if (M || !A) return;
         const [B, ne] = U;
         if (B === "EOSE" && ne === "presence" && (g === void 0 || R))
           clearTimeout(f), R = !1, g ??= performance.now(), v?.();
         else if (B === "CLOSED")
-          A = "The venue refused the mesh subscription.", C.close();
+          C = "The venue refused the mesh subscription.", A.close();
         else if (B === "NOTICE" && ne === "too many connections from your address")
-          A = "The venue reached its connection limit for this network.";
+          C = "The venue reached its connection limit for this network.";
         else if (B === "NOTICE" && typeof ne == "string" && ne.startsWith("rate limit exceeded"))
-          A = "The venue limited signaling traffic.";
+          C = "The venue limited signaling traffic.";
         else if (B === "EVENT") {
           const le = m.receive(JSON.stringify(U), Me());
           if (!le) return;
@@ -2698,13 +2701,13 @@ async function rn({
           if (d && ie.kind !== "announce") return;
           be(e, ie.kind === "announce", "received"), o(ie);
         }
-      }, C, f, g, A, z = !1, R = !1;
+      }, A, f, g, C, z = !1, R = !1;
       const ee = new S(e, r, K), we = () => {
-        clearTimeout(f), C?.close(), ee.free();
+        clearTimeout(f), A?.close(), ee.free();
       };
       if (E.add(we), u) {
         const U = () => {
-          M || R || document.hidden || !C || g === void 0 || (R = !0, clearTimeout(f), f = setTimeout(() => C?.close(), 1e4), C.subscribe());
+          M || R || document.hidden || !A || g === void 0 || (R = !0, clearTimeout(f), f = setTimeout(() => A?.close(), 1e4), A.subscribe());
         };
         document.addEventListener("visibilitychange", U, { signal: a }), window.addEventListener("online", U, { signal: a });
       }
@@ -2716,7 +2719,7 @@ const ft = gt, an = [
   { urls: bt },
   { urls: kt, username: St, credential: Et }
 ], on = 12, sn = crypto.getRandomValues(new Uint32Array(1))[0] || 1;
-function hc(e, t) {
+function yc(e, t) {
   const n = e.trim().toLowerCase();
   if (n === ye) throw new Error("Use Find local devices to join the Local mesh.");
   if (!/^[a-z0-9_-]{3,64}$/.test(n))
@@ -2733,7 +2736,7 @@ function hc(e, t) {
   const o = r.href === ft + "/" ? an : [];
   return { mesh: n, relay: r.href, iceServers: o };
 }
-function yc(e, t, { onStatus: n, onDevices: r, onLatency: a, onChannel: o, onMeshFrame: l, onRetry: d }, { targetPeer: v, mode: u, allowPeer: p, denial: k, local: S, directPeers: w } = {}) {
+function vc(e, t, { onStatus: n, onDevices: r, onLatency: a, onChannel: o, onMeshFrame: l, onRetry: d }, { targetPeer: v, mode: u, allowPeer: p, denial: k, local: S, directPeers: w } = {}) {
   const m = new AbortController(), b = /* @__PURE__ */ new Map(), E = /* @__PURE__ */ new Map(), y = { ...t };
   yt(y.displayId, () => {
     for (const f of b.values()) f.publishPresence();
@@ -2749,11 +2752,11 @@ function yc(e, t, { onStatus: n, onDevices: r, onLatency: a, onChannel: o, onMes
   function F(f) {
     const g = f.from;
     if (u === "announce" || u === "answer" && f.kind === "announce" || v && g !== v || p && !p(g)) return;
-    let A = b.get(g);
-    if (A?.supersededBy(f) && (A.close(), A = void 0), !A) {
+    let C = b.get(g);
+    if (C?.supersededBy(f) && (C.close(), C = void 0), !C) {
       if (b.size >= on || !["announce", "offer", "candidate"].includes(f.kind)) return;
       try {
-        A = Xt({
+        C = Xt({
           core: M,
           mesh: e.mesh,
           identity: y,
@@ -2779,14 +2782,14 @@ function yc(e, t, { onStatus: n, onDevices: r, onLatency: a, onChannel: o, onMes
       } catch {
         return;
       }
-      b.set(g, A);
+      b.set(g, C);
     }
-    A.handle(f);
+    C.handle(f);
   }
   function K() {
     for (const f of w) b.has(f) || F({ kind: "announce", from: f });
   }
-  function C() {
+  function A() {
     !j && (j = !0, n("joined", "Joined " + e.mesh), m.signal.aborted) || (w ? (K(), w.length && (G ??= setInterval(K, 3e4))) : v || (O.announce(), G ??= setInterval(() => void O.announce(), 3e4)));
   }
   return n("connecting", "Opening the venue…"), ke().then((f) => {
@@ -2805,13 +2808,13 @@ function yc(e, t, { onStatus: n, onDevices: r, onLatency: a, onChannel: o, onMes
         onClose: D,
         discoveryOnly: u === "announce",
         hasPeers: () => E.size > 0,
-        onAdmitted: C,
+        onAdmitted: A,
         onRetry: d && ((g) => {
           j = !1, clearInterval(G), G = void 0, d(g);
         })
       });
   }).then((f) => {
-    !f || m.signal.aborted || (O = f, S && C());
+    !f || m.signal.aborted || (O = f, S && A());
   }).catch((f) => D(f.message)), {
     close: D,
     rename(f) {
@@ -2827,8 +2830,8 @@ function yc(e, t, { onStatus: n, onDevices: r, onLatency: a, onChannel: o, onMes
       }
     },
     prunePeers(f) {
-      for (const [g, A] of b)
-        f(g) || A.close(!0);
+      for (const [g, C] of b)
+        f(g) || C.close(!0);
     },
     sendMeshFrame(f, g) {
       return b.get(f)?.sendMeshFrame(g) ?? !1;
@@ -2845,14 +2848,14 @@ function yc(e, t, { onStatus: n, onDevices: r, onLatency: a, onChannel: o, onMes
     callSender(f, g) {
       return b.get(f)?.callSender(g);
     },
-    receiver(f, g, A) {
-      return b.get(f.split("-")[0])?.receiver(g, A);
+    receiver(f, g, C) {
+      return b.get(f.split("-")[0])?.receiver(g, C);
     },
     canSendMedia(f) {
       return b.get(f)?.canSendMedia() ?? !1;
     },
-    sendChannel(f, g, A) {
-      return b.get(f.split("-")[0])?.sendChannel(g, A) ?? !1;
+    sendChannel(f, g, C) {
+      return b.get(f.split("-")[0])?.sendChannel(g, C) ?? !1;
     },
     reconnectPeer(f) {
       const g = b.get(f);
@@ -2876,7 +2879,7 @@ async function Ue() {
 function Be(e) {
   return e.enabled ?? (e.active ? [e.active] : []);
 }
-async function vc({ mesh: e, relay: t, iceServers: n, relays: r }, a) {
+async function _c({ mesh: e, relay: t, iceServers: n, relays: r }, a) {
   const o = { mesh: e, relay: t, iceServers: n, relays: r }, l = await Ue();
   let d;
   return await $("readwrite", (v) => {
@@ -2892,7 +2895,7 @@ async function vc({ mesh: e, relay: t, iceServers: n, relays: r }, a) {
     }, u;
   }), d;
 }
-async function _c(e) {
+async function gc(e) {
   const t = await Ue(), n = Z(e);
   return await $("readwrite", (r) => {
     const a = r.get(pe);
@@ -2905,7 +2908,7 @@ async function _c(e) {
 function Se(e) {
   return ["mesh-roster", Z(e)];
 }
-async function gc(e) {
+async function bc(e) {
   return await $("readonly", (t) => t.get(Se(e))) ?? [];
 }
 function ln(e, t) {
@@ -2918,7 +2921,7 @@ function ln(e, t) {
   }
   return n;
 }
-function bc(e, t) {
+function kc(e, t) {
   const n = Se(e);
   return $("readwrite", (r) => {
     const a = r.get(n);
@@ -2928,7 +2931,7 @@ function bc(e, t) {
     }, a;
   });
 }
-function kc(e, t) {
+function Sc(e, t) {
   const n = Se(e);
   return $("readwrite", (r) => {
     const a = r.get(n);
@@ -2936,46 +2939,46 @@ function kc(e, t) {
   });
 }
 export {
-  Ls as $,
-  Ji as A,
-  Hi as B,
+  xs as $,
+  $i as A,
+  Gi as B,
   bn as C,
   _n as D,
-  Go as E,
-  Jo as F,
-  $o as G,
-  Ho as H,
-  Ko as I,
-  jo as J,
-  mi as K,
+  Yo as E,
+  $o as F,
+  Ho as G,
+  Go as H,
+  qo as I,
+  Ko as J,
+  wi as K,
   ye as L,
   gt as M,
-  vi as N,
-  ls as O,
+  _i as N,
+  us as O,
   zt as P,
-  gi as Q,
-  Ei as R,
-  Si as S,
-  Eo as T,
-  ho as U,
-  yo as V,
-  _o as W,
-  bo as X,
-  ko as Y,
-  So as Z,
-  vo as _,
+  bi as Q,
+  Ti as R,
+  Ei as S,
+  To as T,
+  yo as U,
+  vo as V,
+  go as W,
+  ko as X,
+  So as Y,
+  Eo as Z,
+  _o as _,
   et as a,
-  Xi as a$,
-  Rs as a0,
-  os as a1,
-  xs as a2,
-  uc as a3,
-  fc as a4,
-  go as a5,
-  di as a6,
-  pi as a7,
-  wi as a8,
-  Yi as a9,
+  Zi as a$,
+  Ms as a0,
+  is as a1,
+  Rs as a2,
+  fc as a3,
+  dc as a4,
+  bo as a5,
+  pi as a6,
+  mi as a7,
+  hi as a8,
+  Qi as a9,
   Ua as aA,
   Ia as aB,
   Hr as aC,
@@ -2985,8 +2988,8 @@ export {
   qa as aG,
   ja as aH,
   oa as aI,
-  Gi as aJ,
-  No as aK,
+  Yi as aJ,
+  Fo as aK,
   Ga as aL,
   no as aM,
   ao as aN,
@@ -3001,14 +3004,14 @@ export {
   pa as aW,
   ma as aX,
   yn as aY,
-  Oo as aZ,
-  Qi as a_,
-  Wo as aa,
+  No as aZ,
+  Xi as a_,
+  Bo as aa,
   Oa as ab,
   Na as ac,
   Fa as ad,
-  lc as ae,
-  ic as af,
+  uc as ae,
+  sc as af,
   dt as ag,
   Gr as ah,
   la as ai,
@@ -3019,120 +3022,120 @@ export {
   dn as an,
   pn as ao,
   xt as ap,
-  $s as aq,
+  Hs as aq,
   Va as ar,
   Jn as as,
   vn as at,
   da as au,
-  Ro as av,
+  Mo as av,
   Xr as aw,
   aa as ax,
-  Li as ay,
+  xi as ay,
   En as az,
-  hc as b,
-  Vo as b$,
-  ns as b0,
-  Zi as b1,
-  es as b2,
-  ts as b3,
+  yc as b,
+  Ea as b$,
+  rs as b0,
+  es as b1,
+  ts as b2,
+  ns as b3,
   wn as b4,
   mn as b5,
   hn as b6,
-  ti as b7,
+  ni as b7,
   Gn as b8,
   Hn as b9,
-  Zs as bA,
-  pc as bB,
-  tc as bC,
+  Os as bA,
+  ec as bB,
+  mc as bC,
   nc as bD,
   rc as bE,
   ac as bF,
-  Pa as bG,
-  oc as bH,
-  ec as bI,
-  sc as bJ,
+  oc as bG,
+  Pa as bH,
+  ic as bI,
+  tc as bJ,
   cc as bK,
-  yi as bL,
-  hi as bM,
-  Mi as bN,
-  ci as bO,
-  ai as bP,
-  li as bQ,
-  ri as bR,
-  ni as bS,
-  ui as bT,
+  lc as bL,
+  vi as bM,
+  yi as bN,
+  Di as bO,
+  li as bP,
+  oi as bQ,
+  ui as bR,
+  ai as bS,
+  ri as bT,
   fi as bU,
-  oi as bV,
+  di as bV,
   ii as bW,
   si as bX,
-  Uo as bY,
-  Bo as bZ,
-  Ea as b_,
+  ci as bY,
+  Wo as bZ,
+  Vo as b_,
   xa as ba,
   Ra as bb,
   Ma as bc,
   Da as bd,
-  zo as be,
-  rs as bf,
-  as as bg,
+  jo as be,
+  as as bf,
+  os as bg,
   va as bh,
-  Aa as bi,
+  Ca as bi,
   La as bj,
-  Ca as bk,
-  _i as bl,
-  bi as bm,
-  Ao as bn,
-  Lo as bo,
-  xo as bp,
-  To as bq,
+  Aa as bk,
+  gi as bl,
+  ki as bm,
+  Lo as bn,
+  xo as bo,
+  Ro as bp,
+  Po as bq,
   Co as br,
-  wo as bs,
-  fo as bt,
-  po as bu,
-  lo as bv,
-  Po as bw,
-  Ms as bx,
-  Os as by,
-  Ds as bz,
+  ho as bs,
+  po as bt,
+  fo as bu,
+  mo as bv,
+  lo as bw,
+  Ao as bx,
+  Ds as by,
+  Ns as bz,
   pt as c,
-  $r as c$,
+  Ci as c$,
   Io as c0,
-  is as c1,
+  zo as c1,
   ss as c2,
-  An as c3,
-  us as c4,
+  cs as c3,
+  Cn as c4,
   fs as c5,
   ds as c6,
   ps as c7,
-  ws as c8,
+  ms as c8,
   hs as c9,
-  Ys as cA,
-  Qs as cB,
-  Fs as cC,
-  Ns as cD,
+  Is as cA,
+  Vs as cB,
+  Qs as cC,
+  Xs as cD,
   Us as cE,
-  qo as cF,
-  $n as cG,
-  Rt as cH,
-  Nn as cI,
-  Rn as cJ,
-  Un as cK,
-  Wn as cL,
-  uo as cM,
-  Fn as cN,
-  Lt as cO,
-  xn as cP,
-  Tn as cQ,
-  gn as cR,
-  On as cS,
-  Cn as cT,
-  xe as cU,
-  Pn as cV,
-  Pi as cW,
-  Ja as cX,
-  Ci as cY,
-  Ti as cZ,
-  Fo as c_,
+  Fs as cF,
+  Ws as cG,
+  Do as cH,
+  Jo as cI,
+  $n as cJ,
+  Rt as cK,
+  Nn as cL,
+  Rn as cM,
+  Un as cN,
+  Wn as cO,
+  uo as cP,
+  Fn as cQ,
+  Lt as cR,
+  xn as cS,
+  Tn as cT,
+  gn as cU,
+  On as cV,
+  An as cW,
+  xe as cX,
+  Pn as cY,
+  Ai as cZ,
+  Ja as c_,
   ys as ca,
   vs as cb,
   _s as cc,
@@ -3141,166 +3144,167 @@ export {
   ks as cf,
   Ss as cg,
   Es as ch,
-  Cs as ci,
-  As as cj,
-  ms as ck,
-  ka as cl,
-  Sa as cm,
-  Ta as cn,
-  ba as co,
-  _a as cp,
-  ga as cq,
-  cs as cr,
-  x as cs,
-  $i as ct,
-  Is as cu,
-  js as cv,
+  Ts as ci,
+  Cs as cj,
+  Ls as ck,
+  ws as cl,
+  ka as cm,
+  Sa as cn,
+  Ta as co,
+  ba as cp,
+  _a as cq,
+  ga as cr,
+  ls as cs,
+  x as ct,
+  Hi as cu,
+  It as cv,
   zs as cw,
-  Ws as cx,
-  Vs as cy,
+  Ks as cx,
+  js as cy,
   Bs as cz,
   Z as d,
-  hr as d$,
-  Ir as d0,
-  zr as d1,
-  jr as d2,
-  Mo as d3,
-  Ts as d4,
-  Ps as d5,
-  ea as d6,
-  Ai as d7,
-  Ka as d8,
-  ra as d9,
-  Cr as dA,
-  Pr as dB,
-  qr as dC,
-  Qn as dD,
-  Wr as dE,
-  pr as dF,
-  gr as dG,
-  br as dH,
-  or as dI,
-  vr as dJ,
-  rr as dK,
-  Ar as dL,
-  Xn as dM,
-  Zn as dN,
-  Lr as dO,
-  xr as dP,
-  mr as dQ,
-  wr as dR,
-  fr as dS,
-  dr as dT,
-  Kr as dU,
-  Ur as dV,
-  er as dW,
-  sr as dX,
-  lr as dY,
-  ur as dZ,
-  cr as d_,
-  $a as da,
-  na as db,
-  Dn as dc,
-  Yr as dd,
-  xi as de,
-  ei as df,
-  Vi as dg,
-  Ni as dh,
-  Fi as di,
-  Ri as dj,
-  ji as dk,
-  qi as dl,
-  Ha as dm,
-  Ki as dn,
-  Di as dp,
-  Oi as dq,
-  Bi as dr,
-  Wi as ds,
-  zi as dt,
-  Ii as du,
-  Ui as dv,
-  Yn as dw,
-  ca as dx,
-  Er as dy,
-  Tr as dz,
-  gc as e,
-  ir as e0,
-  yr as e1,
-  Rr as e2,
-  _r as e3,
-  mo as e4,
-  ar as e5,
-  Ba as e6,
-  Xo as e7,
-  Zo as e8,
-  Fr as e9,
-  Qa as eA,
-  Xs as eB,
-  ke as eC,
-  Ue as eD,
-  Dt as eE,
-  wc as eF,
-  Bn as eG,
-  Nt as eH,
-  It as eI,
-  Kn as eJ,
-  Vn as eK,
-  _c as eL,
-  zn as eM,
-  Yt as eN,
-  mc as eO,
-  qn as eP,
-  vc as eQ,
-  Qr as eR,
-  co as eS,
-  jn as eT,
-  Ze as eU,
-  In as eV,
-  Mr as ea,
-  Dr as eb,
-  Jr as ec,
-  Mn as ed,
-  Qo as ee,
-  kr as ef,
-  Yo as eg,
-  Sr as eh,
-  Nr as ei,
-  Or as ej,
-  Br as ek,
-  Vr as el,
-  tr as em,
-  nr as en,
-  Js as eo,
-  qs as ep,
-  Ks as eq,
-  Ln as er,
-  Hs as es,
-  Gs as et,
-  eo as eu,
-  ro as ev,
-  to as ew,
-  Za as ex,
-  Xa as ey,
-  Do as ez,
-  kc as f,
+  ur as d$,
+  Pi as d0,
+  Uo as d1,
+  $r as d2,
+  Ir as d3,
+  zr as d4,
+  jr as d5,
+  Ps as d6,
+  As as d7,
+  ea as d8,
+  Li as d9,
+  Er as dA,
+  Tr as dB,
+  Ar as dC,
+  Pr as dD,
+  qr as dE,
+  Qn as dF,
+  Wr as dG,
+  pr as dH,
+  gr as dI,
+  br as dJ,
+  or as dK,
+  vr as dL,
+  rr as dM,
+  Cr as dN,
+  Xn as dO,
+  Zn as dP,
+  Lr as dQ,
+  xr as dR,
+  mr as dS,
+  wr as dT,
+  fr as dU,
+  dr as dV,
+  Kr as dW,
+  Ur as dX,
+  er as dY,
+  sr as dZ,
+  lr as d_,
+  Ka as da,
+  ra as db,
+  $a as dc,
+  na as dd,
+  Dn as de,
+  Yr as df,
+  Ri as dg,
+  ti as dh,
+  Ii as di,
+  Fi as dj,
+  Ui as dk,
+  Mi as dl,
+  Ki as dm,
+  Ji as dn,
+  Ha as dp,
+  qi as dq,
+  Oi as dr,
+  Ni as ds,
+  Vi as dt,
+  Bi as du,
+  ji as dv,
+  zi as dw,
+  Wi as dx,
+  Yn as dy,
+  ca as dz,
+  bc as e,
+  cr as e0,
+  hr as e1,
+  ir as e2,
+  yr as e3,
+  Rr as e4,
+  _r as e5,
+  wo as e6,
+  ar as e7,
+  Ba as e8,
+  Zo as e9,
+  Xa as eA,
+  Oo as eB,
+  Qa as eC,
+  Zs as eD,
+  ke as eE,
+  Ue as eF,
+  Dt as eG,
+  hc as eH,
+  Bn as eI,
+  Nt as eJ,
+  Kn as eK,
+  Vn as eL,
+  gc as eM,
+  zn as eN,
+  Yt as eO,
+  wc as eP,
+  qn as eQ,
+  _c as eR,
+  Qr as eS,
+  co as eT,
+  jn as eU,
+  Ze as eV,
+  In as eW,
+  ei as ea,
+  Fr as eb,
+  Mr as ec,
+  Dr as ed,
+  Jr as ee,
+  Mn as ef,
+  Xo as eg,
+  kr as eh,
+  Qo as ei,
+  Sr as ej,
+  Nr as ek,
+  Or as el,
+  Br as em,
+  Vr as en,
+  tr as eo,
+  nr as ep,
+  $s as eq,
+  Js as er,
+  qs as es,
+  Ln as et,
+  Gs as eu,
+  Ys as ev,
+  eo as ew,
+  ro as ex,
+  to as ey,
+  Za as ez,
+  Sc as f,
   Et as g,
   St as h,
   kt as i,
-  yc as j,
+  vc as j,
   bt as k,
   Ft as l,
   ln as m,
-  dc as n,
+  pc as n,
   rn as o,
   i as p,
   Wa as q,
-  bc as r,
+  kc as r,
   Ut as s,
   jt as t,
   $ as u,
   Ya as v,
   oo as w,
   io as x,
-  ki as y,
+  Si as y,
   Jt as z
 };
