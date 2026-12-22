@@ -16,7 +16,7 @@
   let manual = false;
   const mac = {
     label: "Mac", title: "Move AllMyStuff to Applications",
-    step: "Open the .dmg file and drag AllMyStuff into Applications. Open it from there. You may see a warning because Apple hasn’t notarized this build.",
+    step: "Open the .dmg file and drag AllMyStuff into Applications. Open it from there.",
   };
   const linux = {
     label: "Linux", title: "Open the AppImage",

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy and software license · AllMyStuff</title>
+  <meta name="description" content="Where AllMyStuff stores your browser identity, how devices connect, what sharing allows and how to manage access.">
+  <meta name="theme-color" content="#070711">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../ds/cec/tokens/fonts.css">
+  <link rel="stylesheet" href="../ds/cec/tokens/colors.css">
+  <link rel="stylesheet" href="../ds/cec/tokens/typography.css">
+  <link rel="stylesheet" href="../ds/cec/tokens/spacing.css">
+  <link rel="stylesheet" href="../ds/cec/tokens/base.css">
+  <link rel="stylesheet" href="../ds/cec/styles.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    .privacy { max-width: 800px; padding-block: clamp(36px,7vw,86px); }
+    .privacy h1 { font-size: clamp(38px,6vw,66px); line-height: 1.06; text-wrap: balance; }
+    .privacy .lede { color: var(--text); font-size: 1.2rem; margin: 18px 0 32px; }
+    .privacy section { border-top: 1px solid var(--border); padding: 24px 0; scroll-margin-top: 16px; }
+    .privacy h2 { font-size: clamp(21px,3vw,27px); margin-bottom: 8px; }
+    .privacy p { line-height: 1.62; color: #ccc8db; }
+    .privacy p + p { margin-top: .8rem; }
+    .privacy a { color: #ff89c7; text-decoration: underline; text-underline-offset: .18em; }
+  </style>
+</head>
+<body>
+  <!-- site-header:start -->
+  <header class="site-header">
+    <nav class="wrap site-nav" aria-label="Main navigation">
+      <a class="site-brand" href="../">
+        <img src="../favicon.svg" alt="" width="28" height="28">
+        <span>allmystuff<span>.works</span></span>
+      </a>
+      <div class="site-links">
+        <a href="../#features">Apps</a>
+        <a href="../layers/">How it works</a>
+        <a href="../download/">Download</a>
+        <a href="../#agent-skill">Agent skill</a>
+        <a href="../faq/">FAQ</a>
+      </div>
+      <a class="btn btn-ghost btn-sm nav-install" href="../app/">Open app <span aria-hidden="true">→</span></a>
+    </nav>
+    <nav class="feature-subnav" aria-label="App guides">
+      <ul class="wrap feature-jump-list" role="list">
+        <li><a href="../features/remote-control/">Remote control</a></li>
+        <li><a href="../features/files/">Files &amp; drives</a></li>
+        <li><a href="../features/chat/">Chat</a></li>
+        <li><a href="../features/support/">Support</a></li>
+        <li><a href="../features/devices/">Devices</a></li>
+        <li><a href="../features/sites/">Services</a></li>
+        <li><a href="../features/sharing/">Sharing</a></li>
+        <li><a href="../features/terminal/">Terminal</a></li>
+        <li><a href="../features/agents/">Agents</a></li>
+        <li><a href="../features/performance/">Performance</a></li>
+        <li><a href="../features/settings/">Settings</a></li>
+        <li><a href="../features/security/">Security</a></li>
+        <li><a href="../features/private-networking/">Networking</a></li>
+        <li><a href="../features/mapped-drives/">Mapped drives</a></li>
+        <li><a href="../features/always-on/">Always On</a></li>
+        <li><a href="../features/apps/">Apps</a></li>
+      </ul>
+    </nav>
+  </header>
+  <!-- site-header:end -->
+  <main class="wrap privacy">
+    <h1>Privacy and software license</h1>
+    <p class="lede">AllMyStuff works without an account. Each device creates its own identity. Here’s what stays on your device and what happens when you connect.</p>
+    <section>
+      <h2>Your browser is a device</h2>
+      <p>The <a href="../app/">web app</a> stores its identity keys, device settings, Chat history and saved attachments in this browser profile. Other browsers and private windows can have different identities.</p>
+      <p>Before clearing site data, save any files you need and make sure you have another way into your fleet. Clearing data can erase this browser’s identity and local history. Copies on other devices stay there.</p>
+    </section>
+    <section>
+      <h2>Who helps your devices connect?</h2>
+      <p><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a> hosts this site and logs visitors’ IP addresses for security. The download page also checks GitHub for the latest release.</p>
+      <p>When you join a mesh, a venue helps devices find each other. Its servers can see connection information such as IP addresses. Devices try a direct connection first. If needed, a relay carries encrypted traffic. You can <a href="../self-host/">run your own venue</a>.</p>
+      <p>If you enable closed-app Chat alerts, an online computer in your fleet uses your browser’s push service to deliver alerts. Review the sender and delivery options in <strong>Settings → Notifications</strong>.</p>
+    </section>
+    <section>
+      <h2>What can other people do?</h2>
+      <p>Review <strong>Shared by you</strong> in <a href="../features/sharing/">Sharing</a>. Fleet shares can include future devices. Removing a shortcut or deleting a Chat message leaves those permissions in place. Revoke access in Sharing. A recipient can keep files they already copied.</p>
+      <p>Remote Control can let another person operate your computer. Terminal can let them run commands. Review the device and recipient before approving either. The <a href="../features/security/">AllMyStuff PIN</a> locks the interface while background services continue running.</p>
+    </section>
+    <section id="license">
+      <h2>Software license</h2>
+      <p>AllMyStuff is released under the <a href="https://github.com/mrjeeves/AllMyStuff/blob/main/LICENSE">MIT License</a>. You may use, modify and distribute it. Include the copyright and permission notices with copies or substantial portions. The license includes a warranty disclaimer. See the linked text for the full terms.</p>
+    </section>
+  </main>
+  <!-- site-footer:start -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="site-brand" href="../">
+            <img src="../favicon.svg" alt="" width="28" height="28">
+            <span>allmystuff<span>.works</span></span>
+          </a>
+          <p>Free and open source. Use it in your browser or on Windows, macOS, and Linux.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <div>
+            <h2>Explore</h2>
+            <ul>
+              <li><a href="../#features">Apps and guides</a></li>
+              <li><a href="../hardware/">Hardware KVM</a></li>
+              <li><a href="../layers/">How it works</a></li>
+              <li><a href="../service/#private-line">Private Line</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Get started</h2>
+            <ul>
+              <li><a href="../app/">Open the browser app</a></li>
+              <li><a href="../download/">Download the desktop app</a></li>
+              <li><a href="../#agent-skill">Install the agent skill</a></li>
+              <li><a href="../features/private-networking/#fleet-setup">Connect a device</a></li>
+              <li><a href="../linux/">Linux compatibility</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Help and resources</h2>
+            <ul>
+              <li><a href="../features/support/">Using Support</a></li>
+              <li><a href="../faq/">FAQ</a></li>
+              <li><a href="../self-host/">Self-hosting guide</a></li>
+              <li><a href="../changelog/">What’s changed</a></li>
+              <li><a href="https://github.com/mrjeeves/AllMyStuff/releases/latest">Latest release</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <a href="https://www.criticalerrorcomputing.com/">A Critical Error Computing product</a>
+        <div class="footer-source">
+          <a href="../privacy/">Privacy</a>
+          <a href="../privacy/#license">License</a>
+          <a href="https://github.com/mrjeeves/AllMyStuff">App source</a>
+          <a href="https://github.com/mrjeeves/allmystuff.works">Website source</a>
+          <a href="https://myownmesh.net/">Built on MyOwnMesh</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- site-footer:end -->
+</body>
+</html>

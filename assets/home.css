@@ -386,7 +386,7 @@ main { padding-bottom: clamp(40px, 6vw, 84px); }
 .tour-links, .more-guides { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 28px; margin-top: 24px; }
 .tour-links a, .workspace-copy a, .more-guides a { color: #ff94ce; font-weight: 600; }
 .tour-links a:hover, .workspace-copy a:hover, .more-guides a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.collection { margin-top: clamp(40px, 5vw, 68px); border-top: 1px solid var(--border); padding-top: clamp(36px, 5vw, 68px); }
+.directory > section + section { margin-top: clamp(40px, 5vw, 68px); border-top: 1px solid var(--border); padding-top: clamp(36px, 5vw, 68px); }
 .app-grid { display: grid; gap: 6px; grid-template-columns: repeat(3, minmax(0,1fr)); }
 .app-grid:has(+ [hidden]) { grid-column: 1/-1; grid-template-columns: repeat(auto-fit, minmax(122px,1fr)); }
 .app-grid > * { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 16px 2px; font-size: 15px; font-weight: 600; text-align: center; }

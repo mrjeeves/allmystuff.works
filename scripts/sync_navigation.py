@@ -98,6 +98,8 @@ def footer(prefix: str) -> str:
       <div class="footer-bottom">
         <a href="https://www.criticalerrorcomputing.com/">A Critical Error Computing product</a>
         <div class="footer-source">
+          <a href="{prefix}privacy/">Privacy</a>
+          <a href="{prefix}privacy/#license">License</a>
           <a href="https://github.com/mrjeeves/AllMyStuff">App source</a>
           <a href="https://github.com/mrjeeves/allmystuff.works">Website source</a>
           <a href="https://myownmesh.net/">Built on MyOwnMesh</a>
