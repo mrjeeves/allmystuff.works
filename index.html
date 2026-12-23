@@ -185,7 +185,7 @@
               <img src="assets/apps/icon-performance.webp" alt="" width="60" height="60" loading="lazy">Performance
             </a>
             <a href="features/settings/" data-guide="Settings" data-location="Quick launch" data-task="settings"
-              data-summary="Decide how an app opens. Review what it can use on this device and how long a permission lasts." data-alt="Apps in Settings, grouped by their position on Home and in Quick launch.">
+              data-summary="Choose how an app opens on this device. Change its connections, find hidden icons and manage shared access." data-alt="Apps in Settings, grouped by their position on Home and in Quick launch.">
               <img src="assets/apps/icon-settings.webp" alt="" width="60" height="60" loading="lazy">Settings
             </a>
             <a href="features/security/" data-guide="Security" data-location="Home" data-task="security"
@@ -216,38 +216,42 @@
         <div class="tour-intro">
           <p class="eyebrow"><img src="assets/apps/icon-film.webp" width="32" height="32" alt=""> Make your own apps</p>
           <h2 class="display-m" id="features-title">Make an app for a friend.</h2>
-          <p>Your timer runs on a studio Mac. Give Alex an icon that opens the Break cue on their phone, or send a copy they can connect to their own clock.</p>
+          <p>Turn a card game into a Home icon. Send it to a friend in Chat, play a hand together and send a new version when you change the rules.</p>
         </div>
         <div class="tour">
-          <div class="steps" role="group" aria-label="Studio clock walkthrough">
-            <a href="assets/apps/create.webp" data-alt="Studio clock in Create app with Browser app and My fleet only selected.">
+          <div class="steps" role="group" aria-label="High Tide walkthrough">
+            <a href="assets/apps/high-tide-create.png" data-phone="assets/apps/high-tide-create-phone.png" data-alt="High Tide in Create app with Self-contained app selected.">
               <span class="step-number">01</span>
-              <span><strong>Create the app</strong><span class="step-copy">Ask the skill to make a Studio clock app, or choose Create app from Home. Pick Browser app and Use a fleet service. Select the timer on your Mac.</span></span>
+              <span><strong>Bring your game</strong><span class="step-copy">Ask the skill to build High Tide, or choose App Library → Create app on Home. Pick Self-contained app and choose a single HTML file.</span></span>
             </a>
-            <a href="assets/apps/share.webp" data-alt="Share Studio clock with Alex at cue/break. The review lists the service and Exports folder.">
+            <a href="assets/apps/high-tide-play.png" data-phone="assets/apps/high-tide-play-phone.png" data-alt="High Tide running inside AllMyStuff with five cards ready to play.">
               <span class="step-number">02</span>
-              <span><strong>Choose what to share</strong><span class="step-copy">Choose Use mine for the live clock or Run their own for a separate setup. For the live clock, pick the Break cue and check access for Alex’s whole fleet.</span></span>
+              <span><strong>Deal a hand</strong><span class="step-copy">Try it solo first. To play together, host a room and choose Invite. Your friend reviews the game in Chat and joins without becoming a member of your fleet.</span></span>
             </a>
-            <a href="assets/apps/install.webp" data-alt="Install app with separate permission choices for the clock and the optional folder, defaulting to six months.">
+            <a href="assets/apps/high-tide-library.png" data-phone="assets/apps/high-tide-library-phone.png" data-alt="The management menu for High Tide in App Library.">
               <span class="step-number">03</span>
-              <span><strong>Review access once</strong><span class="step-copy">Alex can allow the clock, skip the optional folder and change how long each choice lasts, all before tapping Install &amp; open.</span></span>
+              <span><strong>Make a change</strong><span class="step-copy">Open App Library on Home. Find High Tide, choose ••• → Edit app and replace the HTML with your new version.</span></span>
             </a>
-            <a href="assets/apps/delivery-open.webp" data-alt="Studio clock running inside AllMyStuff, with Break selected and five minutes on the timer.">
+            <a href="assets/apps/high-tide-edit.png" data-phone="assets/apps/high-tide-edit-phone.png" data-alt="Reviewing the High Tide update before choosing Save &amp; share.">
               <span class="step-number">04</span>
-              <span><strong>Open right at Break</strong><span class="step-copy">The five-minute timer opens on Alex’s phone. Back returns to Chat. The same card opens the cue again next time.</span></span>
+              <span><strong>Send the update</strong><span class="step-copy">Choose Save &amp; share on the same device. Your friend can review the update and keep the same icon, its place on Home and local saves.</span></span>
             </a>
           </div>
           <article class="stage">
-            <h3 class="visually-hidden" aria-live="polite">Create the app</h3>
-            <a class="product-shot" href="assets/apps/create.webp">
-              <img src="assets/apps/create.webp" alt="Studio clock in Create app with Browser app and My fleet only selected." loading="lazy">
+            <h3 class="visually-hidden" aria-live="polite">Bring your game</h3>
+            <a class="product-shot" href="assets/apps/high-tide-create.png">
+              <picture>
+                <source media="(max-width: 540px)" srcset="assets/apps/high-tide-create-phone.png">
+                <img src="assets/apps/high-tide-create.png" alt="High Tide in Create app with Self-contained app selected." loading="lazy">
+              </picture>
             </a>
           </article>
         </div>
         <div class="tour-links">
-          <a href="features/apps/#ask">Try the Studio clock request →</a>
-          <a href="features/apps/" data-guide="Apps">Build your first app <span aria-hidden="true">→</span></a>
-          <a href="features/apps/#whats-new">See what’s new in this release <span aria-hidden="true">→</span></a>
+          <a href="features/apps/#ask">Try the High Tide request →</a>
+          <a href="features/apps/#sharing-title">Share a service with a friend →</a>
+          <a href="features/apps/" data-guide="Apps">Build and manage your apps →</a>
+          <a href="features/apps/#whats-new">See what’s new in this release →</a>
         </div>
       </section>
 
@@ -268,12 +272,12 @@
               <button class="copy-action" type="button" data-copy="first-request" hidden>Copy request</button>
             </div>
             <div class="request-choices" role="group" aria-label="Example task" hidden>
-              <button type="button" aria-pressed="true">Create an app</button>
-              <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to preview a Use mine invitation for Studio clock for Alex’s fleet. List the service and folder access they would get. Wait for approval before granting access or sending.">Use mine</button>
-              <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to prepare an independent copy of Studio clock for Alex. Check that it leaves out my saved data and server connections. Preview what Alex needs to supply before sending.">Run their own</button>
+              <button type="button" aria-pressed="true">Make a game</button>
+              <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to make a Studio clock icon for the timer on my Mac. Preview Use mine and Run their own for Alex. Show which services each one needs. Ask before saving, granting access or sending.">Share a service</button>
+              <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to find my original High Tide in App Library. Preview an update using my revised HTML. Keep the app ID, bump the version and show what will change for existing players. Wait before saving or sending.">Send an update</button>
               <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to help me make a Studio layout with Files, Remote control and Chat in Quick launch. Show me which devices would change before I save it.">Arrange Home</button>
             </div>
-            <blockquote id="first-request" tabindex="-1" aria-live="polite">Use the AllMyStuff skill to make a private Studio clock app from the timer on my Mac. Reuse its existing service, check phone support and show me a preview before saving.</blockquote>
+            <blockquote id="first-request" tabindex="-1" aria-live="polite">Use the AllMyStuff skill to make the High Tide card game from the built-in template. Check whether I already have it, preview the Home icon and show me how to play solo. Ask before installing or sending anything.</blockquote>
             <p class="skill-draft"><a data-draft hidden>Draft in Codex ↗</a></p>
           </div>
 

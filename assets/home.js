@@ -18,7 +18,7 @@ if (typeof preview.showModal === "function") {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       const image = preview.querySelector("img");
-      image.src = shot.href;
+      image.src = shot.querySelector("img").currentSrc || shot.href;
       image.alt = shot.querySelector("img").alt;
       preview.querySelector("form span").textContent = shot.closest("article").querySelector("h2, h3").textContent;
       preview.showModal();
@@ -54,6 +54,8 @@ stage.before(stepSummary);
 makePicker(document.querySelector(".steps"), (link, button) => {
   const shot = stage.querySelector("a");
   shot.href = link.href;
+  const phone = shot.querySelector("source");
+  if (phone && link.dataset.phone) phone.srcset = link.dataset.phone;
   shot.querySelector("img").src = link.href;
   shot.querySelector("img").alt = link.dataset.alt;
   stage.querySelector("h3").textContent = button.querySelector("strong").textContent;

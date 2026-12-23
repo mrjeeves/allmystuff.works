@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Apps · AllMyStuff</title>
-  <meta name="description" content="Give something you made a Home icon. Invite a friend to use your service or send them a copy they can run with their own resources.">
+  <meta name="description" content="Give a friend a game you made or a shortcut to a service you run. Send it in Chat, then use App Library to make changes and share updates.">
   <link rel="canonical" href="https://allmystuff.works/features/apps/">
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
   <link rel="stylesheet" href="../../ds/cec/tokens/fonts.css">
@@ -56,22 +56,29 @@
   </header>
   <!-- site-header:end -->
 
-  <main class="feature-story">
+  <main class="feature-story apps-guide">
     <div class="wrap">
       <header class="feature-hero">
         <a class="app-origin" href="../../#built-in"><img width="34" height="34" src="../../assets/apps/icon-film.webp" alt="">Home menu</a>
         <h1 class="display-xl">Apps</h1>
-        <p class="lede">Give something you made a Home icon. Invite a friend to use your service or send them a copy they can run with their own resources.</p>
+        <p class="lede">Give a friend a game you made or a shortcut to a service you run. Send it in Chat, then use App Library to make changes and share updates.</p>
+        <nav class="apps-links" aria-label="On this page">
+          <a href="#start-title">Create a game</a>
+          <a href="#play-title">Play together</a>
+          <a href="#sharing-title">Share a service</a>
+          <a href="#library">App Library</a>
+          <a href="#updates">Send an update</a>
+        </nav>
       </header>
       <aside class="skill-request" id="ask" aria-labelledby="skill-heading">
         <div>
           <h2 id="skill-heading"><img src="../../assets/apps/icon-agents.webp" width="26" height="26" alt="">Try the AllMyStuff skill</h2>
           <div class="request-choices" role="group" aria-label="Choose a request" hidden>
-            <button type="button" aria-pressed="true">Create an app</button>
-            <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to preview a Use mine invitation for Studio clock for Alex’s fleet. List the service and folder access they would get. Wait for approval before granting access or sending.">Use mine</button>
-            <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to prepare an independent copy of Studio clock for Alex. Check that it leaves out my saved data and server connections. Preview what Alex needs to supply before sending.">Run their own</button>
+            <button type="button" aria-pressed="true">Make a game</button>
+            <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to make a Studio clock icon for the timer on my Mac. Preview Use mine and Run their own for Alex. Show which services each one needs. Ask before saving, granting access or sending.">Share a service</button>
+            <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to find my original High Tide in App Library. Preview an update using my revised HTML. Keep the app ID, bump the version and show what will change for existing players. Wait before saving or sending.">Send an update</button>
           </div>
-          <blockquote id="feature-request" aria-live="polite" tabindex="-1">Use the AllMyStuff skill to make a private Studio clock app from the timer on my Mac. Reuse its existing service, check phone support and show me a preview before saving.</blockquote>
+          <blockquote id="feature-request" aria-live="polite" tabindex="-1">Use the AllMyStuff skill to make the High Tide card game from the built-in template. Check whether I already have it, preview the Home icon and show me how to play solo. Ask before installing or sending anything.</blockquote>
           <p><a href="../../#agent-skill">Set up the skill</a> in your agent, then edit the request before sending.</p>
         </div>
         <div class="skill-actions">
@@ -82,65 +89,127 @@
       </aside>
       <div class="workspace-guide">
         <figure class="workspace-shot">
-          <a href="../../assets/apps/create.webp" aria-label="View Create app at full size">
-            <img src="../../assets/apps/create.webp" width="1090" height="780" alt="The Basics step of Create app with Studio clock, Browser app and My fleet only selected." decoding="async">
+          <a href="../../assets/apps/high-tide-create.png" aria-label="View Create app at full size">
+            <picture>
+              <source media="(max-width: 540px)" srcset="../../assets/apps/high-tide-create-phone.png" width="390" height="844">
+              <img src="../../assets/apps/high-tide-create.png" width="1050" height="920" alt="High Tide in Create app, with Self-contained app selected." decoding="async">
+            </picture>
           </a>
-          <figcaption><span>Choose what opens when a friend taps the icon.</span> <a href="../../assets/apps/create.webp">View full size <span aria-hidden="true">↗</span></a></figcaption>
+          <figcaption>A friend can pass along a public app. There’s no public listing.</figcaption>
         </figure>
         <section class="quick-start" aria-labelledby="start-title">
-          <h2 class="display-s" id="start-title">Make your first app</h2>
+          <h2 class="display-s" id="start-title">Put a game on Home</h2>
           <ol>
-            <li>Choose <strong>Home menu → Apps → Create app</strong>. Already in a conversation? Use <strong>Share app in Chat → Create an app</strong> to keep that recipient selected.</li>
-            <li>Paste a website, choose <strong>Use a fleet service</strong> or name a <strong>Desktop program</strong>. Pick an icon. With <strong>My fleet only</strong>, your fleet controls invitations.</li>
-            <li>Choose <strong>Review now</strong> when the basics are enough. Check phone support, then choose <strong>Create app</strong> to save or <strong>Create &amp; share</strong> to preview an invitation.</li>
+            <li>Open <strong>App Library → Create app</strong> on Home. Name the game, choose <strong>Self-contained app</strong> and pick an icon.</li>
+            <li>Keep <strong>My fleet only</strong> to limit invitations to senders in your fleet. To let friends pass the game along, choose <strong>Anyone with the app</strong>.</li>
+            <li>Choose <strong>Next</strong> and load one HTML file up to 1 MiB, including styles and scripts. Turn on <strong>Enable multiplayer rooms</strong> if your game uses the room API.</li>
+            <li>Review the app. Check <strong>Open after creating</strong> and choose <strong>Create &amp; open</strong> to try it.</li>
           </ol>
-          <a class="detail-link" href="../../app/#home">Open Home →</a>
+          <a class="detail-link" href="../../app/#library">Open App Library →</a>
+          <a class="detail-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.8/gui/examples/ecosystem/high-tide.html">Get the High Tide HTML on GitHub →</a>
         </section>
       </div>
-      <section aria-labelledby="uses-title">
-        <h2 class="display-s" id="uses-title">What should the icon open?</h2>
-        <div class="feature-uses">
-          <div><h3>A website or dashboard</h3><p>Choose <strong>Browser app</strong>. Enter a web address or choose the computer and service under <strong>Source</strong>. For a private dashboard, check phone support on the actual phone before inviting your team.</p></div>
-          <div><h3>A program on their computer</h3><p>Choose <strong>Desktop program</strong>. For a video editor, add the project server and media drive in <strong>Connect</strong>. Each editor picks a trusted local program. Check that everyone can read the same clip at the expected path.</p></div>
-          <div><h3>A specific item</h3><p>Use <strong>Launch</strong> to choose where the app opens and which links it accepts. For Studio clock, allow the <code>cue</code> link. In Chat choose <strong>Open at → cue</strong> and enter <code>break</code> as the item ID.</p></div>
-        </div>
-        <a class="detail-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.7/docs/APPS.md#try-a-real-service">Run the Studio clock example →</a>
-      </section>
-      <section aria-labelledby="sharing-title">
-        <h2 class="display-s" id="sharing-title">Which clock should Alex see?</h2>
-        <p>Right-click the icon, or hold it on a phone, and choose <strong>Share app</strong>. Select Alex’s fleet and check the recipient preview.</p>
+      <section aria-labelledby="play-title">
+        <h2 class="display-s" id="play-title">Send a copy or play together</h2>
         <div class="workspace-guide">
           <figure class="workspace-shot">
-            <a href="../../assets/apps/share.webp"><img src="../../assets/apps/share.webp" width="1090" height="780" alt="Use mine selected for Studio clock, with Alex’s preview and the two resources being granted." loading="lazy"></a>
-            <figcaption>Here the sender has turned on access to the timer and the Exports folder. The grant covers Alex’s fleet.</figcaption>
+            <a href="../../assets/apps/high-tide-play.png">
+              <picture>
+                <source media="(max-width: 540px)" srcset="../../assets/apps/high-tide-play-phone.png" width="390" height="844">
+                <img src="../../assets/apps/high-tide-play.png" width="1050" height="920" alt="High Tide with five cards ready for the first round." loading="lazy">
+              </picture>
+            </a>
+            <figcaption>High Tide works solo. Its room connects two players for a match.</figcaption>
+          </figure>
+          <div class="quick-start">
+            <h3>Give a friend the game</h3>
+            <p>Right-click the icon on Home, or press and hold it on a phone. Choose <strong>Share app</strong> and select a conversation. Review and send the invitation. Your friend chooses <strong>Review app</strong> in Chat and decides whether to install it. Your saves stay on your device.</p>
+            <h3>Deal them in</h3>
+            <p>Open High Tide, choose <strong>Host</strong> and then <strong>Invite</strong>. Keep the game open while your friend joins. If they already have this version, you can send the room link. To play without a code, both players choose <strong>Find a match</strong> and review the request. Players can exchange game moves without joining your fleet or gaining access to files or services.</p>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="uses-title">
+        <h2 class="display-s" id="uses-title">Connect something you already run</h2>
+        <p>For a dashboard, project server or desktop program, the icon can bring the right connections together each time you open it.</p>
+        <div class="feature-uses">
+          <div><h3>A studio clock</h3><p>Choose <strong>Browser app</strong> and enter a web address, or select <strong>Fleet service</strong> and pick the timer on your Mac. Test it on the phone you plan to use. Some services need a desktop connection.</p></div>
+          <div><h3>A video editor</h3><p>Choose <strong>Desktop program</strong>. Connect the project server and media drive. Each editor chooses their own installed copy of Resolve. Test that everyone can open the same clip at the expected path.</p></div>
+          <div><h3>A database connection</h3><p>Choose <strong>Service connection</strong> for a local address another program can use. Already in <a class="inline-link" href="../sites/">Services</a>? Choose <strong>Create app from service</strong> to start with that host selected.</p></div>
+        </div>
+        <a class="detail-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.8/docs/APPS.md#try-a-real-service">Run the Studio clock example →</a>
+      </section>
+      <section aria-labelledby="sharing-title">
+        <h2 class="display-s" id="sharing-title">Whose clock should Alex use?</h2>
+        <p>Choose <strong>Share app</strong> on the icon. Select Alex’s fleet. For apps with destinations, use <strong>Open at</strong> to point Alex straight to the Break cue.</p>
+        <div class="workspace-guide">
+          <figure class="workspace-shot">
+            <a href="../../assets/apps/share.webp"><img src="../../assets/apps/share.webp" width="1090" height="780" alt="Use mine selected for Studio clock, with the timer and Exports folder listed for Alex." loading="lazy"></a>
+            <figcaption>In this example the sender also chose to give Alex’s whole fleet access to the timer and the Exports folder.</figcaption>
           </figure>
           <div class="quick-start">
             <h3>Use mine</h3>
-            <p>Alex sees the live timer on your Mac. The host must stay available. An invitation alone leaves permissions unchanged. On desktop, <strong>Grant &amp; send</strong> gives Alex’s whole fleet access to each listed resource in full.</p>
+            <p>Alex sees your live timer. Keep the Mac available. If Alex already has access, send just the invitation. On desktop, <strong>Grant &amp; send</strong> can also share the entire listed service or folder with Alex’s fleet, even when the link opens one cue.</p>
             <h3>Run their own</h3>
-            <p>Alex gets a separate app setup. Your service connections, files and saved content stay with you. Alex supplies their own timer in <strong>Settings → Apps → Edit connections</strong>.</p>
+            <p>Alex gets a separate setup. Your private connections, files and saved content stay with you. Alex can connect a different timer under <strong>Settings → Apps → Studio clock → Edit connections</strong>.</p>
           </div>
         </div>
-        <div class="feature-uses">
-          <div><h3>Open the invitation</h3><p>Alex chooses <strong>Review app</strong> in the original Chat message, checks permissions and chooses <strong>Install &amp; open</strong>. For an existing match, choose <strong>Open destination</strong>.</p></div>
-          <div><h3>Choose who can invite</h3><p><strong>My fleet only</strong> lets your fleet invite friends directly. <strong>Anyone with the app</strong> lets recipients pass it on. The service owner still decides who has access.</p></div>
-          <div><h3>Review connections</h3><p>Follow the arrow on a Home icon to its shared connections. Manage grants in <a class="inline-link" href="../sharing/">Sharing</a>. If delivery failed or you removed an app, check for access that’s still in place.</p></div>
+        <p>The invitation alone grants no access. The icon’s arrow shows shared connections. Blue points in, purple points out and green means both. Tap the arrow to see the resource and manage its access in <a class="inline-link" href="../sharing/">Sharing</a>. Deleting a message or uninstalling the app leaves that access in place.</p>
+      </section>
+      <section id="library" aria-labelledby="library-title">
+        <h2 class="display-s" id="library-title">Find, change or remove an app</h2>
+        <p>Open <a class="inline-link" href="../../app/#library">App Library</a> on Home or choose <strong>Apps → App Library</strong> in the Home menu. Search by name, publisher or ID, or filter by <strong>Yours</strong>, <strong>Received</strong>, <strong>Built-in</strong> or <strong>Hidden</strong>.</p>
+        <div class="workspace-guide">
+          <figure class="workspace-shot">
+            <a href="../../assets/apps/high-tide-library.png">
+              <picture>
+                <source media="(max-width: 540px)" srcset="../../assets/apps/high-tide-library-phone.png" width="390" height="844">
+                <img src="../../assets/apps/high-tide-library.png" width="1050" height="800" alt="App Library with the management menu open for High Tide." loading="lazy">
+              </picture>
+            </a>
+            <figcaption>Choose ••• on the app to see what you can change.</figcaption>
+          </figure>
+          <div class="quick-start">
+            <h3>Remove from Home</h3>
+            <p>Hides the icon in this layout and clears its Quick launch slot. The app stays installed. Use <strong>Hidden → Add to Home</strong> to bring it back.</p>
+            <h3>Remove from fleet</h3>
+            <p>Uninstalls a user app for everyone in the fleet after confirmation. Saved data and existing shares remain. Built-in apps can be hidden.</p>
+            <h3>Change a connection</h3>
+            <p>In <a class="inline-link" href="../settings/">Settings → Apps</a>, select your app or an independent copy and choose <strong>Edit connections</strong>. A hosted app keeps its sender’s connections.</p>
+          </div>
+        </div>
+      </section>
+      <section id="updates" aria-labelledby="edit-title">
+        <h2 class="display-s" id="edit-title">Send a new version</h2>
+        <div class="workspace-guide">
+          <figure class="workspace-shot">
+            <a href="../../assets/apps/high-tide-edit.png">
+              <picture>
+                <source media="(max-width: 540px)" srcset="../../assets/apps/high-tide-edit-phone.png" width="390" height="844">
+                <img src="../../assets/apps/high-tide-edit.png" width="1050" height="800" alt="High Tide update ready to save or share." loading="lazy">
+              </picture>
+            </a>
+            <figcaption>The editor suggests the next version. You can save without sending.</figcaption>
+          </figure>
+          <div class="quick-start">
+            <h3>On your device</h3>
+            <p>Choose <strong>Edit app</strong> on your original or an independent copy. Replace the HTML or adjust the setup. Keep the same app ID and raise the version. Choose <strong>Save changes</strong> or <strong>Save &amp; share</strong>. Send from the same device as before.</p>
+            <h3>On your friend’s device</h3>
+            <p>Choose <strong>Review update</strong> in Chat. Check the sender, version and connections, then choose <strong>Update &amp; open</strong> or <strong>Update app</strong>. The icon stays in place. The new version can read existing local saves and replace edits to a received copy.</p>
+          </div>
         </div>
       </section>
       <section aria-labelledby="agent-apps">
-        <h2 class="display-s" id="agent-apps">What the skill does for you</h2>
-        <p>With the desktop app unlocked, your agent can use <code>allmystuff apps</code> to find a service, build the icon, connect a folder and preview a share. Ask for a dry run to see the exact recipient and permissions first. You can keep the app minimized.</p>
-        <a class="detail-link" href="#ask">Try a request for each sharing choice ↑</a>
+        <h2 class="display-s" id="agent-apps">Ask the skill to do it</h2>
+        <p>With desktop AllMyStuff unlocked, your agent can use <code>allmystuff apps</code> to package a game, connect services, test a launch, review an invitation or edit an installed app. Ask to see the changes and the recipient before anything goes out.</p>
+        <p>To try it yourself in a terminal, run <code>allmystuff apps template high-tide --out duel.amsapp</code> in a folder where that file name is free. Open <strong>App Library → Install app</strong> to review the file.</p>
+        <a class="detail-link" href="#ask">Try a request ↑</a>
+        <a class="detail-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.8/gui/examples/ecosystem/README.md">See the High Tide and DaVinci commands →</a>
       </section>
       <section id="whats-new" aria-labelledby="release-title">
-        <h2 class="display-s" id="release-title">What’s new in 0.6.7</h2>
-        <div class="feature-uses">
-          <div><h3>Create from Chat</h3><p>Make an app without leaving the conversation. Check what your friend will see and choose whether to share your setup or send a copy.</p></div>
-          <div><h3>Customize Home</h3><p>Right-click a widget to edit it or a Quick launch icon to move, replace or remove it. Each layout saves its own Quick launch bar.</p></div>
-          <div><h3>Transfer media</h3><p>Compatible desktop devices send file data as raw bytes on direct connections to use less bandwidth. Older devices still work.</p></div>
-        </div>
-        <p>After an upgrade, open <strong>Settings → Updates → What’s changed</strong> to see the highlights again.</p>
-        <a class="detail-link" href="https://github.com/mrjeeves/AllMyStuff/releases/tag/v0.6.7">Get the release →</a>
+        <h2 class="display-s" id="release-title">What’s new in 0.6.8</h2>
+        <p>Bring a single HTML game to Home, manage apps in <a class="inline-link" href="#library">App Library</a> and send updates through Chat. You can also save pictures from Chat and review outgoing shares in the browser.</p>
+        <a class="detail-link" href="https://github.com/mrjeeves/AllMyStuff/releases/tag/v0.6.8">Get the release →</a>
         <a class="detail-link" href="../../changelog/">Browse the release timeline →</a>
       </section>
       <section id="sync-page" aria-labelledby="sync-title">
@@ -172,6 +241,7 @@
       <nav class="feature-related" aria-label="Related features">
         <h2 class="display-s">Related features</h2>
         <ul>
+          <li><a href="../sites/">Services →</a></li>
           <li><a href="../chat/">Chat →</a></li>
           <li><a href="../mapped-drives/">Mapped drives <span aria-hidden="true">→</span></a></li>
           <li><a href="../always-on/">Always On <span aria-hidden="true">→</span></a></li>
