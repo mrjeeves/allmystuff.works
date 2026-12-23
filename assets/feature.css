@@ -96,3 +96,21 @@
 #sharing-title + p + .workspace-guide { margin-block: 20px; }
 .workspace-guide .quick-start h3 + p { margin-top: 6px; color: var(--dim); }
 .workspace-guide .quick-start p + h3 { margin-top: 18px; }
+
+.apps-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 18px;
+  font-weight: 600;
+  color: var(--label);
+}
+.apps-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.apps-guide :is(h2, section[id]) { scroll-margin-top: 18px; }
+.apps-guide :is(h2, p) + .workspace-guide { margin-top: 20px; }
+.apps-guide section > p + p { margin-top: 12px; color: var(--dim); }
+.apps-guide code { overflow-wrap: anywhere; }
+@media (max-width: 540px) {
+  .apps-guide .workspace-guide .quick-start { grid-row: 1; }
+  .apps-guide .workspace-shot:has(picture) { max-width: 320px; margin-inline: auto; }
+}

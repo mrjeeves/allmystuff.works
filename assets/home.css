@@ -418,6 +418,9 @@ main { padding-bottom: clamp(40px, 6vw, 84px); }
   .app-grid img { width: 42px; height: 42px; }
   .tour-links, .more-guides { font-size: 15px; gap: 10px 16px; }
 }
+@media (max-width: 540px) {
+  .stage img { width: min(100%, 275px); max-height: none; }
+}
 @media (max-width: 375px) {
   .app-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }
