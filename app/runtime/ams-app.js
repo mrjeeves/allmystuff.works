@@ -1,4 +1,4 @@
-import { am as e } from "./browser-app.svelte-BVDj1bfb.js";
+import { am as e } from "./browser-app.svelte-DkkNX-Gz.js";
 import { eM as a } from "./index-CEB4YeLT.js";
 export {
   e as mountBrowserApp,
