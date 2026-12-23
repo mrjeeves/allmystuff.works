@@ -6,7 +6,7 @@
       "description": "Use the AllMyStuff (AMS) CLI to create, install, inspect, update, connect, launch and share AMS apps in Chat. Use for fleet services, mapped drives, native clients, private web apps, deep links, remote commands with amst, Fleetfiles, encrypted Chat, support, hardware KVMs, setup and mesh troubleshooting.",
       "type": "skill-md",
       "url": "/SKILL.md",
-      "digest": "sha256:3c7b7886700144dfeac218235bffcfcdf24179c604af5929f7f779e3a33ed47a"
+      "digest": "sha256:2ecf08737a435a99f3f489d5e3b8dc854d5bf563128d5c56c0baaa8494614b1e"
     }
   ]
 }

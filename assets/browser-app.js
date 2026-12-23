@@ -1,14 +1,14 @@
-import { enablePullRefresh } from "./pull-refresh.js?build=0.6.7+ecc070f30cb4c842";
-import { addToHomeScreen, canInstall } from "./home-screen.js?build=0.6.7+ecc070f30cb4c842";
+import { enablePullRefresh } from "./pull-refresh.js?build=0.6.8+86016c44f366ff20";
+import { addToHomeScreen, canInstall } from "./home-screen.js?build=0.6.8+86016c44f366ff20";
 
 async function start() {
   // An installed app may still have a pre-updater HTML page cached. Match
   // the WASM and version display to the loader that actually ran.
-  document.documentElement.dataset.amsBuild = "0.6.7+ecc070f30cb4c842";
-  const { mountBrowserApp, reloadBrowserApp } = await import("../app/runtime/ams-app.js?build=0.6.7+ecc070f30cb4c842");
+  document.documentElement.dataset.amsBuild = "0.6.8+86016c44f366ff20";
+  const { mountBrowserApp, reloadBrowserApp } = await import("../app/runtime/ams-app.js?build=0.6.8+86016c44f366ff20");
   const nativeStyles = document.createElement("link");
   nativeStyles.rel = "stylesheet";
-  nativeStyles.href = new URL("../app/runtime/ams-app.css?build=0.6.7+ecc070f30cb4c842", import.meta.url);
+  nativeStyles.href = new URL("../app/runtime/ams-app.css?build=0.6.8+86016c44f366ff20", import.meta.url);
   const startupStyle = document.querySelector('link[href^="assets/app-start.css"]');
   const stylesReady = new Promise((resolve, reject) => {
     nativeStyles.addEventListener("load", resolve, { once: true });
