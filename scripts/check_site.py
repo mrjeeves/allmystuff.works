@@ -179,6 +179,12 @@ def main() -> int:
             if not manifest or manifest.resolve() != ROOT / "app/manifest.webmanifest":
                 errors.append("The browser app must link its installation manifest")
         if parser.is_feature_story:
+            guide = page.read_text(encoding="utf-8")
+            required = ('id="ask"', 'data-copy="feature-request"', 'data-draft', 'assets/skill.js')
+            requests = re.findall(r'<blockquote id="feature-request"[^>]*>([^<]+)</blockquote>', guide)
+            if (not all(item in guide for item in required) or len(requests) != 1
+                    or "AllMyStuff skill" not in requests[0]):
+                errors.append(f"{page.relative_to(ROOT)}: missing the example request or its actions.")
             expected_image = ROOT / "assets" / "features" / "workspaces" / f"{page.parent.name}.webp"
             images = (resolve_reference(base, value) for name, value in parser.references if name == "src")
             if not any(image and image.resolve() == expected_image for image in images):

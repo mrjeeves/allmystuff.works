@@ -10,13 +10,19 @@ the website and preview images. The browser stores device data by origin.
 
 ## Refresh the browser runtime
 
-The browser uses [AllMyStuff v0.6.6](https://github.com/mrjeeves/AllMyStuff/tree/v0.6.6)
-with [MyOwnMesh v0.4.10](https://github.com/mrjeeves/MyOwnMesh/tree/v0.4.10). It includes [notifications](https://github.com/mrjeeves/AllMyStuff/pull/373),
+The browser uses [AllMyStuff v0.6.7](https://github.com/mrjeeves/AllMyStuff/tree/v0.6.7)
+with [MyOwnMesh v0.4.11](https://github.com/mrjeeves/MyOwnMesh/tree/v0.4.11). It includes [notifications](https://github.com/mrjeeves/AllMyStuff/pull/373),
 [Chat attachments, emoji and push delivery](https://github.com/mrjeeves/AllMyStuff/pull/375),
 [conversation sync and handoff](https://github.com/mrjeeves/AllMyStuff/pull/376),
 [encrypted Chat v2 and resource cards](https://github.com/mrjeeves/AllMyStuff/pull/377),
 [Chat delivery recovery](https://github.com/mrjeeves/AllMyStuff/pull/378),
 and [phone setup, invitations and Connect Number](https://github.com/mrjeeves/AllMyStuff/pull/380).
+
+[0.6.7](https://github.com/mrjeeves/AllMyStuff/releases/tag/v0.6.7) adds
+[app creation and sharing](features/apps/) from Home and Chat. Each feature
+guide has a request you can copy into an agent or open as a draft in Codex.
+The request is ordinary text. The visitor reviews it before sending.
+Keep each example specific to the guide and its supported permissions.
 
 [0.6.6](https://github.com/mrjeeves/AllMyStuff/releases/tag/v0.6.6) adds
 searchable [Sharing maps](features/sharing/). Expand a fleet on a phone
@@ -41,12 +47,13 @@ marks items that need attention.
 Home supports saved layouts, a [fleet PIN](features/security/)
 and built-in app shortcuts in Chat. Use the menu beside **Add device**
 to select a default layout on this device.
-Quick launch starts with Settings, Files, Devices, Remote control and Chat.
-Sharing and Performance start on Home alongside Support, Agents and Security.
+Each layout saves its own Quick launch bar. The defaults are Settings, Support,
+Files & drives, Remote control and Chat. Devices, Sharing, Performance, Agents
+and Security start on Home.
 Tools contains Services and Terminal. Review access in **Settings â†’ Apps**.
 See the [Apps guide](features/apps/) for icons and changing fleets.
 The browser includes the [iPhone Chat fixes](https://github.com/mrjeeves/AllMyStuff/pull/427)
-and supports [app invitations with a destination](https://github.com/mrjeeves/AllMyStuff/blob/v0.6.6/docs/APPS.md#share-in-chat).
+and supports [app invitations with a destination](https://github.com/mrjeeves/AllMyStuff/blob/v0.6.7/docs/APPS.md#share-in-chat).
 
 The browser runs the [shared MyOwnMesh protocol](https://github.com/mrjeeves/AllMyStuff/pull/399)
 in WebAssembly. Browser APIs handle WebRTC, storage and device permissions.
@@ -112,7 +119,7 @@ on its card. Cancel to keep the previous appearance.
 the session. On startup the app clears the old Rooms directory on this device.
 Groups, messages, downloaded files and the browser identity stay in place.
 
-1. Follow the [AMS browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/v0.6.6/gui/BROWSER.md).
+1. Follow the [AMS browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/v0.6.7/gui/BROWSER.md).
    Build and test the selected revision, or download its tested
    `allmystuff-browser` artifact from AMS CI.
 2. On a website branch, replace `app/runtime/` in full with
@@ -337,7 +344,7 @@ for messages or attachments you want to keep after the call.
 ## Browser identity and data protection
 
 For connections to compatible peers, the browser uses
-[MyOwnMesh v0.4.10 framing](https://github.com/mrjeeves/MyOwnMesh/blob/v0.4.10/crates/myownmesh-protocol/src/hybrid.rs)
+[MyOwnMesh v0.4.11 framing](https://github.com/mrjeeves/MyOwnMesh/blob/v0.4.11/crates/myownmesh-protocol/src/hybrid.rs)
 and hybrid TLS 1.3 (X25519MLKEM768) for the ordered WebRTC data channel.
 The browser reuses the saved Ed25519 identity to authenticate the session.
 A peer that advertises hybrid support must supply a valid signed proof.

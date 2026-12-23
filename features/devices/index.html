@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="../../ds/cec/tokens/base.css">
   <link rel="stylesheet" href="../../assets/site.css">
   <link rel="stylesheet" href="../../assets/feature.css">
+  <script src="../../assets/skill.js" defer></script>
 </head>
 <body class="feature-page">
   <!-- site-header:start -->
@@ -58,10 +59,22 @@
   <main class="feature-story">
     <div class="wrap">
       <header class="feature-hero">
-        <a class="app-origin" href="../../#built-in"><img width="34" height="34" src="../../assets/apps/icon-devices.webp" alt="">Quick launch</a>
+        <a class="app-origin" href="../../#built-in"><img width="34" height="34" src="../../assets/apps/icon-devices.webp" alt="">Home</a>
         <h1 class="display-xl">Devices</h1>
         <p class="lede">See which computers are online. Choose a machine to check its hardware or open a remote session.</p>
       </header>
+      <aside class="skill-request" id="ask" aria-labelledby="skill-heading">
+        <div>
+          <h2 id="skill-heading"><img src="../../assets/apps/icon-agents.webp" width="26" height="26" alt="">Try the AllMyStuff skill</h2>
+          <blockquote id="feature-request" aria-live="polite" tabindex="-1">Use the AllMyStuff skill to find my studio PC and laptop. Show me which one is online, which I can manage and how to link the missing one.</blockquote>
+          <p><a href="../../#agent-skill">Set up the skill</a> in your agent, then edit the request before sending.</p>
+        </div>
+        <div class="skill-actions">
+          <button type="button" data-copy="feature-request" hidden>Copy request</button>
+          <a data-draft hidden>Draft in Codex ↗</a>
+        </div>
+        <span role="status"></span>
+      </aside>
       <div class="workspace-guide">
         <figure class="workspace-shot">
           <a href="../../assets/features/workspaces/devices.webp" aria-label="View full-size Devices screenshot">
@@ -74,7 +87,7 @@
           <ol>
             <li>Select <strong>Add device</strong> from Home on a fleet owner or manager device. Choose a phone, tablet or another computer.</li>
             <li>Follow the prompts on both devices. Check their names before you approve the connection.</li>
-            <li>Open <strong>Devices</strong> from Quick launch and select the computer to check its details.</li>
+            <li>Open <strong>Devices</strong> from Home and select the computer to check its details.</li>
           </ol>
           <a class="detail-link" href="../../app/#devices">Open Devices →</a>
         </section>

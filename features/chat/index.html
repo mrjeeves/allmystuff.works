@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="../../assets/site.css">
   <link rel="stylesheet" href="../../assets/feature.css">
   <link rel="stylesheet" href="../../assets/chat.css">
+  <script src="../../assets/skill.js" defer></script>
 </head>
 <body class="feature-page">
   <!-- site-header:start -->
@@ -66,6 +67,22 @@
         </div>
         <a class="btn btn-primary" href="../../app/#chat">Open Chat <span aria-hidden="true">→</span></a>
       </header>
+      <aside class="skill-request" id="ask" aria-labelledby="skill-heading">
+        <div>
+          <h2 id="skill-heading"><img src="../../assets/apps/icon-agents.webp" width="26" height="26" alt="">Try the AllMyStuff skill</h2>
+          <div class="request-choices" role="group" aria-label="Choose a request" hidden>
+            <button type="button" aria-pressed="true">Share an app</button>
+            <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to help me turn a website into a private app while I’m chatting with a friend. Ask me for the address and show me the invitation before sending anything.">Start in Chat</button>
+          </div>
+          <blockquote id="feature-request" aria-live="polite" tabindex="-1">Use the AllMyStuff skill to prepare a Studio clock invitation for Alex’s fleet. Open it at the Break cue. Show me who gets access before you grant anything or send it.</blockquote>
+          <p><a href="../../#agent-skill">Set up the skill</a> in your agent, then edit the request before sending.</p>
+        </div>
+        <div class="skill-actions">
+          <button type="button" data-copy="feature-request" hidden>Copy request</button>
+          <a data-draft hidden>Draft in Codex ↗</a>
+        </div>
+        <span role="status"></span>
+      </aside>
 
       <div class="chat-tour" role="radiogroup" aria-label="Explore the Chat workspace">
         <input type="radio" name="preview" id="messages" checked>
@@ -152,8 +169,8 @@
           </details>
           <details>
             <summary>How do I send an app or a specific item?</summary>
-            <p>Update both sides to AllMyStuff 0.6.0 or later. Choose <strong>Share app in Chat</strong> in a fleet conversation. If the app offers <strong>Open at</strong>, choose where to start. The recipient can select <strong>Review app</strong>, check permissions and install it, or open the destination if the app is already installed.</p>
-            <p>On desktop, <strong>Grant &amp; send</strong> gives the receiving fleet access to each listed service or folder in full. If delivery fails, check <strong>Home → Sharing</strong> for access already granted. Removing the app or deleting the message leaves that access in place. <a class="inline-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.6/docs/APPS.md#share-in-chat">Read the app sharing guide</a>.</p>
+            <p>In a fleet conversation choose <strong>Share app in Chat</strong>. Select an app or choose <strong>Create an app</strong>. Paste a website or choose a service, then use <strong>Review now → Create &amp; share</strong>. Choose <strong>Use mine</strong> for your service or <strong>Run their own</strong> for a separate copy. Pick <strong>Open at</strong> for a specific item and check the preview before sending. Your friend can choose <strong>Review app → Install &amp; open</strong>.</p>
+            <p>On desktop, <strong>Grant &amp; send</strong> gives the receiving fleet access to each listed service or folder in full. If delivery fails, check <strong>Home → Sharing</strong> for access already granted. Removing the app or deleting the message leaves that access in place. <a class="inline-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.7/docs/APPS.md#share-in-chat">Read the app sharing guide</a>.</p>
           </details>
           <details>
             <summary>How do I open someone’s screen from Chat?</summary>
@@ -192,7 +209,7 @@
             <summary>Who can read messages, and how do I verify a device?</summary>
             <p>Fleet and group messages are encrypted between participating devices. Devices in the conversation can read messages they forward. Network relays outside the conversation cannot read the message contents.</p>
             <p>Open <strong>Details → People → Compare keys</strong> on both devices. Compare every group of digits in person or over a call. If they differ, stop and verify the devices before sending sensitive information.</p>
-            <p>Desktop encrypts its local Chat archive. The browser keeps history and files in site storage. Clearing site data removes those local copies. <a class="inline-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.6/docs/CHAT.md">Read the security and compatibility notes</a>.</p>
+            <p>Desktop encrypts its local Chat archive. The browser keeps history and files in site storage. Clearing site data removes those local copies. <a class="inline-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.7/docs/CHAT.md">Read the security and compatibility notes</a>.</p>
           </details>
         </div>
       </section>

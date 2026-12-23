@@ -537,3 +537,6 @@ main { padding-bottom: clamp(40px, 6vw, 84px); }
 @media (prefers-reduced-motion: reduce) {
   .product-shot, .launch { transition: none; }
 }
+.intro .home-skill { color: #ff94ce; text-decoration: underline; text-underline-offset: 3px; }
+.agent-example .skill-draft a { color: #ff94ce; }
+.workspace-copy .ask-guide { text-decoration: underline; text-underline-offset: 3px; }

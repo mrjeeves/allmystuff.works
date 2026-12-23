@@ -1,6 +1,6 @@
-import { m as w, A as p, u as f } from "./browser-app.svelte-CRFUsYch.js";
+import { F as u, G as p, H as f } from "./browser-app.svelte-44PGH1mP.js";
 async function h(a) {
-  const t = document.createElement("div"), i = w(p, { target: t, props: { id: a, size: 64 } });
+  const t = document.createElement("div"), i = u(p, { target: t, props: { id: a, size: 64 } });
   try {
     const n = document.createElement("canvas");
     n.width = n.height = 64;
@@ -17,8 +17,8 @@ async function h(a) {
       o.style.color = "white", o.setAttribute("width", String(128)), o.setAttribute("height", String(128));
       const s = new Image();
       s.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(o)), await s.decode();
-      const u = (64 - d) / 2;
-      e.drawImage(s, u, u, d, d);
+      const w = (64 - d) / 2;
+      e.drawImage(s, w, w, d, d);
     }
     return new Uint8Array(e.getImageData(0, 0, 64, 64).data.buffer);
   } finally {

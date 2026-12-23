@@ -72,56 +72,9 @@ makePicker(document.querySelector(".app-grid"), link => {
   workspace.querySelector("span").textContent = location;
   workspace.querySelector("p").textContent = summary;
   workspace.querySelector(".read-guide").href = link.href;
+  workspace.querySelector(".ask-guide").href = link.href + "#ask";
   const open = workspace.querySelector(".open-task");
   open.href = task ? "app/#" + task : "download/";
   open.textContent = task ? "Open in web app ↗" : "Get desktop app ↓";
   workspace.hidden = false;
 });
-
-const copyStatus = document.getElementById("copy-status");
-const choices = document.querySelector(".request-choices");
-const request = document.getElementById("first-request");
-const initialRequest = request.textContent;
-const copyRequest = document.querySelector('[data-copy="first-request"]');
-const copyLabel = copyRequest.textContent;
-
-for (const choice of choices.querySelectorAll("button")) {
-  choice.addEventListener("click", () => {
-    if (choice.getAttribute("aria-pressed") === "true") return;
-    choices.querySelector('[aria-pressed="true"]').setAttribute("aria-pressed", "false");
-    choice.setAttribute("aria-pressed", "true");
-    request.textContent = choice.dataset.request || initialRequest;
-    copyRequest.textContent = copyLabel;
-    copyStatus.textContent = "";
-  });
-}
-choices.hidden = false;
-
-for (const button of document.querySelectorAll("[data-copy]")) {
-  const source = document.getElementById(button.dataset.copy);
-  const originalLabel = button.textContent;
-  let resetLabel;
-  button.hidden = false;
-
-  button.addEventListener("click", async () => {
-    clearTimeout(resetLabel);
-    try {
-      await navigator.clipboard.writeText(source.textContent.trim());
-      button.textContent = "Copied";
-      copyStatus.textContent = "Copied to the clipboard.";
-    } catch {
-      source.focus();
-      const selection = window.getSelection();
-      const range = document.createRange();
-      range.selectNodeContents(source);
-      selection.removeAllRanges();
-      selection.addRange(range);
-      button.textContent = "Selected";
-      copyStatus.textContent = "Text selected. Use your keyboard or device menu to copy it.";
-    }
-    resetLabel = setTimeout(() => {
-      button.textContent = originalLabel;
-      copyStatus.textContent = "";
-    }, 2400);
-  });
-}

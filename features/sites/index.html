@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="../../ds/cec/tokens/base.css">
   <link rel="stylesheet" href="../../assets/site.css">
   <link rel="stylesheet" href="../../assets/feature.css">
+  <script src="../../assets/skill.js" defer></script>
 </head>
 <body class="feature-page">
   <!-- site-header:start -->
@@ -62,6 +63,22 @@
         <h1 class="display-xl">Services</h1>
         <p class="lede">Turn a local dashboard into an app, or connect a desktop client to a database on another computer.</p>
       </header>
+      <aside class="skill-request" id="ask" aria-labelledby="skill-heading">
+        <div>
+          <h2 id="skill-heading"><img src="../../assets/apps/icon-agents.webp" width="26" height="26" alt="">Try the AllMyStuff skill</h2>
+          <div class="request-choices" role="group" aria-label="Choose a request" hidden>
+            <button type="button" aria-pressed="true">Web dashboard</button>
+            <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to prepare a DaVinci Resolve client app with the project server and media drive I already use. Check both mappings and preview the setup. I’ll choose the trusted local program.">Desktop client</button>
+          </div>
+          <blockquote id="feature-request" aria-live="polite" tabindex="-1">Use the AllMyStuff skill to find the dashboard on my office computer. Check whether it already has a service and preview a Home icon that opens it. Ask before exposing a port.</blockquote>
+          <p><a href="../../#agent-skill">Set up the skill</a> in your agent, then edit the request before sending.</p>
+        </div>
+        <div class="skill-actions">
+          <button type="button" data-copy="feature-request" hidden>Copy request</button>
+          <a data-draft hidden>Draft in Codex ↗</a>
+        </div>
+        <span role="status"></span>
+      </aside>
       <div class="workspace-guide">
         <figure class="workspace-shot">
           <a href="../../assets/features/workspaces/sites.webp" aria-label="View full-size Services screenshot">
@@ -72,18 +89,19 @@
         <section class="quick-start" aria-labelledby="start-title">
           <h2 class="display-s" id="start-title">Get started</h2>
           <ol>
-            <li>On the host, start the service. Open <strong>Tools → Services → Local ports</strong>. Select the port, name the service and choose <strong>Expose to fleet</strong>.</li>
-            <li>On the receiving computer, open <strong>Services → Available</strong>. Select the service and choose <strong>Map service</strong>.</li>
-            <li>Choose <strong>Copy address</strong> on the mapped service to get its local address. For example, a Resolve client can use <code>127.0.0.1:5432</code> when its Project Server maps to local port 5432.</li>
+            <li>Check <strong>Services → Hosted</strong> first. For a new service, start it on the host, find its port under <strong>Local ports</strong> and review what <strong>Expose to fleet</strong> will make available.</li>
+            <li>Choose <strong>Create app from service</strong>. Pick <strong>Browser app</strong> for a dashboard or <strong>Desktop program</strong> for a client like Resolve. Add a media drive only if the client needs it.</li>
+            <li>Check the device requirements and choose <strong>Create app</strong>. Open the icon on the receiving device and test the connection before you invite anyone.</li>
           </ol>
         </section>
       </div>
       <section aria-labelledby="uses-title">
-        <h2 class="display-s" id="uses-title">What you can do</h2>
+        <h2 class="display-s" id="uses-title">Who runs the service?</h2>
+        <p>Choose <strong>Use mine</strong> for a client connected to your host. Choose <strong>Run their own</strong> to send a setup the recipient connects to their own service. <a class="inline-link" href="../apps/#sharing-title">Compare the two invitations</a>.</p>
         <div class="feature-uses">
           <div>
             <h3>Reach the service locally</h3>
-            <p>Map an approved Site on a client device. A browser, database client, or other TCP client connects to the local address AllMyStuff displays. Saved mappings reconnect when the host and service are available after a restart.</p>
+            <p>For a local address, choose <strong>Services → Available → Map service</strong> and then <strong>Copy address</strong>. A browser, database client, or other TCP client connects to the local address AllMyStuff displays. Saved mappings reconnect when the host and service are available after a restart.</p>
           </div>
           <div>
             <h3>Expose a service by name</h3>

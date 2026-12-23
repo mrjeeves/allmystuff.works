@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Apps · AllMyStuff</title>
-  <meta name="description" content="Turn a site, a service or a desktop program into an app. Send a working setup through Chat.">
+  <meta name="description" content="Give something you made a Home icon. Invite a friend to use your service or send them a copy they can run with their own resources.">
   <link rel="canonical" href="https://allmystuff.works/features/apps/">
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
   <link rel="stylesheet" href="../../ds/cec/tokens/fonts.css">
@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="../../ds/cec/tokens/base.css">
   <link rel="stylesheet" href="../../assets/site.css">
   <link rel="stylesheet" href="../../assets/feature.css">
+  <script src="../../assets/skill.js" defer></script>
 </head>
 <body class="feature-page">
   <!-- site-header:start -->
@@ -60,51 +61,86 @@
       <header class="feature-hero">
         <a class="app-origin" href="../../#built-in"><img width="34" height="34" src="../../assets/apps/icon-film.webp" alt="">Home menu</a>
         <h1 class="display-xl">Apps</h1>
-        <p class="lede">Turn a site, a service or a desktop program into an app. Send a working setup through Chat.</p>
+        <p class="lede">Give something you made a Home icon. Invite a friend to use your service or send them a copy they can run with their own resources.</p>
       </header>
+      <aside class="skill-request" id="ask" aria-labelledby="skill-heading">
+        <div>
+          <h2 id="skill-heading"><img src="../../assets/apps/icon-agents.webp" width="26" height="26" alt="">Try the AllMyStuff skill</h2>
+          <div class="request-choices" role="group" aria-label="Choose a request" hidden>
+            <button type="button" aria-pressed="true">Create an app</button>
+            <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to preview a Use mine invitation for Studio clock for Alex’s fleet. List the service and folder access they would get. Wait for approval before granting access or sending.">Use mine</button>
+            <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to prepare an independent copy of Studio clock for Alex. Check that it leaves out my saved data and server connections. Preview what Alex needs to supply before sending.">Run their own</button>
+          </div>
+          <blockquote id="feature-request" aria-live="polite" tabindex="-1">Use the AllMyStuff skill to make a private Studio clock app from the timer on my Mac. Reuse its existing service, check phone support and show me a preview before saving.</blockquote>
+          <p><a href="../../#agent-skill">Set up the skill</a> in your agent, then edit the request before sending.</p>
+        </div>
+        <div class="skill-actions">
+          <button type="button" data-copy="feature-request" hidden>Copy request</button>
+          <a data-draft hidden>Draft in Codex ↗</a>
+        </div>
+        <span role="status"></span>
+      </aside>
       <div class="workspace-guide">
         <figure class="workspace-shot">
-          <a href="../../assets/features/workspaces/apps.webp" aria-label="View full-size Apps screenshot">
-            <img src="../../assets/features/workspaces/apps.webp" width="1620" height="1050" alt="Home with the Sunset background, two widgets and five Quick launch apps." decoding="async">
+          <a href="../../assets/apps/create.webp" aria-label="View Create app at full size">
+            <img src="../../assets/apps/create.webp" width="1090" height="780" alt="The Basics step of Create app with Studio clock, Browser app and My fleet only selected." decoding="async">
           </a>
-          <figcaption><span>Home with the Sunset background, two widgets and five Quick launch apps.</span> <a href="../../assets/features/workspaces/apps.webp">View full-size sample <span aria-hidden="true">↗</span></a></figcaption>
+          <figcaption><span>Choose what opens when a friend taps the icon.</span> <a href="../../assets/apps/create.webp">View full size <span aria-hidden="true">↗</span></a></figcaption>
         </figure>
         <section class="quick-start" aria-labelledby="start-title">
-          <h2 class="display-s" id="start-title">Get started</h2>
+          <h2 class="display-s" id="start-title">Make your first app</h2>
           <ol>
-            <li>Open the Home menu beside <strong>Add device</strong>. Hover over or tap <strong>Apps</strong>, then choose <strong>Create app</strong> for a new setup or <strong>Install app</strong> for a file you received.</li>
-            <li>Start with <strong>Private</strong>. Name your app and choose a symbol or upload a PNG or JPEG up to 2 MiB and 2048 × 2048 pixels.</li>
-            <li>Choose a web address, fleet service or installed program. Review device requirements before you add a drive or another app.</li>
+            <li>Choose <strong>Home menu → Apps → Create app</strong>. Already in a conversation? Use <strong>Share app in Chat → Create an app</strong> to keep that recipient selected.</li>
+            <li>Paste a website, choose <strong>Use a fleet service</strong> or name a <strong>Desktop program</strong>. Pick an icon. With <strong>My fleet only</strong>, your fleet controls invitations.</li>
+            <li>Choose <strong>Review now</strong> when the basics are enough. Check phone support, then choose <strong>Create app</strong> to save or <strong>Create &amp; share</strong> to preview an invitation.</li>
           </ol>
           <a class="detail-link" href="../../app/#home">Open Home →</a>
         </section>
       </div>
       <section aria-labelledby="uses-title">
-        <h2 class="display-s" id="uses-title">What you can do</h2>
+        <h2 class="display-s" id="uses-title">What should the icon open?</h2>
         <div class="feature-uses">
-          <div><h3>Use the tools you have</h3><p>A browser app opens a URL or a compatible web service. A native app opens a program you trust on that computer. Either client can depend on a server. You can also make a shared checklist right in AMS.</p></div>
-          <div><h3>Check what the phone can do</h3><p>A phone can open a supported web client. A local port, required drive or desktop program needs a computer. Check the compatibility notes as you build. Make a drive optional only if the app works without it.</p></div>
-          <div><h3>Connect the pieces</h3><p>In <strong>Connect</strong>, add services, drives or companion apps. In <strong>Launch</strong>, choose how the app opens and which item links it accepts. Review the setup before creating it.</p></div>
+          <div><h3>A website or dashboard</h3><p>Choose <strong>Browser app</strong>. Enter a web address or choose the computer and service under <strong>Source</strong>. For a private dashboard, check phone support on the actual phone before inviting your team.</p></div>
+          <div><h3>A program on their computer</h3><p>Choose <strong>Desktop program</strong>. For a video editor, add the project server and media drive in <strong>Connect</strong>. Each editor picks a trusted local program. Check that everyone can read the same clip at the expected path.</p></div>
+          <div><h3>A specific item</h3><p>Use <strong>Launch</strong> to choose where the app opens and which links it accepts. For Studio clock, allow the <code>cue</code> link. In Chat choose <strong>Open at → cue</strong> and enter <code>break</code> as the item ID.</p></div>
         </div>
+        <a class="detail-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.7/docs/APPS.md#try-a-real-service">Run the Studio clock example →</a>
       </section>
       <section aria-labelledby="sharing-title">
-        <h2 class="display-s" id="sharing-title">Send someone straight to the right item</h2>
-        <div class="feature-uses">
-          <div><h3>Invite a fleet</h3><p>Choose <strong>Share app in Chat</strong> in a fleet conversation. If the app supports links, choose <strong>Open at</strong> and the item. Private recipients can’t forward the app. Public apps can be shared again.</p></div>
-          <div><h3>Check the audience</h3><p>On desktop, <strong>Grant &amp; send</strong> grants the other fleet access to the listed services and folders in full. Sharing a public app doesn’t automatically grant access. Manage grants separately in <a class="inline-link" href="../sharing/">Sharing</a>, even after uninstalling.</p></div>
-          <div><h3>Review and open</h3><p>Choose <strong>Review app</strong> in Chat. Check permissions and durations, then choose <strong>Install &amp; open</strong>. If you already have it, choose <strong>Open destination</strong>.</p></div>
+        <h2 class="display-s" id="sharing-title">Which clock should Alex see?</h2>
+        <p>Right-click the icon, or hold it on a phone, and choose <strong>Share app</strong>. Select Alex’s fleet and check the recipient preview.</p>
+        <div class="workspace-guide">
+          <figure class="workspace-shot">
+            <a href="../../assets/apps/share.webp"><img src="../../assets/apps/share.webp" width="1090" height="780" alt="Use mine selected for Studio clock, with Alex’s preview and the two resources being granted." loading="lazy"></a>
+            <figcaption>Here the sender has turned on access to the timer and the Exports folder. The grant covers Alex’s fleet.</figcaption>
+          </figure>
+          <div class="quick-start">
+            <h3>Use mine</h3>
+            <p>Alex sees the live timer on your Mac. The host must stay available. An invitation alone leaves permissions unchanged. On desktop, <strong>Grant &amp; send</strong> gives Alex’s whole fleet access to each listed resource in full.</p>
+            <h3>Run their own</h3>
+            <p>Alex gets a separate app setup. Your service connections, files and saved content stay with you. Alex supplies their own timer in <strong>Settings → Apps → Edit connections</strong>.</p>
+          </div>
         </div>
-        <a class="detail-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.6/docs/APPS.md#try-a-real-service">Run the Studio clock example →</a>
+        <div class="feature-uses">
+          <div><h3>Open the invitation</h3><p>Alex chooses <strong>Review app</strong> in the original Chat message, checks permissions and chooses <strong>Install &amp; open</strong>. For an existing match, choose <strong>Open destination</strong>.</p></div>
+          <div><h3>Choose who can invite</h3><p><strong>My fleet only</strong> lets your fleet invite friends directly. <strong>Anyone with the app</strong> lets recipients pass it on. The service owner still decides who has access.</p></div>
+          <div><h3>Review connections</h3><p>Follow the arrow on a Home icon to its shared connections. Manage grants in <a class="inline-link" href="../sharing/">Sharing</a>. If delivery failed or you removed an app, check for access that’s still in place.</p></div>
+        </div>
+      </section>
+      <section aria-labelledby="agent-apps">
+        <h2 class="display-s" id="agent-apps">What the skill does for you</h2>
+        <p>With the desktop app unlocked, your agent can use <code>allmystuff apps</code> to find a service, build the icon, connect a folder and preview a share. Ask for a dry run to see the exact recipient and permissions first. You can keep the app minimized.</p>
+        <a class="detail-link" href="#ask">Try a request for each sharing choice ↑</a>
       </section>
       <section id="whats-new" aria-labelledby="release-title">
-        <h2 class="display-s" id="release-title">What’s new in 0.6.6</h2>
+        <h2 class="display-s" id="release-title">What’s new in 0.6.7</h2>
         <div class="feature-uses">
-          <div><h3>Follow a share</h3><p>Expand a fleet in <a class="inline-link" href="../sharing/">Sharing</a>. Follow pink arrows to see what others can use and teal arrows to see what they share with you.</p></div>
-          <div><h3>Review managed access</h3><p>On desktop, open a managed computer directly in <a class="inline-link" href="../remote-control/">Remote Control</a>. When management replaces an ordinary share, ending management leaves that share off.</p></div>
-          <div><h3>Refresh one window</h3><p>Use Refresh in a desktop popout to recheck devices and connections without leaving Files, Terminal or compact Performance.</p></div>
+          <div><h3>Create from Chat</h3><p>Make an app without leaving the conversation. Check what your friend will see and choose whether to share your setup or send a copy.</p></div>
+          <div><h3>Customize Home</h3><p>Right-click a widget to edit it or a Quick launch icon to move, replace or remove it. Each layout saves its own Quick launch bar.</p></div>
+          <div><h3>Transfer media</h3><p>Compatible desktop devices send file data as raw bytes on direct connections to use less bandwidth. Older devices still work.</p></div>
         </div>
         <p>After an upgrade, open <strong>Settings → Updates → What’s changed</strong> to see the highlights again.</p>
-        <a class="detail-link" href="https://github.com/mrjeeves/AllMyStuff/releases/tag/v0.6.6">Get the release →</a>
+        <a class="detail-link" href="https://github.com/mrjeeves/AllMyStuff/releases/tag/v0.6.7">Get the release →</a>
         <a class="detail-link" href="../../changelog/">Browse the release timeline →</a>
       </section>
       <section id="sync-page" aria-labelledby="sync-title">
@@ -112,10 +148,10 @@
         <p>Keep your daily tools close on your phone and give bigger projects room on your computer.</p>
         <div class="workspace-guide">
           <figure class="workspace-shot">
-            <a href="../../assets/apps/layouts.webp" aria-label="View the full Layouts menu">
-              <img src="../../assets/apps/layouts.webp" width="1620" height="1050" alt="Home with the Layouts menu open beside the launcher menu." loading="lazy" decoding="async">
+            <a href="../../assets/features/workspaces/apps.webp" aria-label="View Home at full size">
+              <img src="../../assets/features/workspaces/apps.webp" width="1620" height="1050" alt="Home with the Sunset background, two widgets and five Quick launch apps." loading="lazy" decoding="async">
             </a>
-            <figcaption>Hover over Layouts on a computer or tap it on a phone.</figcaption>
+            <figcaption>Home with the default Quick launch bar. <a href="../../assets/apps/layouts.webp">See the Layouts menu ↗</a></figcaption>
           </figure>
           <div class="quick-start">
             <h3>Make a Studio layout</h3>
@@ -127,7 +163,7 @@
           </div>
         </div>
         <div class="feature-uses">
-          <div><h3>Find your favorites</h3><p>Quick launch starts with Settings, Files, Devices, Remote and Chat. Support is on the grid. Your customized shortcuts stay in place.</p></div>
+          <div><h3>Find your favorites</h3><p>Quick launch starts with Settings, Support, Files &amp; drives, Remote control and Chat. Devices is on the Home grid. Your customized shortcuts stay in place.</p></div>
           <div><h3>Lock idle windows</h3><p>Set a fleet PIN in <a class="inline-link" href="../security/">Security</a>. AllMyStuff windows lock after 30 minutes of inactivity by default. Choose your own delay and review failed attempts in Notifications.</p></div>
           <div><h3>Send a shortcut</h3><p>In <a class="inline-link" href="../chat/">Chat</a>, send someone straight to their own Remote control app or a Settings panel. They can open the card without installing anything or granting you access.</p></div>
         </div>

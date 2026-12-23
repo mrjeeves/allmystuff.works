@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="../../ds/cec/tokens/base.css">
   <link rel="stylesheet" href="../../assets/site.css">
   <link rel="stylesheet" href="../../assets/feature.css">
+  <script src="../../assets/skill.js" defer></script>
 </head>
 <body class="feature-page">
   <!-- site-header:start -->
@@ -62,6 +63,18 @@
         <h1 class="display-xl">Agents</h1>
         <p class="lede">Give your agent the AllMyStuff skill. Ask it to connect your tools, test a service or help build an app.</p>
       </header>
+      <aside class="skill-request" id="ask" aria-labelledby="skill-heading">
+        <div>
+          <h2 id="skill-heading"><img src="../../assets/apps/icon-agents.webp" width="26" height="26" alt="">Try the AllMyStuff skill</h2>
+          <blockquote id="feature-request" aria-live="polite" tabindex="-1">Use the AllMyStuff skill to check my desktop connection. List my installed apps and show me which ones still need a service, folder or local program.</blockquote>
+          <p><a href="../../#agent-skill">Set up the skill</a> in your agent, then edit the request before sending.</p>
+        </div>
+        <div class="skill-actions">
+          <button type="button" data-copy="feature-request" hidden>Copy request</button>
+          <a data-draft hidden>Draft in Codex ↗</a>
+        </div>
+        <span role="status"></span>
+      </aside>
       <div class="workspace-guide">
         <figure class="workspace-shot">
           <a href="../../assets/features/workspaces/agents.webp" aria-label="View full-size Agents screenshot">
@@ -80,7 +93,8 @@
         </section>
       </div>
       <section aria-labelledby="uses-title">
-        <h2 class="display-s" id="uses-title">What you can do</h2>
+        <h2 class="display-s" id="uses-title">Start with the app you want</h2>
+        <p>On a computer with AllMyStuff 0.6.7 or later, leave the desktop app unlocked. Your agent can use <code>allmystuff apps</code> to list, create and connect apps, then preview an invitation before sending it. <a class="inline-link" href="../apps/#ask">Try a hosted app or an independent copy</a>.</p>
         <div class="feature-uses">
           <div>
             <h3>Prepare a desktop app</h3>
