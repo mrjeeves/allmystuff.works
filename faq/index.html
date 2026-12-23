@@ -37,6 +37,7 @@
   .group-head .pillar { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); }
   .group-head .pillar a { color: var(--accent); }
 </style>
+  <script src="../assets/skill.js" defer></script>
 </head>
 <body>
 <div style="min-height: 100vh; background: var(--bg); color: var(--text); font-family: var(--font-body); overflow-x: clip;">
@@ -90,6 +91,20 @@
       <p class="lede">Everything people actually ask about the software, the hardware, and the service. Something missing? <a href="https://www.criticalerrorcomputing.com/pages/contact" style="color: var(--accent);">Contact us</a>; a human reads it.</p>
     </div>
   </header>
+  <div class="wrap">
+    <aside class="skill-request" id="ask" aria-labelledby="skill-heading">
+      <div>
+        <h2 id="skill-heading"><img src="../assets/apps/icon-agents.webp" width="26" height="26" alt="">Try the AllMyStuff skill</h2>
+        <blockquote id="feature-request" aria-live="polite" tabindex="-1">Use the AllMyStuff skill to help me get a file from my computer onto my phone. Ask what I already have installed and guide me through the shortest path.</blockquote>
+        <p><a href="../#agent-skill">Set up the skill</a> in your agent, then edit the request before sending.</p>
+      </div>
+      <div class="skill-actions">
+        <button type="button" data-copy="feature-request" hidden>Copy request</button>
+        <a data-draft hidden>Draft in Codex ↗</a>
+      </div>
+      <span role="status"></span>
+    </aside>
+  </div>
 
   <!-- ════════ QUESTIONS ════════ -->
   <section class="section" style="padding-top: 0;">

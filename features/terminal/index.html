@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="../../ds/cec/tokens/base.css">
   <link rel="stylesheet" href="../../assets/site.css">
   <link rel="stylesheet" href="../../assets/feature.css">
+  <script src="../../assets/skill.js" defer></script>
 </head>
 <body class="feature-page">
   <!-- site-header:start -->
@@ -62,6 +63,18 @@
         <h1 class="display-xl">Terminal</h1>
         <p class="lede">Check a log on your server from your phone. Join an existing shell to pick up where you left off.</p>
       </header>
+      <aside class="skill-request" id="ask" aria-labelledby="skill-heading">
+        <div>
+          <h2 id="skill-heading"><img src="../../assets/apps/icon-agents.webp" width="26" height="26" alt="">Try the AllMyStuff skill</h2>
+          <blockquote id="feature-request" aria-live="polite" tabindex="-1">Use the AllMyStuff skill to check free disk space on my online studio computers. Show me a table with the computer, drive and space left. Leave all files in place.</blockquote>
+          <p><a href="../../#agent-skill">Set up the skill</a> in your agent, then edit the request before sending.</p>
+        </div>
+        <div class="skill-actions">
+          <button type="button" data-copy="feature-request" hidden>Copy request</button>
+          <a data-draft hidden>Draft in Codex ↗</a>
+        </div>
+        <span role="status"></span>
+      </aside>
       <div class="workspace-guide">
         <figure class="workspace-shot">
           <a href="../../assets/features/workspaces/terminal.webp" aria-label="View full-size Terminal screenshot">

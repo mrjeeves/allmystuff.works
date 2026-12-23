@@ -93,3 +93,6 @@
 @media (max-width: 760px) {
   .workspace-guide { grid-template-columns: minmax(0, 1fr); }
 }
+#sharing-title + p + .workspace-guide { margin-block: 20px; }
+.workspace-guide .quick-start h3 + p { margin-top: 6px; color: var(--dim); }
+.workspace-guide .quick-start p + h3 { margin-top: 18px; }

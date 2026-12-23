@@ -68,6 +68,7 @@
   .net-row .v .cv { color: var(--c-venue-ink); }
   .net-row .v .cf { color: var(--c-node-ink); }
 </style>
+  <script src="../assets/skill.js" defer></script>
 </head>
 <body>
 <div style="min-height: 100vh; background: var(--bg); color: var(--text); font-family: var(--font-body); overflow-x: clip;">
@@ -163,6 +164,20 @@
       </div>
     </div>
   </header>
+  <div class="wrap">
+    <aside class="skill-request" id="ask" aria-labelledby="skill-heading">
+      <div>
+        <h2 id="skill-heading"><img src="../assets/apps/icon-agents.webp" width="26" height="26" alt="">Try the AllMyStuff skill</h2>
+        <blockquote id="feature-request" aria-live="polite" tabindex="-1">Use the AllMyStuff skill to help me decide whether our team needs a private venue. Ask about our devices and where people work before recommending a setup.</blockquote>
+        <p><a href="../#agent-skill">Set up the skill</a> in your agent, then edit the request before sending.</p>
+      </div>
+      <div class="skill-actions">
+        <button type="button" data-copy="feature-request" hidden>Copy request</button>
+        <a data-draft hidden>Draft in Codex ↗</a>
+      </div>
+      <span role="status"></span>
+    </aside>
+  </div>
 
   <!-- ════════ ONE BOX, THREE JOBS ════════ -->
   <section id="private-line" class="section" style="background: var(--bg-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">

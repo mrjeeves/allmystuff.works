@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="../ds/cec/tokens/base.css">
   <link rel="stylesheet" href="../assets/site.css">
   <link rel="stylesheet" href="../assets/layers.css">
+  <script src="../assets/skill.js" defer></script>
 </head>
 <body>
   <!-- site-header:start -->
@@ -96,6 +97,20 @@
         </fieldset>
       </div>
     </header>
+  <div class="wrap">
+    <aside class="skill-request" id="ask" aria-labelledby="skill-heading">
+      <div>
+        <h2 id="skill-heading"><img src="../assets/apps/icon-agents.webp" width="26" height="26" alt="">Try the AllMyStuff skill</h2>
+        <blockquote id="feature-request" aria-live="polite" tabindex="-1">Use the AllMyStuff skill to help me trace how my laptop reaches the studio PC. Show me where to check whether the connection is direct or relayed.</blockquote>
+        <p><a href="../#agent-skill">Set up the skill</a> in your agent, then edit the request before sending.</p>
+      </div>
+      <div class="skill-actions">
+        <button type="button" data-copy="feature-request" hidden>Copy request</button>
+        <a data-draft hidden>Draft in Codex ↗</a>
+      </div>
+      <span role="status"></span>
+    </aside>
+  </div>
 
     <div class="wrap guide-body">
       <div class="concepts">
@@ -126,10 +141,10 @@
         </div>
         <div class="questions">
           <p>Someone could record encrypted traffic between your laptop and studio PC today and try to read it years later with a quantum computer. Hybrid key exchange helps protect against that risk.</p>
-          <p><strong>How it works.</strong> The browser and desktop apps use the same <a href="https://github.com/mrjeeves/MyOwnMesh/tree/v0.4.10/crates/myownmesh-protocol">MyOwnMesh v0.4.10 protocol code</a>. Your devices combine a traditional method (X25519) with a post-quantum one (ML-KEM-768). Both contribute to the keys they create in a single <a href="https://datatracker.ietf.org/doc/html/rfc10024">TLS 1.3 handshake</a>.</p>
+          <p><strong>How it works.</strong> The browser and desktop apps use the same <a href="https://github.com/mrjeeves/MyOwnMesh/tree/v0.4.11/crates/myownmesh-protocol">MyOwnMesh v0.4.11 protocol code</a>. Your devices combine a traditional method (X25519) with a post-quantum one (ML-KEM-768). Both contribute to the keys they create in a single <a href="https://datatracker.ietf.org/doc/html/rfc10024">TLS 1.3 handshake</a>.</p>
           <p><strong>What it covers.</strong> Two compatible devices use hybrid key exchange for the ordered WebRTC data channel, including Chat, file transfers and remote input. This works in the browser and the desktop app. Older devices can still connect with classical encryption. Audio and screen video tracks keep their separate encryption.</p>
           <p><strong>Chat adds its own encryption.</strong> Starting with 0.5.3, AllMyStuff encrypts and signs fleet and group messages separately from the transport. Older clients cannot exchange these messages. Use <a href="../features/chat/#uses-title">Details → People → Compare keys</a> to verify a device.</p>
-          <a class="guide-link" href="https://github.com/mrjeeves/MyOwnMesh/blob/v0.4.10/crates/myownmesh-protocol/src/hybrid.rs">Read the handshake code <span aria-hidden="true">↗</span></a>
+          <a class="guide-link" href="https://github.com/mrjeeves/MyOwnMesh/blob/v0.4.11/crates/myownmesh-protocol/src/hybrid.rs">Read the handshake code <span aria-hidden="true">↗</span></a>
         </div>
       </section>
 
