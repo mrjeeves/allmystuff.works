@@ -1,9 +1,9 @@
 // The request stays on this page until a visitor chooses to copy it or open a draft.
-for (const panel of document.querySelectorAll(".skill-request, #agent-skill")) {
+for (const panel of document.querySelectorAll(".skill-request, #agent-skill, .tour[data-skill]")) {
   const status = panel.querySelector('[role="status"]');
   const request = panel.querySelector("blockquote");
   const draft = panel.querySelector("[data-draft]");
-  const choices = panel.querySelector(".request-choices");
+  const choices = panel.querySelector(".request-choices, .steps");
   const initialRequest = request.textContent.trim();
   const timers = new Map();
 
