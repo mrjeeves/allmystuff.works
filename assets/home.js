@@ -35,6 +35,7 @@ function makePicker(group, select) {
   const buttons = links.map(link => {
     const button = document.createElement("button");
     button.type = "button";
+    if (link.dataset.request) button.dataset.request = link.dataset.request;
     button.append(...link.childNodes);
     link.replaceWith(button);
     button.addEventListener("click", () => {
@@ -50,7 +51,7 @@ const stage = document.querySelector(".stage");
 const stepSummary = document.createElement("p");
 stepSummary.className = "step-summary";
 stepSummary.setAttribute("aria-live", "polite");
-stage.before(stepSummary);
+document.querySelector(".steps").after(stepSummary);
 makePicker(document.querySelector(".steps"), (link, button) => {
   const shot = stage.querySelector("a");
   shot.href = link.href;

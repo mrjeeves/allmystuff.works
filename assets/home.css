@@ -343,6 +343,13 @@ main { padding-bottom: clamp(40px, 6vw, 84px); }
   align-items: center;
   gap: clamp(20px, 4vw, 60px);
 }
+.tour .agent-example { margin-top: 16px; border-radius: 15px; padding: 16px 19px; background: #171328; }
+.tour .skill-draft { margin-top: 8px; }
+.tour .copy-action { min-height: 36px; padding: 5px 12px; border: 1px solid var(--accent-line); border-radius: 8px; background: #34132d; color: #ffb2dd; text-decoration: none; }
+.tour .copy-action:hover { border-color: #ff94ce; }
+.tour .example-heading h3 { font-size: 14px; }
+.tour-intro .inline-link { color: #ff94ce; text-decoration: underline; text-underline-offset: 3px; }
+.tour .stage { align-self: stretch; }
 .steps { display: grid; gap: 6px; }
 .step-summary { display: none; }
 .steps > *, .app-grid > * {
@@ -357,7 +364,7 @@ main { padding-bottom: clamp(40px, 6vw, 84px); }
   display: flex;
   gap: 18px;
   text-align: left;
-  padding: 16px 19px;
+  padding: 12px 16px;
   align-items: baseline;
 }
 .steps > :hover, .app-grid > :hover { background: #ffffff09; }
@@ -412,7 +419,8 @@ main { padding-bottom: clamp(40px, 6vw, 84px); }
   .steps strong { font-size: 17px; display: block; }
   .steps button .step-number { font-size: 12px; display: block; margin-bottom: 6px; }
   .steps button .step-copy { display: none; }
-  .step-summary { display: block; min-height: 4.5em; font-size: 15px; color: #c8c3dc; }
+  .tour .agent-example { padding: 13px; }
+  .step-summary { display: block; margin-top: 14px; min-height: 4.5em; font-size: 15px; color: #c8c3dc; }
   .app-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 3px; }
   .app-grid button { font-size: 13px; gap: 6px; border-radius: 10px; }
   .app-grid img { width: 42px; height: 42px; }
@@ -531,7 +539,8 @@ main { padding-bottom: clamp(40px, 6vw, 84px); }
 }
 
 @media (max-width: 735px) {
-  .agent-panel { grid-template-columns: 1fr; }
+  .agent-panel { grid-template-columns: minmax(0,1fr); }
+  .agent-panel .request-choices button { flex-basis: 78px; }
 }
 @media (forced-colors: active) {
   .intro em { -webkit-text-fill-color: currentColor; }
