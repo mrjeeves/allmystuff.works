@@ -10,13 +10,20 @@ the website and preview images. The browser stores device data by origin.
 
 ## Refresh the browser runtime
 
-The browser uses [AllMyStuff v0.6.9](https://github.com/mrjeeves/AllMyStuff/tree/v0.6.9)
+The browser uses [AllMyStuff v0.6.10](https://github.com/mrjeeves/AllMyStuff/tree/v0.6.10)
 with [MyOwnMesh v0.4.11](https://github.com/mrjeeves/MyOwnMesh/tree/v0.4.11). It includes [notifications](https://github.com/mrjeeves/AllMyStuff/pull/373),
 [Chat attachments, emoji and push delivery](https://github.com/mrjeeves/AllMyStuff/pull/375),
 [conversation sync and handoff](https://github.com/mrjeeves/AllMyStuff/pull/376),
 [encrypted Chat v2 and resource cards](https://github.com/mrjeeves/AllMyStuff/pull/377),
 [Chat delivery recovery](https://github.com/mrjeeves/AllMyStuff/pull/378),
 and [phone setup, invitations and Connect Number](https://github.com/mrjeeves/AllMyStuff/pull/380).
+
+[0.6.10](https://github.com/mrjeeves/AllMyStuff/releases/tag/v0.6.10) adds
+[mesh invitations and file export](features/chat/), [nearby device discovery](features/private-networking/)
+and [offline game pairing and widget previews](features/apps/#whats-new).
+Open the web app online once for each browser or installed Home Screen app.
+Its service worker caches the public files listed in the tagged build.
+Check the installation guide for **Ready offline on this device** before disconnecting.
 
 [0.6.9](https://github.com/mrjeeves/AllMyStuff/releases/tag/v0.6.9) ships
 packaged apps with local assets, Home widgets, mobile layout fixes and
@@ -61,12 +68,18 @@ and Security start on Home.
 Tools contains Services and Terminal. Review access in **Settings â†’ Apps**.
 See the [Apps guide](features/apps/) for icons and changing fleets.
 The browser includes the [iPhone Chat fixes](https://github.com/mrjeeves/AllMyStuff/pull/427)
-and supports [app invitations with a destination](https://github.com/mrjeeves/AllMyStuff/blob/v0.6.9/docs/APPS.md#share-in-chat).
+and supports [app invitations with a destination](https://github.com/mrjeeves/AllMyStuff/blob/v0.6.10/docs/APPS.md#share-in-chat).
 
 The browser runs the [shared MyOwnMesh protocol](https://github.com/mrjeeves/AllMyStuff/pull/399)
 in WebAssembly. Browser APIs handle WebRTC, storage and device permissions.
 An established peer connection can keep working through a signaling outage.
-New connections still need signaling. [Browser recovery in 0.5.11](https://github.com/mrjeeves/AllMyStuff/pull/407)
+For new connections, browsers can use public relay fallback if the standard
+venue is unavailable. Custom venues stay private by default. On a local
+network, **Find nearby** uses a running AMS computer at `ams.local`.
+Two players with the same game installed can exchange QR codes instead.
+That option needs neither internet nor an AMS computer.
+
+[Browser recovery in 0.5.11](https://github.com/mrjeeves/AllMyStuff/pull/407)
 keeps the retry history when a connection drops soon after joining. When the
 app returns to the foreground, it checks the existing connection and refreshes
 presence. Up to eight meshes can share a connection to a compatible venue.
@@ -127,7 +140,7 @@ on its card. Cancel to keep the previous appearance.
 the session. On startup the app clears the old Rooms directory on this device.
 Groups, messages, downloaded files and the browser identity stay in place.
 
-1. Follow the [AMS browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/v0.6.9/gui/BROWSER.md).
+1. Follow the [AMS browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/v0.6.10/gui/BROWSER.md).
    Build and test the selected revision, or download its tested
    `allmystuff-browser` artifact from AMS CI.
 2. On a website branch, replace `app/runtime/` in full with

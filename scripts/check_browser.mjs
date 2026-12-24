@@ -54,7 +54,7 @@ function pair(t, server = bob) {
 test("browser UI, peer profile and website agree on the AMS release", async () => {
   const encoded = browser_profile(alice.id, "Browser", 1, Date.now(), JSON.stringify({capabilities: [], claimable: false}));
   const profile = JSON.parse(encoded);
-  assert.equal(profile.version, "0.6.9");
+  assert.equal(profile.version, "0.6.10");
   const history = JSON.parse(await readFile(new URL("../assets/releases.json", import.meta.url), "utf8"));
   assert.equal(history[0].version, profile.version, "publish the matching AMS release history");
   assert.equal(history.at(-1).version, "0.1.0");
@@ -255,6 +255,7 @@ function worker(windows = [], silent = false, suffix = "", cache) {
   const scope = "https://example.org/app/";
   const self = {
     location:{ href:scope + "notifications-sw.js" },
+    async skipWaiting() {},
     registration:{ scope:scope + suffix, async showNotification(title,opts) { banners.push({ title,...opts }); } },
     caches:{ open:cache && (async()=>cache), async match(url) { return silent && url === scope + "silent"; } },
     clients:{
@@ -263,7 +264,7 @@ function worker(windows = [], silent = false, suffix = "", cache) {
     },
     addEventListener(type,handler) { events.set(type,handler); },
   };
-  runInNewContext(workerCode,{self,URL,Response});
+  runInNewContext(workerCode,{self,URL,Request,Response});
   async function emit(type,event) {
     let operation;
     events.get(type)({...event,waitUntil(p) { operation=p; }});
@@ -273,9 +274,48 @@ function worker(windows = [], silent = false, suffix = "", cache) {
   return {events,banners,opened,emit};
 }
 
+test("the offline installer can cache the entire published web build", async () => {
+  const saved = new Map();
+  const cache = {
+    async keys() { return []; },
+    async addAll(requests) {
+      for (const request of requests) {
+        const url = new URL(request.url);
+        assert.equal(url.origin, "https://example.org");
+        assert.equal(request.credentials, "omit");
+        const file = url.pathname === "/app/" ? "/app/index.html" : url.pathname;
+        const bytes = await readFile(new URL(".." + file, import.meta.url));
+        assert.ok(bytes.length, file);
+        saved.set(url.pathname, bytes);
+      }
+    },
+    async match(url) { return new Response(saved.get(new URL(url).pathname)); },
+  };
+  const {emit,events} = worker([], false, "", cache);
+  await emit("install", {});
+  for (const file of ["/app/", "/assets/browser-app.js", "/assets/releases.json",
+    "/app/runtime/ams-app.js", "/app/runtime/ams-browser-core_bg.wasm", "/app/runtime/ams-chat-v2_bg.wasm"]) {
+    assert.ok(saved.has(file), file);
+  }
+  const asset = "https://example.org/app/runtime/ams-app.js";
+  let cached;
+  events.get("fetch")({request:new Request(asset), respondWith(reply) { cached = reply; }});
+  assert.equal(await (await cached).text(), saved.get("/app/runtime/ams-app.js").toString());
+  for (const request of [
+    new Request("https://example.org/app/files/private.txt"),
+    new Request("https://example.org/download/"),
+    new Request("https://other.invalid/app/runtime/ams-app.js"),
+    new Request(asset + "?build=another-version"),
+    new Request(asset, {cache:"no-store"}),
+    new Request(asset, {method:"POST"}),
+    new Request(asset, {headers:{Range:"bytes=0-15"}}),
+  ]) {
+    events.get("fetch")({request, respondWith() { assert.fail("Unexpected interception of " + request.url); }});
+  }
+});
+
 test("a closed browser gets a generic Chat notification, never peer-controlled content or a link", async () => {
-  const {emit,events,banners,opened} = worker([],true);
-  assert.ok(!events.has("fetch"));
+  const {emit,banners,opened} = worker([],true);
   await emit("push",{data:{text:()=>"private message",json:()=>({url:"https://other.invalid/"})}});
   assert.equal(banners.length,1);
   assert.equal(banners[0].title,"AllMyStuff");
@@ -292,7 +332,8 @@ test("a closed browser gets a generic Chat notification, never peer-controlled c
 
 test("each backup sender uses the app’s sound setting, notification tag and launch URL", async () => {
   for (const slot of ["push/a/", "push/b/"]) {
-    const {emit,banners,opened}=worker([],true,slot);
+    const {emit,events,banners,opened}=worker([],true,slot);
+    assert.ok(!events.has("fetch"), "notification-only workers must not intercept requests");
     await emit("push",{});
     assert.equal(banners[0].tag,"ams-chat");
     assert.equal(banners[0].renotify,false);
