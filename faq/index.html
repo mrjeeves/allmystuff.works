@@ -166,8 +166,12 @@
             <li>On your PC, choose <strong>Start a fleet</strong> in the desktop app or <a href="../app/">web app</a>. Already have a fleet? On an owner or manager device, choose <strong>Home → Add device → Phone or tablet</strong>.</li>
             <li>Use your phone’s Camera to scan the first square or <a href="../app/">open the web app</a>. Choose <strong>Add to Home Screen</strong>. Open the new AllMyStuff icon, name your phone and tap <strong>Next · Link to PC</strong>. If you leave setup, open <strong>Settings → Fleet</strong> to continue. If you link the tab instead, you may miss alerts when it closes.</li>
             <li>On the PC, click <strong>I opened the app</strong>. If asked, name the PC and click <strong>Show PC code</strong>.</li>
-            <li>In AllMyStuff on the phone, tap <strong>Scan PC code</strong> and scan the new square. Only scan your own PC.</li>
-            <li>Type the six digits from your phone on the PC. Click <strong>Add this phone</strong> to give it access to your devices.</li>
+            <li>Choose how to link the phone.
+              <ul>
+                <li><strong>Nearby</strong> works on a trusted network with an AMS computer running. Tap <strong>Find nearby</strong> if prompted and allow local access. Choose <strong>Make claimable</strong> on the phone. On the PC, select <strong>Review</strong> beside the phone’s name, then <strong>Claim</strong>. Anyone on that network can claim the phone during the five-minute offer.</li>
+                <li><strong>Private code</strong> works across networks. Tap <strong>Scan PC code</strong> on the phone and scan your own PC’s code. Enter the six digits on the PC and click <strong>Add this phone</strong>.</li>
+              </ul>
+            </li>
             <li>For alerts while the phone app is closed, include a computer running the desktop app in your fleet. On the phone, tap <strong>Turn on notifications</strong>, then <strong>Allow</strong>. Wait for the PC’s name. Keep that computer awake and online. <strong>Settings → Always On</strong> keeps AllMyStuff running after you close the window.</li>
           </ol>
           <p>No camera? Choose <strong>Use an ID instead</strong> on both devices. On an older PC app, enter the full private ID in <strong>Settings → Fleet → Claim a remote device</strong>. Choose <strong>Claim device</strong> and allow once if asked.</p>
@@ -175,8 +179,13 @@
         <details>
           <summary>How does a new device get claimed?</summary>
           <p>On an owner or manager device, open <strong>Home → Add device → Other device</strong>. Keep that window open. Choose <strong>Make claimable</strong> on the new computer. When it appears, choose <strong>Review</strong>, check the name, then choose <strong>Claim</strong>.</p>
-          <p>Desktop apps on the same local network can discover each other directly. In a browser or across networks, use a <a href="../features/private-networking/#fleet-setup">shared mesh or remote claim ID</a>.</p>
+          <p>In a browser, keep an AMS computer on the same network and allow local access if asked. Discovery lets devices see each other. You still choose when to make a device claimable. Across networks, use a <a href="../features/private-networking/#fleet-setup">shared mesh or remote claim ID</a>.</p>
           <p>If both choices are disabled, check the message in <strong>Add device</strong>. If your device is a member, ask an owner to make it a manager or use an owner or manager device. <a href="../layers/">Learn how devices connect →</a></p>
+        </details>
+        <details>
+          <summary>How do I turn nearby discovery back on?</summary>
+          <p>Open <strong>Settings → Networking → Local network</strong> and choose <strong>Find nearby</strong>. If your browser blocked access, allow local network access in its site settings.</p>
+          <p><strong>Not now</strong> and <strong>Stop discovery</strong> pause discovery for this visit. Only <strong>Don’t ask again</strong> skips future permission checks in this browser.</p>
         </details>
         <details>
           <summary>Am I locked in?</summary>
