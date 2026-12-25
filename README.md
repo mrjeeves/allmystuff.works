@@ -10,6 +10,11 @@ the website and preview images. The browser stores device data by origin.
 
 ## Refresh the browser runtime
 
+The web app also includes [nearby discovery on open](https://github.com/mrjeeves/AllMyStuff/pull/451)
+from [108fa469](https://github.com/mrjeeves/AllMyStuff/commit/108fa46927444bfcdc7e2c7a050b1fe07f30e496).
+Build `0.6.10+e076365c731135e5` uses the released 0.6.10 browser and Chat
+WebAssembly modules. A desktop running 0.6.10 can host the local bridge.
+
 The browser uses [AllMyStuff v0.6.10](https://github.com/mrjeeves/AllMyStuff/tree/v0.6.10)
 with [MyOwnMesh v0.4.11](https://github.com/mrjeeves/MyOwnMesh/tree/v0.4.11). It includes [notifications](https://github.com/mrjeeves/AllMyStuff/pull/373),
 [Chat attachments, emoji and push delivery](https://github.com/mrjeeves/AllMyStuff/pull/375),
@@ -160,6 +165,12 @@ Groups, messages, downloaded files and the browser identity stay in place.
    files through GitHub Pages. The site does not build or patch AMS.
 
 ### Link a phone
+
+On a trusted network with a desktop running AMS, allow local network access
+when prompted. Open **Add device** on the owner or manager, then choose
+**Make claimable** on the phone during setup. Verify the name, select
+**Review** and choose **Claim**. Anyone on that network can claim the
+phone during the five-minute offer. For a private code, follow these steps.
 
 1. **PC** â€” Choose **Start a fleet** in AllMyStuff. If you already have a fleet,
    use an owner or manager device and choose **Home â†’ Add device â†’ Phone or tablet**.
