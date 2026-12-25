@@ -54,7 +54,7 @@ function pair(t, server = bob) {
 test("browser UI, peer profile and website agree on the AMS release", async () => {
   const encoded = browser_profile(alice.id, "Browser", 1, Date.now(), JSON.stringify({capabilities: [], claimable: false}));
   const profile = JSON.parse(encoded);
-  assert.equal(profile.version, "0.6.11");
+  assert.equal(profile.version, "0.6.12");
   const history = JSON.parse(await readFile(new URL("../assets/releases.json", import.meta.url), "utf8"));
   assert.equal(history[0].version, profile.version, "publish the matching AMS release history");
   assert.equal(history.at(-1).version, "0.1.0");
