@@ -1101,6 +1101,46 @@ export class BrowserVenue {
 }
 if (Symbol.dispose) BrowserVenue.prototype[Symbol.dispose] = BrowserVenue.prototype.free;
 
+export class BrowserVenueRecovery {
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        BrowserVenueRecoveryFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_browservenuerecovery_free(ptr, 0);
+    }
+    constructor() {
+        const ret = wasm.browservenuerecovery_new();
+        this.__wbg_ptr = ret;
+        BrowserVenueRecoveryFinalization.register(this, this.__wbg_ptr, this);
+        return this;
+    }
+    /**
+     * @param {boolean} active
+     * @param {number} now
+     * @param {number | null} [grace]
+     * @returns {number | undefined}
+     */
+    next_ms(active, now, grace) {
+        const ret = wasm.browservenuerecovery_next_ms(this.__wbg_ptr, active, now, isLikeNone(grace) ? Number.MAX_SAFE_INTEGER : (grace) >>> 0);
+        return ret === Number.MAX_SAFE_INTEGER ? undefined : ret;
+    }
+    /**
+     * @param {string} url
+     * @param {boolean} admitted
+     * @param {number} now
+     */
+    update(url, admitted, now) {
+        const ptr0 = passStringToWasm0(url, wasm.__wbindgen_export2, wasm.__wbindgen_export3);
+        const len0 = WASM_VECTOR_LEN;
+        wasm.browservenuerecovery_update(this.__wbg_ptr, ptr0, len0, admitted, now);
+    }
+}
+if (Symbol.dispose) BrowserVenueRecovery.prototype[Symbol.dispose] = BrowserVenueRecovery.prototype.free;
+
 export class BrowserVideoFrame {
     static __wrap(ptr) {
         const obj = Object.create(BrowserVideoFrame.prototype);
@@ -2183,6 +2223,14 @@ export function browser_verify_fleet(network, claimer, previous, incoming) {
 }
 
 /**
+ * @returns {number}
+ */
+export function mesh_candidate_limit() {
+    const ret = wasm.mesh_candidate_limit();
+    return ret >>> 0;
+}
+
+/**
  * @param {string} raw
  * @returns {string}
  */
@@ -2216,8 +2264,24 @@ export function mesh_display_id(raw) {
 /**
  * @returns {number}
  */
+export function mesh_handshake_timeout_ms() {
+    const ret = wasm.mesh_handshake_timeout_ms();
+    return ret >>> 0;
+}
+
+/**
+ * @returns {number}
+ */
 export function mesh_heartbeat_ms() {
     const ret = wasm.mesh_heartbeat_ms();
+    return ret >>> 0;
+}
+
+/**
+ * @returns {number}
+ */
+export function mesh_open_timeout_ms() {
+    const ret = wasm.mesh_open_timeout_ms();
     return ret >>> 0;
 }
 
@@ -2227,6 +2291,74 @@ export function mesh_heartbeat_ms() {
  */
 export function mesh_peer_timed_out(silence_ms) {
     const ret = wasm.mesh_peer_timed_out(silence_ms);
+    return ret !== 0;
+}
+
+/**
+ * @param {number} age_ms
+ * @param {boolean} remote
+ * @param {boolean} open
+ * @returns {boolean}
+ */
+export function mesh_replay_due(age_ms, remote, open) {
+    const ret = wasm.mesh_replay_due(age_ms, remote, open);
+    return ret !== 0;
+}
+
+/**
+ * @returns {number}
+ */
+export function mesh_replay_ms() {
+    const ret = wasm.mesh_replay_ms();
+    return ret >>> 0;
+}
+
+/**
+ * @param {string} applied
+ * @param {string} incoming
+ * @returns {boolean}
+ */
+export function mesh_same_offer_generation(applied, incoming) {
+    const ptr0 = passStringToWasm0(applied, wasm.__wbindgen_export2, wasm.__wbindgen_export3);
+    const len0 = WASM_VECTOR_LEN;
+    const ptr1 = passStringToWasm0(incoming, wasm.__wbindgen_export2, wasm.__wbindgen_export3);
+    const len1 = WASM_VECTOR_LEN;
+    const ret = wasm.mesh_same_offer_generation(ptr0, len0, ptr1, len1);
+    return ret !== 0;
+}
+
+/**
+ * @param {number} attempt
+ * @returns {number}
+ */
+export function mesh_unanswered_delay_ms(attempt) {
+    const ret = wasm.mesh_unanswered_delay_ms(attempt);
+    return ret >>> 0;
+}
+
+/**
+ * @param {number} elapsed_ms
+ * @returns {boolean}
+ */
+export function mesh_wake_gap(elapsed_ms) {
+    const ret = wasm.mesh_wake_gap(elapsed_ms);
+    return ret !== 0;
+}
+
+/**
+ * @param {string} local
+ * @param {string} remote
+ * @param {boolean} pending
+ * @param {boolean} applied
+ * @param {boolean} open
+ * @returns {boolean}
+ */
+export function mesh_yield_initial(local, remote, pending, applied, open) {
+    const ptr0 = passStringToWasm0(local, wasm.__wbindgen_export2, wasm.__wbindgen_export3);
+    const len0 = WASM_VECTOR_LEN;
+    const ptr1 = passStringToWasm0(remote, wasm.__wbindgen_export2, wasm.__wbindgen_export3);
+    const len1 = WASM_VECTOR_LEN;
+    const ret = wasm.mesh_yield_initial(ptr0, len0, ptr1, len1, pending, applied, open);
     return ret !== 0;
 }
 function __wbg_get_imports() {
@@ -2372,6 +2504,9 @@ const BrowserTlsFinalization = (typeof FinalizationRegistry === 'undefined')
 const BrowserVenueFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_browservenue_free(ptr, 1));
+const BrowserVenueRecoveryFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_browservenuerecovery_free(ptr, 1));
 const BrowserVideoFrameFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_browservideoframe_free(ptr, 1));

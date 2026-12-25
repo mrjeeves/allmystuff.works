@@ -84,15 +84,15 @@
         </figure>
         <section class="quick-start" id="fleet-setup" aria-labelledby="start-title">
           <h2 class="display-s" id="start-title">Connect a device</h2>
-          <p><strong>Adding a phone?</strong> On an owner or manager device, choose <strong>Home → Add device → Phone or tablet</strong> in the desktop app or browser. If the browser owns the fleet, clearing site data removes its owner identity. <a href="../../faq/#add-phone">Follow the phone setup steps</a>.</p>
+          <p><strong>Adding a phone?</strong> Open <strong>Home → Add device</strong> on an owner or manager device. Tap <strong>Scan PC QR code</strong> in AMS on the phone. <a href="../../faq/#add-phone">Follow the phone setup steps</a>.</p>
           <ol>
             <li>Open <strong>Home → Add device → Other device</strong> on an owner or manager device. If you’re starting a fleet, your first claim creates it. You can also choose <strong>Start with just this computer</strong>.</li>
-            <li>On the new computer, choose <strong>Join my fleet</strong>, give it a name and select <strong>Make claimable</strong>. Leave the app open.</li>
-            <li>When the device appears on the first computer, choose <strong>Review</strong>. Check the name and destination fleet, then choose <strong>Claim</strong>.</li>
+            <li>Choose <strong>Join my fleet</strong> on the new computer. Enter its Connect Number on the first computer and choose <strong>Send request</strong>.</li>
+            <li>On the new computer, check the requesting device and the fleet name. Choose <strong>Join fleet</strong> to accept. The request expires after three minutes.</li>
           </ol>
           <p><strong>Using a member computer?</strong> In the desktop app, open Devices, review the nearby device, choose an online owner or manager and select <strong>Request approval</strong>. The request expires after five minutes.</p>
-          <p><strong>Can’t see the computer?</strong> Choose <strong>Don’t see the device you’re looking for?</strong> to check that both devices share a mesh at the same venue.</p>
-          <p>To claim across networks, choose <strong>Settings → Fleet → Create private ID</strong> on the new computer. Enter the <a href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.10/docs/USING-ALLMYSTUFF.md#claim-a-remote-computer">remote claim ID</a> under <strong>Other device</strong> on your owner or manager device. Anyone with the ID can claim and control the computer. It expires after five minutes or one claim.</p>
+          <p><strong>On a trusted local network?</strong> In the desktop app on the new computer, choose <strong>Join my fleet → Other ways to join → Make claimable</strong>. On the first computer, choose <strong>Review</strong> and verify the name before choosing <strong>Claim</strong>.</p>
+          <p>For a computer without a screen, use a <a href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.11/docs/USING-ALLMYSTUFF.md#contact-a-headless-device">single-use contact file</a> to request a connection. You still need to approve access separately.</p>
           <a class="detail-link" href="../../layers/">See how connections work <span aria-hidden="true">→</span></a>
           <a class="detail-link" href="https://github.com/mrjeeves/AllMyStuff/blob/main/docs/USING-ALLMYSTUFF.md#claim-a-remote-computer">Remote device claiming guide <span aria-hidden="true">→</span></a>
         </section>
@@ -105,8 +105,8 @@
             <p>In <strong>Settings → Networking → Join a mesh</strong>, enter a name and select one or more venues. A <a class="inline-link" href="../chat/">Chat invitation</a> can include venues. If it only includes the name, your device uses saved venues or Public for a new mesh.</p>
           </div>
           <div>
-            <h3>Find a nearby computer</h3>
-            <p>Keep an AMS computer running on the same network. The web app checks for local access when it opens. Choose <strong>Find nearby</strong> if prompted. Once allowed, <code>ams.local</code> helps your browser find devices in <strong>Devices</strong> and offers in <strong>Add device</strong>.</p>
+            <h3>Find devices on your meshes</h3>
+            <p>In <strong>Devices</strong>, choose meshes in the filter and switch to the Venn view to see where they overlap. A browser can connect through a shared venue without contacting <code>ams.local</code>. Desktop apps also support nearby discovery.</p>
           </div>
           <div>
             <h3>Control each venue</h3>
@@ -122,7 +122,7 @@
           </div>
           <div id="external-managers">
             <h3>Let another fleet help manage yours</h3>
-            <p>On desktop, an owner can use <strong>Settings → Fleet → External managers</strong> to grant another fleet ongoing access to computers, files and terminals. Before you <a class="inline-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.10/docs/external-managers.md#move-a-bridge-to-another-computer">move the bridge</a>, AllMyStuff checks the current host, the replacement and the other fleet’s host. You can update outdated computers there if you have permission. The grant stays in place. <a class="inline-link" href="../sharing/#management">See which shares management replaces</a>.</p>
+            <p>On desktop, an owner can use <strong>Settings → Fleet → External managers</strong> to grant another fleet ongoing access to computers, files and terminals. Before you <a class="inline-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.11/docs/external-managers.md#move-a-bridge-to-another-computer">move the bridge</a>, AllMyStuff checks the current host, the replacement and the other fleet’s host. You can update outdated computers there if you have permission. The grant stays in place. <a class="inline-link" href="../sharing/#management">See which shares management replaces</a>.</p>
           </div>
           <div>
             <h3>Choose your infrastructure</h3>

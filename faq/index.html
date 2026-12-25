@@ -158,34 +158,28 @@
         </details>
         <details>
           <summary>What happens if my internet goes out?</summary>
-          <p>Your devices are on your local network, so they keep talking to each other: consoles, terminals, files, all of it. Discovery stays local too: peers on the same LAN find each other over mDNS, no server involved, so you can even claim a new device with the internet down. You lose reach from outside the house, and it comes back the moment the internet does.</p>
+          <p>Devices with a working local connection can keep talking on the same network. Desktop apps can discover local devices over mDNS. Browsers need a connection to a shared relay for new fleet requests. If you installed the web app and it says <strong>Ready offline on this device</strong>, you can still open it and use offline features.</p>
         </details>
         <details id="add-phone">
           <summary>How do I link my phone and get Chat alerts?</summary>
           <ol>
-            <li>On your PC, choose <strong>Start a fleet</strong> in the desktop app or <a href="../app/">web app</a>. Already have a fleet? On an owner or manager device, choose <strong>Home → Add device → Phone or tablet</strong>.</li>
-            <li>Use your phone’s Camera to scan the first square or <a href="../app/">open the web app</a>. Choose <strong>Add to Home Screen</strong>. Open the new AllMyStuff icon, name your phone and tap <strong>Next · Link to PC</strong>. If you leave setup, open <strong>Settings → Fleet</strong> to continue. If you link the tab instead, you may miss alerts when it closes.</li>
-            <li>On the PC, click <strong>I opened the app</strong>. If asked, name the PC and click <strong>Show PC code</strong>.</li>
-            <li>Choose how to link the phone.
-              <ul>
-                <li><strong>Nearby</strong> works on a trusted network with an AMS computer running. Tap <strong>Find nearby</strong> if prompted and allow local access. Choose <strong>Make claimable</strong> on the phone. On the PC, select <strong>Review</strong> beside the phone’s name, then <strong>Claim</strong>. Anyone on that network can claim the phone during the five-minute offer.</li>
-                <li><strong>Private code</strong> works across networks. Tap <strong>Scan PC code</strong> on the phone and scan your own PC’s code. Enter the six digits on the PC and click <strong>Add this phone</strong>.</li>
-              </ul>
-            </li>
+            <li>On a PC that owns or manages the fleet, open <strong>Home → Add device</strong>. Keep the private QR code on screen. You can use the desktop app or the <a href="../app/">web app</a>.</li>
+            <li>Need AMS on the phone? Choose <strong>Phone or tablet setup</strong> on the PC. Scan the installation code with the phone’s camera, add AMS to the Home Screen, open the icon and name the phone. On the PC, choose <strong>I opened the app</strong> to return to the private code.</li>
+            <li>In AMS on the phone, tap <strong>Scan PC QR code</strong>. Scan the code on your PC. It expires after five minutes.</li>
+            <li>Compare the phone’s name and Connect Number with the request on the PC. If both match, choose <strong>Approve phone</strong>.</li>
             <li>For alerts while the phone app is closed, include a computer running the desktop app in your fleet. On the phone, tap <strong>Turn on notifications</strong>, then <strong>Allow</strong>. Wait for the PC’s name. Keep that computer awake and online. <strong>Settings → Always On</strong> keeps AllMyStuff running after you close the window.</li>
           </ol>
-          <p>No camera? Choose <strong>Use an ID instead</strong> on both devices. On an older PC app, enter the full private ID in <strong>Settings → Fleet → Claim a remote device</strong>. Choose <strong>Claim device</strong> and allow once if asked.</p>
+          <p><strong>No camera?</strong> Enter the PC’s Connect Number on the phone and tap <strong>Ask to join</strong>. Check the phone’s number on the PC and choose <strong>Send fleet invitation</strong>. On the phone, check the fleet and choose <strong>Join fleet</strong>.</p>
         </details>
         <details>
           <summary>How does a new device get claimed?</summary>
-          <p>On an owner or manager device, open <strong>Home → Add device → Other device</strong>. Keep that window open. Choose <strong>Make claimable</strong> on the new computer. When it appears, choose <strong>Review</strong>, check the name, then choose <strong>Claim</strong>.</p>
-          <p>In a browser, keep an AMS computer on the same network and allow local access if asked. Discovery lets devices see each other. You still choose when to make a device claimable. Across networks, use a <a href="../features/private-networking/#fleet-setup">shared mesh or remote claim ID</a>.</p>
-          <p>If both choices are disabled, check the message in <strong>Add device</strong>. If your device is a member, ask an owner to make it a manager or use an owner or manager device. <a href="../layers/">Learn how devices connect →</a></p>
+          <p>On the new computer, choose <strong>Join my fleet</strong> to see its Connect Number. On an owner or manager device, choose <strong>Home → Add device → Other device</strong>, enter the number and select <strong>Send request</strong>.</p>
+          <p>Check the requesting device and fleet on the new computer before choosing <strong>Join fleet</strong>. Owners and managers can control this device and access its files. <a href="../features/private-networking/#fleet-setup">See other ways to add a device</a>.</p>
         </details>
         <details>
-          <summary>How do I turn nearby discovery back on?</summary>
-          <p>Open <strong>Settings → Networking → Local network</strong> and choose <strong>Find nearby</strong>. If your browser blocked access, allow local network access in its site settings.</p>
-          <p><strong>Not now</strong> and <strong>Stop discovery</strong> pause discovery for this visit. Only <strong>Don’t ask again</strong> skips future permission checks in this browser.</p>
+          <summary>Why can’t my browser see a nearby computer?</summary>
+          <p>The browser looks for devices on your meshes. It no longer contacts <code>ams.local</code> on startup. Open <strong>Settings → Networking</strong> and check that both devices share a mesh and venue, or use the computer’s Connect Number in <strong>Add device</strong>.</p>
+          <p>For local discovery on a trusted network, use the desktop app. <a href="../layers/">Learn how devices connect →</a></p>
         </details>
         <details>
           <summary>Am I locked in?</summary>

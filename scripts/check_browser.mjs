@@ -54,7 +54,7 @@ function pair(t, server = bob) {
 test("browser UI, peer profile and website agree on the AMS release", async () => {
   const encoded = browser_profile(alice.id, "Browser", 1, Date.now(), JSON.stringify({capabilities: [], claimable: false}));
   const profile = JSON.parse(encoded);
-  assert.equal(profile.version, "0.6.10");
+  assert.equal(profile.version, "0.6.11");
   const history = JSON.parse(await readFile(new URL("../assets/releases.json", import.meta.url), "utf8"));
   assert.equal(history[0].version, profile.version, "publish the matching AMS release history");
   assert.equal(history.at(-1).version, "0.1.0");
@@ -84,7 +84,7 @@ test("browser UI, peer profile and website agree on the AMS release", async () =
   ]) {
     assert.ok(source.includes(`${asset}?build=${build}"`), `${asset} must load the advertised build`);
   }
-  const mesh = "v0.4.11";
+  const mesh = "v0.4.12";
   assert.ok(homepage.includes(`AllMyStuff v${profile.version} <span>MyOwnMesh ${mesh}</span>`));
   const layers = await readFile(new URL("../layers/index.html", import.meta.url), "utf8");
   assert.ok(layers.includes(`/blob/${mesh}/crates/myownmesh-protocol/src/hybrid.rs`));
