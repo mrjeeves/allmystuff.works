@@ -10,13 +10,13 @@ the website and preview images. The browser stores device data by origin.
 
 ## Refresh the browser runtime
 
-The web app also includes [nearby discovery on open](https://github.com/mrjeeves/AllMyStuff/pull/451)
-from [108fa469](https://github.com/mrjeeves/AllMyStuff/commit/108fa46927444bfcdc7e2c7a050b1fe07f30e496).
-Build `0.6.10+e076365c731135e5` uses the released 0.6.10 browser and Chat
-WebAssembly modules. A desktop running 0.6.10 can host the local bridge.
+The browser runs [AllMyStuff v0.6.11](https://github.com/mrjeeves/AllMyStuff/tree/v0.6.11)
+with [MyOwnMesh v0.4.12](https://github.com/mrjeeves/MyOwnMesh/tree/v0.4.12).
+Build `0.6.11+9fec4f9def3df6c1` includes QR and Connect Number pairing,
+mesh filters and a Venn view in Devices, searchable Settings and App Library.
+Native and browser connections use the same recovery and route selection code.
 
-The browser uses [AllMyStuff v0.6.10](https://github.com/mrjeeves/AllMyStuff/tree/v0.6.10)
-with [MyOwnMesh v0.4.11](https://github.com/mrjeeves/MyOwnMesh/tree/v0.4.11). It includes [notifications](https://github.com/mrjeeves/AllMyStuff/pull/373),
+It includes [notifications](https://github.com/mrjeeves/AllMyStuff/pull/373),
 [Chat attachments, emoji and push delivery](https://github.com/mrjeeves/AllMyStuff/pull/375),
 [conversation sync and handoff](https://github.com/mrjeeves/AllMyStuff/pull/376),
 [encrypted Chat v2 and resource cards](https://github.com/mrjeeves/AllMyStuff/pull/377),
@@ -73,14 +73,15 @@ and Security start on Home.
 Tools contains Services and Terminal. Review access in **Settings â†’ Apps**.
 See the [Apps guide](features/apps/) for icons and changing fleets.
 The browser includes the [iPhone Chat fixes](https://github.com/mrjeeves/AllMyStuff/pull/427)
-and supports [app invitations with a destination](https://github.com/mrjeeves/AllMyStuff/blob/v0.6.10/docs/APPS.md#share-in-chat).
+and supports [app invitations with a destination](https://github.com/mrjeeves/AllMyStuff/blob/v0.6.11/docs/APPS.md#share-in-chat).
 
 The browser runs the [shared MyOwnMesh protocol](https://github.com/mrjeeves/AllMyStuff/pull/399)
 in WebAssembly. Browser APIs handle WebRTC, storage and device permissions.
 An established peer connection can keep working through a signaling outage.
 For new connections, browsers can use public relay fallback if the standard
-venue is unavailable. Custom venues stay private by default. On a local
-network, **Find nearby** uses a running AMS computer at `ams.local`.
+venue is unavailable. Custom venues stay private by default. Desktop apps still support local discovery. Browser startup
+does not contact `ams.local`. Use a shared mesh and venue or pair by
+QR code or Connect Number.
 Two players with the same game installed can exchange QR codes instead.
 That option needs neither internet nor an AMS computer.
 
@@ -145,7 +146,7 @@ on its card. Cancel to keep the previous appearance.
 the session. On startup the app clears the old Rooms directory on this device.
 Groups, messages, downloaded files and the browser identity stay in place.
 
-1. Follow the [AMS browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/v0.6.10/gui/BROWSER.md).
+1. Follow the [AMS browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/v0.6.11/gui/BROWSER.md).
    Build and test the selected revision, or download its tested
    `allmystuff-browser` artifact from AMS CI.
 2. On a website branch, replace `app/runtime/` in full with
@@ -166,31 +167,19 @@ Groups, messages, downloaded files and the browser identity stay in place.
 
 ### Link a phone
 
-On a trusted network with a desktop running AMS, allow local network access
-when prompted. Open **Add device** on the owner or manager, then choose
-**Make claimable** on the phone during setup. Verify the name, select
-**Review** and choose **Claim**. Anyone on that network can claim the
-phone during the five-minute offer. For a private code, follow these steps.
-
-1. **PC** â€” Choose **Start a fleet** in AllMyStuff. If you already have a fleet,
-   use an owner or manager device and choose **Home â†’ Add device â†’ Phone or tablet**.
-   The desktop app and a PC browser can both do this. If the browser starts
-   the fleet, clearing its site data removes the owner identity. For alerts
-   while the phone app is closed, include a computer running desktop AMS.
-2. **Phone** â€” Scan the first square with your Camera app, or visit
-   [allmystuff.works/app](https://allmystuff.works/app/). Tap **Add to Home
-   Screen**. On Android, open the link in Chrome before installing if you
-   want Chat alerts. Samsung Internet can fail to show a notification prompt
-   in an installed app. On iPhone leave **Open as Web App** on if shown. Open the
-   new AllMyStuff icon, name the phone and tap **Next Â· Link to PC**.
-   Linking a tab can leave you without alerts when you close it.
-3. **PC** â€” Click **I opened the app**. If prompted, name your computer
-   and choose **Show PC code**.
-4. **Phone** â€” Tap **Scan PC code** in AllMyStuff, allow the camera and
-   scan the new square. Only do this on your own PC.
-5. **PC** â€” Type the six digits shown on the phone. Click **Add this phone**.
-   This gives your phone access to your devices.
-6. **Phone** â€” Your device is linked. For Chat alerts, tap **Turn on
+1. On an owner or manager PC, open **Home → Add device**. Leave the private QR
+   code on screen. If the browser owns the fleet, clearing site data removes
+   its owner identity.
+2. If you need AMS on your phone, select **Phone or tablet setup** on the PC.
+   Scan the installation code with the phone camera or open
+   [allmystuff.works/app](https://allmystuff.works/app/). Choose **Add to Home
+   Screen**, open the new icon and name the phone. Choose **I opened the app**
+   on the PC to return to the private code.
+3. In AMS on the phone, tap **Scan PC QR code** and scan the PC’s private
+   code. The code lasts five minutes and only the phone needs a camera.
+4. Match the phone name and Connect Number on the PC with your phone.
+   If both match, choose **Approve phone**.
+5. For Chat alerts, tap **Turn on
    notifications**, then **Allow**. **Ready for Chat alerts** shows the
    name of a paired PC. Keep that PC awake, online and running AllMyStuff.
    **Settings â†’ Always On** can keep it running after the window closes.
@@ -218,25 +207,23 @@ when both devices support them. Desktop 0.5.5 can send Opus. Older versions can 
 audio. If a compatible track is unavailable or already carries another
 source, the call can use MJPEG or PCM over the AMS media channel.
 
-**No camera?** Choose **Use an ID instead** in both apps. Enter the whole
-private ID on your PC. If an older app doesnâ€™t have **Phone or tablet**, use
-**Settings â†’ Fleet â†’ Claim a remote device â†’ Claim device** and choose
-**Allow once and claim** if asked. Keep both codes private. The offer
-expires after five minutes. You can start again with **New code**.
+**No camera?** Type the PC’s Connect Number on the phone and tap **Ask to join**.
+Check the phone’s number on the PC and choose **Send fleet invitation**.
+On the phone, check the invitation and choose **Join fleet** or **Decline**.
 
 **Skipped setup?** Open **Settings â†’ Fleet** on the phone to resume.
 The web app gives each browser a device name. Rename it in **This Device**
 without changing its ID or grants. Camera frames stay on the phone.
 The QR scanner loads on demand. [jsQR license](app/jsQR-LICENSE.txt).
 
-Open **Devices** from the dock. On mobile, pull
+Open **Devices** from Home. On mobile, pull
 down from the top of a task or the device list and release to reload
 the web app. This checks for updated app files before reloading. Save any
 drafts first. The â†» button checks for app updates, refreshes saved meshes,
 restarts connections and rebuilds the device list without reloading the page.
 A completed refresh does not mean every peer is online.
 
-On phones, expand the Settings sidebar to see section names. **Fleet** uses
+On phones, open Settings and search for a section. **Fleet** uses
 the desktop owner and device list, with browser-specific options for linking
 this device. **Updates** shows the version, browser build and last check.
 The app also checks on launch and when it returns to the foreground.
@@ -376,7 +363,7 @@ for messages or attachments you want to keep after the call.
 ## Browser identity and data protection
 
 For connections to compatible peers, the browser uses
-[MyOwnMesh v0.4.11 framing](https://github.com/mrjeeves/MyOwnMesh/blob/v0.4.11/crates/myownmesh-protocol/src/hybrid.rs)
+[MyOwnMesh v0.4.12 framing](https://github.com/mrjeeves/MyOwnMesh/blob/v0.4.12/crates/myownmesh-protocol/src/hybrid.rs)
 and hybrid TLS 1.3 (X25519MLKEM768) for the ordered WebRTC data channel.
 The browser reuses the saved Ed25519 identity to authenticate the session.
 A peer that advertises hybrid support must supply a valid signed proof.
