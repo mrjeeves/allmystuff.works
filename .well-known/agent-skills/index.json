@@ -6,7 +6,7 @@
       "description": "Use AllMyStuff (AMS) to build, install, edit, launch and share apps, games and widgets with the CLI. Use for fleet setup, services, mapped drives, Fleetfiles, remote commands with amst, remote control, KVMs, Chat, calls, support and mesh troubleshooting.",
       "type": "skill-md",
       "url": "/SKILL.md",
-      "digest": "sha256:9acc6438c9ca2f2a3a6bc13df2487a67f9e8cda4cdc79ed64eb00078c7bb2341"
+      "digest": "sha256:d35c121c134f411b074ce300080ad28980679960cada5a09ac54cd74a4efe00e"
     }
   ]
 }
