@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="../../ds/cec/tokens/typography.css">
   <link rel="stylesheet" href="../../ds/cec/tokens/spacing.css">
   <link rel="stylesheet" href="../../ds/cec/tokens/base.css">
-  <link rel="stylesheet" href="../../assets/site.css?v=0.6.12">
+  <link rel="stylesheet" href="../../assets/site.css?v=0.6.13">
   <link rel="stylesheet" href="../../assets/feature.css">
   <script src="../../assets/skill.js" defer></script>
 </head>
@@ -114,7 +114,7 @@
       </div>
       <section id="take-it" aria-labelledby="take-title">
         <h2 class="display-s" id="take-title">Take your app with you</h2>
-        <p><strong>On another device in your fleet</strong>, look for the icon on Home or in App Library. For a packaged app, leave AllMyStuff open on the computer that has the files while your phone downloads them the first time. Play a round before you leave. Each device keeps its own saves.</p>
+        <p><strong>On another device in your fleet</strong>, look for the icon on Home or in App Library. Leave AllMyStuff open on the computer with the game while your phone downloads it the first time. To continue the same round, open <strong>Settings → Apps</strong> on each device, choose the game and turn on <strong>Sync progress with my fleet</strong>.</p>
         <p><strong>For a portable copy</strong>, ask your agent to export a <code>.amsapp</code> file. Open it through <strong>App Library → Install app</strong> on the other device. The package leaves out saves, local settings and private connections.</p>
       </section>
       <section aria-labelledby="play-title">
@@ -131,10 +131,10 @@
           </figure>
           <div class="quick-start">
             <h3>Give a friend the game</h3>
-            <p>Ask your agent to preview a copy for a specific Chat conversation. Check the recipient and whether they can pass it along before approving the send. Keep AllMyStuff open until they have the package. Your friend chooses <strong>Review app</strong> in Chat and decides whether to install it. Your saves stay on your device.</p>
+            <p>Ask your agent to preview a copy for a specific Chat conversation. Check the recipient and whether they can pass it along before approving the send. Keep AllMyStuff open until they have the package. Your friend chooses <strong>Review app</strong> in Chat and decides whether to install it. The copy leaves out your saves.</p>
             <h3>Deal them in</h3>
-            <p>Open High Tide and choose <strong>Game room → Go Online</strong>. If your friend has the same version open, pick their temporary name and tap <strong>Play</strong>. They choose <strong>Accept</strong> to start the round.</p>
-            <p>To send the game and a place at your table together, choose a conversation under <strong>Invite from Chat</strong>. Review the invitation, send it and keep the game open. Your friend can play without joining your fleet or getting access to your files.</p>
+            <p>Open High Tide, choose <strong>Play together</strong> and pick a friend. Keep the game open while they choose <strong>Join game</strong> in Chat. AllMyStuff asks before installing or updating their copy.</p>
+            <p>Playing side by side? Open the same version on both devices and choose <strong>Play nearby</strong>. Check the player’s name, tap <strong>Play</strong> and have them choose <strong>Accept</strong>.</p>
           </div>
         </div>
       </section>
@@ -146,7 +146,7 @@
           <div><h3>A video editor</h3><p>Choose <strong>Desktop program</strong>. Connect the project server and media drive. Each editor chooses their own installed copy of Resolve. Test that everyone can open the same clip at the expected path.</p></div>
           <div><h3>A database connection</h3><p>Choose <strong>Service connection</strong> for a local address another program can use. Already in <a class="inline-link" href="../sites/">Services</a>? Choose <strong>Create app from service</strong> to start with that host selected.</p></div>
         </div>
-        <a class="detail-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.12/docs/APPS.md#try-a-real-service">Run the Studio clock example →</a>
+        <a class="detail-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.13/docs/APPS.md#try-a-real-service">Run the Studio clock example →</a>
       </section>
       <section aria-labelledby="sharing-title">
         <h2 class="display-s" id="sharing-title">Whose clock should Alex use?</h2>
@@ -214,11 +214,12 @@
         <a class="detail-link" href="../../#agent-skill">Try another example →</a>
       </section>
       <section id="whats-new" aria-labelledby="release-title">
-        <h2 class="display-s" id="release-title">What’s new in 0.6.12</h2>
-        <p><strong>Find someone to play with.</strong> Choose <strong>Go Online</strong> in Game room to see players in one list. Each person appears once. <strong>Possibly nearby</strong> means you may share an internet connection, even if you’re far apart.</p>
-        <p><strong>Keep it private.</strong> Choose <strong>Private room</strong> to host a game, enter a room number or scan an invitation. You won’t appear in the public player list.</p>
-        <p><strong>Play without internet.</strong> Install the game on both devices first. On the same network, open <strong>Game room → Play offline</strong>. Choose <strong>Create offline QR</strong> on one device and <strong>Join offline</strong> on the other. Scan the invitation, then the reply.</p>
-        <a class="detail-link" href="https://github.com/mrjeeves/AllMyStuff/releases/tag/v0.6.12">Get the release →</a>
+        <h2 class="display-s" id="release-title">What’s new in 0.6.13</h2>
+        <p><strong>Invite a friend from Chat.</strong> In the share menu, choose <strong>Play a game</strong> and pick a multiplayer game. For games that support turns, you can play with a group and come back to the same card when it says <strong>Your turn</strong>.</p>
+        <p><strong>Find each other again.</strong> During a live game, open <strong>Play together</strong>. If you see <strong>Stay connected?</strong>, one player can choose <strong>Join mesh</strong> and the other <strong>Join together</strong>. This lets you find each other in Devices without granting fleet access.</p>
+        <p><strong>Continue on your phone.</strong> Turn on <strong>Sync progress with my fleet</strong> for the game on both devices. Reopen it on your phone and choose the save you want to continue.</p>
+        <p><strong>Play without internet.</strong> Install the game on both devices first. On the same network, open <strong>Play together → More ways to connect</strong>. Choose <strong>Create offline QR</strong> on one device and <strong>Join offline</strong> on the other. Scan the invitation, then the reply.</p>
+        <a class="detail-link" href="https://github.com/mrjeeves/AllMyStuff/releases/tag/v0.6.13">Get the release →</a>
         <a class="detail-link" href="../../changelog/">Browse the release timeline →</a>
       </section>
       <section id="sync-page" aria-labelledby="sync-title">

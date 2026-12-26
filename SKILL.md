@@ -103,6 +103,8 @@ Use the main AMS window for CLI sessions. `apps list --json` shows multiplayer g
 
 Set `page.multiplayer` to `true`. Optional `page.players` accepts 2–8. Both players need the same ID and version. Listen with `ams.on("state", handler)` for `connected` and `members` and `ams.on("message", handler)` for `{from,data}`. Validate moves. Send JSON up to 4096 bytes with `ams.send(data)`. A room exchanges app messages without giving members fleet access. For a working example, generate `apps template high-tide --out duel.amsapp`, validate, create and launch `ams.examples.high-tide`.
 
+During a live game, **Play together → Stay connected?** offers a saved mesh when AMS can't confirm a shared active custom mesh. Both players must opt in. A game invitation alone never authorizes joining a mesh. If one device fails to join, choose **Retry** there while the game is open to reuse the same mesh.
+
 Use `apps room ID` with these actions. Only send authorized moves with `--action send --data JSON`.
 
 - For a room link, QR or number use `--action host` then `--action status`. Join with `--action join --code NUMBER`.
@@ -263,8 +265,21 @@ For a delayed turn, inspect the original conversation and the existing managemen
 
 A venue supplies connection servers. A mesh supports discovery. A fleet links your devices across venues. Discovery grants no access. Remote OS and service authentication still apply.
 
-- On a trusted LAN, keep an AMS computer running. The web app checks local network access on open and discovers peers automatically when allowed. Choose **Find nearby** if prompted. To join a fleet, choose **Make claimable** on the new device, then review it in **Add device** on the owner. Discovery alone never offers a device for claiming.
-- Check **Settings → Networking → Local network** for the `ams.local` host or standby, browser status or **Find nearby** after **Don’t ask again**. **Not now** and **Stop discovery** last for this visit. If discovery fails, check browser site permission, mDNS and guest network isolation.
+### Manage meshes and devices
+
+Use the running node and start with `allmystuff devices list`. Match the device ID and label before acting. `allmystuff meshes list` shows local switches. Add `--device ID` to list or change another device as an owner or manager. The commands return JSON.
+
+- `allmystuff meshes add NAME` joins here. Other fleet devices save the mesh switched off. A custom `--config FILE` supplies venue settings, including any relay credentials. Check that the whole fleet may receive them.
+- `allmystuff meshes on NAME --device ID` connects just that device. Use `off` to disconnect it. Check the result with `meshes list --device ID`. A pending KVM switch needs confirmation from its next device report. In Devices, use the mesh button on the card.
+- `allmystuff meshes delete NAME --yes` removes the mesh across the fleet, including devices that reconnect later. Confirm fleet-wide removal before using it. The fleet mesh is protected.
+- For external management, use `allmystuff devices managed GATEWAY`, then `allmystuff devices managed GATEWAY LINK` to verify the destination and device. Append `--via GATEWAY LINK FLEET` after `--device ID` on a list or switch. Roster-only grants cannot change switches.
+- `allmystuff devices refresh ID` refreshes details. `devices forget ID --yes` clears a local node. `devices remove ID --yes` removes a fleet member. Use `devices role ID manager --yes` for a confirmed role change. Other roles are `owner` and `member`. See `allmystuff devices --help` for MFA input.
+
+### Connectivity
+
+- Open **Devices** on the owner. **Possibly nearby** can suggest a fresh browser’s Connect Number before it joins a mesh. The public MyOwnMesh venue infers proximity from a shared internet connection. Verify the number on the other device, send the request and approve there. Discovery alone never offers a device for claiming.
+- If no suggestion appears, use **Add device** to scan the QR code or enter the Connect Number directly. Check whether requests are paused in Support.
+- Check **Settings → Networking → Local network** on a native computer for the `ams.local` host or standby. For LAN discovery issues, check mDNS and guest network isolation.
 - In **Play together**, pick a friend or choose **Find a match**. For numbers, QR codes and local-only play use **More ways to connect**. Load both copies before disconnecting.
 - Nearby native devices can discover peers with mDNS. Across networks signaling and STUN help form direct connections. TURN can relay encrypted traffic. Servers can see connection metadata. Check both venue and mesh under **Meshes → Manage Meshes**.
 - For self-hosting follow the [MyOwnMesh guide](https://github.com/mrjeeves/MyOwnMesh/blob/main/docs/SERVICES.md). Add a venue, join the same mesh and test from separate networks. Check enabled meshes, default relays and outbound connections before claiming isolation. Empty signaling can fall back to public servers.

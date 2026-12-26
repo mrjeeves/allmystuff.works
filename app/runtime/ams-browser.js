@@ -1,4 +1,4 @@
-import { b as s, f as o, eY as a, e$ as t, e_ as w, g as B, j as i, f7 as d, eT as f, h as n, m as h, r as m, f6 as y, f3 as M } from "./index-BHw0Loxa.js";
+import { b as s, f as o, e_ as a, f0 as t, f4 as w, g as B, j as f, f9 as i, eV as d, h as n, m as h, r as m, f8 as y, f5 as M } from "./index-Bk2HemsU.js";
 export {
   s as browserMeshConfig,
   o as browserMeshKey,
@@ -6,9 +6,9 @@ export {
   t as describeBrowserIdentity,
   w as forgetBrowserMesh,
   B as forgetBrowserPeer,
-  i as joinBrowserMesh,
-  d as loadBrowserIdentity,
-  f as loadBrowserMeshHistory,
+  f as joinBrowserMesh,
+  i as loadBrowserIdentity,
+  d as loadBrowserMeshHistory,
   n as loadBrowserRoster,
   h as mergeBrowserRoster,
   m as rememberBrowserPeers,
