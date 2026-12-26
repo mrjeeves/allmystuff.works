@@ -1,14 +1,36 @@
-"""Publish the single-file AllMyStuff skill and its Agent Skills discovery index."""
+"""Mirror the AllMyStuff entry point, linked guides and discovery index together."""
 
 import argparse
 import hashlib
 import json
 from pathlib import Path
+import re
 
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "SKILL.md"
 INDEX = ROOT / ".well-known/agent-skills/index.json"
+
+
+def read_guides(entry: Path) -> dict[str, bytes]:
+    folder = entry.parent / "references"
+    if folder.is_symlink() or not folder.is_dir():
+        raise ValueError(f"Missing references beside {entry}")
+    links = set(re.findall(r"\]\((references/[^)]+)\)", entry.read_text(encoding="utf-8")))
+    if not links or links != {f"references/{p.name}" for p in folder.glob("*.md")}:
+        raise ValueError("Guide links in SKILL.md must match the files in references/")
+    guides = {}
+    for link in sorted(links):
+        if not re.fullmatch(r"references/[a-z0-9-]+\.md", link):
+            raise ValueError(f"Invalid skill guide path: {link}")
+        path = entry.parent / link
+        if path.is_symlink() or not path.is_file():
+            raise ValueError(f"Invalid skill guide: {link}")
+        data = path.read_text(encoding="utf-8").encode()
+        if not data.strip():
+            raise ValueError(f"Empty skill guide: {link}")
+        guides[link] = data
+    return guides
 
 
 def discovery_index(source: bytes) -> bytes:
@@ -39,6 +61,19 @@ def main() -> None:
     args = parser.parse_args()
     source = args.source.read_bytes().replace(b"\r\n", b"\n")
     index = discovery_index(source)
+    guides = read_guides(args.source)
+    folder = ROOT / "references"
+    if folder.is_symlink():
+        raise ValueError("Unexpected references path")
+    folder.mkdir(exist_ok=True)
+    for link, data in guides.items():
+        target = ROOT / link
+        if target.is_symlink():
+            raise ValueError(f"Invalid destination: {link}")
+        target.write_bytes(data)
+    for path in folder.glob("*.md"):
+        if f"references/{path.name}" not in guides:
+            path.unlink()
     INDEX.parent.mkdir(parents=True, exist_ok=True)
     SKILL.write_bytes(source)
     INDEX.write_bytes(index)

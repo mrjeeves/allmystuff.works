@@ -10,9 +10,13 @@ the website and preview images. The browser stores device data by origin.
 
 ## Refresh the browser runtime
 
-The browser runs [AllMyStuff v0.6.13](https://github.com/mrjeeves/AllMyStuff/tree/v0.6.13)
+The browser runs [AllMyStuff v0.6.14](https://github.com/mrjeeves/AllMyStuff/tree/v0.6.14)
 with [MyOwnMesh v0.4.12](https://github.com/mrjeeves/MyOwnMesh/tree/v0.4.12).
-Build `0.6.13+4cf2e4f781569ea7` adds [game invitations, turns and optional save sync](features/apps/#whats-new).
+Build `0.6.14+e49f6e20d24a0e8f` uses the [shared refresh controls](features/apps/#whats-new).
+Fleet connection requests appear on Home. Updated peers acknowledge delivery
+before the sender sees **Waiting for approval**.
+
+[Game invitations, turns and optional save sync](features/apps/#play-together) are available on desktop and web.
 Players can start from Chat and choose a shared mesh during a live game.
 Devices can show nearby Connect Numbers before a browser joins a mesh. Offline QR pairing
 still works without a relay. Native and browser connections share the same
@@ -75,7 +79,7 @@ and Security start on Home.
 Tools contains Services and Terminal. Review access in **Settings â†’ Apps**.
 See the [Apps guide](features/apps/) for icons and changing fleets.
 The browser includes the [iPhone Chat fixes](https://github.com/mrjeeves/AllMyStuff/pull/427)
-and supports [app invitations with a destination](https://github.com/mrjeeves/AllMyStuff/blob/v0.6.13/docs/APPS.md#share-in-chat).
+and supports [app invitations with a destination](https://github.com/mrjeeves/AllMyStuff/blob/v0.6.14/docs/APPS.md#share-in-chat).
 
 The browser runs the [shared MyOwnMesh protocol](https://github.com/mrjeeves/AllMyStuff/pull/399)
 in WebAssembly. Browser APIs handle WebRTC, storage and device permissions.
@@ -148,7 +152,7 @@ on its card. Cancel to keep the previous appearance.
 the session. On startup the app clears the old Rooms directory on this device.
 Groups, messages, downloaded files and the browser identity stay in place.
 
-1. Follow the [AMS browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/v0.6.13/gui/BROWSER.md).
+1. Follow the [AMS browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/v0.6.14/gui/BROWSER.md).
    Build and test the selected revision, or download its tested
    `allmystuff-browser` artifact from AMS CI.
 2. On a website branch, replace `app/runtime/` in full with
@@ -221,8 +225,9 @@ The QR scanner loads on demand. [jsQR license](app/jsQR-LICENSE.txt).
 Open **Devices** from Home. On mobile, pull
 down from the top of a task or the device list and release to reload
 the web app. This checks for updated app files before reloading. Save any
-drafts first. The â†» button checks for app updates, refreshes saved meshes,
-restarts connections and rebuilds the device list without reloading the page.
+drafts first. **Refresh** on Home checks connections and reloads open AMS
+windows and tabs in this browser profile. Inside an app, **Refresh**
+checks connections and reloads only the current window’s contents.
 A completed refresh does not mean every peer is online.
 
 On phones, open Settings and search for a section. **Fleet** uses
@@ -497,13 +502,16 @@ npx skills add https://allmystuff.works -g
 The CLI discovers the file through
 [`.well-known/agent-skills/index.json`](.well-known/agent-skills/index.json).
 The index includes the description from the skill and a SHA-256 digest of
-the published bytes. Both files are static and work without JavaScript.
+the published bytes. The linked [task guides](references/) are served
+beside the entry point. The desktop installer and release ZIPs include
+the full directory for offline use.
 
 Make edits in [the AMS source](https://github.com/mrjeeves/AllMyStuff/blob/main/skills/allmystuff/SKILL.md).
 The **Sync AllMyStuff skill** workflow checks AMS `main` every 15 minutes
 and can also be run manually on the website's `main` branch. Scheduled runs
 can be delayed. When the skill changes, the workflow validates the site,
-commits only the two generated files and requests a Pages build. It uses
+mirrors the entry point and guides from one checkout, updates the
+discovery index and requests a Pages build. It uses
 the website's built-in Actions token. Existing installations stay untouched.
 
 To preview a change locally, point the generator at your AMS checkout.
