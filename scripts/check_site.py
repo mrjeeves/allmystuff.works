@@ -8,7 +8,7 @@ from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 
 from sync_navigation import navigation_updates
-from sync_skill import INDEX, SKILL, discovery_index
+from sync_skill import INDEX, SKILL, discovery_index, read_guides
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -126,8 +126,9 @@ def check_skill() -> list[str]:
     """Keep the CLI, agent prompts and served Markdown in sync offline."""
     errors = []
     try:
+        read_guides(SKILL)
         if INDEX.read_bytes() != discovery_index(SKILL.read_bytes()):
-            errors.append("Stale agent skill index. Run python scripts/sync_skill.py SKILL.md.")
+            errors.append("Stale agent skill index. Run scripts/sync_skill.py on the AMS source.")
         homepage = (ROOT / "index.html").read_text(encoding="utf-8")
         url = "https://allmystuff.works/SKILL.md"
         if f'href="{url}"' not in homepage or f"Install the AllMyStuff skill from {url}" not in homepage:
