@@ -6,7 +6,7 @@
       "description": "Use AllMyStuff (AMS) for pairing and managing devices, sharing access across fleets, working remotely with amst, troubleshooting meshes, using Fleetfiles and services, Chat and Support, or building, updating and sharing AMS apps, widgets and multiplayer games through the CLI.",
       "type": "skill-md",
       "url": "/SKILL.md",
-      "digest": "sha256:0caf917d9adaed489f71e47a604a7f6b8fc574bfa608f9bdfacf3133df9d80e9"
+      "digest": "sha256:62e4b7944062c60df72d7f72a625fd2b8ce5116b4d2f7d5fd1538d7bbd6e0085"
     }
   ]
 }
