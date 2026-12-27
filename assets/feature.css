@@ -110,6 +110,15 @@
 .apps-guide :is(h2, p) + .workspace-guide { margin-top: 20px; }
 .apps-guide section > p + p { margin-top: 12px; color: var(--dim); }
 .apps-guide code { overflow-wrap: anywhere; }
+.fleet-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 2vw, 20px);
+  max-width: 550px;
+  margin: 0 auto;
+}
+.fleet-pair img { display: block; width: 100%; height: auto; border: 1px solid var(--border-bright); border-radius: 14px; }
+.fleet-pair figcaption { grid-column: 1 / -1; color: var(--dim); font-size: 13px; }
 @media (max-width: 540px) {
   .apps-guide .workspace-guide .quick-start { grid-row: 1; }
   .apps-guide .workspace-shot:has(picture) { max-width: 320px; margin-inline: auto; }

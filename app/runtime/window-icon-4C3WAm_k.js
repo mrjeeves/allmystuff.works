@@ -1,5 +1,5 @@
-import { ah as u, ai as p, aj as h } from "./browser-app.svelte-D5oh1v_N.js";
-async function f(a) {
+import { al as u, am as p, an as f } from "./browser-app.svelte-HYAUbvPj.js";
+async function h(a) {
   const t = document.createElement("div"), i = u(p, { target: t, props: { id: a, size: 64 } });
   try {
     const n = document.createElement("canvas");
@@ -22,14 +22,14 @@ async function f(a) {
     }
     return new Uint8Array(e.getImageData(0, 0, 64, 64).data.buffer);
   } finally {
-    await h(i);
+    await f(i);
   }
 }
 async function S(a, g) {
-  const { invoke: t } = await import("./core-BGGCaPHL.js").then((n) => n.c), i = await f(a);
+  const { invoke: t } = await import("./core-BGGCaPHL.js").then((n) => n.c), i = await h(a);
   g() && await t("set_app_window_icon", i);
 }
 export {
   S as applyWindowIcon,
-  f as windowIcon
+  h as windowIcon
 };

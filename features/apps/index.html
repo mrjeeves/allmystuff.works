@@ -12,8 +12,8 @@
   <link rel="stylesheet" href="../../ds/cec/tokens/typography.css">
   <link rel="stylesheet" href="../../ds/cec/tokens/spacing.css">
   <link rel="stylesheet" href="../../ds/cec/tokens/base.css">
-  <link rel="stylesheet" href="../../assets/site.css?v=0.6.14">
-  <link rel="stylesheet" href="../../assets/feature.css">
+  <link rel="stylesheet" href="../../assets/site.css?v=0.6.15">
+  <link rel="stylesheet" href="../../assets/feature.css?v=0.6.15">
   <script src="../../assets/skill.js" defer></script>
 </head>
 <body class="feature-page">
@@ -67,8 +67,9 @@
           <a href="#take-it">Take it with you</a>
           <a href="#play-title">Play together</a>
           <a href="#sharing-title">Share a service</a>
-          <a href="#library">App Library</a>
-          <a href="#updates">Send an update</a>
+          <a href="#fleet-libraries">Browse fleet apps</a>
+          <a href="#library">Manage apps</a>
+          <a href="#updates">Get updates</a>
         </nav>
       </header>
       <aside class="skill-request" id="ask" aria-labelledby="skill-heading">
@@ -78,7 +79,8 @@
             <button type="button" aria-pressed="true">Make a game</button>
             <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to find High Tide on my computer. Export a portable .amsapp copy to a new file and show me how to open the game on my phone. Tell me what needs to stay online for the first download.">Take it along</button>
             <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to preview sending Alex a copy of High Tide in Chat. Show me which conversation will receive it and whether Alex can pass it along. Wait for me to confirm before sending.">Share a copy</button>
-            <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to add a best-of-three mode to my original High Tide. Keep its app ID, raise the version and test the change. Show me the update for Alex before saving or sending it.">Update it</button>
+            <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to find games in the fleet libraries I can reach. Show me who made each one, which need approval and which I already have. Ask me before requesting or installing a game.">Browse games</button>
+            <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to check for updates from the original senders of my apps. Show me what would change and flag any local edits I could lose. Wait for me to choose which updates to install.">Check updates</button>
             <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to turn the studio timer on my Mac into a Home icon. Show me how Alex could use my live timer or connect a copy to another timer. Ask before installing, changing access or sending anything.">Share a service</button>
           </div>
           <blockquote id="feature-request" aria-live="polite" tabindex="-1">Use the AllMyStuff skill to make High Tide from the built-in card game template. Check for an existing copy, then show me the Home icon and installation plan. Once I approve, install it and test a solo hand.</blockquote>
@@ -98,14 +100,14 @@
               <img src="../../assets/apps/high-tide-create.png" width="1050" height="920" alt="High Tide in Create app, with Self-contained app selected." decoding="async">
             </picture>
           </a>
-          <figcaption>A friend can pass along a public app. There’s no public listing.</figcaption>
+          <figcaption>Choose Self-contained app to package a game and its artwork together.</figcaption>
         </figure>
         <section class="quick-start" aria-labelledby="start-title">
           <h2 class="display-s" id="start-title">From an idea to a Home icon</h2>
           <ol>
             <li>Open and unlock AllMyStuff on your computer. Give your agent the <a class="inline-link" href="../../#agent-skill">AllMyStuff skill</a> and describe what you want. For example, ask for a five-round game you can play solo or with a friend.</li>
             <li>Ask the agent to start with High Tide or design a game around your rules. It can package a single page or a folder with the game, artwork and other files. Keep the source for future changes.</li>
-            <li>Review the name, icon and who can share it. With <strong>My fleet only</strong>, people in your fleet can send invitations. With <strong>Anyone with the app</strong>, friends can pass it on too.</li>
+            <li>Choose a name, icon and tags such as Games and Cards. Keep it <strong>Private</strong> for invitations only, or list it as <strong>Requestable</strong> or <strong>Public</strong> in your fleet’s library.</li>
             <li>Approve the installation. Have the agent open the game from Home and check that a round works.</li>
           </ol>
           <a class="detail-link" href="#ask">Copy the game request ↑</a>
@@ -146,7 +148,7 @@
           <div><h3>A video editor</h3><p>Choose <strong>Desktop program</strong>. Connect the project server and media drive. Each editor chooses their own installed copy of Resolve. Test that everyone can open the same clip at the expected path.</p></div>
           <div><h3>A database connection</h3><p>Choose <strong>Service connection</strong> for a local address another program can use. Already in <a class="inline-link" href="../sites/">Services</a>? Choose <strong>Create app from service</strong> to start with that host selected.</p></div>
         </div>
-        <a class="detail-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.14/docs/APPS.md#try-a-real-service">Run the Studio clock example →</a>
+        <a class="detail-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.15/docs/APPS.md#try-a-real-service">Run the Studio clock example →</a>
       </section>
       <section aria-labelledby="sharing-title">
         <h2 class="display-s" id="sharing-title">Whose clock should Alex use?</h2>
@@ -164,6 +166,25 @@
           </div>
         </div>
         <p>The invitation alone grants no access. The icon’s arrow shows shared connections. Blue points in, purple points out and green means both. Tap the arrow to see the resource and manage its access in <a class="inline-link" href="../sharing/">Sharing</a>. Deleting a message or uninstalling the app leaves that access in place.</p>
+      </section>
+      <section id="fleet-libraries" aria-labelledby="fleet-title">
+        <h2 class="display-s" id="fleet-title">Browse a friend’s apps</h2>
+        <p>Open <a class="inline-link" href="../../app/#library">App Library</a> and choose a fleet. You’ll see connected fleets with apps to offer. Both devices need to be online with AllMyStuff open and unlocked.</p>
+        <div class="workspace-guide">
+          <figure class="fleet-pair">
+            <a href="../../assets/apps/fleet-library.png"><img src="../../assets/apps/fleet-library.png" width="390" height="844" alt="App Library showing Cloud Harbor and North Studio with counts of public and requestable apps." loading="lazy"></a>
+            <a href="../../assets/apps/fleet-updates.png"><img src="../../assets/apps/fleet-updates.png" width="390" height="844" alt="Updates for two apps from Cloud Harbor. Crew Planner requires approval and Daybreak is available immediately." loading="lazy"></a>
+            <figcaption>Cloud Harbor offers two apps. When new versions arrive, both appear under Updates.</figcaption>
+          </figure>
+          <div class="quick-start">
+            <h3>Pick an app</h3>
+            <p>Search by name or tap a tag. Choose <strong>Get</strong> for a public app or <strong>Request</strong> to ask for a copy. The publisher can approve or decline from the bell.</p>
+            <h3>Review the copy</h3>
+            <p>Open the ready notification, check the app and choose <strong>Install &amp; open</strong>. Your friend’s saves, drives and service access stay with them.</p>
+            <h3>Make it your own</h3>
+            <p>On an installed public copy, choose <a class="inline-link" href="../../assets/apps/make-my-own.png"><strong>••• → Make my own</strong></a>. Give it a name and tags. Private is the default. Your version has separate saves and updates. The original keeps its icon and progress.</p>
+          </div>
+        </div>
       </section>
       <section id="library" aria-labelledby="library-title">
         <h2 class="display-s" id="library-title">Find, change or remove an app</h2>
@@ -189,7 +210,7 @@
         </div>
       </section>
       <section id="updates" aria-labelledby="edit-title">
-        <h2 class="display-s" id="edit-title">Send a new version</h2>
+        <h2 class="display-s" id="edit-title">Update the app your friend already has</h2>
         <div class="workspace-guide">
           <figure class="workspace-shot">
             <a href="../../assets/apps/high-tide-edit.png">
@@ -202,9 +223,10 @@
           </figure>
           <div class="quick-start">
             <h3>On your device</h3>
-            <p>Choose <strong>Edit app</strong> on your original or an independent copy. Ask your agent to rebuild the app with your changes or adjust the setup. Keep the same app ID and raise the version. Choose <strong>Save changes</strong> or <strong>Save &amp; share</strong>. Send from the same device as before.</p>
+            <p>On the original sending device, choose <strong>Edit app</strong>. Ask your agent to test the change, keep the app ID and raise the version. Choose <strong>Save changes</strong> to update your listing. For a private app, use <strong>Save &amp; share</strong> to send a new Chat card.</p>
             <h3>On your friend’s device</h3>
-            <p>Choose <strong>Review update</strong> in Chat. Check the sender, version and connections, then choose <strong>Update &amp; open</strong> or <strong>Update app</strong>. The icon stays in place. The new version can read existing local saves and replace edits to a received copy.</p>
+            <p>The App Library badge counts available updates. Open <strong>Updates</strong> and choose <strong>Update</strong> or <strong>Request update</strong>. Requestable apps need a fresh approval for each version. For a Chat card, choose <strong>Review update</strong>.</p>
+            <p>Check the sender, version and any edits the update would replace. Choose <strong>Update &amp; open</strong> to keep the icon and local saves.</p>
           </div>
         </div>
       </section>
@@ -214,11 +236,11 @@
         <a class="detail-link" href="../../#agent-skill">Try another example →</a>
       </section>
       <section id="whats-new" aria-labelledby="release-title">
-        <h2 class="display-s" id="release-title">What’s new in 0.6.14</h2>
-        <p><strong>Refresh one app.</strong> Save your work, then choose <strong>Refresh</strong> inside the app to reload its contents and check connections. In a full-screen phone game, the button sits below <strong>Back</strong>. Drag either button to move both.</p>
-        <p><strong>Refresh all open apps.</strong> Choose <strong>Refresh</strong> on Home to update every open AllMyStuff window on this device. In the web app, that includes other AllMyStuff tabs in the same browser profile.</p>
-        <p><strong>Ask your agent for help.</strong> The updated <a class="inline-link" href="../agents/">AllMyStuff skill</a> includes guides for building an app, sharing a copy and updating it without losing saved progress.</p>
-        <a class="detail-link" href="https://github.com/mrjeeves/AllMyStuff/releases/tag/v0.6.14">Get the release →</a>
+        <h2 class="display-s" id="release-title">What’s new in 0.6.15</h2>
+        <p><strong>Find games from friends.</strong> Browse <a class="inline-link" href="#fleet-libraries">connected fleets</a>, respond to app requests in the bell and get updates from the original sender.</p>
+        <p><strong>Join a game in progress.</strong> Games that support drop-in play can invite a friend mid-session. AllMyStuff retries lost connections and can hand hosting to another player.</p>
+        <p><strong>Ask your agent.</strong> Use the <a class="inline-link" href="../agents/">AllMyStuff skill</a> to check for updates, review requests or make a separate version of a public app.</p>
+        <a class="detail-link" href="https://github.com/mrjeeves/AllMyStuff/releases/tag/v0.6.15">Get the release →</a>
         <a class="detail-link" href="../../changelog/">Browse the release timeline →</a>
       </section>
       <section id="play-together" aria-labelledby="friends-title">
