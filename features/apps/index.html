@@ -12,8 +12,8 @@
   <link rel="stylesheet" href="../../ds/cec/tokens/typography.css">
   <link rel="stylesheet" href="../../ds/cec/tokens/spacing.css">
   <link rel="stylesheet" href="../../ds/cec/tokens/base.css">
-  <link rel="stylesheet" href="../../assets/site.css?v=0.6.17">
-  <link rel="stylesheet" href="../../assets/feature.css?v=0.6.17">
+  <link rel="stylesheet" href="../../assets/site.css?v=0.6.18">
+  <link rel="stylesheet" href="../../assets/feature.css?v=0.6.18">
   <script src="../../assets/skill.js" defer></script>
 </head>
 <body class="feature-page">
@@ -91,7 +91,7 @@
             <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to check for updates from the original senders of my apps. Show me what would change and flag any local edits I could lose. Wait for me to choose which updates to install.">Check updates</button>
             <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to turn the studio timer on my Mac into a Home icon. Show me how Alex could use my live timer or connect a copy to another timer. Ask before installing, changing access or sending anything.">Share a service</button>
           </div>
-          <blockquote id="feature-request" aria-live="polite" tabindex="-1">Use the AllMyStuff skill to make High Tide from the built-in card game template. Check for an existing copy, then show me the Home icon and installation plan. Once I approve, install it and test a solo hand.</blockquote>
+          <blockquote id="feature-request" aria-live="polite" tabindex="-1">Use the AllMyStuff skill to make High Tide from the card game template. Check for an existing copy first. Add automatic saves for solo rounds and restore them on launch. Show me the plan. Once I approve, install it and test closing and resuming a hand.</blockquote>
           <p><a href="../../#agent-skill">Set up the skill</a> in your agent, then edit the request before sending.</p>
         </div>
         <div class="skill-actions">
@@ -116,7 +116,7 @@
             <li>Open and unlock AllMyStuff on your computer. Give your agent the <a class="inline-link" href="../../#agent-skill">AllMyStuff skill</a> and describe what you want. For example, ask for a five-round game you can play solo or with a friend.</li>
             <li>Ask the agent to start with High Tide or design a game around your rules. It can package a single page or a folder with the game, artwork and other files. Keep the source for future changes.</li>
             <li>Choose a name, icon and tags such as Games and Cards. Keep it <strong>Private</strong> for invitations only, or list it as <strong>Requestable</strong> or <strong>Public</strong> in your fleet’s library.</li>
-            <li>Approve the installation. Have the agent open the game from Home and check that a round works.</li>
+            <li>Approve the installation. Have the agent play a solo hand, close the game and check that the same hand resumes from Home.</li>
           </ol>
           <a class="detail-link" href="#ask">Copy the game request ↑</a>
           <a class="detail-link" href="../../app/#library">Open App Library →</a>
@@ -124,7 +124,14 @@
       </div>
       <section id="take-it" aria-labelledby="take-title">
         <h2 class="display-s" id="take-title">Take your app with you</h2>
-        <p><strong>On another device in your fleet</strong>, look for the icon on Home or in App Library. Leave AllMyStuff open on the computer with the game while your phone downloads it the first time. To continue the same round, open <strong>Settings → Apps</strong> on each device, choose the game and turn on <strong>Sync progress with my fleet</strong>.</p>
+        <p>Choose a game that saves and restores progress. Keep your computer and phone online and unlocked during the switch.</p>
+        <ol>
+          <li>On the device you’re playing on, open <strong>Settings → Apps</strong>, choose the game and turn on <strong>Sync progress with my fleet</strong>. For worlds stored in app files, also enable file sync on both devices.</li>
+          <li>Leave the game running. On your phone, open the same version from Home or App Library in the same fleet. Allow time for the first download.</li>
+          <li>When you see <strong>Take control from …?</strong>, choose <strong>Take control</strong>. AllMyStuff checks the save before closing the old copy and opening it here. Choose <strong>Cancel</strong> to keep playing there.</li>
+        </ol>
+        <p><strong>Playing with friends?</strong> In built-in drop-in rooms, the host and guests can switch devices without a new invitation. Update everyone’s copy of AllMyStuff first. If another player can’t confirm the switch, keep playing on the original device and try again.</p>
+        <p>If the first device is asleep, you can continue from the last synced save. What carries over depends on what the game saves. <a class="inline-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.18/docs/GAMES.md#moving-a-game">How moving a game works</a></p>
         <p><strong>For a portable copy</strong>, ask your agent to export a <code>.amsapp</code> file. Open it through <strong>App Library → Install app</strong> on the other device. The package leaves out saves, local settings and private connections.</p>
       </section>
       <section aria-labelledby="play-title">
@@ -176,7 +183,7 @@
           <div><h3>A video editor</h3><p>Choose <strong>Desktop program</strong>. Connect the project server and media drive. Each editor chooses their own installed copy of Resolve. Test that everyone can open the same clip at the expected path.</p></div>
           <div><h3>A database connection</h3><p>Choose <strong>Service connection</strong> for a local address another program can use. Already in <a class="inline-link" href="../sites/">Services</a>? Choose <strong>Create app from service</strong> to start with that host selected.</p></div>
         </div>
-        <a class="detail-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.17/docs/APPS.md#try-a-real-service">Run the Studio clock example →</a>
+        <a class="detail-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.18/docs/APPS.md#try-a-real-service">Run the Studio clock example →</a>
       </section>
       <section aria-labelledby="sharing-title">
         <h2 class="display-s" id="sharing-title">Whose clock should Alex use?</h2>
@@ -264,9 +271,9 @@
         <a class="detail-link" href="../../#agent-skill">Try another example →</a>
       </section>
       <section id="whats-new" aria-labelledby="release-title">
-        <h2 class="display-s" id="release-title">What’s new in 0.6.17</h2>
+        <h2 class="display-s" id="release-title">What’s new in 0.6.18</h2>
         <p>Choose <strong>Home → Background → Motion → Beacon</strong> for a quiet lighthouse at sunset. Try a different scene each morning, rotate a collection or share a <a class="inline-link" href="../chat/#wallpapers">wallpaper feed in Chat</a>. Each layout keeps its own background.</p>
-        <a class="detail-link" href="https://github.com/mrjeeves/AllMyStuff/releases/tag/v0.6.17">Get the release →</a>
+        <a class="detail-link" href="https://github.com/mrjeeves/AllMyStuff/releases/tag/v0.6.18">Get the release →</a>
         <a class="detail-link" href="../../changelog/">Browse the release timeline →</a>
       </section>
       <section id="sync-page" aria-labelledby="sync-title">
