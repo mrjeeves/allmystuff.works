@@ -37,6 +37,14 @@ lets `just build` check navigation offline. For site-only layout changes run
 `main`. Merge the AMS guides first, then check the website PR against them.
 Keep links about a particular release pinned to its tag.
 
+## Wallpaper feeds
+
+[Calendar](wallpapers/calendar.json) and [rotation](wallpapers/rotate.json) are
+public JSON examples for clients with wallpaper feed support. They use built-in
+backgrounds. Keep these URLs stable when updating the schedules. A calendar
+entry takes effect at local midnight and remains until the next date. Rotation
+repeats at the specified minute interval.
+
 ## Refresh the browser runtime
 
 The site currently serves [AMS v0.6.16](https://github.com/mrjeeves/AllMyStuff/tree/v0.6.16)

@@ -1,0 +1,13 @@
+{
+  "kind": "ams.wallpaper/v1",
+  "name": "Five minute skies",
+  "mode": "rotate",
+  "minutes": 5,
+  "items": [
+    { "preset": "Aurora" },
+    { "preset": "Iris" },
+    { "preset": "Sunset" },
+    { "preset": "Lagoon" },
+    { "preset": "Midnight" }
+  ]
+}
