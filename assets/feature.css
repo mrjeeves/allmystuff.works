@@ -111,7 +111,7 @@
 .apps-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .apps-guide :is(h2, section[id]) { scroll-margin-top: 18px; }
 .apps-guide :is(h2, p) + .workspace-guide { margin-top: 20px; }
-.apps-guide section > p + p { margin-top: 12px; color: var(--dim); }
+.apps-guide section > p + p, .apps-guide .feature-uses + p { margin-top: 12px; color: var(--dim); max-width: 76ch; }
 .apps-guide code { overflow-wrap: anywhere; }
 .fleet-pair {
   display: grid;

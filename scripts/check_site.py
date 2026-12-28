@@ -42,8 +42,12 @@ class ReferenceParser(HTMLParser):
         for name, value in attrs:
             if value and (name == "id" or (tag == "a" and name == "name")):
                 self.anchors.add(value)
-            if value and name in {"href", "src"}:
+            if value and name in {"href", "src", "data-phone"}:
                 self.references.append((name, value))
+            if value and name == "srcset" and not value.startswith("data:"):
+                for candidate in value.split(","):
+                    if candidate.strip():
+                        self.references.append((name, candidate.split()[0]))
 
 
 def resolve_reference(page: Path, value: str) -> Path | None:
