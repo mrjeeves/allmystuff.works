@@ -23,3 +23,13 @@ jobs:
         with:
           node-version: "24"
       - run: node --test scripts/check_browser.mjs
+      - name: Read the published AMS guide index
+        uses: actions/checkout@v4
+        with:
+          repository: mrjeeves/AllMyStuff
+          ref: main
+          path: .ams-source
+          sparse-checkout: docs
+          persist-credentials: false
+      - name: Check website links against AMS guides
+        run: python scripts/sync_navigation.py --ams .ams-source --check

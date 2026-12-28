@@ -1,4 +1,4 @@
-const kt = "allmystuff", Ln = "terminal", Rn = "files", Mn = "camera", xn = "sites", Dn = "kvm", On = "kvm_host_power", Nn = "device-support-v1";
+const kt = "allmystuff", Ln = "terminal", Mn = "files", Rn = "camera", xn = "sites", Dn = "kvm", On = "kvm_host_power", Nn = "device-support-v1";
 function Fn(e) {
   return e.scheme === "http" || e.scheme === "https";
 }
@@ -14,7 +14,7 @@ function Bn(e, t) {
     (r.kind === "this" ? t : r.online) && n++;
   return { online: n, total: e.length };
 }
-const Re = "allmystuff-local-claim-v1";
+const Me = "allmystuff-local-claim-v1";
 function zn(e) {
   return e.label?.trim() || e.network_id?.trim() || e.config_id || "";
 }
@@ -77,9 +77,9 @@ function qn(e) {
 }
 function jt(e, t) {
   const n = (o) => {
-    const s = o.indexOf("-"), f = (s >= 0 ? o.slice(0, s) : o).split(".").slice(0, 3).map((m) => Number.parseInt(m, 10) || 0);
-    for (; f.length < 3; ) f.push(0);
-    return { core: f, pre: s >= 0 ? o.slice(s + 1) : "" };
+    const s = o.indexOf("-"), u = (s >= 0 ? o.slice(0, s) : o).split(".").slice(0, 3).map((p) => Number.parseInt(p, 10) || 0);
+    for (; u.length < 3; ) u.push(0);
+    return { core: u, pre: s >= 0 ? o.slice(s + 1) : "" };
   }, r = n(e), a = n(t);
   for (let o = 0; o < 3; o += 1)
     if (r.core[o] !== a.core[o]) return r.core[o] < a.core[o] ? -1 : 1;
@@ -185,8 +185,8 @@ function nr(e, t, n, r) {
 function rr(e, t, n, r = !1) {
   const a = $t.filter((s) => e[s]);
   if (r) {
-    const s = (f) => f === "refresh" || f === "forget";
-    return { visible: a.filter((f) => !s(f)), overflow: a.filter(s) };
+    const s = (u) => u === "refresh" || u === "forget";
+    return { visible: a.filter((u) => !s(u)), overflow: a.filter(s) };
   }
   const o = n ? 0 : Math.max(0, Math.floor((t + 2) / 24));
   return { visible: a.slice(0, o), overflow: a.slice(o) };
@@ -232,9 +232,9 @@ async function Qt(e) {
 const Ge = "allmystuff/presence/v1", Et = {
   tags: [kt],
   extra: { runtime: "browser" }
-}, Me = /* @__PURE__ */ new Map(), Pt = new EventTarget();
+}, Re = /* @__PURE__ */ new Map(), Pt = new EventTarget();
 function Xt(e, t) {
-  JSON.stringify(Me.get(e)) !== JSON.stringify(t ?? void 0) && (t ? Me.set(e, { icon: t.icon, color: t.color, trim: t.trim }) : Me.delete(e), Pt.dispatchEvent(new Event(e)));
+  JSON.stringify(Re.get(e)) !== JSON.stringify(t ?? void 0) && (t ? Re.set(e, { icon: t.icon, color: t.color, trim: t.trim }) : Re.delete(e), Pt.dispatchEvent(new Event(e)));
 }
 function Ct(e, t, n) {
   Pt.addEventListener(e, t, { signal: n });
@@ -263,7 +263,7 @@ function Lt(e, t) {
   }));
   if (!n) throw new Error("Could not generate the browser device profile.");
   const r = JSON.parse(n);
-  return r.summary.product = qt(), r.art = Me.get(e.displayId), e.chatFleet && (r.chat_fleet = e.chatFleet), { kind: "channel", channel: Ge, payload: r };
+  return r.summary.product = qt(), r.art = Re.get(e.displayId), e.chatFleet && (r.chat_fleet = e.chatFleet), { kind: "channel", channel: Ge, payload: r };
 }
 const ir = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
@@ -274,7 +274,7 @@ const ir = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   setBrowserAppearance: Xt,
   watchBrowserAppearance: Ct
 }, Symbol.toStringTag, { value: "Module" })), Zt = "allmystuff-browser", Je = "identity", De = "current", Ke = "abcdefghijklmnopqrstuvwxyz234567";
-function be(e) {
+function Se(e) {
   let t = 0, n = 0, r = "";
   for (const a of e)
     for (n = n << 8 | a, t += 8; t >= 5; )
@@ -302,7 +302,7 @@ function ct() {
   return ie("readonly", (e) => e.get(De));
 }
 async function sr(e) {
-  const t = new Uint8Array(await crypto.subtle.exportKey("raw", e.publicKey)), n = be(t), r = await Ne();
+  const t = new Uint8Array(await crypto.subtle.exportKey("raw", e.publicKey)), n = Se(t), r = await Ne();
   return { name: e.name, id: n, displayId: r.mesh_display_id(n) };
 }
 function cr(e, { keepSuggested: t = !1 } = {}) {
@@ -327,9 +327,9 @@ async function lr(e, { suggested: t = !1 } = {}) {
     return await ie("readwrite", (s) => s.add(o, De)), o;
   } catch (s) {
     if (s?.name !== "ConstraintError") throw s;
-    const f = await ct();
-    if (!f) throw s;
-    return f;
+    const u = await ct();
+    if (!u) throw s;
+    return u;
   }
 }
 function lt(e, t) {
@@ -338,18 +338,18 @@ function lt(e, t) {
   const n = new Uint8Array(t);
   let r = 0, a = 0, o = 0;
   for (const s of e) {
-    const f = Ke.indexOf(s);
-    if (f === -1) throw new Error("Invalid MyOwnMesh key.");
-    a = a << 5 | f, r += 5, r >= 8 && (r -= 8, n[o++] = a >>> r & 255);
+    const u = Ke.indexOf(s);
+    if (u === -1) throw new Error("Invalid MyOwnMesh key.");
+    a = a << 5 | u, r += 5, r >= 8 && (r -= 8, n[o++] = a >>> r & 255);
   }
-  if (be(n) !== e) throw new Error("Invalid MyOwnMesh key.");
+  if (Se(n) !== e) throw new Error("Invalid MyOwnMesh key.");
   return n;
 }
-const Rt = ["wss://nos.lol/", "wss://relay.primal.net/", "wss://relay.snort.social/"], Mt = "ams.signal.last-good.v1", tn = 360 * 60 * 1e3;
+const Mt = ["wss://nos.lol/", "wss://relay.primal.net/", "wss://relay.snort.social/"], Rt = "ams.signal.last-good.v1", tn = 360 * 60 * 1e3;
 function nn(e) {
-  if (Rt.includes(e))
+  if (Mt.includes(e))
     try {
-      localStorage.setItem(Mt, JSON.stringify({ url: e, at: Date.now() }));
+      localStorage.setItem(Rt, JSON.stringify({ url: e, at: Date.now() }));
     } catch {
     }
 }
@@ -367,54 +367,54 @@ function xt(e) {
 function rn(e, t, n = [], r = !0) {
   const a = e.map((s) => new URL(s).href);
   if (!a.length || t === !1 || t !== !0 && !xt(a)) return [];
-  const o = Rt.filter((s) => !a.includes(s) && !n.some((f) => {
-    const m = f.toLowerCase().trim();
-    return m === new URL(s).hostname || m.replace(/\/$/, "") === s.slice(0, -1);
+  const o = Mt.filter((s) => !a.includes(s) && !n.some((u) => {
+    const p = u.toLowerCase().trim();
+    return p === new URL(s).hostname || p.replace(/\/$/, "") === s.slice(0, -1);
   }));
   if (!r) return o;
   try {
-    const s = JSON.parse(localStorage.getItem(Mt) ?? "null"), f = Date.now() - s?.at;
-    if (f >= 0 && f < tn && o.includes(s.url))
-      return [s.url, ...o.filter((m) => m !== s.url)];
+    const s = JSON.parse(localStorage.getItem(Rt) ?? "null"), u = Date.now() - s?.at;
+    if (u >= 0 && u < tn && o.includes(s.url))
+      return [s.url, ...o.filter((p) => p !== s.url)];
   } catch {
   }
   return o;
 }
 function an(e, t, n, r) {
   const a = /* @__PURE__ */ new Set(), o = /* @__PURE__ */ new Set(), s = performance.now();
-  let f, m = !1;
-  function p() {
-    for (const w of o) w();
+  let u, p = !1;
+  function d() {
+    for (const m of o) m();
     o.clear();
   }
-  function d() {
-    if (m || !e.length) return;
-    clearTimeout(f);
-    const w = o.size > 0, h = r ? r.next_ms(w, performance.now() - s, n) : a.size ? w ? 0 : void 0 : w ? void 0 : n ?? 2e4;
-    h !== void 0 && (h > 0 ? f = setTimeout(r ? d : b, h) : w ? p() : b());
+  function f() {
+    if (p || !e.length) return;
+    clearTimeout(u);
+    const m = o.size > 0, _ = r ? r.next_ms(m, performance.now() - s, n) : a.size ? m ? 0 : void 0 : m ? void 0 : n ?? 2e4;
+    _ !== void 0 && (_ > 0 ? u = setTimeout(r ? f : v, _) : m ? d() : v());
   }
-  function b() {
-    m || a.size || o.size || e.forEach((w, h) => {
-      const k = setTimeout(() => {
-        if (m || !o.size) return;
-        const P = t(w);
-        m || !o.size ? P() : o.add(P);
-      }, h * 350);
-      o.add(() => clearTimeout(k));
+  function v() {
+    p || a.size || o.size || e.forEach((m, _) => {
+      const T = setTimeout(() => {
+        if (p || !o.size) return;
+        const S = t(m);
+        p || !o.size ? S() : o.add(S);
+      }, _ * 350);
+      o.add(() => clearTimeout(T));
     });
   }
-  function S(w, h) {
-    m || h === a.has(w) || (h ? a.add(w) : a.delete(w), r?.update(w, h, performance.now() - s), d());
+  function k(m, _) {
+    p || _ === a.has(m) || (_ ? a.add(m) : a.delete(m), r?.update(m, _, performance.now() - s), f());
   }
-  return d(), {
-    available(w) {
-      S(w, !0);
+  return f(), {
+    available(m) {
+      k(m, !0);
     },
-    lost(w) {
-      S(w, !1);
+    lost(m) {
+      k(m, !1);
     },
     stop() {
-      m || (m = !0, clearTimeout(f), p(), r?.free());
+      p || (p = !0, clearTimeout(u), d(), r?.free());
     }
   };
 }
@@ -451,7 +451,7 @@ function ur(e) {
 function O(e) {
   return xe && Object.hasOwn(xe, e) ? xe[e] : void 0;
 }
-function X(e, t = (n) => {
+function ne(e, t = (n) => {
   console.debug("Native event listener was already released:", n);
 }) {
   let n = !0;
@@ -467,7 +467,7 @@ function X(e, t = (n) => {
     }
   };
 }
-const sn = "0.6.16";
+const sn = "0.6.17";
 function fr() {
   return l("sharing_connection", { payload: { action: "create_contact" } });
 }
@@ -479,7 +479,7 @@ function pr(e) {
   return l("sharing_connection", { payload: { action: "device_style", ...e } });
 }
 async function mr() {
-  return await g("host_wifi_scan", {}) ?? { supported: !1, current: null, networks: [], note: null };
+  return await b("host_wifi_scan", {}) ?? { supported: !1, current: null, networks: [], note: null };
 }
 async function wr(e, t, n) {
   if (!i()) throw new Error("not available in the browser preview");
@@ -546,50 +546,50 @@ async function gr(e, t) {
   };
   const [{ listen: n }, { invoke: r }] = await Promise.all([
     import("./event-BZd9QWXi.js"),
-    import("./core-BGGCaPHL.js").then((h) => h.c)
+    import("./core-BGGCaPHL.js").then((_) => _.c)
   ]);
-  let a = null, o = 0, s = null, f = !1;
-  const m = X(await n(
+  let a = null, o = 0, s = null, u = !1;
+  const p = ne(await n(
     "allmystuff://local-directory-changed",
-    ({ payload: h }) => {
-      h.token === a && t(h);
+    ({ payload: _ }) => {
+      _.token === a && t(_);
     }
-  )), p = () => {
+  )), d = () => {
     s !== null && window.clearTimeout(s), s = null;
-  }, d = (h) => {
-    h !== null && r("local_directory_unwatch", { token: h }).catch(() => {
+  }, f = (_) => {
+    _ !== null && r("local_directory_unwatch", { token: _ }).catch(() => {
     });
-  }, b = async () => {
-    const h = a, k = await r("local_directory_watch", { path: e });
-    if (f) {
-      d(k.token);
+  }, v = async () => {
+    const _ = a, T = await r("local_directory_watch", { path: e });
+    if (u) {
+      f(T.token);
       return;
     }
-    a = k.token, o = Date.now() + k.leaseMs, d(h), S(k.leaseMs * 0.8);
-  }, S = (h) => {
-    p(), !(f || document.visibilityState !== "visible") && (s = window.setTimeout(() => {
-      s = null, b().catch((k) => {
-        console.info("Local directory watcher lease renewal failed:", k);
+    a = T.token, o = Date.now() + T.leaseMs, f(_), k(T.leaseMs * 0.8);
+  }, k = (_) => {
+    d(), !(u || document.visibilityState !== "visible") && (s = window.setTimeout(() => {
+      s = null, v().catch((T) => {
+        console.info("Local directory watcher lease renewal failed:", T);
       });
-    }, Math.max(1e3, h)));
-  }, w = () => {
+    }, Math.max(1e3, _)));
+  }, m = () => {
     if (document.visibilityState !== "visible") {
-      p();
+      d();
       return;
     }
-    const h = o - Date.now();
-    h <= 0 ? b().catch((k) => {
-      console.info("Local directory watcher could not resume:", k);
-    }) : S(h * 0.8);
+    const _ = o - Date.now();
+    _ <= 0 ? v().catch((T) => {
+      console.info("Local directory watcher could not resume:", T);
+    }) : k(_ * 0.8);
   };
-  document.addEventListener("visibilitychange", w);
+  document.addEventListener("visibilitychange", m);
   try {
-    await b();
-  } catch (h) {
-    throw f = !0, document.removeEventListener("visibilitychange", w), m(), h;
+    await v();
+  } catch (_) {
+    throw u = !0, document.removeEventListener("visibilitychange", m), p(), _;
   }
   return () => {
-    f || (f = !0, p(), document.removeEventListener("visibilitychange", w), m(), d(a), a = null);
+    u || (u = !0, d(), document.removeEventListener("visibilitychange", m), p(), f(a), a = null);
   };
 }
 async function br(e, t, n) {
@@ -609,8 +609,8 @@ function Sr(e, t) {
   return l("chat_download_exists", { path: e, size: t });
 }
 function Tr(e, t, n, r, a) {
-  const { name: o, size: s, sha256: f } = t;
-  return l("save_chat_image", { id: e, file: { name: o, size: s, sha256: f }, path: n, saveAs: r, folder: a });
+  const { name: o, size: s, sha256: u } = t;
+  return l("save_chat_image", { id: e, file: { name: o, size: s, sha256: u }, path: n, saveAs: r, folder: a });
 }
 function Er(e) {
   return i() || O("local_file_preview") ? l("local_file_preview", { path: e }) : Promise.resolve(e.endsWith(".md") ? { kind: "text", text: `# Fleet storage plan
@@ -629,10 +629,10 @@ function Ar(e) {
 function Lr(e, t, n = !1) {
   return l("local_file_mkdir", { parent: e, name: t, unique: n });
 }
-function Rr(e, t) {
+function Mr(e, t) {
   return l("local_file_rename", { path: e, name: t });
 }
-function Mr(e) {
+function Rr(e) {
   return l("local_file_trash", { paths: e });
 }
 function xr(e, t, n, r = []) {
@@ -686,7 +686,7 @@ async function jr(e) {
   if (!i()) return () => {
   };
   const { listen: t } = await import("./event-BZd9QWXi.js");
-  return X(await t(
+  return ne(await t(
     "allmystuff://file-operations",
     (n) => e(n.payload.operations)
   ));
@@ -710,7 +710,7 @@ async function Gr(e) {
   if (!i()) return () => {
   };
   const { listen: t } = await import("./event-BZd9QWXi.js");
-  return X(await t("allmystuff://fleetfiles-changed", e));
+  return ne(await t("allmystuff://fleetfiles-changed", e));
 }
 function Yr(e, t, n = 128) {
   return l("fleetfiles_version_history", { path: e, cursor: t, limit: n });
@@ -790,7 +790,7 @@ async function pa(e) {
     return window.addEventListener("ams-app-bundle", n), () => window.removeEventListener("ams-app-bundle", n);
   }
   const { listen: t } = await import("./event-BZd9QWXi.js");
-  return X(await t("allmystuff://app-bundle", (n) => e(n.payload)));
+  return ne(await t("allmystuff://app-bundle", (n) => e(n.payload)));
 }
 function ma(e, t) {
   return l(t ? "app_library_apply" : "app_library_snapshot", { scope: e, mutations: t });
@@ -801,7 +801,7 @@ async function wa(e) {
     return window.addEventListener("ams-apps-changed", n), () => window.removeEventListener("ams-apps-changed", n);
   }
   const { listen: t } = await import("./event-BZd9QWXi.js");
-  return X(await t("allmystuff://apps", (n) => e(n.payload.scope)));
+  return ne(await t("allmystuff://apps", (n) => e(n.payload.scope)));
 }
 function ha(e) {
   return i() || O("files_canvas_apply") ? l("files_canvas_apply", { mutations: e }) : Promise.resolve(e.map((t, n) => ({
@@ -813,7 +813,7 @@ async function ya(e) {
   if (!i()) return () => {
   };
   const { listen: t } = await import("./event-BZd9QWXi.js");
-  return X(await t(
+  return ne(await t(
     "allmystuff://files-canvas",
     (n) => e(n.payload.records)
   ));
@@ -836,7 +836,7 @@ async function va(e) {
       console.warn("set window title failed:", t);
     }
 }
-async function g(e, t) {
+async function b(e, t) {
   const n = O(e);
   if (n) return await n(t ?? {});
   if (!i()) return null;
@@ -848,20 +848,20 @@ async function g(e, t) {
   }
 }
 function ga(e) {
-  console.info(e), g("client_log", { line: e });
+  console.info(e), b("client_log", { line: e });
 }
 function ba() {
-  return g("scan_self");
+  return b("scan_self");
 }
-let E;
+let C;
 function ka(e) {
-  return !!E && !E.hasVideoTrack(e);
+  return !!C && !C.hasVideoTrack(e);
 }
 function Sa(e) {
-  E = e;
+  C = e;
 }
 function Ta(e, t, n, r, a, o) {
-  return E ? Promise.resolve(E.connect(e, t, n, a ?? void 0, r, o ?? void 0)) : g("connect_route", {
+  return C ? Promise.resolve(C.connect(e, t, n, a ?? void 0, r, o ?? void 0)) : b("connect_route", {
     from: e,
     to: t,
     media: n,
@@ -871,7 +871,7 @@ function Ta(e, t, n, r, a, o) {
   });
 }
 function Ea(e, t) {
-  return E ? (E.tune(e, t), Promise.resolve(null)) : g("tune_route", {
+  return C ? (C.tune(e, t), Promise.resolve(null)) : b("tune_route", {
     routeId: e,
     maxEdge: t.maxEdge ?? null,
     bitrate: t.bitrate ?? null,
@@ -881,27 +881,27 @@ function Ea(e, t) {
   });
 }
 function Pa(e) {
-  return g("route_dials", { routeId: e });
+  return b("route_dials", { routeId: e });
 }
 function Ca(e, t) {
-  return g("labs_set", { on: e, feature: null });
+  return b("labs_set", { on: e, feature: null });
 }
 function Aa(e) {
-  return E ? (E.refresh(e), Promise.resolve(null)) : g("video_refresh", { routeId: e });
+  return C ? (C.refresh(e), Promise.resolve(null)) : b("video_refresh", { routeId: e });
 }
 function La(e, t, n, r) {
-  return E ? (E.feedback(e, t, n, r), Promise.resolve(null)) : g("video_feedback", {
+  return C ? (C.feedback(e, t, n, r), Promise.resolve(null)) : b("video_feedback", {
     routeId: e,
     recvFps: t,
     decodeFails: n,
     queueDepth: r
   });
 }
-function Ra(e, t = !1) {
-  return E ? (E.disconnect(e, t), Promise.resolve(null)) : g("disconnect_route", { routeId: e, closeApplication: t });
+function Ma(e, t = !1) {
+  return C ? (C.disconnect(e, t), Promise.resolve(null)) : b("disconnect_route", { routeId: e, closeApplication: t });
 }
-function Ma(e) {
-  return g("retain_route", { routeId: e });
+function Ra(e) {
+  return b("retain_route", { routeId: e });
 }
 async function xa(e, t, n, r) {
   if (!i()) return null;
@@ -1013,25 +1013,25 @@ function eo(e) {
   return i() || O("set_public_claims") ? l("set_public_claims", { on: e }) : Promise.resolve(null);
 }
 async function to(e, t, n) {
-  const r = (d, b) => l("phone_pairing", { action: d, code: e, peer: b }), { number: a } = await r("open");
-  let o = !0, s, f;
-  function m() {
+  const r = (f, v) => l("phone_pairing", { action: f, code: e, peer: v }), { number: a } = await r("open");
+  let o = !0, s, u;
+  function p() {
     o && (o = !1, clearTimeout(s), r("cancel").catch(() => {
     }));
   }
-  async function p() {
+  async function d() {
     try {
-      const d = await r("poll");
+      const f = await r("poll");
       if (!o) return;
-      if (f && d?.id !== f) throw Error("The phone changed or disconnected. Scan a new code.");
-      d && !f && (f = d.id, t(d)), s = setTimeout(p, 800);
-    } catch (d) {
-      o && (m(), n(String(d)));
+      if (u && f?.id !== u) throw Error("The phone changed or disconnected. Scan a new code.");
+      f && !u && (u = f.id, t(f)), s = setTimeout(d, 800);
+    } catch (f) {
+      o && (p(), n(String(f)));
     }
   }
-  return p(), { number: a, close: m, async approve(d) {
-    if (!o || !f || d !== f) throw Error("Start pairing again.");
-    o = !1, clearTimeout(s), await r("approve", d);
+  return d(), { number: a, close: p, async approve(f) {
+    if (!o || !u || f !== u) throw Error("Start pairing again.");
+    o = !1, clearTimeout(s), await r("approve", f);
   } };
 }
 async function no(e, t = !1) {
@@ -1056,7 +1056,7 @@ async function so(e) {
   if (!i()) return () => {
   };
   const { listen: t } = await import("./event-BZd9QWXi.js");
-  return X(await t("allmystuff://meshes", (n) => e(n.payload)));
+  return ne(await t("allmystuff://meshes", (n) => e(n.payload)));
 }
 async function co(e) {
   if (!i()) return () => {
@@ -1077,7 +1077,7 @@ async function lo(e) {
   );
 }
 function uo() {
-  return g("session_snapshot");
+  return b("session_snapshot");
 }
 async function fo(e, t, n = !1) {
   if (!i()) return;
@@ -1097,16 +1097,16 @@ function ln() {
   return typeof window > "u" ? null : new URLSearchParams(window.location.search).get("console");
 }
 function ho(e, t) {
-  return E ? (E.input(e, t), Promise.resolve(null)) : g("send_input", { routeId: e, action: t });
+  return C ? (C.input(e, t), Promise.resolve(null)) : b("send_input", { routeId: e, action: t });
 }
 async function yo(e) {
-  if (E) return l("clipboard_paste", { routeId: e });
+  if (C) return l("clipboard_paste", { routeId: e });
   if (!i()) throw new Error("Clipboard passthrough needs the desktop app");
   const { invoke: t } = await import("./core-BGGCaPHL.js").then((n) => n.c);
   await t("clipboard_paste", { routeId: e });
 }
 async function _o(e, t) {
-  if (E) return l("clipboard_drop", { routeId: e, files: t });
+  if (C) return l("clipboard_drop", { routeId: e, files: t });
   if (!i()) throw new Error("File drops need the desktop app");
   const { invoke: n } = await import("./core-BGGCaPHL.js").then((r) => r.c);
   await n("clipboard_drop", { routeId: e, paths: t });
@@ -1124,12 +1124,12 @@ async function vo(e) {
       e({ type: "leave" });
       return;
     }
-    const s = o.position.x / r, f = o.position.y / r;
-    o.type === "over" ? e({ type: "over", x: s, y: f }) : e({ type: o.type, paths: o.paths, x: s, y: f });
+    const s = o.position.x / r, u = o.position.y / r;
+    o.type === "over" ? e({ type: "over", x: s, y: u }) : e({ type: o.type, paths: o.paths, x: s, y: u });
   });
 }
 function go(e) {
-  return E ? l("clipboard_pull", { routeId: e }) : g("clipboard_pull", { routeId: e });
+  return C ? l("clipboard_pull", { routeId: e }) : b("clipboard_pull", { routeId: e });
 }
 function un(e, t, n) {
   if (n < 28) return null;
@@ -1146,36 +1146,36 @@ function un(e, t, n) {
   };
 }
 async function bo(e, t, n) {
-  if (E) return E.watchVideo(e, t);
+  if (C) return C.watchVideo(e, t);
   if (!i()) return () => {
   };
-  const { invoke: r } = await import("./core-BGGCaPHL.js").then((d) => d.c), { listen: a } = await import("./event-BZd9QWXi.js"), o = await r("video_watch", {
+  const { invoke: r } = await import("./core-BGGCaPHL.js").then((f) => f.c), { listen: a } = await import("./event-BZd9QWXi.js"), o = await r("video_watch", {
     routeId: e,
     decode: n?.decode ?? !1,
     decoder: n?.decoder ?? "automatic"
   });
   let s = !1;
-  const f = on(async () => {
-    const d = await r("video_poll", { routeId: e });
-    if (s || !(d instanceof ArrayBuffer)) return;
-    const b = new DataView(d);
-    let S = 0;
-    for (; S + 4 <= d.byteLength; ) {
-      const w = b.getUint32(S, !0);
-      if (S += 4, w === 0 || S + w > d.byteLength) break;
-      const h = un(d, S, w);
-      S += w, h && t(h);
+  const u = on(async () => {
+    const f = await r("video_poll", { routeId: e });
+    if (s || !(f instanceof ArrayBuffer)) return;
+    const v = new DataView(f);
+    let k = 0;
+    for (; k + 4 <= f.byteLength; ) {
+      const m = v.getUint32(k, !0);
+      if (k += 4, m === 0 || k + m > f.byteLength) break;
+      const _ = un(f, k, m);
+      k += m, _ && t(_);
     }
-  }), m = await a("allmystuff://video-ready", (d) => {
-    d.payload === e && f.request();
-  }), p = setInterval(f.request, 16);
+  }), p = await a("allmystuff://video-ready", (f) => {
+    f.payload === e && u.request();
+  }), d = setInterval(u.request, 16);
   return () => {
-    s = !0, f.stop(), clearInterval(p), m(), r("video_unwatch", { routeId: e, token: o }).catch(() => {
+    s = !0, u.stop(), clearInterval(d), p(), r("video_unwatch", { routeId: e, token: o }).catch(() => {
     });
   };
 }
 async function ko(e, t) {
-  if (E) return E.watchStatus(e, t);
+  if (C) return C.watchStatus(e, t);
   if (!i()) return () => {
   };
   const { listen: n } = await import("./event-BZd9QWXi.js"), r = await n(
@@ -1209,45 +1209,45 @@ function Po() {
   return typeof window > "u" ? null : new URLSearchParams(window.location.search).get("attach");
 }
 async function Co(e, t) {
-  if (E) return E.sendTerminal(e, t);
+  if (C) return C.sendTerminal(e, t);
   if (!i()) return;
   const { invoke: n } = await import("./core-BGGCaPHL.js").then((r) => r.c);
   await n("term_send", { routeId: e, event: t });
 }
 async function Ao(e, t) {
-  if (E) return E.watchTerminal(e, t);
+  if (C) return C.watchTerminal(e, t);
   if (!i()) return () => {
   };
-  const { invoke: n } = await import("./core-BGGCaPHL.js").then((d) => d.c), { listen: r } = await import("./event-BZd9QWXi.js"), a = await n("term_watch", { routeId: e });
+  const { invoke: n } = await import("./core-BGGCaPHL.js").then((f) => f.c), { listen: r } = await import("./event-BZd9QWXi.js"), a = await n("term_watch", { routeId: e });
   let o = !1, s = !1;
-  const f = async () => {
+  const u = async () => {
     if (!(o || s)) {
       s = !0;
       try {
-        const d = await n("term_poll", { routeId: e });
-        if (o || !(d instanceof ArrayBuffer)) return;
-        const b = new DataView(d);
-        let S = 0;
-        for (; S + 4 <= d.byteLength; ) {
-          const w = b.getUint32(S, !0);
-          if (S += 4, S + w > d.byteLength) break;
-          w > 0 && t(new Uint8Array(d.slice(S, S + w))), S += w;
+        const f = await n("term_poll", { routeId: e });
+        if (o || !(f instanceof ArrayBuffer)) return;
+        const v = new DataView(f);
+        let k = 0;
+        for (; k + 4 <= f.byteLength; ) {
+          const m = v.getUint32(k, !0);
+          if (k += 4, k + m > f.byteLength) break;
+          m > 0 && t(new Uint8Array(f.slice(k, k + m))), k += m;
         }
       } catch {
       } finally {
         s = !1;
       }
     }
-  }, m = await r("allmystuff://term-ready", (d) => {
-    d.payload === e && f();
-  }), p = setInterval(() => void f(), 50);
-  return f(), () => {
-    o = !0, clearInterval(p), m(), n("term_unwatch", { routeId: e, token: a }).catch(() => {
+  }, p = await r("allmystuff://term-ready", (f) => {
+    f.payload === e && u();
+  }), d = setInterval(() => void u(), 50);
+  return u(), () => {
+    o = !0, clearInterval(d), p(), n("term_unwatch", { routeId: e, token: a }).catch(() => {
     });
   };
 }
 async function Lo(e) {
-  if (E) return E.onTermExit(e);
+  if (C) return C.onTermExit(e);
   if (!i()) return () => {
   };
   const { listen: t } = await import("./event-BZd9QWXi.js");
@@ -1256,8 +1256,8 @@ async function Lo(e) {
     (n) => e(n.payload)
   );
 }
-async function Ro(e) {
-  if (E) return E.onTermResize(e);
+async function Mo(e) {
+  if (C) return C.onTermResize(e);
   if (!i()) return () => {
   };
   const { listen: t } = await import("./event-BZd9QWXi.js");
@@ -1266,11 +1266,11 @@ async function Ro(e) {
     (n) => e(n.payload)
   );
 }
-async function Mo(e) {
-  return E ? (E.requestTerminalSessions(e), null) : g("terminal_sessions", { node: e });
+async function Ro(e) {
+  return C ? (C.requestTerminalSessions(e), null) : b("terminal_sessions", { node: e });
 }
 async function xo(e) {
-  if (E) return E.onTerminalSessions(e);
+  if (C) return C.onTerminalSessions(e);
   if (!i()) return () => {
   };
   const { listen: t } = await import("./event-BZd9QWXi.js");
@@ -1280,7 +1280,7 @@ async function xo(e) {
   );
 }
 async function Do(e) {
-  i() && await g("open_files_window", { node: e });
+  i() && await b("open_files_window", { node: e });
 }
 function Oo() {
   return typeof window > "u" ? null : new URLSearchParams(window.location.search).get("files");
@@ -1297,62 +1297,62 @@ function No() {
   }
 }
 function Fo(e, t) {
-  if (E) {
-    const n = E.connect(e, t, "generic");
+  if (C) {
+    const n = C.connect(e, t, "generic");
     return n ? Promise.resolve(n) : Promise.reject(new Error("File access requires an authorized fleet device."));
   }
   return l("connect_route", { from: e, to: t, media: "generic" });
 }
-let ke;
+let Te;
 function Uo(e) {
-  ke = e;
+  Te = e;
 }
 async function Wo(e, t) {
-  if (ke) return ke.sendEvent(e, t);
+  if (Te) return Te.sendEvent(e, t);
   if (!i()) return;
   const { invoke: n } = await import("./core-BGGCaPHL.js").then((r) => r.c);
   await n("file_send", { routeId: e, event: t });
 }
 async function Bo(e, t) {
-  if (ke) return ke.watch(e, t);
+  if (Te) return Te.watch(e, t);
   if (!i()) return () => {
   };
-  const { invoke: n } = await import("./core-BGGCaPHL.js").then((b) => b.c), { listen: r } = await import("./event-BZd9QWXi.js"), a = await n("file_watch", { routeId: e }), o = new TextDecoder();
-  let s = !1, f = !1;
-  const m = async () => {
-    if (!(s || f)) {
-      f = !0;
+  const { invoke: n } = await import("./core-BGGCaPHL.js").then((v) => v.c), { listen: r } = await import("./event-BZd9QWXi.js"), a = await n("file_watch", { routeId: e }), o = new TextDecoder();
+  let s = !1, u = !1;
+  const p = async () => {
+    if (!(s || u)) {
+      u = !0;
       try {
-        const b = await n("file_poll", { routeId: e });
-        if (s || !(b instanceof ArrayBuffer)) return;
-        const S = new DataView(b);
-        let w = 0;
-        for (; w + 4 <= b.byteLength; ) {
-          const h = S.getUint32(w, !0);
-          if (w += 4, h === 0 || w + h > b.byteLength) break;
+        const v = await n("file_poll", { routeId: e });
+        if (s || !(v instanceof ArrayBuffer)) return;
+        const k = new DataView(v);
+        let m = 0;
+        for (; m + 4 <= v.byteLength; ) {
+          const _ = k.getUint32(m, !0);
+          if (m += 4, _ === 0 || m + _ > v.byteLength) break;
           try {
             t(
               JSON.parse(
-                o.decode(new Uint8Array(b, w, h))
+                o.decode(new Uint8Array(v, m, _))
               )
             );
           } catch {
           }
-          w += h;
+          m += _;
         }
       } catch {
       } finally {
-        f = !1;
+        u = !1;
       }
     }
-  }, p = await r("allmystuff://file-ready", (b) => {
-    b.payload === e && m();
-  }), d = setInterval(() => void m(), 100);
-  return m(), X(() => {
-    s = !0, clearInterval(d);
-    const b = p();
+  }, d = await r("allmystuff://file-ready", (v) => {
+    v.payload === e && p();
+  }), f = setInterval(() => void p(), 100);
+  return p(), ne(() => {
+    s = !0, clearInterval(f);
+    const v = d();
     return n("file_unwatch", { routeId: e, token: a }).catch(() => {
-    }), b;
+    }), v;
   });
 }
 function zo(e) {
@@ -1383,7 +1383,7 @@ async function Ko(e) {
   if (!i()) return () => {
   };
   const { listen: t } = await import("./event-BZd9QWXi.js");
-  return X(await t("allmystuff://file-saved", (n) => e(n.payload)));
+  return ne(await t("allmystuff://file-saved", (n) => e(n.payload)));
 }
 async function qo(e) {
   if (!i()) return () => {
@@ -1455,22 +1455,22 @@ async function Zo(e) {
   );
 }
 async function ei(e, t) {
-  return await g("room_share_files", {
+  return await b("room_share_files", {
     members: e,
     paths: t
   }) ?? [];
 }
 function ti(e, t) {
-  return g("room_set_share_peers", { tokens: e, members: t });
+  return b("room_set_share_peers", { tokens: e, members: t });
 }
 function ni(e) {
-  return g("room_unshare", { tokens: e });
+  return b("room_unshare", { tokens: e });
 }
 function ri(e, t) {
-  return g("room_scope_set", { room: e, members: t });
+  return b("room_scope_set", { room: e, members: t });
 }
 function ai(e) {
-  return g("room_scope_leave", { room: e });
+  return b("room_scope_leave", { room: e });
 }
 async function oi(e = "Share files with the call") {
   if (!i()) return [];
@@ -1535,7 +1535,7 @@ async function fi(e) {
   });
 }
 function di() {
-  return g("owned_roster");
+  return b("owned_roster");
 }
 async function pi(e) {
   if (!i()) return () => {
@@ -1613,7 +1613,7 @@ async function Pi(e) {
   await t("fleet_mfa_disable", { code: e });
 }
 function Ci() {
-  return g("cec_status");
+  return b("cec_status");
 }
 function Ai() {
   return l("agent_skill_integrations");
@@ -1621,10 +1621,10 @@ function Ai() {
 function Li(e) {
   return l("agent_skill_install", { harness: e });
 }
-function Ri() {
-  return g("machine_specs");
+function Mi() {
+  return b("machine_specs");
 }
-function Mi(e, t = "status", n, r) {
+function Ri(e, t = "status", n, r) {
   return l("device_support", { node: e, action: t, technician: n, sessionId: r });
 }
 async function xi(e, t) {
@@ -1638,7 +1638,7 @@ async function Di(e, t) {
   return n("cec_dial_node", { node: e, agentName: t });
 }
 async function Oi() {
-  const e = await g("cec_pending");
+  const e = await b("cec_pending");
   return Array.isArray(e) ? e : null;
 }
 async function Ni(e, t, n, r) {
@@ -1657,15 +1657,15 @@ async function Ui(e) {
   await t("cec_revoke", { tech: e });
 }
 async function Wi() {
-  const e = await g("cec_grants");
+  const e = await b("cec_grants");
   return Array.isArray(e) ? e : null;
 }
 async function Bi() {
-  const e = await g("cec_dialed");
+  const e = await b("cec_dialed");
   return Array.isArray(e) ? e : null;
 }
 async function zi() {
-  await g("cec_cancel_dial");
+  await b("cec_cancel_dial");
 }
 async function Ii(e) {
   !i() && !O("forget_node") || await l("forget_node", { node: e });
@@ -1698,10 +1698,10 @@ async function Ki(e) {
   );
 }
 async function qi(e, t) {
-  return g("cec_chat_send", { peer: e, text: t });
+  return b("cec_chat_send", { peer: e, text: t });
 }
 async function $i(e) {
-  const t = await g("cec_chat_history", {
+  const t = await b("cec_chat_history", {
     peer: e
   });
   return t && Array.isArray(t.messages) ? t.messages : null;
@@ -1716,7 +1716,7 @@ async function Hi(e) {
   );
 }
 async function Gi(e, t) {
-  return await g("room_send", { members: e, message: t }) ?? 0;
+  return await b("room_send", { members: e, message: t }) ?? 0;
 }
 async function Yi(e) {
   if (!i()) return () => {
@@ -1778,7 +1778,7 @@ async function ns(e, t) {
 async function rs() {
   if (!i()) return !1;
   const { getCurrentWindow: e } = await import("./window-BiBi3NFn.js"), t = e(), n = !await t.isFullscreen();
-  return await t.setFullscreen(n), (ln() || dn()?.startsWith("cap:")) && g("record_console_window"), window.dispatchEvent(new Event("allmystuff:window-fullscreen")), n;
+  return await t.setFullscreen(n), (ln() || dn()?.startsWith("cap:")) && b("record_console_window"), window.dispatchEvent(new Event("allmystuff:window-fullscreen")), n;
 }
 async function fn() {
   if (!i()) return document.fullscreenElement != null;
@@ -1803,10 +1803,10 @@ function as(e) {
   };
 }
 async function os(e, t, n = "automatic", r) {
-  return await g("open_video_window", { key: e, title: t, decoder: n, console: r }) === !0;
+  return await b("open_video_window", { key: e, title: t, decoder: n, console: r }) === !0;
 }
 async function is(e) {
-  return await g("saved_console_popouts", { node: e }) ?? [];
+  return await b("saved_console_popouts", { node: e }) ?? [];
 }
 function dn() {
   return typeof window > "u" ? null : new URLSearchParams(window.location.search).get("video");
@@ -1822,7 +1822,7 @@ async function ls(e) {
     import("./event-BZd9QWXi.js"),
     import("./window-BiBi3NFn.js")
   ]);
-  return X(await t("allmystuff://toolbox-opened", () => e(), {
+  return ne(await t("allmystuff://toolbox-opened", () => e(), {
     target: n().label
   }));
 }
@@ -1856,7 +1856,7 @@ function ks() {
   return typeof window > "u" ? !1 : new URLSearchParams(window.location.search).get("cec") === "1";
 }
 async function Ss(e) {
-  i() && await g("open_chat_window", { peer: e });
+  i() && await b("open_chat_window", { peer: e });
 }
 function Ts() {
   return typeof window > "u" ? null : new URLSearchParams(window.location.search).get("chat");
@@ -1876,11 +1876,11 @@ async function Ps(e) {
   );
 }
 async function Cs() {
-  const e = await g("site_scan");
+  const e = await b("site_scan");
   return Array.isArray(e) ? e : null;
 }
 async function As() {
-  const e = await g("site_exposed");
+  const e = await b("site_exposed");
   return e && typeof e == "object" ? e : {};
 }
 async function Ls(e) {
@@ -1888,23 +1888,23 @@ async function Ls(e) {
   const { invoke: t } = await import("./core-BGGCaPHL.js").then((n) => n.c);
   return t("site_set_exposed", { exposed: e });
 }
-function Rs(e, t, n = !0, r = n) {
-  return g("site_map", { node: e, port: t, userInitiated: n, remember: r });
+function Ms(e, t, n = !0, r = n) {
+  return b("site_map", { node: e, port: t, userInitiated: n, remember: r });
 }
-async function Ms(e, t, n = !0) {
+async function Rs(e, t, n = !0) {
   if (!i()) return;
   const { invoke: r } = await import("./core-BGGCaPHL.js").then((a) => a.c);
   await r("site_unmap", { node: e, port: t, forget: n });
 }
 async function xs() {
-  const e = await g("site_mappings");
+  const e = await b("site_mappings");
   return Array.isArray(e) ? e : [];
 }
 function Ds(e) {
-  return g("site_remote_list", { node: e });
+  return b("site_remote_list", { node: e });
 }
 function Os(e, t) {
-  return g("site_remote_set_exposed", { node: e, exposed: t });
+  return b("site_remote_set_exposed", { node: e, exposed: t });
 }
 async function Ns(e) {
   if (!i()) return () => {
@@ -1916,10 +1916,10 @@ async function Ns(e) {
   );
 }
 function Fs() {
-  return g("update_status");
+  return b("update_status");
 }
 function Us() {
-  return g("component_status");
+  return b("component_status");
 }
 async function Ws(e) {
   if (!i()) throw new Error("component repair needs the desktop app");
@@ -1933,10 +1933,10 @@ async function Bs(e) {
   return t("update://checked", (n) => e(n.payload));
 }
 function zs() {
-  return g("update_check");
+  return b("update_check");
 }
 function Is() {
-  return g("update_apply");
+  return b("update_apply");
 }
 async function Vs() {
   if (!i()) return;
@@ -1944,15 +1944,15 @@ async function Vs() {
   await e("update_relaunch");
 }
 function js(e) {
-  return g("update_set_prefs", { prefs: e });
+  return b("update_set_prefs", { prefs: e });
 }
 function Js() {
-  return g("update_latest_version");
+  return b("update_latest_version");
 }
 function Ks() {
-  return g("service_status");
+  return b("service_status");
 }
-async function Te(e) {
+async function Pe(e) {
   if (!i())
     return {
       ok: !1,
@@ -1962,22 +1962,22 @@ async function Te(e) {
   return await t(e);
 }
 function qs() {
-  return Te("service_install");
+  return Pe("service_install");
 }
 function $s() {
-  return Te("service_start");
+  return Pe("service_start");
 }
 function Hs() {
-  return Te("service_stop");
+  return Pe("service_stop");
 }
 function Gs() {
-  return Te("service_restart");
+  return Pe("service_restart");
 }
 function Ys() {
-  return Te("service_uninstall");
+  return Pe("service_uninstall");
 }
 function Qs() {
-  return g("debug_logging_get");
+  return b("debug_logging_get");
 }
 async function Xs(e) {
   if (!i()) return !1;
@@ -1985,10 +1985,10 @@ async function Xs(e) {
   return await t("debug_logging_set", { enabled: e });
 }
 function Zs() {
-  return g("window_behavior_get");
+  return b("window_behavior_get");
 }
 function ec(e) {
-  return g("window_behavior_set", {
+  return b("window_behavior_set", {
     closeToTray: e.close_to_tray,
     minimizeToTray: e.minimize_to_tray,
     startMinimized: e.start_minimized,
@@ -2000,10 +2000,10 @@ function tc(e, t) {
 }
 async function nc(e) {
   const { listen: t } = await import("./event-BZd9QWXi.js");
-  return X(await t("allmystuff://auto-hide-mouse-changed", e));
+  return ne(await t("allmystuff://auto-hide-mouse-changed", e));
 }
 function rc() {
-  return g("autostart_get");
+  return b("autostart_get");
 }
 async function ac(e) {
   if (!i()) return !1;
@@ -2029,14 +2029,14 @@ async function sc(e) {
   if (!i()) return () => {
   };
   const { listen: t } = await import("./event-BZd9QWXi.js");
-  return X(await t("allmystuff://backend-ready", () => e()));
+  return ne(await t("allmystuff://backend-ready", () => e()));
 }
-async function K(e, t) {
+async function q(e, t) {
   return l(e, t);
 }
-const cc = () => K("mesh_identity"), lc = (e) => K("mesh_identity_set_label", { label: e });
+const cc = () => q("mesh_identity"), lc = (e) => q("mesh_identity_set_label", { label: e });
 async function uc() {
-  const e = await K("mesh_networks");
+  const e = await q("mesh_networks");
   return Array.isArray(e?.networks) ? e.networks : [];
 }
 const fc = (e, t) => l("set_performance_foreground", { foreground: e, observedAt: t }), dc = () => l("performance_history"), pc = (e = !1) => l("performance_temperatures", { refreshCpu: e }), mc = () => l("performance_settings"), wc = (e) => l("set_performance_settings", { settings: e }), hc = (e) => l("performance_sampling", { patch: e });
@@ -2091,30 +2091,30 @@ async function Ac(e) {
     { target: "main" }
   );
 }
-const Lc = (e) => K("mesh_network_add", { config: e }), Rc = (e) => K("mesh_network_update", { config: e }), Mc = (e, t, n) => K("device_meshes", { node: e, key: t, enabled: n }), xc = (e) => K("mesh_network_remove", { network: e });
+const Lc = (e) => q("mesh_network_add", { config: e }), Mc = (e) => q("mesh_network_update", { config: e }), Rc = (e, t, n, r) => q("device_meshes", { node: e, key: t, enabled: n, edit: r }), xc = (e) => q("mesh_network_remove", { network: e });
 async function Dc() {
-  const e = await K("disabled_networks");
+  const e = await q("disabled_networks");
   return Array.isArray(e) ? e : [];
 }
-const Oc = (e, t) => K("network_set_enabled", { network: e, enabled: t }), Nc = (e = {}) => K("network_reconnect", {
+const Oc = (e, t) => q("network_set_enabled", { network: e, enabled: t }), Nc = (e = {}) => q("network_reconnect", {
   network: e.network ?? null,
   peer: e.peer ?? null
 });
 async function Fc() {
-  const e = await K(
+  const e = await q(
     "mesh_config_show"
   );
   return Array.isArray(e?.config?.networks) ? e.config.networks : [];
 }
 async function Uc(e) {
-  const t = await K("mesh_roster_list", {
+  const t = await q("mesh_roster_list", {
     network: e
   });
   return Array.isArray(t?.roster) ? t.roster : [];
 }
-const Wc = (e, t, n) => K("mesh_roster_approve", { network: e, deviceId: t, label: n }), Bc = (e, t) => K("mesh_roster_remove", { network: e, deviceId: t });
+const Wc = (e, t, n) => q("mesh_roster_approve", { network: e, deviceId: t, label: n }), Bc = (e, t) => q("mesh_roster_remove", { network: e, deviceId: t });
 async function zc(e) {
-  const t = await K("mesh_peers", { network: e });
+  const t = await q("mesh_peers", { network: e });
   return Array.isArray(t?.peers) ? t.peers : [];
 }
 async function Ic() {
@@ -2163,13 +2163,13 @@ function jc(e) {
 }
 async function Jc(e, t) {
   if (O("mesh_network_export_file"))
-    return K("mesh_network_export_file", { path: e, config: t });
+    return q("mesh_network_export_file", { path: e, config: t });
   if (!i()) return null;
   const { save: n } = await import("./index-CkROt015.js"), r = await n({
     defaultPath: e,
     filters: [{ name: "AllMyStuff network settings", extensions: ["json"] }]
   });
-  return r ? (await K("mesh_network_export_file", {
+  return r ? (await q("mesh_network_export_file", {
     path: r,
     config: t
   }), r) : null;
@@ -2182,9 +2182,9 @@ function mn(e) {
     const o = Wt(a);
     if (!o.size) return a;
     const s = a.replace(/^a=extmap:\d+(?:\/\w+)? http:\/\/www\.ietf\.org\/id\/draft-holmer-rmcat-transport-wide-cc-extensions-01[ \t]*\r?\n/gm, "");
-    return t !== "offer" ? s : s.replace(/^(m=video \S+ \S+ )(.+)/, (f, m, p) => {
-      const d = p.trim().split(/\s+/);
-      return m + [...d.filter((b) => o.has(b)), ...d.filter((b) => !o.has(b))].join(" ");
+    return t !== "offer" ? s : s.replace(/^(m=video \S+ \S+ )(.+)/, (u, p, d) => {
+      const f = d.trim().split(/\s+/);
+      return p + [...f.filter((v) => o.has(v)), ...f.filter((v) => !o.has(v))].join(" ");
     });
   }).join("");
   return { ...e, sdp: r };
@@ -2216,7 +2216,7 @@ async function dt(e, t, n) {
   }
   return n.direction !== "sendrecv" && (n.direction = "sendrecv"), a;
 }
-const pe = () => ({ received: 0, sent: 0 }), he = /* @__PURE__ */ new Map(), qe = /* @__PURE__ */ new Set(), pt = 12e4;
+const we = () => ({ received: 0, sent: 0 }), _e = /* @__PURE__ */ new Map(), qe = /* @__PURE__ */ new Set(), pt = 12e4;
 let re = { status: "idle" }, Ve = 0, mt;
 function $e(e) {
   return {
@@ -2224,27 +2224,27 @@ function $e(e) {
     network_id: e,
     label: e,
     totals: {
-      app: pe(),
-      app_frames: pe(),
-      control: pe(),
-      keepalive: pe(),
-      gossip: pe(),
-      other: pe(),
-      presence: pe(),
-      negotiation: pe()
+      app: we(),
+      app_frames: we(),
+      control: we(),
+      keepalive: we(),
+      gossip: we(),
+      other: we(),
+      presence: we(),
+      negotiation: we()
     }
   };
 }
-function we(e, t, n, r) {
+function ye(e, t, n, r) {
   const a = /^cec-/.test(e) ? "Support" : e.startsWith("amsclaim-") ? "Claiming" : e;
-  let o = he.get(a);
-  if (o || (he.size >= 128 && he.delete(he.keys().next().value), o = $e(a), he.set(a, o)), o.totals[t][n] += r, re.status === "running" && Date.now() < re.endsAt) {
-    let s = re.meshes.find((f) => f.config_id === a);
+  let o = _e.get(a);
+  if (o || (_e.size >= 128 && _e.delete(_e.keys().next().value), o = $e(a), _e.set(a, o)), o.totals[t][n] += r, re.status === "running" && Date.now() < re.endsAt) {
+    let s = re.meshes.find((u) => u.config_id === a);
     s || (s = $e(a), re.meshes.push(s)), s.totals[t][n] += r;
   }
 }
 function Oe(e, t, n) {
-  we(e, t ? "presence" : "negotiation", n, 1);
+  ye(e, t ? "presence" : "negotiation", n, 1);
 }
 function wt(e, t, n, r) {
   switch (t.kind) {
@@ -2252,26 +2252,26 @@ function wt(e, t, n, r) {
     case "rpc":
     case "rpc_response":
     case "ack":
-      we(e, "app", n, r), we(e, "app_frames", n, 1);
+      ye(e, "app", n, r), ye(e, "app_frames", n, 1);
       break;
     case "ping":
     case "pong":
-      we(e, "keepalive", n, r);
+      ye(e, "keepalive", n, r);
       break;
     case "roster_entries":
     case "roster_summary":
     case "roster_request":
     case "network_state":
-      we(e, "gossip", n, r);
+      ye(e, "gossip", n, r);
       break;
     case "hello":
     case "approve":
     case "auth_response":
     case "capabilities_update":
-      we(e, "control", n, r);
+      ye(e, "control", n, r);
       break;
     default:
-      we(e, "other", n, r);
+      ye(e, "other", n, r);
   }
 }
 function wn() {
@@ -2288,12 +2288,12 @@ function Kc(e) {
   };
 }
 function qc(e, t) {
-  const n = new Map(e.map((s) => [s.network_id, s])), r = /* @__PURE__ */ new Set([...n.keys(), ...he.keys()]), a = Array.from(r, (s) => {
-    const f = he.get(s) ?? $e(s), m = {};
-    for (const d of ["app", "control", "keepalive", "gossip", "other"])
-      m[`${d}_rx`] = { bytes: f.totals[d].received }, m[`${d}_tx`] = { bytes: f.totals[d].sent };
-    const p = n.get(s);
-    return { config_id: s, network_id: s, label: p?.label ?? f.label, traffic: m };
+  const n = new Map(e.map((s) => [s.network_id, s])), r = /* @__PURE__ */ new Set([...n.keys(), ..._e.keys()]), a = Array.from(r, (s) => {
+    const u = _e.get(s) ?? $e(s), p = {};
+    for (const f of ["app", "control", "keepalive", "gossip", "other"])
+      p[`${f}_rx`] = { bytes: u.totals[f].received }, p[`${f}_tx`] = { bytes: u.totals[f].sent };
+    const d = n.get(s);
+    return { config_id: s, network_id: s, label: d?.label ?? u.label, traffic: p };
   }), o = Date.now();
   return { time: o, sampledAt: o, intervalMs: t, networks: a, sample: null };
 }
@@ -2303,277 +2303,277 @@ function _t(e) {
   if (!t) throw new Error("The peer channel has no DTLS fingerprint.");
   return t;
 }
-function G(e) {
+function Z(e) {
   return typeof e == "string" ? e.trim().slice(0, 96) : "";
 }
 function vt(e) {
   if (!(typeof e?.os != "string" || typeof e.cpu != "string" || !Number.isSafeInteger(e.ram_bytes) || e.ram_bytes < 0 || !Number.isSafeInteger(e.device_count) || e.device_count < 0))
     return {
-      os: G(e.os),
-      cpu: G(e.cpu),
+      os: Z(e.os),
+      cpu: Z(e.cpu),
       ram_bytes: e.ram_bytes,
       device_count: e.device_count,
-      product: G(e.product)
+      product: Z(e.product)
     };
 }
-function _n({ core: e, mesh: t, identity: n, boot: r, peerId: a, iceServers: o, direct: s, onDevice: f, onLatency: m, onChannel: p, onMeshFrame: d, onClose: b, initiate: S = !1, governance: w = !1, denial: h }) {
-  const k = be(crypto.getRandomValues(new Uint8Array(32)));
-  let P = new e.BrowserHandshake(n.id, a, k), _;
+function _n({ core: e, mesh: t, identity: n, boot: r, peerId: a, iceServers: o, direct: s, onDevice: u, onLatency: p, onChannel: d, onMeshFrame: f, onClose: v, initiate: k = !1, governance: m = !1, denial: _ }) {
+  const T = Se(crypto.getRandomValues(new Uint8Array(32)));
+  let S = new e.BrowserHandshake(n.id, a, T), g;
   try {
-    _ = new RTCPeerConnection({ iceServers: o });
+    g = new RTCPeerConnection({ iceServers: o });
   } catch (c) {
-    throw P.free(), c;
+    throw S.free(), c;
   }
-  const x = /* @__PURE__ */ new Map();
-  function W(c, y) {
-    const T = c === "video" ? "video/h264" : "audio/opus", C = globalThis.RTCRtpReceiver?.getCapabilities?.(c)?.codecs?.filter(($) => $.mimeType.toLowerCase() === T && (c !== "video" || /packetization-mode=1/.test($.sdpFmtpLine ?? "")));
-    if (!(!C?.length || !_.addTransceiver))
+  const P = /* @__PURE__ */ new Map();
+  function V(c, y) {
+    const E = c === "video" ? "video/h264" : "audio/opus", A = globalThis.RTCRtpReceiver?.getCapabilities?.(c)?.codecs?.filter((Q) => Q.mimeType.toLowerCase() === E && (c !== "video" || /packetization-mode=1/.test(Q.sdpFmtpLine ?? "")));
+    if (!(!A?.length || !g.addTransceiver))
       try {
-        const $ = y ?? _.addTransceiver(c, { direction: "sendrecv" });
-        y && ($.direction = "sendrecv"), x.set(c, $), $.setCodecPreferences?.(C);
+        const Q = y ?? g.addTransceiver(c, { direction: "sendrecv" });
+        y && (Q.direction = "sendrecv"), P.set(c, Q), Q.setCodecPreferences?.(A);
       } catch {
       }
   }
-  function B(c, y) {
-    const T = y === void 0 || y === 0 ? x.get(c) : _.getTransceivers().filter((de) => de.receiver.track.kind === c)[y];
-    if (!R || u || te === "browser" && y === void 0 || !T?.currentDirection?.includes("recv")) return;
-    const C = T.receiver, $ = c === "video" ? "video/h264" : "audio/opus";
-    if (C.track.readyState === "live" && C.getParameters?.()?.codecs?.some((de) => de.mimeType.toLowerCase() === $)) return C;
+  function W(c, y) {
+    const E = y === void 0 || y === 0 ? P.get(c) : g.getTransceivers().filter((me) => me.receiver.track.kind === c)[y];
+    if (!L || M || I === "browser" && y === void 0 || !E?.currentDirection?.includes("recv")) return;
+    const A = E.receiver, Q = c === "video" ? "video/h264" : "audio/opus";
+    if (A.track.readyState === "live" && A.getParameters?.()?.codecs?.some((me) => me.mimeType.toLowerCase() === Q)) return A;
   }
-  const V = be(crypto.getRandomValues(new Uint8Array(4))).slice(0, 6), N = [];
-  let L, q, U;
-  const Z = /* @__PURE__ */ new Set(), se = e.mesh_candidate_limit();
-  let F, u = !1, v = !1, A, J = !1, R = !1, D = "", H = "", ee = "", M = "", z = !1, te, Y, le, ue, _e, ye = [], ve = [], ae, Ee, I = 0, Q = Promise.resolve(), ce = Promise.resolve();
-  const oe = performance.now() + e.mesh_open_timeout_ms();
-  let ne;
-  function Pe() {
-    if (clearTimeout(ne), u || F?.readyState === "open") return;
-    const c = performance.now(), y = U !== void 0 && !_.remoteDescription ? U + e.mesh_replay_ms() : oe;
-    ne = setTimeout(() => {
-      if (!(u || F?.readyState === "open")) {
-        if (performance.now() >= oe) return j();
-        ce = ce.then(Qe).catch(() => j());
+  const j = Se(crypto.getRandomValues(new Uint8Array(4))).slice(0, 6), R = [];
+  let N, B, J;
+  const z = /* @__PURE__ */ new Set(), ae = e.mesh_candidate_limit();
+  let D, M = !1, w = !1, h, U = !1, L = !1, $ = "", F = "", H = "", ee = "", x = !1, I, X, se, ue, fe, ge = [], ve = [], oe, be, de = 0, G = Promise.resolve(), Y = Promise.resolve();
+  const ce = performance.now() + e.mesh_open_timeout_ms();
+  let te;
+  function le() {
+    if (clearTimeout(te), M || D?.readyState === "open") return;
+    const c = performance.now(), y = J !== void 0 && !g.remoteDescription ? J + e.mesh_replay_ms() : ce;
+    te = setTimeout(() => {
+      if (!(M || D?.readyState === "open")) {
+        if (performance.now() >= ce) return K();
+        Y = Y.then(Qe).catch(() => K());
       }
-    }, Math.max(1, Math.ceil(Math.min(oe, y) - c)));
+    }, Math.max(1, Math.ceil(Math.min(ce, y) - c)));
   }
   async function Qe() {
-    if (u || performance.now() >= oe) return j();
-    U !== void 0 && _.signalingState === "have-local-offer" && e.mesh_replay_due(performance.now() - U, !!_.remoteDescription, F?.readyState === "open") && (U = performance.now(), await s("offer", { offer_id: L, sdp: _.localDescription.sdp })), Pe();
+    if (M || performance.now() >= ce) return K();
+    J !== void 0 && g.signalingState === "have-local-offer" && e.mesh_replay_due(performance.now() - J, !!g.remoteDescription, D?.readyState === "open") && (J = performance.now(), await s("offer", { offer_id: N, sdp: g.localDescription.sdp })), le();
   }
-  Pe();
-  function j(c = !1) {
-    if (!u) {
-      if (u = !0, P?.free(), P = void 0, A?.free(), A = void 0, clearTimeout(ne), clearInterval(Ee), Ce(new Error("The device disconnected.")), c === !0 && F?.readyState === "open") {
-        const y = setTimeout(() => _.close(), 1e3);
-        F.addEventListener("close", () => {
-          clearTimeout(y), _.close();
-        }, { once: !0 }), F.close();
-      } else _.close();
-      b({ unanswered: !c && U !== void 0 && !_.remoteDescription });
+  le();
+  function K(c = !1) {
+    if (!M) {
+      if (M = !0, S?.free(), S = void 0, h?.free(), h = void 0, clearTimeout(te), clearInterval(be), Ce(new Error("The device disconnected.")), c === !0 && D?.readyState === "open") {
+        const y = setTimeout(() => g.close(), 1e3);
+        D.addEventListener("close", () => {
+          clearTimeout(y), g.close();
+        }, { once: !0 }), D.close();
+      } else g.close();
+      v({ unanswered: !c && J !== void 0 && !g.remoteDescription });
     }
   }
-  function fe(c) {
-    if (F?.readyState !== "open") throw new Error("The peer channel is closed.");
+  function pe(c) {
+    if (D?.readyState !== "open") throw new Error("The peer channel is closed.");
     const y = ht.encode(JSON.stringify(c));
-    A ? Ue(A.seal(y)) : F.send(y), t && wt(t, c, "sent", y.byteLength);
+    h ? Ue(h.seal(y)) : D.send(y), t && wt(t, c, "sent", y.byteLength);
   }
   function Ue(c) {
-    for (; c && (F.send(c), !(c.byteLength < 65535)); )
-      c = A.flight();
+    for (; c && (D.send(c), !(c.byteLength < 65535)); )
+      c = h.flight();
   }
   function Xe() {
-    v = !0;
-    const c = h?.(a);
+    w = !0;
+    const c = _?.(a);
     if (c) {
-      fe(c), j(!0);
+      pe(c), K(!0);
       return;
     }
-    fe({ kind: "approve" }), tt();
+    pe({ kind: "approve" }), tt();
   }
   let Ze;
   function We() {
-    f({ id: a, dataProtection: A ? "hybrid_tls" : "classical", name: D, hostname: H, appVersion: ee, os: M, app: z, runtime: te, presence: Ze, summary: Y, owner: le, fleetName: ue, fleetOwner: _e, capabilities: ye, features: ve });
+    u({ id: a, dataProtection: h ? "hybrid_tls" : "classical", name: $, hostname: F, appVersion: H, os: ee, app: x, runtime: I, presence: Ze, summary: X, owner: se, fleetName: ue, fleetOwner: fe, capabilities: ge, features: ve });
   }
   function Ce(c) {
-    if (!ae) return;
-    const { start: y, timer: T, resolve: C, reject: $ } = ae;
-    if (clearTimeout(T), ae = void 0, c) {
-      $(c);
+    if (!oe) return;
+    const { start: y, timer: E, resolve: A, reject: Q } = oe;
+    if (clearTimeout(E), oe = void 0, c) {
+      Q(c);
       return;
     }
-    const de = Math.max(1, Math.round(performance.now() - y));
-    m?.(a, de), C(de);
+    const me = Math.max(1, Math.round(performance.now() - y));
+    p?.(a, me), A(me);
   }
   function Ae() {
-    if (!R || u) return Promise.reject(new Error("The device is offline."));
-    if (ae) return ae.result;
+    if (!L || M) return Promise.reject(new Error("The device is offline."));
+    if (oe) return oe.result;
     const c = Date.now(), y = {
       t: c,
       start: performance.now(),
       timer: setTimeout(() => Ce(new Error("No reply from the device.")), 5e3)
     };
-    y.result = new Promise((T, C) => Object.assign(y, { resolve: T, reject: C })), ae = y;
+    y.result = new Promise((E, A) => Object.assign(y, { resolve: E, reject: A })), oe = y;
     try {
-      fe({ kind: "ping", t: c });
+      pe({ kind: "ping", t: c });
     } catch {
-      j();
+      K();
     }
     return y.result;
   }
   let et = n.capabilities;
   function Be(c = et) {
-    if (et = c, !R || u) return;
-    const y = n.screenFor?.(a), T = y ? [...c ?? [], y] : c;
+    if (et = c, !L || M) return;
+    const y = n.screenFor?.(a), E = y ? [...c ?? [], y] : c;
     try {
-      const C = Lt({ ...n, capabilities: T }, r);
-      B("audio", 0) && C.payload.features.push("room-opus-v1"), fe(C);
+      const A = Lt({ ...n, capabilities: E }, r);
+      W("audio", 0) && A.payload.features.push("room-opus-v1"), pe(A);
     } catch {
-      j();
+      K();
     }
   }
   function tt() {
-    if (R || !v || !J) return;
-    R = !0, clearTimeout(ne), I = performance.now();
-    let c = I;
-    Ee = setInterval(() => {
-      const y = performance.now(), T = e.mesh_wake_gap(y - c);
-      if (c = y, !u)
-        if (T) {
+    if (L || !w || !U) return;
+    L = !0, clearTimeout(te), de = performance.now();
+    let c = de;
+    be = setInterval(() => {
+      const y = performance.now(), E = e.mesh_wake_gap(y - c);
+      if (c = y, !M)
+        if (E) {
           Ce(new Error("The browser resumed during the probe."));
-          const C = I;
+          const A = de;
           Ae().catch(() => {
-            !u && I === C && e.mesh_peer_timed_out(performance.now() - C) && j();
+            !M && de === A && e.mesh_peer_timed_out(performance.now() - A) && K();
           });
-        } else e.mesh_peer_timed_out(y - I) ? j() : Ae().catch(() => {
+        } else e.mesh_peer_timed_out(y - de) ? K() : Ae().catch(() => {
         });
     }, e.mesh_heartbeat_ms()), We(), Be(), Ae().catch(() => {
     });
   }
   function nt(c) {
-    Array.isArray(c?.tags) && c.tags.includes(kt) && (z = !0, te = c.extra?.runtime === "browser" ? "browser" : void 0, ee = G(c.app_version), Y = vt(c.extra?.summary) ?? Y, M = G(c.extra?.summary?.os) || M);
+    Array.isArray(c?.tags) && c.tags.includes(kt) && (x = !0, I = c.extra?.runtime === "browser" ? "browser" : void 0, H = Z(c.app_version), X = vt(c.extra?.summary) ?? X, ee = Z(c.extra?.summary?.os) || ee);
   }
   async function Bt(c) {
-    if (u || typeof c != "string" && !(c instanceof ArrayBuffer)) return;
+    if (M || typeof c != "string" && !(c instanceof ArrayBuffer)) return;
     if ((c.byteLength ?? c.length) > 65535) throw new Error("Oversize mesh packet.");
-    if (A) {
+    if (h) {
       if (typeof c == "string") throw new Error("Unprotected mesh frame.");
-      if (c = A.open(new Uint8Array(c)), Ue(A.flight()), !v && A.ready() && Xe(), !c || u) return;
+      if (c = h.open(new Uint8Array(c)), Ue(h.flight()), !w && h.ready() && Xe(), !c || M) return;
     }
     const y = JSON.parse(typeof c == "string" ? c : yn.decode(c));
-    switch (t && y && wt(t, y, "received", typeof c == "string" ? ht.encode(c).byteLength : c.byteLength), R && (I = performance.now()), y.kind) {
+    switch (t && y && wt(t, y, "received", typeof c == "string" ? ht.encode(c).byteLength : c.byteLength), L && (de = performance.now()), y.kind) {
       case "hello": {
-        if (!P) throw new Error("Unexpected hello.");
-        const T = new Uint8Array(await crypto.subtle.exportKey("pkcs8", n.privateKey));
+        if (!S) throw new Error("Unexpected hello.");
+        const E = new Uint8Array(await crypto.subtle.exportKey("pkcs8", n.privateKey));
         try {
-          if (u) return;
-          const C = P.answer(JSON.stringify(y), _t(_.localDescription), T);
-          D = G(y.label), nt(y.capabilities), fe(JSON.parse(C));
+          if (M) return;
+          const A = S.answer(JSON.stringify(y), _t(g.localDescription), E);
+          $ = Z(y.label), nt(y.capabilities), pe(JSON.parse(A));
         } finally {
-          T.fill(0);
+          E.fill(0);
         }
         break;
       }
       case "auth_response": {
-        if (!P) throw new Error("Unexpected authentication response.");
-        if (A = P.verify(
+        if (!S) throw new Error("Unexpected authentication response.");
+        if (h = S.verify(
           JSON.stringify(y),
-          _t(_.remoteDescription),
-          _.localDescription.type === "offer"
-        ), P.free(), P = void 0, !A) {
+          _t(g.remoteDescription),
+          g.localDescription.type === "offer"
+        ), S.free(), S = void 0, !h) {
           Xe();
           break;
         }
-        J = !1, Ue(A.flight());
+        U = !1, Ue(h.flight());
         break;
       }
       case "approve":
-        J = !0, tt();
+        U = !0, tt();
         break;
       case "deny":
-        v && d?.(a, y), j();
+        w && f?.(a, y), K();
         break;
       case "ping":
-        R && Number.isSafeInteger(y.t) && fe({ kind: "pong", t: y.t });
+        L && Number.isSafeInteger(y.t) && pe({ kind: "pong", t: y.t });
         break;
       case "pong":
-        R && ae?.t === y.t && Ce();
+        L && oe?.t === y.t && Ce();
         break;
       case "capabilities_update":
-        R && (nt(y.capabilities), We());
+        L && (nt(y.capabilities), We());
         break;
       case "channel": {
-        const T = y.payload;
-        R && y.channel === Ge && typeof T?.node == "string" && T.node.split("-")[0] === a ? (Ze = T, D = G(T.label) || D, H = G(T.hostname), M = G(T.summary?.os) || M, z = !0, ee = G(T.version) || ee, Y = vt(T.summary) ?? Y, le = G(T.owner) || void 0, ue = G(T.fleet_name) || void 0, _e = G(T.fleet_owner) || void 0, ye = (Array.isArray(T.capabilities) ? T.capabilities : []).filter((C) => typeof C?.id == "string" && typeof C.node == "string" && typeof C.label == "string" && typeof C.origin == "string" && C.node.split("-")[0] === a && C.id.split(":")[0].split("-")[0] === a && ["display", "input", "video", "audio"].includes(C.media) && ["source", "sink", "duplex"].includes(C.flow)), ve = (Array.isArray(T.features) ? T.features : []).filter((C) => typeof C == "string"), We()) : R && y.channel === "allmystuff/control/v1" && T?.t === "profile_request" ? Be() : R && typeof y.channel == "string" && p?.(a, y.channel, y.payload);
+        const E = y.payload;
+        L && y.channel === Ge && typeof E?.node == "string" && E.node.split("-")[0] === a ? (Ze = E, $ = Z(E.label) || $, F = Z(E.hostname), ee = Z(E.summary?.os) || ee, x = !0, H = Z(E.version) || H, X = vt(E.summary) ?? X, se = Z(E.owner) || void 0, ue = Z(E.fleet_name) || void 0, fe = Z(E.fleet_owner) || void 0, ge = (Array.isArray(E.capabilities) ? E.capabilities : []).filter((A) => typeof A?.id == "string" && typeof A.node == "string" && typeof A.label == "string" && typeof A.origin == "string" && A.node.split("-")[0] === a && A.id.split(":")[0].split("-")[0] === a && ["display", "input", "video", "audio"].includes(A.media) && ["source", "sink", "duplex"].includes(A.flow)), ve = (Array.isArray(E.features) ? E.features : []).filter((A) => typeof A == "string"), We()) : L && y.channel === "allmystuff/control/v1" && E?.t === "profile_request" ? Be() : L && typeof y.channel == "string" && d?.(a, y.channel, y.payload);
         break;
       }
       default:
-        R && d?.(a, y);
+        L && f?.(a, y);
     }
   }
   function rt(c) {
-    if (F || c.label !== yt) {
+    if (D || c.label !== yt) {
       c.close();
       return;
     }
-    F = c, F.binaryType = "arraybuffer", F.addEventListener("open", () => {
-      if (!u) {
-        clearTimeout(ne), ne = setTimeout(j, e.mesh_handshake_timeout_ms());
+    D = c, D.binaryType = "arraybuffer", D.addEventListener("open", () => {
+      if (!M) {
+        clearTimeout(te), te = setTimeout(K, e.mesh_handshake_timeout_ms());
         try {
-          fe(JSON.parse(P.hello(n.name ?? "", V, JSON.stringify(Et), w)));
+          pe(JSON.parse(S.hello(n.name ?? "", j, JSON.stringify(Et), m)));
         } catch {
-          j();
+          K();
         }
       }
-    }), F.addEventListener("message", (y) => {
-      Q = Q.then(() => Bt(y.data)).catch(j);
-    }), F.addEventListener("close", j), F.addEventListener("error", j);
+    }), D.addEventListener("message", (y) => {
+      G = G.then(() => Bt(y.data)).catch(K);
+    }), D.addEventListener("close", K), D.addEventListener("error", K);
   }
   async function at(c) {
-    await _.setRemoteDescription(mn(c));
-    for (const y of N.splice(0)) await _.addIceCandidate(y).catch(() => {
+    await g.setRemoteDescription(mn(c));
+    for (const y of R.splice(0)) await g.addIceCandidate(y).catch(() => {
     });
   }
   async function zt(c) {
-    if (!q || c.offer_id !== L || R || _.localDescription?.type !== "answer" || _.signalingState !== "stable" || !e.mesh_same_offer_generation(q, c.sdp)) return;
-    const y = c.sdp.split(/^m=/m), T = y.shift();
-    for (const [C, $] of y.entries()) {
-      const de = $.match(/^a=mid:(\S+)/m)?.[1], ot = $.match(/^a=ice-ufrag:(\S+)/m)?.[1] ?? T.match(/^a=ice-ufrag:(\S+)/m)?.[1];
-      for (const Vt of $.matchAll(/^a=(candidate:[^\r\n]+)/gm)) {
-        if (u || Z.size >= se) break;
-        const ze = Vt[1], it = C + "/" + ze, st = ze.match(/\bufrag\s+(\S+)/)?.[1];
-        Z.has(it) || st && st !== ot || (Z.add(it), await _.addIceCandidate({ candidate: ze, sdpMid: de, sdpMLineIndex: C, usernameFragment: ot }).catch(() => {
+    if (!B || c.offer_id !== N || L || g.localDescription?.type !== "answer" || g.signalingState !== "stable" || !e.mesh_same_offer_generation(B, c.sdp)) return;
+    const y = c.sdp.split(/^m=/m), E = y.shift();
+    for (const [A, Q] of y.entries()) {
+      const me = Q.match(/^a=mid:(\S+)/m)?.[1], ot = Q.match(/^a=ice-ufrag:(\S+)/m)?.[1] ?? E.match(/^a=ice-ufrag:(\S+)/m)?.[1];
+      for (const Vt of Q.matchAll(/^a=(candidate:[^\r\n]+)/gm)) {
+        if (M || z.size >= ae) break;
+        const ze = Vt[1], it = A + "/" + ze, st = ze.match(/\bufrag\s+(\S+)/)?.[1];
+        z.has(it) || st && st !== ot || (z.add(it), await g.addIceCandidate({ candidate: ze, sdpMid: me, sdpMLineIndex: A, usernameFragment: ot }).catch(() => {
         }));
       }
     }
-    !u && !R && await s("answer", { offer_id: L, sdp: _.localDescription.sdp });
+    !M && !L && await s("answer", { offer_id: N, sdp: g.localDescription.sdp });
   }
   async function It(c) {
-    if (!u)
+    if (!M)
       switch (c.kind) {
         case "announce":
-          if (L) {
-            U !== void 0 && !_.remoteDescription && await Qe();
+          if (N) {
+            J !== void 0 && !g.remoteDescription && await Qe();
             break;
           }
-          if (!S && n.id >= a) break;
-          if (L = crypto.randomUUID(), W("video"), W("audio"), rt(_.createDataChannel(yt)), await _.setLocalDescription(await dt(_, "offer", x.get("video"))), u) return;
-          U = performance.now(), Pe(), await s("offer", { offer_id: L, sdp: _.localDescription.sdp });
+          if (!k && n.id >= a) break;
+          if (N = crypto.randomUUID(), V("video"), V("audio"), rt(g.createDataChannel(yt)), await g.setLocalDescription(await dt(g, "offer", P.get("video"))), M) return;
+          J = performance.now(), le(), await s("offer", { offer_id: N, sdp: g.localDescription.sdp });
           break;
         case "offer":
           if (!c.offer_id || typeof c.offer_id != "string" || typeof c.sdp != "string") break;
-          if (L) {
+          if (N) {
             await zt(c);
             break;
           }
-          L = c.offer_id, await at({ type: "offer", sdp: c.sdp }), q = c.sdp;
-          for (const y of _.getTransceivers?.() ?? []) {
-            const T = y.receiver.track.kind;
-            x.has(T) || W(T, y);
+          N = c.offer_id, await at({ type: "offer", sdp: c.sdp }), B = c.sdp;
+          for (const y of g.getTransceivers?.() ?? []) {
+            const E = y.receiver.track.kind;
+            P.has(E) || V(E, y);
           }
-          await _.setLocalDescription(await dt(_, "answer", x.get("video"))), u || await s("answer", { offer_id: L, sdp: _.localDescription.sdp });
+          await g.setLocalDescription(await dt(g, "answer", P.get("video"))), M || await s("answer", { offer_id: N, sdp: g.localDescription.sdp });
           break;
         case "answer":
-          L === c.offer_id && _.signalingState === "have-local-offer" && (await at({ type: "answer", sdp: c.sdp }), Pe());
+          N === c.offer_id && g.signalingState === "have-local-offer" && (await at({ type: "answer", sdp: c.sdp }), le());
           break;
         case "candidate": {
           if (typeof c.candidate != "string") break;
@@ -2583,227 +2583,227 @@ function _n({ core: e, mesh: t, identity: n, boot: r, peerId: a, iceServers: o, 
             sdpMLineIndex: c.sdp_mline_index,
             usernameFragment: c.username_fragment
           };
-          _.remoteDescription ? await _.addIceCandidate(y).catch(() => {
-          }) : N.length < se && N.push(y);
+          g.remoteDescription ? await g.addIceCandidate(y).catch(() => {
+          }) : R.length < ae && R.push(y);
           break;
         }
       }
   }
-  return _.addEventListener("datachannel", (c) => rt(c.channel)), _.addEventListener("icecandidate", ({ candidate: c }) => {
-    !u && c && s("candidate", {
+  return g.addEventListener("datachannel", (c) => rt(c.channel)), g.addEventListener("icecandidate", ({ candidate: c }) => {
+    !M && c && s("candidate", {
       candidate: c.candidate,
       sdp_mid: c.sdpMid,
       sdp_mline_index: c.sdpMLineIndex,
       username_fragment: c.usernameFragment
     });
-  }), _.addEventListener("connectionstatechange", () => {
-    _.connectionState === "failed" && j();
+  }), g.addEventListener("connectionstatechange", () => {
+    g.connectionState === "failed" && K();
   }), {
     // The lower ID owns a crossed initial dial. Replacement is limited
     // to initial setup and must never evict a working channel.
     supersededBy(c) {
-      return u || c.kind !== "offer" || typeof c.offer_id != "string" || !c.offer_id || c.offer_id === L || typeof c.sdp != "string" || !e.mesh_same_offer_generation(c.sdp, c.sdp) ? !1 : e.mesh_yield_initial(n.id, a, !!L, !!_.remoteDescription, F?.readyState === "open") || _.remoteDescription?.type === "offer" && !F && (_.connectionState === "new" || _.connectionState === "connecting");
+      return M || c.kind !== "offer" || typeof c.offer_id != "string" || !c.offer_id || c.offer_id === N || typeof c.sdp != "string" || !e.mesh_same_offer_generation(c.sdp, c.sdp) ? !1 : e.mesh_yield_initial(n.id, a, !!N, !!g.remoteDescription, D?.readyState === "open") || g.remoteDescription?.type === "offer" && !D && (g.connectionState === "new" || g.connectionState === "connecting");
     },
     handle(c) {
-      ce = ce.then(() => It(c)).catch(j);
+      Y = Y.then(() => It(c)).catch(K);
     },
-    close: j,
+    close: K,
     ping: Ae,
     publishPresence: Be,
-    receiver: B,
+    receiver: W,
     callSender(c) {
-      const y = x.get(c);
-      if (!R || u || !y?.currentDirection?.includes("send")) return;
-      const T = c === "video" ? "video/h264" : "audio/opus", C = y.sender.getParameters?.()?.codecs?.[0];
-      if (C?.mimeType.toLowerCase() === T && (c !== "video" || /packetization-mode=1/.test(C.sdpFmtpLine ?? ""))) return y.sender;
+      const y = P.get(c);
+      if (!L || M || !y?.currentDirection?.includes("send")) return;
+      const E = c === "video" ? "video/h264" : "audio/opus", A = y.sender.getParameters?.()?.codecs?.[0];
+      if (A?.mimeType.toLowerCase() === E && (c !== "video" || /packetization-mode=1/.test(A.sdpFmtpLine ?? ""))) return y.sender;
     },
     canSendMedia() {
-      return R && !u && F.readyState === "open" && F.bufferedAmount <= 65536;
+      return L && !M && D.readyState === "open" && D.bufferedAmount <= 65536;
     },
     sendChannel(c, y) {
       return this.sendMeshFrame({ kind: "channel", channel: c, payload: y });
     },
     sendMeshFrame(c) {
-      if (!R || u) return !1;
+      if (!L || M) return !1;
       try {
-        return fe(c), !0;
+        return pe(c), !0;
       } catch {
-        return j(), !1;
+        return K(), !1;
       }
     }
   };
 }
 function vn({ identity: e, signal: t, onMessage: n, onRetry: r, onAdmitted: a }) {
   const o = "Can't reach ams.local. Check local network permission and keep an AMS computer on this network.";
-  return new Promise((s, f) => {
-    let m, p, d, b = !1, S = !1, w = 0;
-    function h(x) {
-      !S || m?.readyState !== WebSocket.OPEN || t.aborted || (m.send(JSON.stringify(x)), Oe(Re, x.kind === "announce", "sent"));
+  return new Promise((s, u) => {
+    let p, d, f, v = !1, k = !1, m = 0;
+    function _(P) {
+      !k || p?.readyState !== WebSocket.OPEN || t.aborted || (p.send(JSON.stringify(P)), Oe(Me, P.kind === "announce", "sent"));
     }
-    const k = {
-      announce: () => h({ kind: "announce" }),
-      direct: (x, W, B) => h({ ...B, to: x, kind: W })
+    const T = {
+      announce: () => _({ kind: "announce" }),
+      direct: (P, V, W) => _({ ...W, to: P, kind: V })
     };
-    function P() {
-      clearTimeout(p), clearTimeout(d), m?.close(), m = void 0, b || f(new Error(o));
+    function S() {
+      clearTimeout(d), clearTimeout(f), p?.close(), p = void 0, v || u(new Error(o));
     }
-    function _() {
-      if (t.aborted) return P();
-      let x;
-      function W() {
-        if (!(t.aborted || x !== m)) {
-          if (m = void 0, clearTimeout(p), x?.close(), !b && w >= 2) return P();
-          S && r?.("Reconnecting to ams.local…"), S = !1, d = setTimeout(_, Math.min(1e3 * 2 ** Math.min(w++, 4), 15e3));
+    function g() {
+      if (t.aborted) return S();
+      let P;
+      function V() {
+        if (!(t.aborted || P !== p)) {
+          if (p = void 0, clearTimeout(d), P?.close(), !v && m >= 2) return S();
+          k && r?.("Reconnecting to ams.local…"), k = !1, f = setTimeout(g, Math.min(1e3 * 2 ** Math.min(m++, 4), 15e3));
         }
       }
       try {
-        x = m = new WebSocket("ws://ams.local:47837/ams/local/v1");
+        P = p = new WebSocket("ws://ams.local:47837/ams/local/v1");
       } catch {
-        return W();
+        return V();
       }
-      p = setTimeout(W, 6500), x.onclose = x.onerror = W;
-      let B = "challenge";
-      x.onmessage = async (V) => {
-        if (!(t.aborted || x !== m || typeof V.data != "string" || V.data.length > 65536))
+      d = setTimeout(V, 6500), P.onclose = P.onerror = V;
+      let W = "challenge";
+      P.onmessage = async (j) => {
+        if (!(t.aborted || P !== p || typeof j.data != "string" || j.data.length > 65536))
           try {
-            const N = JSON.parse(V.data);
-            if (B === "challenge") {
-              lt(N.challenge, 32), B = "signing";
-              const L = new TextEncoder().encode("allmystuff/local-discovery/v1|" + N.challenge + "|" + e.id), q = new Uint8Array(await crypto.subtle.sign("Ed25519", e.privateKey, L));
-              if (x !== m || t.aborted) return;
-              x.send(JSON.stringify({ device: e.id, signature: be(q) })), B = "admission";
-            } else if (S) {
-              if (N.from === e.id || !["announce", "offer", "answer", "candidate"].includes(N.kind) || N.kind !== "announce" && N.peer_id !== N.from) return;
-              lt(N.from, 32), Oe(Re, N.kind === "announce", "received"), n(N);
+            const R = JSON.parse(j.data);
+            if (W === "challenge") {
+              lt(R.challenge, 32), W = "signing";
+              const N = new TextEncoder().encode("allmystuff/local-discovery/v1|" + R.challenge + "|" + e.id), B = new Uint8Array(await crypto.subtle.sign("Ed25519", e.privateKey, N));
+              if (P !== p || t.aborted) return;
+              P.send(JSON.stringify({ device: e.id, signature: Se(B) })), W = "admission";
+            } else if (k) {
+              if (R.from === e.id || !["announce", "offer", "answer", "candidate"].includes(R.kind) || R.kind !== "announce" && R.peer_id !== R.from) return;
+              lt(R.from, 32), Oe(Me, R.kind === "announce", "received"), n(R);
             } else {
-              if (B !== "admission" || N.ready !== Re) throw Error();
-              clearTimeout(p), w = 0, S = !0, b ? a() : (b = !0, s(k));
+              if (W !== "admission" || R.ready !== Me) throw Error();
+              clearTimeout(d), m = 0, k = !0, v ? a() : (v = !0, s(T));
             }
           } catch {
-            S || W();
+            k || V();
           }
       };
     }
-    t.addEventListener("abort", P, { once: !0 }), _();
+    t.addEventListener("abort", S, { once: !0 }), g();
   });
 }
-const ge = /* @__PURE__ */ new Set();
+const ke = /* @__PURE__ */ new Set();
 let gn = 0;
 function bn(e, t = Date.now, n = setTimeout, r = clearTimeout) {
   const a = [];
   let o, s = 0;
-  function f() {
+  function u() {
     for (o = void 0; a.length; ) {
-      const m = t();
-      if (m - a[0].at > 1e4) {
+      const p = t();
+      if (p - a[0].at > 1e4) {
         a.shift();
         continue;
       }
-      const p = s - 682 - m;
-      if (p > 0) {
-        o = n(f, p);
+      const d = s - 682 - p;
+      if (d > 0) {
+        o = n(u, d);
         return;
       }
-      const { owner: d, data: b } = a.shift();
-      s = Math.max(m, s) + 22, e(d, b);
+      const { owner: f, data: v } = a.shift();
+      s = Math.max(p, s) + 22, e(f, v);
     }
   }
   return {
-    push(m, p) {
-      return a.length >= 384 ? !1 : (a.push({ owner: m, data: p, at: t() }), o === void 0 && f(), !0);
+    push(p, d) {
+      return a.length >= 384 ? !1 : (a.push({ owner: p, data: d, at: t() }), o === void 0 && u(), !0);
     },
-    remove(m) {
-      for (let p = a.length - 1; p >= 0; p--)
-        a[p].owner === m && a.splice(p, 1);
+    remove(p) {
+      for (let d = a.length - 1; d >= 0; d--)
+        a[d].owner === p && a.splice(d, 1);
       a.length || (r(o), o = void 0);
     }
   };
 }
 function gt(e, t, n) {
-  const r = new WebSocket(e), a = /* @__PURE__ */ new Set(), o = /* @__PURE__ */ new Map(), s = bn((m, p) => {
-    if (!(!a.has(m) || r.readyState !== WebSocket.OPEN))
+  const r = new WebSocket(e), a = /* @__PURE__ */ new Set(), o = /* @__PURE__ */ new Map(), s = bn((p, d) => {
+    if (!(!a.has(p) || r.readyState !== WebSocket.OPEN))
       try {
-        r.send(p.text), m.sent(p.announce);
+        r.send(d.text), p.sent(d.announce);
       } catch {
         r.close();
       }
-  }), f = { url: e, device: t, ws: r, members: a, routes: o, queue: s, scoped: n ? void 0 : !1 };
-  return n && ge.add(f), r.addEventListener("open", () => {
+  }), u = { url: e, device: t, ws: r, members: a, routes: o, queue: s, scoped: n ? void 0 : !1 };
+  return n && ke.add(u), r.addEventListener("open", () => {
     a.values().next().value?.subscribe();
   }), r.addEventListener("close", () => {
-    ge.delete(f);
-    for (const m of [...a]) m.close();
-  }, { once: !0 }), r.addEventListener("message", (m) => {
-    if (typeof m.data != "string" || m.data.length > 65536) return;
-    let p;
+    ke.delete(u);
+    for (const p of [...a]) p.close();
+  }, { once: !0 }), r.addEventListener("message", (p) => {
+    if (typeof p.data != "string" || p.data.length > 65536) return;
+    let d;
     try {
-      p = JSON.parse(m.data);
+      d = JSON.parse(p.data);
     } catch {
       return;
     }
-    if (!Array.isArray(p)) return;
-    const [d, b] = p;
-    if (d === "NOTICE") {
-      for (const w of [...a]) w.message(p);
+    if (!Array.isArray(d)) return;
+    const [f, v] = d;
+    if (f === "NOTICE") {
+      for (const m of [...a]) m.message(d);
       return;
     }
-    const S = o.get(b);
-    if (!(!S || !["EVENT", "EOSE", "CLOSED"].includes(d))) {
-      if (d === "EOSE" && S.name === "presence" && f.scoped === void 0) {
-        f.scoped = p[2] === "mom-room-v1", f.scoped || ge.delete(f);
-        for (const w of [...a])
-          w !== S.member && (f.scoped ? w.subscribe() : w.isolate());
+    const k = o.get(v);
+    if (!(!k || !["EVENT", "EOSE", "CLOSED"].includes(f))) {
+      if (f === "EOSE" && k.name === "presence" && u.scoped === void 0) {
+        u.scoped = d[2] === "mom-room-v1", u.scoped || ke.delete(u);
+        for (const m of [...a])
+          m !== k.member && (u.scoped ? m.subscribe() : m.isolate());
       }
-      p[1] = S.name, S.member.message(p);
+      d[1] = k.name, k.member.message(d);
     }
-  }), f;
+  }), u;
 }
-function kn({ url: e, device: t, mesh: n, shared: r, subscriptions: a, opened: o, message: s, lost: f, sent: m }) {
-  let p, d = !1, b = !1;
-  const S = r ? "mom/" + ++gn + "/" : "", w = {
+function kn({ url: e, device: t, mesh: n, shared: r, subscriptions: a, opened: o, message: s, lost: u, sent: p }) {
+  let d, f = !1, v = !1;
+  const k = r ? "mom/" + ++gn + "/" : "", m = {
     mesh: n,
     message: s,
-    sent: m,
+    sent: p,
     subscribe() {
-      if (!b) {
+      if (!v) {
         try {
-          for (const h of a()) {
-            const k = JSON.parse(h), P = k[1];
-            d && P !== "presence" || (k[1] = S + P, p.routes.set(k[1], { member: w, name: P }), p.ws.send(JSON.stringify(k)));
+          for (const _ of a()) {
+            const T = JSON.parse(_), S = T[1];
+            f && S !== "presence" || (T[1] = k + S, d.routes.set(T[1], { member: m, name: S }), d.ws.send(JSON.stringify(T)));
           }
         } catch {
-          w.close();
+          m.close();
           return;
         }
-        d || (d = !0, o(w));
+        f || (f = !0, o(m));
       }
     },
     isolate() {
-      p.members.delete(w);
+      d.members.delete(m);
       try {
-        p = gt(e, t, !1), p.members.add(w);
+        d = gt(e, t, !1), d.members.add(m);
       } catch {
-        w.close();
+        m.close();
       }
     },
-    send(h) {
-      b || !d || p.ws.readyState !== WebSocket.OPEN || p.queue.push(w, h) || w.close();
+    send(_) {
+      v || !f || d.ws.readyState !== WebSocket.OPEN || d.queue.push(m, _) || m.close();
     },
     close() {
-      if (!b) {
-        b = !0, p.members.delete(w), p.queue.remove(w);
-        for (const [h, k] of p.routes)
-          if (k.member === w && (p.routes.delete(h), p.scoped && p.members.size && p.ws.readyState === WebSocket.OPEN))
+      if (!v) {
+        v = !0, d.members.delete(m), d.queue.remove(m);
+        for (const [_, T] of d.routes)
+          if (T.member === m && (d.routes.delete(_), d.scoped && d.members.size && d.ws.readyState === WebSocket.OPEN))
             try {
-              p.ws.send(JSON.stringify(["CLOSE", h]));
+              d.ws.send(JSON.stringify(["CLOSE", _]));
             } catch {
-              p.ws.close();
+              d.ws.close();
             }
-        (!p.members.size || d && p.scoped === void 0) && (ge.delete(p), p.ws.close()), f(w);
+        (!d.members.size || f && d.scoped === void 0) && (ke.delete(d), d.ws.close()), u(m);
       }
     }
   };
-  return r && (p = [...ge].find((h) => h.url === e && h.device === t && h.members.size < 8 && h.ws.readyState <= WebSocket.OPEN && ![...h.members].some((k) => k.mesh === n))), p ??= gt(e, t, r), p.members.add(w), p.scoped && p.ws.readyState === WebSocket.OPEN && queueMicrotask(w.subscribe), w;
+  return r && (d = [...ke].find((_) => _.url === e && _.device === t && _.members.size < 8 && _.ws.readyState <= WebSocket.OPEN && ![..._.members].some((T) => T.mesh === n))), d ??= gt(e, t, r), d.members.add(m), d.scoped && d.ws.readyState === WebSocket.OPEN && queueMicrotask(m.subscribe), m;
 }
 const je = () => Math.floor(Date.now() / 1e3);
 async function Sn({
@@ -2814,127 +2814,128 @@ async function Sn({
   signal: a,
   onMessage: o,
   onClose: s,
-  discoveryOnly: f = !1,
-  onConfigure: m,
-  onAdmitted: p,
-  onRetry: d,
-  hasPeers: b = () => !1,
-  publicFallback: S,
-  denylist: w
+  discoveryOnly: u = !1,
+  onConfigure: p,
+  onAdmitted: d,
+  onRetry: f,
+  onRecheck: v,
+  hasPeers: k = () => !1,
+  publicFallback: m,
+  denylist: _
 }) {
-  const { BrowserVenue: h, BrowserRelayRetry: k, BrowserVenueRecovery: P } = await Ne();
+  const { BrowserVenue: T, BrowserRelayRetry: S, BrowserVenueRecovery: g } = await Ne();
   a.throwIfAborted();
-  const _ = /* @__PURE__ */ new Map(), x = /* @__PURE__ */ new Set(), W = new h(e, r), B = /* @__PURE__ */ new Set(), V = /* @__PURE__ */ new Set();
-  let N, L, q = !1, U = !1;
-  function Z() {
-    if (!U) {
-      U = !0, L?.stop();
-      for (const u of V) u();
-      V.clear(), B.clear(), W.free();
+  const P = /* @__PURE__ */ new Map(), V = /* @__PURE__ */ new Set(), W = new T(e, r), j = /* @__PURE__ */ new Set(), R = /* @__PURE__ */ new Set();
+  let N, B, J = !1, z = !1;
+  function ae() {
+    if (!z) {
+      z = !0, B?.stop();
+      for (const w of R) w();
+      R.clear(), j.clear(), W.free();
     }
   }
-  function se(u, v, A = {}, J = B) {
-    if (U || !B.size) return;
-    const R = W.publish(v, JSON.stringify({ ...A, kind: u, peer_id: r }), je());
-    if (R)
-      for (const D of J) D.send({ text: R, announce: u === "announce" });
+  function D(w, h, U = {}, L = j) {
+    if (z || !j.size) return;
+    const $ = W.publish(h, JSON.stringify({ ...U, kind: w, peer_id: r }), je());
+    if ($)
+      for (const F of L) F.send({ text: $, announce: w === "announce" });
   }
-  const F = {
-    announce: () => se("announce"),
-    direct: (u, v, A) => se(v, u, A)
+  const M = {
+    announce: () => D("announce"),
+    direct: (w, h, U) => D(h, w, U)
   };
-  return new Promise((u, v) => {
-    const A = /* @__PURE__ */ new Set();
+  return new Promise((w, h) => {
+    const U = /* @__PURE__ */ new Set();
     a.addEventListener("abort", () => {
-      Z(), v(a.reason);
+      ae(), h(a.reason);
     }, { once: !0 });
-    function J(D) {
-      if (U) return;
-      const H = new Set((D.relays?.length ? D.relays : [D.relay]).map((M) => new URL(M).href)), ee = rn([...H], D.publicFallback, D.denylist);
-      for (const [M, z] of _)
-        H.has(M) || (z(), _.delete(M), x.delete(M), A.delete(M), L.lost(M));
+    function L(F) {
+      if (z) return;
+      const H = new Set((F.relays?.length ? F.relays : [F.relay]).map((x) => new URL(x).href)), ee = rn([...H], F.publicFallback, F.denylist);
+      for (const [x, I] of P)
+        H.has(x) || (I(), P.delete(x), V.delete(x), U.delete(x), B.lost(x));
       if (!N || JSON.stringify(N) !== JSON.stringify(ee)) {
-        L?.stop(), N = ee, L = an(N, (M) => R(M, !0), d ? void 0 : 4e3, new P());
-        for (const M of x) L.available(M);
+        B?.stop(), N = ee, B = an(N, (x) => $(x, !0), f ? void 0 : 4e3, new g());
+        for (const x of V) B.available(x);
       }
-      for (const M of H) _.has(M) || A.add(M);
-      for (const M of H) !_.has(M) && !U && _.set(M, R(M, !1));
+      for (const x of H) P.has(x) || U.add(x);
+      for (const x of H) !P.has(x) && !z && P.set(x, $(x, !1));
     }
-    m ? m(J) : J({ relay: t, relays: n, publicFallback: S, denylist: w });
-    function R(D, H) {
+    p ? p(L) : L({ relay: t, relays: n, publicFallback: m, denylist: _ });
+    function $(F, H) {
       const ee = new AbortController();
-      let M = !1, z, te, Y, le, ue = !1;
-      const _e = new k(e, r, D), ye = () => {
-        M || (M = !0, ee.abort(), V.delete(ye), B.delete(z), clearTimeout(te), z?.close(), _e.free());
+      let x = !1, I, X, se, ue, fe = !1;
+      const ge = new S(e, r, F), ve = () => {
+        x || (x = !0, ee.abort(), R.delete(ve), j.delete(I), clearTimeout(X), I?.close(), ge.free());
       };
-      V.add(ye);
-      function ve() {
-        if (U || M) return;
-        if (H || (x.delete(D), L.lost(D)), clearTimeout(te), B.delete(z), z = void 0, H || A.delete(D), !A.size && !B.size && !b()) {
-          const Q = le || (q ? "The venue disconnected." : "Couldn't open the venue. Check its address and TLS certificate.");
-          if (!d && !N.length) {
-            Z(), q ? s(Q) : v(new Error(Q));
+      R.add(ve);
+      function oe() {
+        if (z || x) return;
+        if (H || (V.delete(F), B.lost(F)), clearTimeout(X), j.delete(I), I = void 0, H || U.delete(F), !U.size && !j.size && !k()) {
+          const Y = ue || (J ? "The venue disconnected." : "Couldn't open the venue. Check its address and TLS certificate.");
+          if (!f && !N.length) {
+            ae(), J ? s(Y) : h(new Error(Y));
             return;
           }
-          if (d?.(Q), U) return;
+          if (f?.(Y), z) return;
         }
-        const I = Y === void 0 ? 0 : performance.now() - Y;
-        te = setTimeout(ae, _e.retry_ms(I));
+        const G = se === void 0 ? 0 : performance.now() - se;
+        X = setTimeout(be, ge.retry_ms(G));
       }
-      function ae() {
-        if (!(U || M)) {
-          Y = void 0, ue = !1, le = void 0;
+      function be() {
+        if (!(z || x)) {
+          se = void 0, fe = !1, ue = void 0;
           try {
-            z = kn({
-              url: D,
+            I = kn({
+              url: F,
               device: r,
               mesh: e,
-              shared: !!d && !f,
-              subscriptions: () => W.subscriptions(je(), f),
-              opened(I) {
-                U || z !== I || (H || A.delete(D), B.add(I), q || (q = !0, u(F)));
+              shared: !!f && !u,
+              subscriptions: () => W.subscriptions(je(), u),
+              opened(G) {
+                z || I !== G || (H || U.delete(F), j.add(G), J || (J = !0, w(M)));
               },
-              sent: (I) => Oe(e, I, "sent"),
-              lost: ve,
-              message: Ee
+              sent: (G) => Oe(e, G, "sent"),
+              lost: oe,
+              message: de
             });
           } catch {
-            ve();
+            oe();
             return;
           }
-          te = setTimeout(() => z?.close(), 1e4);
+          X = setTimeout(() => I?.close(), 1e4);
         }
       }
-      function Ee(I) {
-        if (U || M || !z) return;
-        const [Q, ce] = I;
-        if (Q === "EOSE" && ce === "presence" && (Y === void 0 || ue)) {
-          clearTimeout(te), ue = !1, Y ??= performance.now(), H || (x.add(D), L.available(D));
-          const oe = z;
-          p?.(() => {
-            B.has(oe) && se("announce", void 0, {}, [oe]);
+      function de(G) {
+        if (z || x || !I) return;
+        const [Y, ce] = G;
+        if (Y === "EOSE" && ce === "presence" && (se === void 0 || fe)) {
+          clearTimeout(X), fe = !1, se ??= performance.now(), H || (V.add(F), B.available(F));
+          const te = I;
+          d?.(() => {
+            j.has(te) && D("announce", void 0, {}, [te]);
           });
-        } else if (Q === "CLOSED")
-          le = "The venue refused the mesh subscription.", z.close();
-        else if (Q === "NOTICE" && ce === "too many connections from your address")
-          le = "The venue reached its connection limit for this network.";
-        else if (Q === "NOTICE" && typeof ce == "string" && ce.startsWith("rate limit exceeded"))
-          le = "The venue limited signaling traffic.";
-        else if (Q === "EVENT") {
-          const oe = W.receive(JSON.stringify(I), je());
-          if (!oe) return;
-          const ne = JSON.parse(oe);
-          if (f && ne.kind !== "announce") return;
-          H && ne.from !== r && nn(D), Oe(e, ne.kind === "announce", "received"), o(ne);
+        } else if (Y === "CLOSED")
+          ue = "The venue refused the mesh subscription.", I.close();
+        else if (Y === "NOTICE" && ce === "too many connections from your address")
+          ue = "The venue reached its connection limit for this network.";
+        else if (Y === "NOTICE" && typeof ce == "string" && ce.startsWith("rate limit exceeded"))
+          ue = "The venue limited signaling traffic.";
+        else if (Y === "EVENT") {
+          const te = W.receive(JSON.stringify(G), je());
+          if (!te) return;
+          const le = JSON.parse(te);
+          if (u && le.kind !== "announce") return;
+          H && le.from !== r && nn(F), Oe(e, le.kind === "announce", "received"), o(le);
         }
       }
-      if (d) {
-        const I = () => {
-          U || ue || document.hidden || !z || Y === void 0 || (ue = !0, clearTimeout(te), te = setTimeout(() => z?.close(), 1e4), z.subscribe());
+      if (f) {
+        const G = () => {
+          z || fe || document.hidden || !I || se === void 0 || (fe = !0, v?.(), clearTimeout(X), X = setTimeout(() => I?.close(), 1e4), I.subscribe());
         };
-        document.addEventListener("visibilitychange", I, { signal: ee.signal }), window.addEventListener("online", I, { signal: ee.signal });
+        document.addEventListener("visibilitychange", G, { signal: ee.signal }), window.addEventListener("online", G, { signal: ee.signal });
       }
-      return ae(), ye;
+      return be(), ve;
     }
   });
 }
@@ -2944,7 +2945,7 @@ const bt = Dt, Tn = [
 ], En = 12, Pn = crypto.getRandomValues(new Uint32Array(1))[0] || 1;
 function $c(e, t) {
   const n = e.trim().toLowerCase();
-  if (n === Re) throw new Error("Local discovery is available in the desktop app. Use a QR code or Connect Number to pair this browser.");
+  if (n === Me) throw new Error("Local discovery is available in the desktop app. Use a QR code or Connect Number to pair this browser.");
   if (!/^[a-z0-9_-]{3,64}$/.test(n))
     throw new Error("Use 3 to 64 letters, numbers, hyphens, or underscores for the mesh name.");
   let r;
@@ -2959,55 +2960,55 @@ function $c(e, t) {
   const o = r.href === bt + "/" ? Tn : [];
   return { mesh: n, relay: r.href, iceServers: o };
 }
-function Hc(e, t, { onStatus: n, onDevices: r, onLatency: a, onChannel: o, onMeshFrame: s, onRetry: f }, { targetPeer: m, mode: p, allowPeer: d, denial: b, local: S, directPeers: w } = {}) {
-  const h = new AbortController(), k = /* @__PURE__ */ new Map(), P = /* @__PURE__ */ new Map(), _ = /* @__PURE__ */ new Map();
-  let x;
+function Hc(e, t, { onStatus: n, onDevices: r, onLatency: a, onChannel: o, onMeshFrame: s, onRetry: u, onReady: p }, { targetPeer: d, mode: f, allowPeer: v, denial: k, local: m, directPeers: _ } = {}) {
+  const T = new AbortController(), S = /* @__PURE__ */ new Map(), g = /* @__PURE__ */ new Map(), P = /* @__PURE__ */ new Map();
+  let V;
   const W = { ...t };
   Ct(W.displayId, () => {
-    for (const u of k.values()) u.publishPresence();
-  }, h.signal);
-  let B, V, N = !1, L, q;
-  function U(u = "Disconnected") {
-    if (!h.signal.aborted) {
-      h.abort(), clearInterval(L), clearTimeout(q);
-      for (const v of k.values()) v.close(!0);
-      n("idle", u), r([]);
+    for (const w of S.values()) w.publishPresence();
+  }, T.signal);
+  let j, R, N = !1, B, J;
+  function z(w = "Disconnected") {
+    if (!T.signal.aborted) {
+      T.abort(), clearInterval(B), clearTimeout(J);
+      for (const h of S.values()) h.close(!0);
+      p?.(!1), n("idle", w), r([]);
     }
   }
-  function Z(u) {
-    const v = u.from;
-    if (p === "announce" || p === "answer" && u.kind === "announce" || m && v !== m || d && !d(v)) return;
-    const A = _.get(v);
-    if (A && u.kind === "announce" && performance.now() < A.until) return;
-    let J = k.get(v);
-    if (J?.supersededBy(u) && (J.close(!0), J = void 0), !J) {
-      if (k.size >= En || !["announce", "offer", "candidate"].includes(u.kind)) return;
+  function ae(w) {
+    const h = w.from;
+    if (f === "announce" || f === "answer" && w.kind === "announce" || d && h !== d || v && !v(h)) return;
+    const U = P.get(h);
+    if (U && w.kind === "announce" && performance.now() < U.until) return;
+    let L = S.get(h);
+    if (L?.supersededBy(w) && (L.close(!0), L = void 0), !L) {
+      if (S.size >= En || !["announce", "offer", "candidate"].includes(w.kind)) return;
       try {
-        J = _n({
-          core: B,
+        L = _n({
+          core: j,
           mesh: e.mesh,
           identity: W,
           boot: Pn,
-          peerId: v,
+          peerId: h,
           iceServers: e.iceServers,
-          initiate: !!(m || w?.includes(v)),
+          initiate: !!(d || _?.includes(h)),
           governance: !!s,
-          denial: b,
-          direct: (R, D) => V.direct(v, R, D),
+          denial: k,
+          direct: ($, F) => R.direct(h, $, F),
           onLatency: a,
-          onDevice: (R) => {
-            h.signal.aborted || (_.delete(v), P.set(v, R), r(Array.from(P.values())));
+          onDevice: ($) => {
+            T.signal.aborted || (P.delete(h), g.set(h, $), r(Array.from(g.values())));
           },
           onChannel: o,
           onMeshFrame: s,
-          onClose: ({ unanswered: R }) => {
-            if (k.get(v) === J) {
-              if (k.delete(v), R && !h.signal.aborted) {
-                const D = _.get(v)?.attempt ?? 0;
-                _.delete(v), _.size >= 128 && _.delete(_.keys().next().value), _.set(v, { attempt: D + 1, until: performance.now() + B.mesh_unanswered_delay_ms(D) });
+          onClose: ({ unanswered: $ }) => {
+            if (S.get(h) === L) {
+              if (S.delete(h), $ && !T.signal.aborted) {
+                const F = P.get(h)?.attempt ?? 0;
+                P.delete(h), P.size >= 128 && P.delete(P.keys().next().value), P.set(h, { attempt: F + 1, until: performance.now() + j.mesh_unanswered_delay_ms(F) });
               }
-              P.delete(v) && (r(Array.from(P.values())), s && !h.signal.aborted && (!d || d(v)) && !q && (q = setTimeout(() => {
-                q = void 0, V?.announce();
+              g.delete(h) && (r(Array.from(g.values())), s && !T.signal.aborted && (!v || v(h)) && !J && (J = setTimeout(() => {
+                J = void 0, R?.announce();
               }, 2e3)));
             }
           }
@@ -3015,105 +3016,106 @@ function Hc(e, t, { onStatus: n, onDevices: r, onLatency: a, onChannel: o, onMes
       } catch {
         return;
       }
-      k.set(v, J);
+      S.set(h, L);
     }
-    J.handle(u);
+    L.handle(w);
   }
-  function se() {
-    for (const u of w) k.has(u) || Z({ kind: "announce", from: u });
+  function D() {
+    for (const w of _) S.has(w) || ae({ kind: "announce", from: w });
   }
-  function F(u) {
-    !N && (N = !0, n("joined", "Joined " + e.mesh), h.signal.aborted) || (w ? (se(), w.length && (L ??= setInterval(se, 3e4))) : m || (u ? u() : V.announce(), L ??= setInterval(() => void V.announce(), 3e4)));
+  function M(w) {
+    p?.(!0), !(!N && (N = !0, n("joined", "Joined " + e.mesh), T.signal.aborted)) && (_ ? (D(), _.length && (B ??= setInterval(D, 3e4))) : d || (w ? w() : R.announce(), B ??= setInterval(() => void R.announce(), 3e4)));
   }
-  return n("connecting", "Opening the venue…"), Ne().then((u) => {
-    if (B = u, !h.signal.aborted)
-      return S ? vn({
+  return n("connecting", "Opening the venue…"), Ne().then((w) => {
+    if (j = w, !T.signal.aborted)
+      return m ? vn({
         identity: t,
-        signal: h.signal,
-        onMessage: Z,
-        onAdmitted: F,
-        onRetry(v) {
-          N = !1, clearInterval(L), L = void 0, f?.(v);
+        signal: T.signal,
+        onMessage: ae,
+        onAdmitted: M,
+        onRetry(h) {
+          N = !1, clearInterval(B), B = void 0, u?.(h);
         }
       }) : Sn({
         ...e,
         deviceId: t.id,
-        signal: h.signal,
-        onMessage: Z,
-        onClose: U,
-        discoveryOnly: p === "announce",
-        onConfigure(v) {
-          x = v, v(e);
+        signal: T.signal,
+        onMessage: ae,
+        onClose: z,
+        discoveryOnly: f === "announce",
+        onConfigure(h) {
+          V = h, h(e);
         },
-        hasPeers: () => P.size > 0,
-        onAdmitted: F,
-        onRetry: f && ((v) => {
-          N = !1, clearInterval(L), L = void 0, f(v);
+        hasPeers: () => g.size > 0,
+        onAdmitted: M,
+        onRecheck: () => p?.(!1),
+        onRetry: u && ((h) => {
+          p?.(!1), N = !1, clearInterval(B), B = void 0, u(h);
         })
       });
-  }).then((u) => {
-    !u || h.signal.aborted || (V = u, S && F());
-  }).catch((u) => U(u.message)), {
-    close: U,
-    setVenues(u) {
-      h.signal.aborted || u.mesh !== e.mesh || (e = u, x?.(u));
+  }).then((w) => {
+    !w || T.signal.aborted || (R = w, m && M());
+  }).catch((w) => z(w.message)), {
+    close: z,
+    setVenues(w) {
+      T.signal.aborted || w.mesh !== e.mesh || (e = w, V?.(w));
     },
-    rename(u) {
-      if (!(h.signal.aborted || u === W.name)) {
-        W.name = u;
-        for (const v of k.values()) v.publishPresence();
+    rename(w) {
+      if (!(T.signal.aborted || w === W.name)) {
+        W.name = w;
+        for (const h of S.values()) h.publishPresence();
       }
     },
-    setProfile(u) {
-      if (!(h.signal.aborted || Object.keys(u).every((v) => W[v] === u[v]))) {
-        Object.assign(W, u);
-        for (const v of k.values()) v.publishPresence();
+    setProfile(w) {
+      if (!(T.signal.aborted || Object.keys(w).every((h) => W[h] === w[h]))) {
+        Object.assign(W, w);
+        for (const h of S.values()) h.publishPresence();
       }
     },
-    prunePeers(u) {
-      for (const [v, A] of k)
-        u(v) || A.close(!0);
+    prunePeers(w) {
+      for (const [h, U] of S)
+        w(h) || U.close(!0);
     },
-    sendMeshFrame(u, v) {
-      return k.get(u)?.sendMeshFrame(v) ?? !1;
+    sendMeshFrame(w, h) {
+      return S.get(w)?.sendMeshFrame(h) ?? !1;
     },
-    publishPresence(u, v) {
-      k.get(u)?.publishPresence(v);
+    publishPresence(w, h) {
+      S.get(w)?.publishPresence(h);
     },
-    hasPeer(u) {
-      return !h.signal.aborted && P.has(u);
+    hasPeer(w) {
+      return !T.signal.aborted && g.has(w);
     },
-    isBrowser(u) {
-      return P.get(u)?.runtime === "browser";
+    isBrowser(w) {
+      return g.get(w)?.runtime === "browser";
     },
-    callSender(u, v) {
-      return k.get(u)?.callSender(v);
+    callSender(w, h) {
+      return S.get(w)?.callSender(h);
     },
-    receiver(u, v, A) {
-      return k.get(u.split("-")[0])?.receiver(v, A);
+    receiver(w, h, U) {
+      return S.get(w.split("-")[0])?.receiver(h, U);
     },
-    canSendMedia(u) {
-      return k.get(u)?.canSendMedia() ?? !1;
+    canSendMedia(w) {
+      return S.get(w)?.canSendMedia() ?? !1;
     },
-    sendChannel(u, v, A) {
-      return k.get(u.split("-")[0])?.sendChannel(v, A) ?? !1;
+    sendChannel(w, h, U) {
+      return S.get(w.split("-")[0])?.sendChannel(h, U) ?? !1;
     },
-    reconnectPeer(u) {
-      _.delete(u);
-      const v = k.get(u);
-      return !v || !V || h.signal.aborted ? !1 : (v.close(!0), w ? w.includes(u) && Z({ kind: "announce", from: u }) : V.announce(), !0);
+    reconnectPeer(w) {
+      P.delete(w);
+      const h = S.get(w);
+      return !h || !R || T.signal.aborted ? !1 : (h.close(!0), _ ? _.includes(w) && ae({ kind: "announce", from: w }) : R.announce(), !0);
     },
-    probe(u) {
-      return k.get(u)?.ping() ?? Promise.reject(new Error("The device is offline."));
+    probe(w) {
+      return S.get(w)?.ping() ?? Promise.reject(new Error("The device is offline."));
     }
   };
 }
-const Se = "mesh-history", Cn = 128;
-function me({ mesh: e, relay: t }) {
+const Ee = "mesh-history", Cn = 128;
+function he({ mesh: e, relay: t }) {
   return JSON.stringify([t, e]);
 }
 async function He() {
-  const e = await ie("readonly", (n) => n.get(Se));
+  const e = await ie("readonly", (n) => n.get(Ee));
   if (e) return { ...e, enabled: Ye(e) };
   const t = await ie("readonly", (n) => n.get("last-mesh"));
   return { active: null, enabled: [], last: t, meshes: t ? [t] : [] };
@@ -3121,34 +3123,34 @@ async function He() {
 function Ye(e) {
   return e.enabled ?? (e.active ? [e.active] : []);
 }
-async function Gc({ mesh: e, label: t, relay: n, iceServers: r, relays: a, publicFallback: o, denylist: s }, f) {
-  const m = { mesh: e, ...t ? { label: t } : {}, relay: n, iceServers: r, relays: a, publicFallback: o, denylist: s }, p = await He();
-  let d;
-  return await ie("readwrite", (b) => {
-    const S = b.get(Se);
-    return S.onsuccess = () => {
-      const w = S.result ?? p, h = me(m), k = Ye(w).filter((P) => me(P) !== h);
-      f && k.unshift(m), d = {
-        enabled: k,
-        active: k[0] ?? null,
-        last: m,
-        meshes: [m, ...w.meshes.filter((P) => me(P) !== h)]
-      }, b.put(d, Se);
-    }, S;
-  }), d;
+async function Gc({ mesh: e, label: t, relay: n, iceServers: r, relays: a, publicFallback: o, denylist: s }, u) {
+  const p = { mesh: e, ...t ? { label: t } : {}, relay: n, iceServers: r, relays: a, publicFallback: o, denylist: s }, d = await He();
+  let f;
+  return await ie("readwrite", (v) => {
+    const k = v.get(Ee);
+    return k.onsuccess = () => {
+      const m = k.result ?? d, _ = he(p), T = Ye(m).filter((S) => he(S) !== _);
+      u && T.unshift(p), f = {
+        enabled: T,
+        active: T[0] ?? null,
+        last: p,
+        meshes: [p, ...m.meshes.filter((S) => he(S) !== _)]
+      }, v.put(f, Ee);
+    }, k;
+  }), f;
 }
 async function Yc(e) {
-  const t = await He(), n = me(e);
+  const t = await He(), n = he(e);
   return await ie("readwrite", (r) => {
-    const a = r.get(Se);
+    const a = r.get(Ee);
     return a.onsuccess = () => {
-      const o = a.result ?? t, s = o.meshes.filter((d) => me(d) !== n), f = Ye(o).filter((d) => me(d) !== n), m = f[0] ?? null, p = o.last && me(o.last) !== n ? o.last : s[0];
-      r.put({ enabled: f, active: m, last: p, meshes: s }, Se), r.delete(Fe(e));
+      const o = a.result ?? t, s = o.meshes.filter((f) => he(f) !== n), u = Ye(o).filter((f) => he(f) !== n), p = u[0] ?? null, d = o.last && he(o.last) !== n ? o.last : s[0];
+      r.put({ enabled: u, active: p, last: d, meshes: s }, Ee), r.delete(Fe(e));
     }, a;
   }), He();
 }
 function Fe(e) {
-  return ["mesh-roster", me(e)];
+  return ["mesh-roster", he(e)];
 }
 async function Qc(e) {
   return await ie("readonly", (t) => t.get(Fe(e))) ?? [];
@@ -3193,7 +3195,7 @@ export {
   Ti as I,
   bi as J,
   ki as K,
-  Re as L,
+  Me as L,
   Dt as M,
   Si as N,
   vi as O,
@@ -3222,7 +3224,7 @@ export {
   Vc as a8,
   Go as a9,
   Ta as aA,
-  Ra as aB,
+  Ma as aB,
   os as aC,
   jn as aD,
   fo as aE,
@@ -3233,11 +3235,11 @@ export {
   yo as aJ,
   go as aK,
   _o as aL,
-  Ma as aM,
+  Ra as aM,
   Es as aN,
   ui as aO,
   To as aP,
-  Mo as aQ,
+  Ro as aQ,
   Do as aR,
   ja as aS,
   Ia as aT,
@@ -3263,10 +3265,10 @@ export {
   ba as am,
   Na as an,
   Ln as ao,
-  Rn as ap,
+  Mn as ap,
   In as aq,
   Vn as ar,
-  Mn as as,
+  Rn as as,
   xn as at,
   Kt as au,
   Sc as av,
@@ -3281,8 +3283,8 @@ export {
   As as b2,
   xs as b3,
   Ls as b4,
-  Rs as b5,
-  Ms as b6,
+  Ms as b5,
+  Rs as b6,
   On as b7,
   Dn as b8,
   Nn as b9,
@@ -3298,7 +3300,7 @@ export {
   Nc as bJ,
   Xa as bK,
   Fc as bL,
-  Rc as bM,
+  Mc as bM,
   Wc as bN,
   Bc as bO,
   $i as bP,
@@ -3313,7 +3315,7 @@ export {
   zi as bY,
   Ii as bZ,
   Ni as b_,
-  Mi as ba,
+  Ri as ba,
   wr as bb,
   mr as bc,
   ro as bd,
@@ -3351,10 +3353,10 @@ export {
   Us as c7,
   $n as c8,
   zs as c9,
-  fa as cA,
-  sn as cB,
-  pa as cC,
-  da as cD,
+  Ss as cA,
+  pa as cB,
+  wa as cC,
+  fa as cD,
   kr as cE,
   Zr as cF,
   Sr as cG,
@@ -3394,16 +3396,16 @@ export {
   rc as cn,
   ac as co,
   Js as cp,
-  Ha as cq,
-  Ga as cr,
-  Qa as cs,
-  $a as ct,
-  Ka as cu,
-  qa as cv,
-  Ws as cw,
-  O as cx,
-  Ss as cy,
-  wa as cz,
+  sn as cq,
+  Ha as cr,
+  Ga as cs,
+  Qa as ct,
+  $a as cu,
+  Ka as cv,
+  qa as cw,
+  Ws as cx,
+  O as cy,
+  da as cz,
   Qt as d,
   _r as d$,
   Ie as d0,
@@ -3412,7 +3414,7 @@ export {
   to as d3,
   nr as d4,
   rr as d5,
-  Mc as d6,
+  Rc as d6,
   tr as d7,
   Jt as d8,
   Gn as d9,
@@ -3463,7 +3465,7 @@ export {
   Xn as ds,
   ka as dt,
   is as du,
-  Ri as dv,
+  Mi as dv,
   hs as dw,
   fs as dx,
   ds as dy,
@@ -3494,7 +3496,7 @@ export {
   Ec as eL,
   Lo as eM,
   xo as eN,
-  Ro as eO,
+  Mo as eO,
   Ao as eP,
   Co as eQ,
   ci as eR,
@@ -3508,8 +3510,8 @@ export {
   Yt as eZ,
   lr as e_,
   Ar as ea,
-  Rr as eb,
-  Mr as ec,
+  Mr as eb,
+  Rr as ec,
   xr as ed,
   jo as ee,
   Wr as ef,
@@ -3533,7 +3535,7 @@ export {
   Kr as ex,
   Ei as ey,
   qr as ez,
-  me as f,
+  he as f,
   sr as f0,
   hn as f1,
   Kc as f2,

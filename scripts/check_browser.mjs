@@ -54,7 +54,7 @@ function pair(t, server = bob) {
 test("browser UI, peer profile and website agree on the AMS release", async () => {
   const encoded = browser_profile(alice.id, "Browser", 1, Date.now(), JSON.stringify({capabilities: [], claimable: false}));
   const profile = JSON.parse(encoded);
-  assert.equal(profile.version, "0.6.16");
+  assert.equal(profile.version, "0.6.17");
   const history = JSON.parse(await readFile(new URL("../assets/releases.json", import.meta.url), "utf8"));
   assert.equal(history[0].version, profile.version, "publish the matching AMS release history");
   assert.equal(history.at(-1).version, "0.1.0");
@@ -94,6 +94,29 @@ test("browser UI, peer profile and website agree on the AMS release", async () =
   assert.ok(networking.includes("/blob/v" + profile.version + "/docs/external-managers.md"));
   assert.ok(profile.features.includes("chat-v2"));
   assert.equal(browser_chat_channel(), "allmystuff/chat/v2");
+});
+
+test("the offline app includes the gallery and every example feed scene", async () => {
+  const worker = await readFile(new URL("../app/notifications-sw.js", import.meta.url), "utf8");
+  const files = JSON.parse(worker.match(/const files = (\[.*\]);/)?.[1] || "[]");
+  assert.ok(files.includes("/app/runtime/wallpapers/beacon.mp4"));
+  for (const file of files) {
+    const asset = new URL(".." + (file === "/app/" ? "/app/index.html" : file), import.meta.url);
+    assert.ok((await readFile(asset)).length > 0, file);
+  }
+  for (const name of ["calendar", "rotate"]) {
+    const feed = JSON.parse(await readFile(new URL("../wallpapers/" + name + ".json", import.meta.url), "utf8"));
+    assert.equal(feed.kind, "ams.wallpaper/v1");
+    assert.equal(feed.mode, name);
+    assert.ok(feed.items.length > 0);
+    for (const { preset } of feed.items) {
+      if (["Default", "Aurora", "Sunset", "Lagoon", "Iris", "Midnight"].includes(preset)) continue;
+      const slug = preset.replace(/ Live$/, "").toLowerCase().replaceAll(" ", "-");
+      const base = "/app/runtime/wallpapers/" + slug;
+      assert.ok(files.includes(base + ".webp"), preset);
+      if (preset.endsWith(" Live")) assert.ok(files.includes(base + ".mp4"), preset);
+    }
+  }
 });
 
 async function signedFleet() {

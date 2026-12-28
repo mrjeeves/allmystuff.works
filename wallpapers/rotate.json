@@ -1,0 +1,13 @@
+{
+  "kind": "ams.wallpaper/v1",
+  "name": "Five minute skies",
+  "mode": "rotate",
+  "minutes": 5,
+  "items": [
+    { "preset": "Aurora" },
+    { "preset": "Mosslight" },
+    { "preset": "Beacon Live" },
+    { "preset": "Night Ferry Live" },
+    { "preset": "Midnight" }
+  ]
+}

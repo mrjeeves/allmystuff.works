@@ -19,6 +19,7 @@ class ReferenceParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.references: list[tuple[str, str]] = []
+        self.anchors: set[str] = set()
         self.is_feature_story = False
         self.base = ""
         self.manifest = ""
@@ -39,8 +40,14 @@ class ReferenceParser(HTMLParser):
         if tag == "main" and "feature-story" in (dict(attrs).get("class") or "").split():
             self.is_feature_story = True
         for name, value in attrs:
-            if value and name in {"href", "src"}:
+            if value and (name == "id" or (tag == "a" and name == "name")):
+                self.anchors.add(value)
+            if value and name in {"href", "src", "data-phone"}:
                 self.references.append((name, value))
+            if value and name == "srcset" and not value.startswith("data:"):
+                for candidate in value.split(","):
+                    if candidate.strip():
+                        self.references.append((name, candidate.split()[0]))
 
 
 def resolve_reference(page: Path, value: str) -> Path | None:
@@ -161,6 +168,8 @@ def main() -> int:
         errors.append(str(error))
 
     pages = sorted(ROOT.rglob("*.html"))
+    anchors = {}
+    fragments = []
     for page in pages:
         parser = ReferenceParser()
         try:
@@ -170,6 +179,7 @@ def main() -> int:
             errors.append(f"{page.relative_to(ROOT)}: cannot parse: {error}")
             continue
         # Resolve document-relative resources like browser app screenshots from <base>.
+        anchors[page] = parser.anchors
         base = resolve_reference(page, parser.base) or page
         loader = "assets/browser-app.js"
         mounts_app = any(attr == "src" and urlsplit(value).path == loader for attr, value in parser.references)
@@ -191,12 +201,24 @@ def main() -> int:
             if not any(image and image.resolve() == expected_image for image in images):
                 errors.append(f"{page.relative_to(ROOT)}: missing its own workspace screenshot.")
         for attribute, value in parser.references:
+            parsed = urlsplit(value)
+            if parsed.hostname in {"allmystuff.works", "www.allmystuff.works"}:
+                value = (parsed.path or "/") + ("#" + parsed.fragment if parsed.fragment else "")
             target = resolve_reference(base, value)
+            if attribute == "href" and parsed.fragment:
+                if value.startswith("#"):
+                    target = base
+                if target and target.suffix == ".html" and target.resolve() != ROOT / "app/index.html":
+                    fragments.append((page, value, target.resolve(), unquote(parsed.fragment)))
             if target is not None and not target.exists():
                 errors.append(
                     f"{page.relative_to(ROOT)}: missing {attribute}={value!r} "
                     f"({target.relative_to(ROOT)})"
                 )
+
+    for page, value, target, name in fragments:
+        if target in anchors and name not in anchors[target]:
+            errors.append(f"{page.relative_to(ROOT)}: missing section {value!r}")
 
     if errors:
         print("Static-site validation failed:")
@@ -204,7 +226,7 @@ def main() -> int:
             print(f"  - {error}")
         return 1
 
-    print(f"Validated {len(pages)} HTML files and their local links/assets.")
+    print(f"Validated {len(pages)} HTML files, {len(fragments)} section links and local links/assets.")
     return 0
 
 

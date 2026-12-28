@@ -1,5 +1,5 @@
-import { enablePullRefresh } from "./pull-refresh.js?build=0.6.16+39e3fd64330ba0c8";
-import { addToHomeScreen, canInstall } from "./home-screen.js?build=0.6.16+39e3fd64330ba0c8";
+import { enablePullRefresh } from "./pull-refresh.js?build=0.6.17+521408cb27d8f922";
+import { addToHomeScreen, canInstall } from "./home-screen.js?build=0.6.17+521408cb27d8f922";
 
 function offlineSetup() {
   const status = document.getElementById("offline-status");
@@ -46,7 +46,7 @@ function offlineSetup() {
         });
         worker.postMessage("ams-check-offline",[port2]);
       });
-      if (result.build === "0.6.16+39e3fd64330ba0c8") show(result.ready);
+      if (result.build === "0.6.17+521408cb27d8f922") show(result.ready);
       else { show(false); if (navigator.onLine) await reg.update(); }
       if (standalone && result.ready) void navigator.storage?.persist?.().catch(()=>{});
     } catch { show(false); }
@@ -66,11 +66,11 @@ async function start() {
   }
   // An installed app may still have a pre-updater HTML page cached. Match
   // the WASM and version display to the loader that actually ran.
-  document.documentElement.dataset.amsBuild = "0.6.16+39e3fd64330ba0c8";
-  const { mountBrowserApp, reloadBrowserApp } = await import("../app/runtime/ams-app.js?build=0.6.16+39e3fd64330ba0c8");
+  document.documentElement.dataset.amsBuild = "0.6.17+521408cb27d8f922";
+  const { mountBrowserApp, reloadBrowserApp } = await import("../app/runtime/ams-app.js?build=0.6.17+521408cb27d8f922");
   const nativeStyles = document.createElement("link");
   nativeStyles.rel = "stylesheet";
-  nativeStyles.href = new URL("../app/runtime/ams-app.css?build=0.6.16+39e3fd64330ba0c8", import.meta.url);
+  nativeStyles.href = new URL("../app/runtime/ams-app.css?build=0.6.17+521408cb27d8f922", import.meta.url);
   const startupStyle = document.querySelector('link[href^="assets/app-start.css"]');
   const stylesReady = new Promise((resolve, reject) => {
     nativeStyles.addEventListener("load", resolve, { once: true });

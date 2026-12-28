@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FAQ · reasonable questions · allmystuff.works</title>
+<title>Frequently asked questions · AllMyStuff</title>
 <meta name="description" content="Answers to common questions about AllMyStuff, including how the app stays free, how remote support works, and what the hardware and Private Line offer.">
 <meta name="theme-color" content="#070711">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="icon" sizes="48x48 32x32 16x16" href="../favicon.ico">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="FAQ · reasonable questions">
-<meta property="og:description" content="How is the whole app free? Why hardware? What can a technician see? Am I locked in? Plain answers, grouped by topic.">
+<meta property="og:title" content="Frequently asked questions · AllMyStuff">
+<meta property="og:description" content="How to pair a phone, get files, share apps with friends and choose who can control a computer.">
 <meta property="og:url" content="https://allmystuff.works/faq/">
 <meta property="og:image" content="https://allmystuff.works/og.png">
 <link rel="stylesheet" href="../ds/cec/tokens/fonts.css">
@@ -30,7 +30,13 @@
   .qa summary::after { content: "+"; color: var(--accent); font-family: var(--font-mono); font-size: 16px; flex-shrink: 0; }
   .qa details[open] summary::after { content: "–"; }
   .qa p { padding: 0 4px 20px; color: var(--dim); line-height: 1.6; max-width: 68ch; }
-  .qa a { color: var(--accent); }
+  .qa a, .lede a { color: #ff94ce; }
+  .qa a:hover, .lede a:hover { text-decoration: underline; }
+  .qa details { scroll-margin: 18px; }
+  .qa ol { padding: 0 4px 18px 24px; max-width: 68ch; color: var(--dim); }
+  .qa li + li { margin-top: 9px; }
+  .qa strong { color: var(--text); }
+  .qa details:target summary { color: #ffb5dd; }
   .group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: clamp(40px, 5vw, 56px) 0 18px; }
   .group-head:first-of-type { margin-top: 0; }
   .group-head h2 { font-size: var(--display-s); }
@@ -38,6 +44,14 @@
   .group-head .pillar a { color: var(--accent); }
 </style>
   <script src="../assets/skill.js" defer></script>
+  <script>
+    function openAnswer() {
+      const answer = document.getElementById(location.hash.slice(1));
+      if (answer?.matches(".qa details")) answer.open = true;
+    }
+    document.addEventListener("DOMContentLoaded", openAnswer);
+    window.addEventListener("hashchange", openAnswer);
+  </script>
 </head>
 <body>
 <div style="min-height: 100vh; background: var(--bg); color: var(--text); font-family: var(--font-body); overflow-x: clip;">
@@ -54,6 +68,7 @@
         <a href="../layers/">How it works</a>
         <a href="../download/">Download</a>
         <a href="../#agent-skill">Agent skill</a>
+        <a href="../docs/">Docs</a>
         <a href="../faq/">FAQ</a>
       </div>
       <a class="btn btn-ghost btn-sm nav-install" href="../app/">Open app <span aria-hidden="true">→</span></a>
@@ -86,9 +101,9 @@
     <div class="grid-bg"></div>
     <div class="glow" style="width: 460px; height: 400px; right: -8%; top: -22%; background: var(--accent); opacity: 0.10;"></div>
     <div class="wrap" style="position: relative; z-index: 2; max-width: min(880px, 92vw);">
-      <span class="eyebrow no-rule">FAQ · answered plainly, grouped by topic</span>
-      <h1 style="font-family: var(--font-display); font-weight: 700; font-size: clamp(40px, 5.4vw, 76px); line-height: 1.02; letter-spacing: -0.01em; margin: 20px 0 18px; text-wrap: pretty;">Reasonable questions.</h1>
-      <p class="lede">Everything people actually ask about the software, the hardware, and the service. Something missing? <a href="https://www.criticalerrorcomputing.com/pages/contact" style="color: var(--accent);">Contact us</a>; a human reads it.</p>
+      <span class="eyebrow no-rule">AllMyStuff FAQ</span>
+      <h1 style="font-family: var(--font-display); font-weight: 700; font-size: clamp(40px, 5.4vw, 76px); line-height: 1.02; letter-spacing: -0.01em; margin: 20px 0 18px; text-wrap: pretty;">Frequently asked questions</h1>
+      <p class="lede">Get started with <a href="#add-phone">phone setup</a>, <a href="#app-library">apps from friends</a> or <a href="#sharing">shared access</a>. For step-by-step help, <a href="../docs/">browse the guides</a>.</p>
     </div>
   </header>
   <div class="wrap">
@@ -110,55 +125,18 @@
   <section class="section" style="padding-top: 0;">
     <div class="wrap" style="max-width: min(880px, 92vw);">
 
-      <!-- The software · the free core -->
       <div class="group-head">
-        <h2>The software</h2>
-        <span class="pillar"><a href="../#features">its page →</a></span>
+        <h2>Getting started</h2>
+        <span class="pillar"><a href="../docs/">All guides →</a></span>
       </div>
       <div class="qa">
         <details>
-          <summary>How is the whole app free?</summary>
-          <p>Because it runs on your hardware, not ours. We sell hardware (the CEC KVM line, and CEC's custom builds) and, soon, one service: the Private Line, a managed server of your own. The app, the mesh, and the always-on 1 Mbps relay cost us almost nothing per user, so we don't bill for them.</p>
-        </details>
-        <details>
-          <summary>Can I send a game to a friend without adding them to my fleet?</summary>
-          <p>Yes. <a href="../features/apps/#play-title">Share the game in Chat</a> and let your friend review it. A self-contained app carries its HTML, styles and scripts. If the game supports rooms, you can play together without sharing devices or folders.</p>
-        </details>
-        <details>
-          <summary>Does deleting an app stop someone using my server?</summary>
-          <p>No. <a href="../features/apps/#library">App Library</a> manages icons and installations. Open <a href="../features/sharing/">Sharing</a> to review the other fleet’s access to the service or folder and revoke it there.</p>
-        </details>
-        <details>
-          <summary>Is this a VPN? A Tailscale?</summary>
-          <p>Same itch, different animal. A VPN answers "how do my machines reach each other?" by building a network: a subnet with IPs, ports, and rules to manage. This mesh answers it with routes: your devices carry capabilities (a screen, a shell, a folder), and the graph connects exactly the pairs you've granted, for exactly as long as a route is live. The Private Line runs that introduction layer on servers of your own: VPN-grade exclusivity, on a mesh that was already private by design. <a href="../layers/">See how the layers fit together →</a></p>
-        </details>
-        <details>
-          <summary>How private is "private"?</summary>
-          <p>Streams are encrypted end to end, and the keys stay on your devices. When a relay carries traffic, it can't decrypt the stream. For a new <a href="../features/support/">Support</a> connection, you can check the helper's name and verification code before approving the request.</p>
-        </details>
-        <details>
-          <summary>Does the post-quantum upgrade cover my phone’s browser?</summary>
-          <p>Yes, when both devices support it. Starting with v0.5.0, the web and desktop apps use hybrid key exchange for data such as chat messages and files. Older devices can still connect, but <a href="../features/chat/">encrypted fleet and group Chat</a> requires AllMyStuff 0.5.3 or later on all participating devices. Audio and video tracks use separate encryption. <a href="../layers/#post-quantum">What the upgrade covers →</a></p>
-        </details>
-        <details>
-          <summary>Can someone help me with my computer?</summary>
-          <p>Yes. Open Support for your device and give your nine-digit Connect Number to someone you trust. They enter it in AllMyStuff. Check the verification code together, then approve their request when you’re ready to share your screen. <a href="../features/support/">Using Support →</a></p>
+          <summary>Do I need an account or a subscription?</summary>
+          <p>No. AllMyStuff is free and open source. Your computers run the software, and each device creates its own identity. The shared connection service is free. You can also <a href="../self-host/">run your own</a>. Hardware and the planned Private Line service are optional.</p>
         </details>
         <details>
           <summary>What does it run on?</summary>
-          <p>AllMyStuff runs on Linux, macOS and Windows. For macOS and Linux, we recommend the <a href="../download/#oneliner">terminal installer</a>. It picks the right build for your computer. You can also <a href="../download/#packages">download a package</a>. On Linux, you can view and control X11 and GNOME Wayland desktops and view other Wayland desktops. <a href="../linux/">What works where, by session →</a></p>
-        </details>
-        <details>
-          <summary>Can a folder on another machine show up as a normal drive?</summary>
-          <p>Yes, that's Drives. Pick a folder or drive on one of your machines, or one someone shared with you, and it mounts as a drive letter on Windows, a volume on macOS, or a mount point on Linux, where it runs as your own user with no root. For files that shouldn't belong to any one machine there's Fleetfiles: one versioned filesystem across your whole fleet. <a href="../features/mapped-drives/">Drive mapping guide →</a></p>
-        </details>
-        <details>
-          <summary>Is a machine still reachable after it reboots?</summary>
-          <p>Yes, with Always On. <code style="font-family: var(--font-mono); font-size: 0.9em; color: var(--text);">allmystuff service install</code> runs the node as a system service, so terminals, files and sites answer before anyone logs in. Seeing and driving the desktop still needs a logged-in, unlocked session. For the login screen, the BIOS, or a machine that won't boot, that's what <a href="../hardware/">a KVM</a> is for.</p>
-        </details>
-        <details>
-          <summary>What happens if my internet goes out?</summary>
-          <p>Devices with a working local connection can keep talking on the same network. Desktop apps can discover local devices over mDNS. Browsers need a connection to a shared relay for new fleet requests. If you installed the web app and it says <strong>Ready offline on this device</strong>, you can still open it and use offline features.</p>
+          <p>Open the <a href="../app/">web app</a> on a phone, tablet or computer. Install the desktop app on Windows, macOS or Linux to host a screen, share files or keep a computer available with Always On. <a href="../linux/">What works where, by session →</a></p>
         </details>
         <details id="add-phone">
           <summary>How do I link my phone and get Chat alerts?</summary>
@@ -167,7 +145,7 @@
             <li>Need AMS on the phone? Choose <strong>Phone or tablet setup</strong> on the PC. Scan the installation code with the phone’s camera, add AMS to the Home Screen, open the icon and name the phone. On the PC, choose <strong>I opened the app</strong> to return to the private code.</li>
             <li>In AMS on the phone, tap <strong>Scan PC QR code</strong>. Scan the code on your PC. It expires after five minutes.</li>
             <li>Compare the phone’s name and Connect Number with the request on the PC. If both match, choose <strong>Approve phone</strong>.</li>
-            <li>For alerts while the phone app is closed, include a computer running the desktop app in your fleet. On the phone, tap <strong>Turn on notifications</strong>, then <strong>Allow</strong>. Wait for the PC’s name. Keep that computer awake and online. <strong>Settings → Always On</strong> keeps AllMyStuff running after you close the window.</li>
+            <li>For Chat alerts, turn on notifications and allow the system prompt. In <strong>Settings → Notifications → Send from</strong>, check the paired sender. Automatic can use a fleet computer or an eligible external manager. Keep a sender online with <a href="../features/always-on/">Always On</a>.</li>
           </ol>
           <p><strong>No camera?</strong> Enter the PC’s Connect Number on the phone and tap <strong>Ask to join</strong>. Check the phone’s number on the PC and choose <strong>Send fleet invitation</strong>. On the phone, check the fleet and choose <strong>Join fleet</strong>.</p>
         </details>
@@ -178,44 +156,107 @@
         </details>
         <details>
           <summary>Why can’t my browser see a nearby computer?</summary>
-          <p>The browser looks for devices on your meshes. It no longer contacts <code>ams.local</code> on startup. Open <strong>Settings → Networking</strong> and check that both devices share a mesh and venue, or use the computer’s Connect Number in <strong>Add device</strong>.</p>
-          <p>For local discovery on a trusted network, use the desktop app. <a href="../layers/">Learn how devices connect →</a></p>
+          <p>In <a href="../features/devices/">Devices</a>, select <strong>Local</strong>. A fresh browser can see likely neighbors before joining a mesh. <strong>Possibly nearby</strong> means you may share an internet connection. Verify the number on the other screen.</p>
+          <p>If the computer is missing, open <strong>Add device</strong> and scan its private QR code or use its Connect Number. Check the request on the other device before approving it.</p>
+        </details>
+      </div>
+
+      <div class="group-head">
+        <h2>Apps and games</h2>
+        <span class="pillar"><a href="../features/apps/">Apps guide →</a></span>
+      </div>
+      <div class="qa">
+        <details id="app-library">
+          <summary>Where do I find apps my friends have made?</summary>
+          <p>Open <a href="../app/#library">App Library</a> while you’re connected and both sides have AllMyStuff open and unlocked. Pick a fleet to browse. Choose <strong>Get</strong> for a public app or <strong>Request</strong> to ask the creator for a copy. Private apps arrive by invitation.</p>
+          <p>Check <strong>Updates</strong> for new versions. To change an installed public app independently, choose <a href="../features/apps/#fleet-libraries">Make my own</a>. Your version has its own saves and updates.</p>
         </details>
         <details>
-          <summary>Am I locked in?</summary>
-          <p>No. The code is MIT-licensed, the introduction servers are settings you can point at your own box, and any hardware you buy keeps working without us. Cancel everything and every device keeps running the app. Your data never lived on our side to begin with.</p>
+          <summary>Can I pick up a game on my phone?</summary>
+          <p>For a self-contained game, open <strong>Settings → Apps</strong> on each device, choose the game and turn on <strong>Sync progress with my fleet</strong>. Keep both devices connected for the first sync. If you played offline on both, choose which save to keep.</p>
+        </details>
+        <details>
+          <summary>Can I send a game to a friend without adding them to my fleet?</summary>
+          <p>Yes. To give them a copy, <a href="../features/apps/#play-title">share the app</a> in Chat. For a match, choose <strong>Play a game</strong> in Chat and pick a multiplayer game. Your friend can choose <strong>Join game</strong> without joining your fleet.</p>
+        </details>
+        <details>
+          <summary>Does deleting an app stop someone using my server?</summary>
+          <p>No. <a href="../features/apps/#library">App Library</a> manages icons and installations. Open <a href="../features/sharing/">Sharing</a> to review the other fleet’s access to the service or folder and revoke it there.</p>
+        </details>
+      </div>
+
+      <div class="group-head">
+        <h2>Connections and access</h2>
+        <span class="pillar"><a href="../features/sharing/">Sharing guide →</a></span>
+      </div>
+      <div class="qa">
+        <details id="sharing">
+          <summary>Can a friend see all my devices when we connect?</summary>
+          <p>On current builds, a direct fleet connection introduces the two devices that approve it. Others appear when they reach out. Your friend still needs permission to open a folder or control your screen. To end a direct connection, open <a href="../features/private-networking/#connections">Networking → Fleet bridges</a> on the device that made it.</p>
+        </details>
+        <details>
+          <summary>Can someone help me with my computer?</summary>
+          <p>Yes. Open Support for your device and give your nine-digit Connect Number to someone you trust. They enter it in AllMyStuff. Check the verification code together, then approve their request when you’re ready to share your screen. <a href="../features/support/">Using Support →</a></p>
+        </details>
+        <details>
+          <summary>Can a folder on another machine show up as a normal drive?</summary>
+          <p>Yes. Use <a href="../features/mapped-drives/">Drives</a> to mount a remote folder as a Windows drive letter, a macOS volume or a Linux mount point. To keep a project across your own computers with version history, use <a href="../features/files/">Fleetfiles</a>.</p>
+        </details>
+        <details>
+          <summary>Is a machine still reachable after it reboots?</summary>
+          <p>Yes, with Always On. <code style="font-family: var(--font-mono); font-size: 0.9em; color: var(--text);">allmystuff service install</code> runs the node as a system service, so terminals, files and sites answer before anyone logs in. Seeing and driving the desktop still needs a logged-in, unlocked session. For the login screen, the BIOS, or a machine that won't boot, that's what <a href="../hardware/">a KVM</a> is for.</p>
+        </details>
+        <details>
+          <summary>What happens if my internet goes out?</summary>
+          <p>Devices with a working local connection can keep talking on the same network. Desktop apps can discover local devices over mDNS. Browsers need a connection to a shared relay for new fleet requests. If you installed the web app and it says <strong>Ready offline on this device</strong>, you can still open it and use offline features.</p>
+        </details>
+        <details>
+          <summary>Do I need a VPN?</summary>
+          <p>No. AllMyStuff finds a route between your devices. You can open a screen, folder or terminal directly from the app. Choose what to share with each fleet in <strong>Sharing</strong>. <a href="../layers/">See how devices connect →</a></p>
+        </details>
+        <details>
+          <summary>What can a relay see?</summary>
+          <p>Streams are encrypted end to end, and the keys stay on your devices. When a relay carries traffic, it can't decrypt the stream. For a new <a href="../features/support/">Support</a> connection, you can check the helper's name and verification code before approving the request.</p>
+        </details>
+        <details>
+          <summary>Does the post-quantum upgrade cover my phone’s browser?</summary>
+          <p>Yes, when both devices support it. Starting with v0.5.0, the web and desktop apps use hybrid key exchange for data such as chat messages and files. Older devices can still connect, but <a href="../features/chat/">encrypted fleet and group Chat</a> requires AllMyStuff 0.5.3 or later on all participating devices. Audio and video tracks use separate encryption. <a href="../layers/#post-quantum">What the upgrade covers →</a></p>
+        </details>
+        <details>
+          <summary>Can I move my devices to a different venue?</summary>
+          <p>Yes. You can <a href="../self-host/">host a venue</a> on a computer you keep online. Connect your devices there before removing the previous venue. AllMyStuff is <a href="../privacy/">open source under the MIT license</a>.</p>
         </details>
       </div>
 
       <!-- The hardware · optional add-on -->
       <div class="group-head">
         <h2>The hardware</h2>
-        <span class="pillar"><a href="../hardware/">its page →</a></span>
+        <span class="pillar"><a href="../hardware/">KVM models →</a></span>
       </div>
       <div class="qa">
         <details>
           <summary>Why would I need the hardware if the software is free?</summary>
-          <p>The software needs a live OS to run on. The CEC KVM line is for the days there isn't one: crashed, frozen, stuck in BIOS, or refusing to boot. A KVM watches the machine's video signal and presses its buttons, so it stays on your graph with its OS gone. <a href="../hardware/">Watch it save a machine.</a></p>
+          <p>Use a <a href="../hardware/">hardware KVM</a> to reach the BIOS, troubleshoot a failed boot or restart a frozen PC. It connects directly to the machine’s video and controls.</p>
         </details>
         <details>
           <summary>Do the CEC KVM boxes work without the app?</summary>
-          <p>Yes. Each one runs CEC KVM, CEC's open firmware fork, and stands on its own as an out-of-band console. The app is what puts it on the same graph as everything else you own, but no subscription, account, or cloud is ever required to use hardware you bought.</p>
+          <p>Yes. The KVM has its own web interface. Adding it to AllMyStuff also puts its screen and power controls alongside your computers in Devices.</p>
         </details>
       </div>
 
       <!-- The service · optional -->
       <div class="group-head">
-        <h2>The service</h2>
-        <span class="pillar"><a href="../service/">its page →</a></span>
+        <h2>Optional hosting</h2>
+        <span class="pillar"><a href="../service/">Private Line →</a></span>
       </div>
       <div class="qa">
         <details>
           <summary>What exactly is the Private Line?</summary>
-          <p><b>Coming soon:</b> a managed VPS we set up end to end, sold as a subscription. It arrives already named with its own subdomain, like <b>unicorn.panda.cec.direct</b> (TLS handled, renewing itself), plus your own signaling, STUN, and TURN at 1 Gbps with unlimited bandwidth serving your devices and nobody else's. It activates as an AllMyStuff node, claimed into your fleet like any device. $10 a month, cancel anytime, and the free shared venue is always there underneath. <a href="../service/#private-line">See what you get</a>, or <a href="https://www.criticalerrorcomputing.com/pages/contact">get in line</a>.</p>
+          <p>Private Line is a planned managed server for your fleet. It includes a dedicated connection service and a <strong>cec.direct</strong> address. The proposed price is $10 a month. The free shared service stays available. <a href="../service/#private-line">See the plan →</a></p>
         </details>
         <details>
-          <summary>What would I actually do with one?</summary>
-          <p>Whatever wants a box that's always on with a real domain in front of it. Host Pangolin or NetBird behind its cec.direct subdomain, park a site on it, keep files on it, open a shell on it from your phone. It's a node in your fleet, so you reach it like anything else you own. The mesh part (your own venue) just comes pre-wired.</p>
+          <summary>What could I run on it?</summary>
+          <p>Host a site, keep files online or open a terminal from your phone. You can add the server to your fleet and reach it through the same apps you use for other computers.</p>
         </details>
         <details>
           <summary>Can I run those servers myself instead?</summary>
@@ -258,7 +299,7 @@
           <div>
             <h2>Get started</h2>
             <ul>
-              <li><a href="../app/">Open the browser app</a></li>
+              <li><a href="../app/">Open the web app</a></li>
               <li><a href="../download/">Download the desktop app</a></li>
               <li><a href="../#agent-skill">Install the agent skill</a></li>
               <li><a href="../features/private-networking/#fleet-setup">Connect a device</a></li>
@@ -268,6 +309,7 @@
           <div>
             <h2>Help and resources</h2>
             <ul>
+              <li><a href="../docs/">Documentation</a></li>
               <li><a href="../features/support/">Using Support</a></li>
               <li><a href="../faq/">FAQ</a></li>
               <li><a href="../self-host/">Self-hosting guide</a></li>

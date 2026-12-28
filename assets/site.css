@@ -31,6 +31,7 @@
   font-size: 14px;
 }
 .site-links a:hover, .site-footer a:hover { color: var(--text); }
+.site-links a[aria-current="page"] { color: #ffb5dd; }
 .site-nav .nav-install {
   justify-self: end;
   border-radius: 8px;
@@ -52,6 +53,9 @@
   .site-nav .nav-install { padding: 7px 8px; gap: 5px; }
   .site-links { gap: 6px 8px; font-size: 12px; }
   .site-brand { font-size: 20px; }
+}
+@media (max-width: 355px) {
+  .site-links { display: grid; grid-template-columns: repeat(3, auto); text-align: center; }
 }
 :focus-visible {
   outline: 2px solid oklch(0.76 0.16 320);
