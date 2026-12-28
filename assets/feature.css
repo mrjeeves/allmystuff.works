@@ -8,6 +8,9 @@
 }
 .feature-hero h1 { font-size: clamp(40px, 5.5vw, 68px); }
 .feature-hero .lede { margin-top: 8px; }
+.guide-more { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 20px; margin-top: 14px; font-size: 15px; color: var(--label); }
+.guide-more a:last-child { color: #ffb5dd; }
+.guide-more a:hover { text-decoration: underline; }
 .app-origin { display: inline-flex; gap: 10px; align-items: center; color: var(--label); margin-bottom: 14px; }
 .app-origin img { border-radius: 24%; }
 .app-origin:hover { text-decoration: underline; }

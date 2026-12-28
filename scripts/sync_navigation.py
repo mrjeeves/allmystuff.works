@@ -6,6 +6,8 @@ from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
 
+import guides
+
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -30,7 +32,7 @@ class FeatureGrid(HTMLParser):
 
 
 def header(prefix: str, current: str, features: list[Feature]) -> str:
-    subnav = "\n" + feature_nav(prefix, current, features) if prefix else ""
+    subnav = "\n" + feature_nav(prefix, current, features) if prefix and current != "docs/" else ""
     return f"""  <header class="site-header">
     <nav class="wrap site-nav" aria-label="Main navigation">
       <a class="site-brand" href="{prefix or './'}">
@@ -42,6 +44,7 @@ def header(prefix: str, current: str, features: list[Feature]) -> str:
         <a href="{prefix}layers/">How it works</a>
         <a href="{prefix}download/">Download</a>
         <a href="{prefix}#agent-skill">Agent skill</a>
+        <a href="{prefix}docs/"{' aria-current="page"' if current == "docs/" else ""}>Docs</a>
         <a href="{prefix}faq/">FAQ</a>
       </div>
       <a class="btn btn-ghost btn-sm nav-install" href="{prefix}app/">Open app <span aria-hidden="true">→</span></a>
@@ -86,6 +89,7 @@ def footer(prefix: str) -> str:
           <div>
             <h2>Help and resources</h2>
             <ul>
+              <li><a href="{prefix}docs/">Documentation</a></li>
               <li><a href="{prefix}features/support/"{support_id}>Using Support</a></li>
               <li><a href="{prefix}faq/"{faq_id}>FAQ</a></li>
               <li><a href="{prefix}self-host/">Self-hosting guide</a></li>
@@ -134,13 +138,18 @@ def replace_block(html: str, name: str, body: str, page: Path) -> str:
     return f"{html[:first]}{start}\n{body}\n{end}{html[last + len(end):]}"
 
 
-def navigation_updates() -> dict[Path, str]:
+def navigation_updates(ams: Path | None = None) -> dict[Path, str]:
     grid = FeatureGrid()
     grid.feed((ROOT / "index.html").read_text(encoding="utf-8"))
     routes = {feature.href for feature in grid.features}
     feature_pages = set()
+    links = guides.guide_links(ams)
     updates = {}
+    if ams and (not guides.INDEX.exists() or guides.INDEX.read_text(encoding="utf-8") != guides.index_text(links)):
+        updates[guides.INDEX] = guides.index_text(links)
     for page in sorted(ROOT.rglob("index.html")):
+        if ".ams-source" in page.relative_to(ROOT).parts:
+            continue
         html = page.read_text(encoding="utf-8")
         if page == ROOT / "app/index.html" or '<meta http-equiv="refresh"' in html:
             continue
@@ -150,10 +159,17 @@ def navigation_updates() -> dict[Path, str]:
         route = directory.as_posix() + "/"
         updated = replace_block(html, "site-header", header(prefix, route, grid.features), relative_page)
         updated = replace_block(updated, "site-footer", footer(prefix), relative_page)
+        if route == "docs/":
+            updated = replace_block(updated, "guide-directory", guides.directory(grid.features, links), relative_page)
         if directory.parent == Path("features"):
             feature_pages.add(route)
+            if directory.name not in links:
+                raise ValueError(f"Missing AMS task for {route}")
+            updated = replace_block(updated, "guide-links", guides.related(directory.name, links), relative_page)
         if html != updated:
             updates[page] = updated
+    if not (ROOT / "docs/index.html").is_file():
+        raise ValueError("Missing guide directory at docs/index.html")
     if routes != feature_pages or len(grid.features) != len(routes):
         raise ValueError("The homepage grid must link to each feature page once.")
     return updates
@@ -162,17 +178,18 @@ def navigation_updates() -> dict[Path, str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Sync the shared header, footer, and feature navigation.")
     parser.add_argument("--check", action="store_true", help="Report pages that need regeneration.")
+    parser.add_argument("--ams", type=Path, help="Refresh documentation links from an AllMyStuff checkout.")
     args = parser.parse_args()
-    updates = navigation_updates()
+    updates = navigation_updates(args.ams)
     if args.check:
         for page in updates:
             print(f"Out of sync: {page.relative_to(ROOT)}")
         if updates:
-            print("Run python scripts/sync_navigation.py to update these pages.")
+            print("Run python scripts/sync_navigation.py" + (" --ams <AMS checkout>" if args.ams else "") + " to update these pages.")
         return int(bool(updates))
     for page, html in updates.items():
         page.write_text(html, encoding="utf-8", newline="\n")
-    print(f"Updated navigation on {len(updates)} pages.")
+    print(f"Updated {len(updates)} navigation and guide files.")
     return 0
 
 

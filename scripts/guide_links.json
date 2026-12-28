@@ -1,0 +1,66 @@
+{
+  "agents": [
+    "Set up the AllMyStuff skill",
+    "USING-ALLMYSTUFF.md#agents"
+  ],
+  "always-on": [
+    "Keep a computer reachable after you quit",
+    "REMOTE-ACCESS.md#always-on"
+  ],
+  "apps": [
+    "Browse, create and share apps",
+    "APPS.md"
+  ],
+  "chat": [
+    "Send a message, file or call invitation",
+    "MESSAGES.md#chat"
+  ],
+  "devices": [
+    "Add a computer to your fleet",
+    "USING-ALLMYSTUFF.md#add-a-computer-to-your-fleet"
+  ],
+  "files": [
+    "Find, keep or recover a file",
+    "FILES.md#files-and-drives"
+  ],
+  "mapped-drives": [
+    "Mount a remote drive or shared folder",
+    "FILES.md#map-a-drive-or-folder"
+  ],
+  "performance": [
+    "Check load and network activity",
+    "REMOTE-ACCESS.md#performance"
+  ],
+  "private-networking": [
+    "Choose which meshes a device joins",
+    "USING-ALLMYSTUFF.md#meshes"
+  ],
+  "remote-control": [
+    "Control a screen or view a monitor",
+    "REMOTE-ACCESS.md#remote-control"
+  ],
+  "security": [
+    "Set a fleet PIN and save a recovery file",
+    "HOME.md#security"
+  ],
+  "settings": [
+    "Arrange Home, widgets and Quick launch",
+    "HOME.md#the-main-view"
+  ],
+  "sharing": [
+    "Review who can access what",
+    "SHARING.md#review-your-shares"
+  ],
+  "sites": [
+    "Open a private site or database",
+    "REMOTE-ACCESS.md#sites"
+  ],
+  "support": [
+    "Give or get temporary help",
+    "SHARING.md#support"
+  ],
+  "terminal": [
+    "Run a command on another computer",
+    "REMOTE-ACCESS.md#terminal"
+  ]
+}

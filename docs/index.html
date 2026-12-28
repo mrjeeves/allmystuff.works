@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentation · AllMyStuff</title>
+  <meta name="description" content="Connect a phone, reach your computer, share a folder or make an app. Find illustrated AllMyStuff guides, full instructions and requests for your agent.">
+  <link rel="canonical" href="https://allmystuff.works/docs/">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../ds/cec/tokens/fonts.css">
+  <link rel="stylesheet" href="../ds/cec/tokens/colors.css">
+  <link rel="stylesheet" href="../ds/cec/tokens/typography.css">
+  <link rel="stylesheet" href="../ds/cec/tokens/spacing.css">
+  <link rel="stylesheet" href="../ds/cec/tokens/base.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <script src="../assets/docs.js" defer></script>
+</head>
+<body>
+  <!-- site-header:start -->
+  <header class="site-header">
+    <nav class="wrap site-nav" aria-label="Main navigation">
+      <a class="site-brand" href="../">
+        <img src="../favicon.svg" alt="" width="28" height="28">
+        <span>allmystuff<span>.works</span></span>
+      </a>
+      <div class="site-links">
+        <a href="../#features">Apps</a>
+        <a href="../layers/">How it works</a>
+        <a href="../download/">Download</a>
+        <a href="../#agent-skill">Agent skill</a>
+        <a href="../docs/" aria-current="page">Docs</a>
+        <a href="../faq/">FAQ</a>
+      </div>
+      <a class="btn btn-ghost btn-sm nav-install" href="../app/">Open app <span aria-hidden="true">→</span></a>
+    </nav>
+  </header>
+  <!-- site-header:end -->
+  <main class="wrap docs">
+    <header class="intro">
+      <div>
+        <h1>AllMyStuff guides</h1>
+        <p>Pick an app for a walkthrough and a request you can give your agent. <strong>Steps ↗</strong> opens the full instructions on GitHub.</p>
+      </div>
+      <div id="guide-search" hidden>
+        <label for="find"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>
+          <input type="search" id="find" placeholder="Search guides" aria-label="Search guides" aria-controls="directory">
+        </label>
+        <span role="status" id="result"></span>
+      </div>
+    </header>
+    <nav class="popular" aria-label="Common tasks">
+      <a href="../features/private-networking/#fleet-setup">Connect a phone</a>
+      <a href="../features/apps/#fleet-libraries">Browse fleet apps</a>
+      <a href="../features/agents/#ask">Try the agent skill</a>
+      <a href="https://github.com/mrjeeves/AllMyStuff/blob/main/docs/USING-ALLMYSTUFF.md#when-something-looks-stale">Troubleshoot ↗</a>
+    </nav>
+    <div class="directory" id="directory">
+  <!-- guide-directory:start -->
+      <section><h2>Connect your devices</h2>
+        <ul>
+          <li id="devices" data-keywords="pair phone computer QR connect number invite claim laptop">
+            <a class="topic" href="../features/devices/">
+              <img src="../assets/apps/icon-devices.webp" alt="" width="40" height="40">
+              <span><strong>Devices</strong>Add a computer to your fleet</span>
+            </a>
+            <a class="steps" href="https://github.com/mrjeeves/AllMyStuff/blob/main/docs/USING-ALLMYSTUFF.md#add-a-computer-to-your-fleet" aria-label="Devices instructions on GitHub">Steps <span aria-hidden="true">↗</span></a>
+          </li>
+          <li id="private-networking" data-keywords="mesh networks venue discovery LAN Wi-Fi wifi">
+            <a class="topic" href="../features/private-networking/">
+              <img src="../assets/apps/icon-network.svg" alt="" width="40" height="40">
+              <span><strong>Networking</strong>Choose which meshes a device joins</span>
+            </a>
+            <a class="steps" href="https://github.com/mrjeeves/AllMyStuff/blob/main/docs/USING-ALLMYSTUFF.md#meshes" aria-label="Networking instructions on GitHub">Steps <span aria-hidden="true">↗</span></a>
+          </li>
+          <li id="always-on" data-keywords="service background unattended reboot headless">
+            <a class="topic" href="../features/always-on/">
+              <img src="../assets/apps/icon-settings.webp" alt="" width="40" height="40">
+              <span><strong>Always On</strong>Keep a computer reachable after you quit</span>
+            </a>
+            <a class="steps" href="https://github.com/mrjeeves/AllMyStuff/blob/main/docs/REMOTE-ACCESS.md#always-on" aria-label="Always On instructions on GitHub">Steps <span aria-hidden="true">↗</span></a>
+          </li>
+          <li id="security" data-keywords="lock PIN recovery password">
+            <a class="topic" href="../features/security/">
+              <img src="../assets/apps/icon-security.webp" alt="" width="40" height="40">
+              <span><strong>Security</strong>Set a fleet PIN and save a recovery file</span>
+            </a>
+            <a class="steps" href="https://github.com/mrjeeves/AllMyStuff/blob/main/docs/HOME.md#security" aria-label="Security instructions on GitHub">Steps <span aria-hidden="true">↗</span></a>
+          </li>
+        </ul>
+      </section>
+      <section><h2>Work on another computer</h2>
+        <ul>
+          <li id="remote-control" data-keywords="screen view control desktop KVM keyboard mouse">
+            <a class="topic" href="../features/remote-control/">
+              <img src="../assets/apps/icon-remote.webp" alt="" width="40" height="40">
+              <span><strong>Remote control</strong>Control a screen or view a monitor</span>
+            </a>
+            <a class="steps" href="https://github.com/mrjeeves/AllMyStuff/blob/main/docs/REMOTE-ACCESS.md#remote-control" aria-label="Remote control instructions on GitHub">Steps <span aria-hidden="true">↗</span></a>
+          </li>
+          <li id="terminal" data-keywords="shell SSH amst CLI console">
+            <a class="topic" href="../features/terminal/">
+              <img src="../assets/apps/icon-terminal.webp" alt="" width="40" height="40">
+              <span><strong>Terminal</strong>Run a command on another computer</span>
+            </a>
+            <a class="steps" href="https://github.com/mrjeeves/AllMyStuff/blob/main/docs/REMOTE-ACCESS.md#terminal" aria-label="Terminal instructions on GitHub">Steps <span aria-hidden="true">↗</span></a>
+          </li>
+          <li id="sites" data-keywords="services website server ports map TCP">
+            <a class="topic" href="../features/sites/">
+              <img src="../assets/apps/icon-sites.webp" alt="" width="40" height="40">
+              <span><strong>Services</strong>Open a private site or database</span>
+            </a>
+            <a class="steps" href="https://github.com/mrjeeves/AllMyStuff/blob/main/docs/REMOTE-ACCESS.md#sites" aria-label="Services instructions on GitHub">Steps <span aria-hidden="true">↗</span></a>
+          </li>
+          <li id="performance" data-keywords="CPU GPU RAM memory traffic usage speed">
+            <a class="topic" href="../features/performance/">
+              <img src="../assets/apps/icon-performance.webp" alt="" width="40" height="40">
+              <span><strong>Performance</strong>Check load and network activity</span>
+            </a>
+            <a class="steps" href="https://github.com/mrjeeves/AllMyStuff/blob/main/docs/REMOTE-ACCESS.md#performance" aria-label="Performance instructions on GitHub">Steps <span aria-hidden="true">↗</span></a>
+          </li>
+        </ul>
+      </section>
+      <section><h2>Files and access</h2>
+        <ul>
+          <li id="files" data-keywords="Fleetfiles storage history transfer download offline">
+            <a class="topic" href="../features/files/">
+              <img src="../assets/apps/icon-files.webp" alt="" width="40" height="40">
+              <span><strong>Files &amp; drives</strong>Find, keep or recover a file</span>
+            </a>
+            <a class="steps" href="https://github.com/mrjeeves/AllMyStuff/blob/main/docs/FILES.md#files-and-drives" aria-label="Files &amp; drives instructions on GitHub">Steps <span aria-hidden="true">↗</span></a>
+          </li>
+          <li id="mapped-drives" data-keywords="drives mapping folders SMB share">
+            <a class="topic" href="../features/mapped-drives/">
+              <img src="../assets/apps/icon-files.webp" alt="" width="40" height="40">
+              <span><strong>Mapped drives</strong>Mount a remote drive or shared folder</span>
+            </a>
+            <a class="steps" href="https://github.com/mrjeeves/AllMyStuff/blob/main/docs/FILES.md#map-a-drive-or-folder" aria-label="Mapped drives instructions on GitHub">Steps <span aria-hidden="true">↗</span></a>
+          </li>
+          <li id="sharing" data-keywords="permissions grants share external managers revoke">
+            <a class="topic" href="../features/sharing/">
+              <img src="../assets/apps/icon-sharing.webp" alt="" width="40" height="40">
+              <span><strong>Sharing</strong>Review who can access what</span>
+            </a>
+            <a class="steps" href="https://github.com/mrjeeves/AllMyStuff/blob/main/docs/SHARING.md#review-your-shares" aria-label="Sharing instructions on GitHub">Steps <span aria-hidden="true">↗</span></a>
+          </li>
+          <li id="support" data-keywords="temporary access help Toolbox technician">
+            <a class="topic" href="../features/support/">
+              <img src="../assets/apps/icon-support.webp" alt="" width="40" height="40">
+              <span><strong>Support</strong>Give or get temporary help</span>
+            </a>
+            <a class="steps" href="https://github.com/mrjeeves/AllMyStuff/blob/main/docs/SHARING.md#support" aria-label="Support instructions on GitHub">Steps <span aria-hidden="true">↗</span></a>
+          </li>
+        </ul>
+      </section>
+      <section><h2>Apps and conversations</h2>
+        <ul>
+          <li id="apps" data-keywords="app library create install make my own share updates games multiplayer voice">
+            <a class="topic" href="../features/apps/">
+              <img src="../assets/apps/icon-film.webp" alt="" width="40" height="40">
+              <span><strong>Apps</strong>Browse, create and share apps</span>
+            </a>
+            <a class="steps" href="https://github.com/mrjeeves/AllMyStuff/blob/main/docs/APPS.md" aria-label="Apps instructions on GitHub">Steps <span aria-hidden="true">↗</span></a>
+          </li>
+          <li id="agents" data-keywords="Codex Claude skill install automation">
+            <a class="topic" href="../features/agents/">
+              <img src="../assets/apps/icon-agents.webp" alt="" width="40" height="40">
+              <span><strong>Agents</strong>Set up the AllMyStuff skill</span>
+            </a>
+            <a class="steps" href="https://github.com/mrjeeves/AllMyStuff/blob/main/docs/USING-ALLMYSTUFF.md#agents" aria-label="Agents instructions on GitHub">Steps <span aria-hidden="true">↗</span></a>
+          </li>
+          <li id="chat" data-keywords="calls alerts messages attachments notifications video">
+            <a class="topic" href="../features/chat/">
+              <img src="../assets/apps/icon-rooms.webp" alt="" width="40" height="40">
+              <span><strong>Chat</strong>Send a message, file or call invitation</span>
+            </a>
+            <a class="steps" href="https://github.com/mrjeeves/AllMyStuff/blob/main/docs/MESSAGES.md#chat" aria-label="Chat instructions on GitHub">Steps <span aria-hidden="true">↗</span></a>
+          </li>
+          <li id="settings" data-keywords="customize widgets Home layouts icons shortcuts">
+            <a class="topic" href="../features/settings/">
+              <img src="../assets/apps/icon-settings.webp" alt="" width="40" height="40">
+              <span><strong>Settings</strong>Arrange Home, widgets and Quick launch</span>
+            </a>
+            <a class="steps" href="https://github.com/mrjeeves/AllMyStuff/blob/main/docs/HOME.md#the-main-view" aria-label="Settings instructions on GitHub">Steps <span aria-hidden="true">↗</span></a>
+          </li>
+        </ul>
+      </section>
+  <!-- guide-directory:end -->
+    </div>
+    <p id="no-guides" hidden>No matching guides. <button type="button">Show all guides</button> or <a href="../faq/">check the FAQ</a>.</p>
+    <section class="reference">
+      <h2>Reference</h2>
+      <nav aria-label="Reference">
+        <a href="https://github.com/mrjeeves/AllMyStuff/blob/main/docs/README.md">All documentation ↗</a>
+        <a href="https://github.com/mrjeeves/AllMyStuff/blob/main/docs/APP-REFERENCE.md">App definitions and CLI ↗</a>
+        <a href="https://github.com/mrjeeves/AllMyStuff/blob/main/docs/GAMES.md">Game APIs ↗</a>
+        <a href="../self-host/">Self-hosting</a>
+        <a href="../changelog/">Release notes</a>
+      </nav>
+    </section>
+  </main>
+  <!-- site-footer:start -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="site-brand" href="../">
+            <img src="../favicon.svg" alt="" width="28" height="28">
+            <span>allmystuff<span>.works</span></span>
+          </a>
+          <p>Free and open source. Use it in your browser or on Windows, macOS, and Linux.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <div>
+            <h2>Explore</h2>
+            <ul>
+              <li><a href="../#features">Apps and guides</a></li>
+              <li><a href="../hardware/">Hardware KVM</a></li>
+              <li><a href="../layers/">How it works</a></li>
+              <li><a href="../service/#private-line">Private Line</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Get started</h2>
+            <ul>
+              <li><a href="../app/">Open the browser app</a></li>
+              <li><a href="../download/">Download the desktop app</a></li>
+              <li><a href="../#agent-skill">Install the agent skill</a></li>
+              <li><a href="../features/private-networking/#fleet-setup">Connect a device</a></li>
+              <li><a href="../linux/">Linux compatibility</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Help and resources</h2>
+            <ul>
+              <li><a href="../docs/">Documentation</a></li>
+              <li><a href="../features/support/">Using Support</a></li>
+              <li><a href="../faq/">FAQ</a></li>
+              <li><a href="../self-host/">Self-hosting guide</a></li>
+              <li><a href="../changelog/">What’s changed</a></li>
+              <li><a href="https://github.com/mrjeeves/AllMyStuff/releases/latest">Latest release</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <a href="https://www.criticalerrorcomputing.com/">A Critical Error Computing product</a>
+        <div class="footer-source">
+          <a href="../privacy/">Privacy</a>
+          <a href="../privacy/#license">License</a>
+          <a href="https://github.com/mrjeeves/AllMyStuff">App source</a>
+          <a href="https://github.com/mrjeeves/allmystuff.works">Website source</a>
+          <a href="https://myownmesh.net/">Built on MyOwnMesh</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- site-footer:end -->
+</body>
+</html>
