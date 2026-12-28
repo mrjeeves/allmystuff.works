@@ -5,9 +5,9 @@
   "minutes": 5,
   "items": [
     { "preset": "Aurora" },
-    { "preset": "Iris" },
-    { "preset": "Sunset" },
-    { "preset": "Lagoon" },
+    { "preset": "Mosslight" },
+    { "preset": "Beacon Live" },
+    { "preset": "Night Ferry Live" },
     { "preset": "Midnight" }
   ]
 }

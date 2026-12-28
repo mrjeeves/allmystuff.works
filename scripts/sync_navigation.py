@@ -79,7 +79,7 @@ def footer(prefix: str) -> str:
           <div>
             <h2>Get started</h2>
             <ul>
-              <li><a href="{prefix}app/">Open the browser app</a></li>
+              <li><a href="{prefix}app/">Open the web app</a></li>
               <li><a href="{prefix}download/">Download the desktop app</a></li>
               <li><a href="{prefix}#agent-skill">Install the agent skill</a></li>
               <li><a href="{prefix}features/private-networking/#fleet-setup">Connect a device</a></li>

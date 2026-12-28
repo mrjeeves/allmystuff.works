@@ -3,9 +3,9 @@
   "name": "A year of skies",
   "mode": "calendar",
   "items": [
-    { "date": "2026-12-01", "preset": "Midnight" },
-    { "date": "2027-01-01", "preset": "Iris" },
-    { "date": "2027-02-01", "preset": "Aurora" },
+    { "date": "2026-12-01", "preset": "Beacon Live" },
+    { "date": "2027-01-01", "preset": "First Snow Live" },
+    { "date": "2027-02-01", "preset": "Blue Hour" },
     { "date": "2027-03-01", "preset": "Lagoon" },
     { "date": "2027-04-01", "preset": "Iris" },
     { "date": "2027-05-01", "preset": "Sunset" },

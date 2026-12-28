@@ -99,7 +99,7 @@
           </ol>
           <p><strong>Using a member computer?</strong> In the desktop app, open Devices, review the nearby device, choose an online owner or manager and select <strong>Request approval</strong>. The request expires after five minutes.</p>
           <p><strong>On a trusted local network?</strong> In the desktop app on the new computer, choose <strong>Join my fleet → Other ways to join → Make claimable</strong>. On the first computer, choose <strong>Review</strong> and verify the name before choosing <strong>Claim</strong>.</p>
-          <p>For a computer without a screen, use a <a href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.16/docs/USING-ALLMYSTUFF.md#contact-a-headless-device">single-use contact file</a> to request a connection. You still need to approve access separately.</p>
+          <p>For a computer without a screen, use a <a href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.17/docs/USING-ALLMYSTUFF.md#contact-a-headless-device">single-use contact file</a> to request a connection. You still need to approve access separately.</p>
           <a class="detail-link" href="../../layers/">See how connections work <span aria-hidden="true">→</span></a>
           <a class="detail-link" href="https://github.com/mrjeeves/AllMyStuff/blob/main/docs/USING-ALLMYSTUFF.md#claim-a-remote-computer">Remote device claiming guide <span aria-hidden="true">→</span></a>
         </section>
@@ -108,7 +108,8 @@
         <h2 class="display-s" id="uses-title">What you can do</h2>
         <div class="feature-uses">
           <div>
-            <h3>Choose where a mesh is visible</h3>
+            <h3>Choose which devices join a mesh</h3>
+            <p>Adding a mesh saves it across your fleet. It starts off on the other devices. Open <strong>Devices</strong> and use the mesh button on a device to turn its connection on or off. Deleting the mesh removes it across the fleet, including devices that reconnect later.</p>
             <p>In <strong>Settings → Networking → Join a mesh</strong>, enter a name and select one or more venues. A <a class="inline-link" href="../chat/">Chat invitation</a> can include venues. If it only includes the name, your device uses saved venues or Public for a new mesh.</p>
           </div>
           <div>
@@ -122,16 +123,17 @@
           </div>
           <div>
             <h3>Check your connections</h3>
+            <p>When you open the web app or return to it, a single progress panel shows your fleet and saved networks reconnecting. Give it a moment before retrying.</p>
             <p>Open <strong>This Device → Network</strong> to see which devices are online and which connections are in use. Select the fleet diagram in <strong>Networking</strong> to explore Full Mesh, Ring and Hub. An owner can change the connection type in the desktop app.</p>
           </div>
           <div id="connections">
             <h3>Connect or disconnect a friend’s fleet</h3>
             <p>A mesh helps devices find each other. When you connect fleets in <a class="inline-link" href="../chat/">Chat</a>, the two approving devices appear first. Other devices introduce themselves when they reach out. Update both sides for this privacy change.</p>
-            <p>To disconnect, open <strong>Networking → Fleet bridges</strong> on the device that made the link. Look for <strong>Direct</strong>. Access to files and remote control requires separate permission.</p>
+            <p>If a direct link is the only way to reach a fleet, you can review or disconnect it under <strong>Sharing → Visibility</strong>. You can also open <strong>Networking → Fleet bridges</strong> on the device that made the link. Look for <strong>Direct</strong>. Access to files and remote control requires separate permission.</p>
           </div>
           <div id="external-managers">
             <h3>Let another fleet help manage yours</h3>
-            <p>On desktop, an owner can use <strong>Settings → Fleet → External managers</strong> to grant another fleet ongoing access to computers, files and terminals. Before you <a class="inline-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.16/docs/external-managers.md#move-a-bridge-to-another-computer">move the bridge</a>, AllMyStuff checks the current host, the replacement and the other fleet’s host. You can update outdated computers there if you have permission. The grant stays in place. <a class="inline-link" href="../sharing/#management">See which shares management replaces</a>.</p>
+            <p>On desktop, an owner can use <strong>Settings → Fleet → External managers</strong> to grant another fleet ongoing access to computers, files and terminals. Before you <a class="inline-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.17/docs/external-managers.md#move-a-bridge-to-another-computer">move the bridge</a>, AllMyStuff checks the current host, the replacement and the other fleet’s host. You can update outdated computers there if you have permission. The grant stays in place. <a class="inline-link" href="../sharing/#management">See which shares management replaces</a>.</p>
           </div>
           <div>
             <h3>Choose your infrastructure</h3>
@@ -176,7 +178,7 @@
           <div>
             <h2>Get started</h2>
             <ul>
-              <li><a href="../../app/">Open the browser app</a></li>
+              <li><a href="../../app/">Open the web app</a></li>
               <li><a href="../../download/">Download the desktop app</a></li>
               <li><a href="../../#agent-skill">Install the agent skill</a></li>
               <li><a href="../../features/private-networking/#fleet-setup">Connect a device</a></li>
