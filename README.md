@@ -10,9 +10,13 @@ the website and preview images. The browser stores device data by origin.
 
 ## Refresh the browser runtime
 
-The browser runs [AllMyStuff v0.6.15](https://github.com/mrjeeves/AllMyStuff/tree/v0.6.15)
+The browser runs [AllMyStuff v0.6.16](https://github.com/mrjeeves/AllMyStuff/tree/v0.6.16)
 with [MyOwnMesh v0.4.12](https://github.com/mrjeeves/MyOwnMesh/tree/v0.4.12).
-Build `0.6.15+cc8650dcda9617eb` includes [fleet libraries and updates](features/apps/#fleet-libraries).
+Build `0.6.16+39e3fd64330ba0c8` includes [Game chat](features/apps/#play-together) and optional voice.
+Joining voice starts muted. Games can offer Team and Nearby audio.
+Back now closes a web app cleanly after you interact with it.
+
+[App Library](features/apps/#fleet-libraries) shows games and updates from connected fleets.
 The bell handles app requests. **Make my own** creates a separate app with its own saves and update history.
 Fleet connection requests appear on Home. Updated peers acknowledge delivery
 before the sender sees **Waiting for approval**.
@@ -80,7 +84,7 @@ and Security start on Home.
 Tools contains Services and Terminal. Review access in **Settings â†’ Apps**.
 See the [Apps guide](features/apps/) for icons and changing fleets.
 The browser includes the [iPhone Chat fixes](https://github.com/mrjeeves/AllMyStuff/pull/427)
-and supports [app invitations with a destination](https://github.com/mrjeeves/AllMyStuff/blob/v0.6.15/docs/APPS.md#share-in-chat).
+and supports [app invitations with a destination](https://github.com/mrjeeves/AllMyStuff/blob/v0.6.16/docs/APPS.md#share-in-chat).
 
 The browser runs the [shared MyOwnMesh protocol](https://github.com/mrjeeves/AllMyStuff/pull/399)
 in WebAssembly. Browser APIs handle WebRTC, storage and device permissions.
@@ -153,7 +157,7 @@ on its card. Cancel to keep the previous appearance.
 the session. On startup the app clears the old Rooms directory on this device.
 Groups, messages, downloaded files and the browser identity stay in place.
 
-1. Follow the [AMS browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/v0.6.15/gui/BROWSER.md).
+1. Follow the [AMS browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/v0.6.16/gui/BROWSER.md).
    Build and test the selected revision, or download its tested
    `allmystuff-browser` artifact from AMS CI.
 2. On a website branch, replace `app/runtime/` in full with
