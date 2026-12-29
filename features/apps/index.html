@@ -4,8 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Make, share and play apps · AllMyStuff</title>
-  <meta name="description" content="Ask your agent to build a game, browse a friend’s App Library or turn a service on your computer into an app you can share.">
+  <meta name="description" content="See how Sunwake fits a six-player 3D world in a 3 MB app. Make an app with your agent, send it in Chat and take it across your devices.">
   <link rel="canonical" href="https://allmystuff.works/features/apps/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="A whole world. One 3 MB app. · AllMyStuff">
+  <meta property="og:description" content="Explore Sunwake, make an app with your agent and share it with friends in Chat.">
+  <meta property="og:url" content="https://allmystuff.works/features/apps/">
+  <meta property="og:image" content="https://allmystuff.works/assets/apps/sunwake/harbor.jpg">
+  <meta property="og:image:alt" content="Sunwake’s paper plane flying over a harbor at sunset.">
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
   <link rel="stylesheet" href="../../ds/cec/tokens/fonts.css">
   <link rel="stylesheet" href="../../ds/cec/tokens/colors.css">
@@ -13,8 +19,9 @@
   <link rel="stylesheet" href="../../ds/cec/tokens/spacing.css">
   <link rel="stylesheet" href="../../ds/cec/tokens/base.css">
   <link rel="stylesheet" href="../../assets/site.css?v=0.6.21">
-  <link rel="stylesheet" href="../../assets/feature.css?v=0.6.21">
+  <link rel="stylesheet" href="../../assets/apps.css">
   <script src="../../assets/skill.js" defer></script>
+  <script src="../../assets/apps.js" defer></script>
 </head>
 <body class="feature-page">
   <!-- site-header:start -->
@@ -58,261 +65,225 @@
   <!-- site-header:end -->
 
   <main class="feature-story apps-guide">
-    <div class="wrap">
-      <header class="feature-hero">
-        <a class="app-origin" href="../../#built-in"><img width="34" height="34" src="../../assets/apps/icon-film.webp" alt="">Home menu</a>
-        <h1 class="display-xl">Apps</h1>
-        <p class="lede">Ask your agent to build a game, browse a friend’s App Library or turn a service on your computer into an app you can share.</p>
-        <nav class="apps-links" aria-label="On this page">
-          <a href="#start-title">Make a game</a>
-          <a href="#take-it">Take it with you</a>
-          <a href="#play-title">Send a copy</a>
-          <a href="#play-together">Play together</a>
-          <a href="#sharing-title">Share a service</a>
-          <a href="#fleet-libraries">Browse fleet apps</a>
-          <a href="#library">Manage apps</a>
-          <a href="#updates">Get updates</a>
-        </nav>
+    <header class="apps-intro">
+      <div class="wrap">
+        <div class="pitch">
+          <a class="app-origin" href="../../docs/#apps"><img width="30" height="30" src="../../assets/apps/icon-library.svg" alt="">AllMyStuff Apps</a>
+          <h1>A whole world.<br><span>One 3 MB app.</span></h1>
+          <p>Fly over the harbor, catch a train and explore with up to five friends. Send the entire 3D world of <strong>Sunwake</strong> in Chat.</p>
+          <div class="pitch-links">
+            <a class="btn btn-primary" href="#create">Make an app <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-ghost" href="../../app/#library">Open App Library <span aria-hidden="true">→</span></a>
+          </div>
+          <small>Sunwake v2.48.0 · 3,008,932 bytes packaged</small>
+        </div>
+
+        <figure class="sunwake" aria-label="Sunwake screenshots">
+          <a class="scene" href="../../assets/apps/sunwake/harbor.jpg">
+            <img src="../../assets/apps/sunwake/harbor.jpg" width="1440" height="900" fetchpriority="high" alt="Sunwake. A paper plane banks over the harbor in the evening sun.">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+          </a>
+          <div class="previews" role="group" aria-label="Choose a scene">
+            <a href="../../assets/apps/sunwake/harbor.jpg" aria-current="true"><img src="../../assets/apps/sunwake/harbor.jpg" width="1440" height="900" alt="Sunwake. A paper plane banks over the harbor in the evening sun."></a>
+            <a href="../../assets/apps/sunwake/moon-orchard.jpg"><img src="../../assets/apps/sunwake/moon-orchard.jpg" width="1024" height="592" alt="Fly past the waterwheel and over a forest in autumn."></a>
+            <a href="../../assets/apps/sunwake/lotus-express.jpg"><img src="../../assets/apps/sunwake/lotus-express.jpg" width="1339" height="810" alt="Ride the Lotus Express across the island railway."></a>
+            <a href="../../assets/apps/sunwake/moon-lane.jpg"><img src="../../assets/apps/sunwake/moon-lane.jpg" width="1024" height="592" alt="Explore a cobbled street lit by lanterns after dark."></a>
+            <a href="../../assets/apps/sunwake/moonrise.jpg"><img src="../../assets/apps/sunwake/moonrise.jpg" width="1041" height="605" alt="An airship floats over the rooftops under the northern lights."></a>
+          </div>
+          <dialog class="viewer" aria-label="Sunwake gallery">
+            <div></div>
+            <form method="dialog">
+              <button type="button" aria-label="Previous scene">←</button>
+              <span role="status"></span>
+              <button type="button" aria-label="Next scene">→</button>
+              <button autofocus>Close</button>
+            </form>
+          </dialog>
+        </figure>
+      </div>
+    </header>
+
+    <nav aria-label="Apps guide" class="topics">
+      <div class="wrap">
+        <a href="#create">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4c.9 6 1.9 7.1 8 8-6.1.9-7.1 2-8 8-.9-6-1.9-7.1-8-8 6.1-.9 7.1-2 8-8ZM19 2v6m-3-3h6m-2 11v4m-2-2h4"/></svg>
+          Create
+        </a>
+        <a href="#fleet-libraries">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          Find apps
+        </a>
+        <a href="#share">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 11 7-4m-7 6 7 4"/></svg>
+          Share <span>&amp; play</span>
+        </a>
+        <a href="#take-it">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="14" y="8" width="8" height="14" rx="2"/><path d="M10 16H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2M6 20h4m-2-4v4m10-1h.1"/></svg>
+          Switch devices
+        </a>
+        <a href="#library">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h4m6 0h8M3 18h8m6 0h4"/><circle cx="10" cy="6" r="3"/><circle cx="14" cy="18" r="3"/></svg>
+          Manage
+        </a>
+      </div>
+    </nav>
+
+    <div class="wrap chapters">
+      <section id="create" aria-labelledby="start-title">
+        <div class="explain">
+          <h2 id="start-title">From an idea to a Home icon</h2>
+          <p>Sunwake carries its world, artwork and game code in one file. You can also make an app that connects to something you run, like a studio timer.</p>
+          <ol class="steps">
+            <li>Open and unlock AllMyStuff on your computer. <a href="../../#agent-skill">Give your agent the AllMyStuff skill</a>.</li>
+            <li>Pick an example, copy the request and edit it in your agent. Review the plan before it installs anything.</li>
+            <li>Try your app from Home. It’s available across your <a href="../devices/">fleet</a>, the devices you’ve connected as your own.</li>
+          </ol>
+          <details id="uses-title">
+            <summary>Already have a page or service?</summary>
+            <p>Open <strong>App Library → Create app</strong>. Choose <strong>Self-contained app</strong> to package a page and its files together.</p>
+            <p>For a live timer on your computer, choose <strong>Fleet service</strong>. For a program like Resolve, choose <strong>Desktop program</strong> and connect the project server and media folder. Each editor uses their own installed program.</p>
+            <a href="../sites/">How to connect a service →</a>
+          </details>
+          <details>
+            <summary>Who can find my app?</summary>
+            <p>In <strong>Create app</strong> or <strong>Edit app</strong>, choose <strong>Private</strong> to share only by invitation. Choose <strong>Requestable</strong> to approve each request or <strong>Public</strong> to let connected fleets download a copy. Add tags so friends can find it in <a href="#fleet-libraries">App Library</a>.</p>
+          </details>
+        </div>
+        <aside class="skill-request" id="ask" aria-labelledby="skill-heading">
+          <h3 id="skill-heading"><img width="30" height="30" src="../../assets/apps/icon-agents.webp" alt="">Ask your agent</h3>
+          <div id="agent-apps" class="request-choices" role="group" aria-label="Choose an example" hidden>
+            <button type="button" aria-pressed="true">Flight game</button>
+            <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to make a private packing list for weekend trips. Group items by bag and remember what I’ve checked off. Show me the plan first. After I approve, install it and test that my list survives closing and reopening the app.">Packing list</button>
+            <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to turn the studio timer running on my Mac into a Home icon. Find the service and show me which devices can open it. Ask before installing the app or changing access.">Studio clock</button>
+          </div>
+          <blockquote id="feature-request" aria-live="polite" tabindex="-1">Use the AllMyStuff skill to make a private 3D game where I fly a glider through floating rings. Add touch and keyboard controls, save my best time and let a friend join mid-flight. Show me a playable prototype before you install it.</blockquote>
+          <div class="skill-actions">
+            <button type="button" data-copy="feature-request" hidden>Copy request</button>
+            <a data-draft hidden>Draft in Codex ↗</a>
+          </div>
+          <span role="status"></span>
+        </aside>
+      </section>
+
+      <section id="fleet-libraries" aria-labelledby="fleet-title">
+        <div class="explain">
+          <h2 id="fleet-title">Browse a friend’s apps</h2>
+          <p>Open <a href="../../app/#library">App Library</a> and choose a fleet under <strong>Fleet libraries</strong>. You’ll see apps from people you’re connected to. Search by name or pick a tag.</p>
+          <dl>
+            <div><dt>Public</dt><dd>Choose <strong>Get</strong> to download a copy.</dd></div>
+            <div><dt>Requestable</dt><dd>Choose <strong>Request</strong>. The publisher can approve from the bell. You’ll get a notification when it’s ready.</dd></div>
+            <div><dt>Private</dt><dd>These stay out of the listings. Ask your friend to send an app card in Chat.</dd></div>
+          </dl>
+          <p>Review the publisher and version, then choose <strong>Install &amp; open</strong>. Your friend’s saves and private connections stay with them.</p>
+          <details>
+            <summary>Don’t see their fleet?</summary>
+            <p>Keep AllMyStuff open and unlocked on both devices. Check your <a href="../private-networking/">connection</a> and ask your friend to list at least one public or requestable app. Refresh App Library.</p>
+          </details>
+          <details>
+            <summary>Have an app file instead?</summary>
+            <p>Choose <strong>Install app → Open app file</strong> in App Library and select the <code>.amsapp</code> file. Check who sent it and what it opens before installing.</p>
+          </details>
+        </div>
+        <figure class="screens">
+          <a href="../../assets/apps/fleet-library.png"><img src="../../assets/apps/fleet-library.png" width="390" height="844" alt="App Library showing Cloud Harbor and North Studio under Fleet libraries." loading="lazy"></a>
+          <a href="../../assets/apps/make-my-own.png"><img src="../../assets/apps/make-my-own.png" width="390" height="844" alt="An installed app with the Make my own option." loading="lazy"></a>
+          <figcaption>Want to change a public app? Choose <strong>••• → Make my own</strong>. Your version has its own saves and updates. The original stays in your library.</figcaption>
+        </figure>
+      </section>
+
+      <section id="share" aria-labelledby="play-title">
+        <div class="explain">
+          <h2 id="play-title">What should your friend open?</h2>
+          <h3>A copy of the app</h3>
+          <p>Choose <strong>Share app</strong> on its icon. Check the conversation and whether your friend can pass it along. They choose <strong>Review app</strong> and get a copy with their own saves.</p>
+          <div id="play-together">
+            <h3 id="friends-title">A seat in your game</h3>
+            <p>In <a href="../chat/">Chat</a>, choose <strong>Play</strong> beside the call button and pick a multiplayer game like Sunwake. Your friend chooses <strong>Join game</strong>. Already playing? Invite them from <strong>Play together</strong>.</p>
+            <details>
+              <summary>Voice, turns and reconnecting</summary>
+              <p>Open <strong>Game chat</strong> to message the room. <strong>Join voice</strong> starts muted. Hold to talk or unmute.</p>
+              <p>In games with <strong>Play by turns</strong>, tap <strong>Your turn</strong> on the Chat card. An online relay in the host’s fleet can hold moves while a phone sleeps.</p>
+              <p>Drop-in games retry lost connections. Choose <strong>Stay connected?</strong> in Play together to find each other later.</p>
+            </details>
+          </div>
+          <h3 id="sharing-title">A live service you run</h3>
+          <p>Sharing a studio clock? Choose <strong>Use mine</strong> to open the same timer on your Mac. Keep the Mac online. Choose <strong>Run their own</strong> to let your friend connect a different timer.</p>
+          <details>
+            <summary>Who gets access to my service?</summary>
+            <p>An invitation alone grants no access. On desktop, <strong>Grant &amp; send</strong> can share the entire listed service or folder with their fleet, even if the app opens one view. Review or revoke that access in <a href="../sharing/">Sharing</a>. Deleting the message or app leaves the grant in place.</p>
+          </details>
+        </div>
+        <figure class="demo">
+          <a href="../../assets/apps/share.webp"><img src="../../assets/apps/share.webp" width="1090" height="780" alt="Share Studio clock with the choice of using this timer or running a separate copy." loading="lazy"></a>
+          <figcaption>Before you send, check what your friend will see and which services or folders you’re sharing.</figcaption>
+        </figure>
+      </section>
+
+      <section id="take-it" aria-labelledby="take-title">
+        <div class="explain">
+          <h2 id="take-title">Take your game to your phone</h2>
+          <p>Once you’ve installed a game that saves and restores progress, you can move it between devices in the same fleet.</p>
+          <ol class="steps">
+            <li>On both devices, choose your game in <strong>Settings → Apps</strong>. Check <strong>Sync progress with my fleet</strong>. If the game saves to files, enable file sync on both too.</li>
+            <li>Keep both devices online and unlocked. Leave the first game running and open the same version on the other device.</li>
+            <li>Choose <strong>Take control</strong>. AllMyStuff checks the save before closing the original game. If the game opens on its title screen, choose <strong>Continue</strong>.</li>
+          </ol>
+          <details>
+            <summary>What if the first device is asleep?</summary>
+            <p>You can resume from the last synced save. For the latest move, wake the first device, reopen AllMyStuff and try again.</p>
+          </details>
+          <details>
+            <summary>Can I keep my multiplayer seat?</summary>
+            <p>In built-in drop-in rooms, hosts and guests can switch without another invite. If another player can’t confirm the switch, keep playing on the original device and retry later.</p>
+            <a href="https://github.com/mrjeeves/AllMyStuff/blob/main/docs/GAMES.md#moving-a-game">How moving a game works ↗</a>
+          </details>
+        </div>
+        <figure class="handoff">
+          <a href="../../assets/apps/sunwake/desktop.jpg"><img src="../../assets/apps/sunwake/desktop.jpg" width="1280" height="768" alt="Sunwake on a computer, flying toward the harbor." loading="lazy"></a>
+          <a href="../../assets/apps/sunwake/phone.jpg"><img src="../../assets/apps/sunwake/phone.jpg" width="390" height="844" alt="Sunwake on a phone with touch flight controls." loading="lazy"></a>
+          <figcaption>Sunwake on desktop and phone. Each game decides which parts of your progress to save.</figcaption>
+        </figure>
+      </section>
+
+      <section id="library" aria-labelledby="library-title">
+        <div class="explain">
+          <h2 id="library-title">Keep your apps up to date</h2>
+          <p>In <a href="../../app/#library">App Library</a>, open <strong>Updates</strong> to see what’s new from the original publisher. Choose <strong>Update</strong> or <strong>Request update</strong>. Requestable apps need approval for each version.</p>
+          <p>Check for edits you might lose. <strong>Update &amp; open</strong> keeps your icon and local saves.</p>
+          <details id="updates">
+            <summary id="edit-title">Publish a new version of my app</summary>
+            <p>On the device that shared it, choose <strong>••• → Edit app</strong>. Keep the same app ID, raise the version and test the change. Set tags to help friends find it and choose <strong>Save changes</strong>.</p>
+            <p>For a private app, choose <strong>Save &amp; share</strong>. Your friend can select <strong>Review update</strong> on the new Chat card.</p>
+          </details>
+          <details>
+            <summary>Change a connection</summary>
+            <p>Choose your own app or an independent copy in <strong>Settings → Apps</strong>, then <strong>Edit connections</strong>. A hosted app keeps its sender’s connections.</p>
+          </details>
+          <details id="sync-page">
+            <summary id="sync-title">Use a different Home layout on each screen</summary>
+            <p>Open the menu beside <strong>Add device</strong>. Choose <strong>Layouts → Save current layout</strong> and name it. Pick a layout on each device. Devices using the same layout share its icons, Quick launch bar and background.</p>
+            <a href="../../assets/features/workspaces/apps.webp"><img src="../../assets/features/workspaces/apps.webp" width="1620" height="1050" alt="Home with a Tideline background, two widgets and five Quick launch apps." loading="lazy"></a>
+          </details>
+          <details>
+            <summary>Hide an icon or uninstall an app</summary>
+            <p>Choose <strong>••• → Remove from Home</strong> to clear the icon and its Quick launch slot in this layout. Bring it back with <strong>Hidden → Add to Home</strong>.</p>
+            <p><strong>Remove from fleet</strong> uninstalls the app for everyone in your fleet after confirmation. Saved data and existing shares remain. Built-in apps can be hidden.</p>
+          </details>
+        </div>
+        <figure class="updates-screen">
+          <a href="../../assets/apps/fleet-updates.png"><img src="../../assets/apps/fleet-updates.png" width="390" height="844" alt="The Updates section offers Request update for Crew Planner and Update for Daybreak." loading="lazy"></a>
+        </figure>
+      </section>
+    </div>
+
+    <div class="wrap reading">
   <!-- guide-links:start -->
         <nav class="guide-more" aria-label="Documentation">
           <a href="../../docs/#apps">All guides</a>
           <a href="https://github.com/mrjeeves/AllMyStuff/blob/main/docs/APPS.md">Browse, create and share apps <span aria-hidden="true">↗</span></a>
         </nav>
   <!-- guide-links:end -->
-      </header>
-      <aside class="skill-request" id="ask" aria-labelledby="skill-heading">
-        <div>
-          <h2 id="skill-heading"><img src="../../assets/apps/icon-agents.webp" width="26" height="26" alt="">Ask your agent</h2>
-          <div class="request-choices" role="group" aria-label="Choose a request" hidden>
-            <button type="button" aria-pressed="true">Make a game</button>
-            <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to find High Tide on my computer. Export a portable .amsapp copy to a new file and show me how to open the game on my phone. Tell me what needs to stay online for the first download.">Take it along</button>
-            <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to preview sending Alex a copy of High Tide in Chat. Show me which conversation will receive it and whether Alex can pass it along. Wait for me to confirm before sending.">Share a copy</button>
-            <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to find games in the fleet libraries I can reach. Show me who made each one, which need approval and which I already have. Ask me before requesting or installing a game.">Browse games</button>
-            <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to check for updates from the original senders of my apps. Show me what would change and flag any local edits I could lose. Wait for me to choose which updates to install.">Check updates</button>
-            <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to turn the studio timer on my Mac into a Home icon. Show me how Alex could use my live timer or connect a copy to another timer. Ask before installing, changing access or sending anything.">Share a service</button>
-          </div>
-          <blockquote id="feature-request" aria-live="polite" tabindex="-1">Use the AllMyStuff skill to make High Tide from the card game template. Check for an existing copy first. Add automatic saves for solo rounds and restore them on launch. Show me the plan. Once I approve, install it and test closing and resuming a hand.</blockquote>
-          <p><a href="../../#agent-skill">Set up the skill</a> in your agent, then edit the request before sending.</p>
-        </div>
-        <div class="skill-actions">
-          <button type="button" data-copy="feature-request" hidden>Copy request</button>
-          <a data-draft hidden>Draft in Codex ↗</a>
-        </div>
-        <span role="status"></span>
-      </aside>
-      <div class="workspace-guide">
-        <figure class="workspace-shot">
-          <a href="../../assets/apps/high-tide-create.png" aria-label="View Create app at full size">
-            <picture>
-              <source media="(max-width: 540px)" srcset="../../assets/apps/high-tide-create-phone.png" width="390" height="844">
-              <img src="../../assets/apps/high-tide-create.png" width="1050" height="920" alt="High Tide in Create app, with Self-contained app selected." decoding="async">
-            </picture>
-          </a>
-          <figcaption>Choose Self-contained app to package a game and its artwork together.</figcaption>
-        </figure>
-        <section class="quick-start" aria-labelledby="start-title">
-          <h2 class="display-s" id="start-title">From an idea to a Home icon</h2>
-          <ol>
-            <li>Open and unlock AllMyStuff on your computer. Give your agent the <a class="inline-link" href="../../#agent-skill">AllMyStuff skill</a> and describe what you want. For example, ask for a five-round game you can play solo or with a friend.</li>
-            <li>Ask the agent to start with High Tide or design a game around your rules. It can package a single page or a folder with the game, artwork and other files. Keep the source for future changes.</li>
-            <li>Choose a name, icon and tags such as Games and Cards. Keep it <strong>Private</strong> for invitations only, or list it as <strong>Requestable</strong> or <strong>Public</strong> in your fleet’s library.</li>
-            <li>Approve the installation. Have the agent play a solo hand, close the game and check that the same hand resumes from Home.</li>
-          </ol>
-          <a class="detail-link" href="#ask">Copy the game request ↑</a>
-          <a class="detail-link" href="../../app/#library">Open App Library →</a>
-        </section>
-      </div>
-      <section id="take-it" aria-labelledby="take-title">
-        <h2 class="display-s" id="take-title">Take your app with you</h2>
-        <p>Choose a game that saves and restores progress. Keep your computer and phone online and unlocked during the switch.</p>
-        <ol>
-          <li>On the device you’re playing on, open <strong>Settings → Apps</strong>, choose the game and turn on <strong>Sync progress with my fleet</strong>. For worlds stored in app files, also enable file sync on both devices.</li>
-          <li>Leave the game running. On your phone, open the same version from Home or App Library in the same fleet. Allow time for the first download.</li>
-          <li>When you see <strong>Take control from …?</strong>, choose <strong>Take control</strong>. AllMyStuff checks the save before closing the old copy and opening it here. Choose <strong>Cancel</strong> to keep playing there.</li>
-        </ol>
-        <p><strong>Playing with friends?</strong> In built-in drop-in rooms, the host and guests can switch devices without a new invitation. Update everyone’s copy of AllMyStuff first. If another player can’t confirm the switch, keep playing on the original device and try again.</p>
-        <p>When you open a synced game, AllMyStuff checks for a running copy first. Games that support handoff can skip the title screen after you take control. If the first device is asleep, you can continue from the last synced save. What carries over depends on what the game saves. <a class="inline-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.21/docs/GAMES.md#moving-a-game">How moving a game works</a></p>
-        <p><strong>For a portable copy</strong>, ask your agent to export a <code>.amsapp</code> file. Open it through <strong>App Library → Install app</strong> on the other device. The package leaves out saves, local settings and private connections.</p>
-      </section>
-      <section aria-labelledby="play-title">
-        <h2 class="display-s" id="play-title">Send the game or invite someone to play?</h2>
-        <div class="workspace-guide">
-          <figure class="workspace-shot">
-            <a href="../../assets/apps/high-tide-play.png">
-              <picture>
-                <source media="(max-width: 540px)" srcset="../../assets/apps/high-tide-play-phone.png" width="390" height="844">
-                <img src="../../assets/apps/high-tide-play.png" width="1050" height="920" alt="High Tide with five cards ready for the first round." loading="lazy">
-              </picture>
-            </a>
-            <figcaption>High Tide works solo. Its room connects two players for a match.</figcaption>
-          </figure>
-          <div class="quick-start">
-            <h3>Give a friend a copy</h3>
-            <p>Choose <strong>Share app</strong> on the icon. Check the conversation and whether the recipient can pass the game along. They choose <strong>Review app</strong> to install their own copy. Your saves stay with you.</p>
-            <h3>Invite them to a match</h3>
-            <p>In Chat, choose <strong>Play</strong> beside the call button or <strong>Play a game</strong> in the share menu. Pick a multiplayer game. Your friend chooses <strong>Join game</strong> to enter your room. They can review any install or update first.</p>
-            <p>Already playing? Choose <strong>Play together</strong> in the game. In games that support drop-in play, friends can join while you keep going.</p>
-          </div>
-        </div>
-      </section>
-      <section id="play-together" aria-labelledby="friends-title">
-        <h2 class="display-s" id="friends-title">Play with friends</h2>
-        <p>Join a live room when everyone is online. If people play at different times, choose a game that supports turns.</p>
-        <div class="feature-uses">
-          <div>
-            <h3>Talk while you play</h3>
-            <p>Open <strong>Game chat</strong> to message the room or one player. <strong>Join voice</strong> starts muted. Hold to talk or unmute. In games that support it, choose <strong>Team</strong> or <strong>Nearby</strong> to talk to teammates or players near your character.</p>
-          </div>
-          <div>
-            <h3>Come back on your turn</h3>
-            <p>Choose <strong>Play by turns</strong> in a compatible game. The Chat card updates with each move. An online relay in the host’s fleet can hold moves while a phone is asleep. Tap <strong>Your turn</strong> to continue.</p>
-          </div>
-          <div>
-            <h3>Keep playing after a disconnect</h3>
-            <p>In drop-in games, AllMyStuff retries a lost connection. If the host leaves, another player takes over. To find each other later, open <strong>Play together</strong> and look for <strong>Stay connected?</strong></p>
-          </div>
-        </div>
-        <p>To play <strong>without internet</strong>, install the game on both devices first. On the same network, open <strong>Play together → More ways to connect</strong>. Choose <strong>Create offline QR</strong> on one device and <strong>Join offline</strong> on the other. Scan the invitation, then the reply.</p>
-        <a class="detail-link" href="../chat/">Explore Chat →</a>
-      </section>
-      <section aria-labelledby="uses-title">
-        <h2 class="display-s" id="uses-title">Connect something you already run</h2>
-        <p>For a dashboard, project server or desktop program, the icon can bring the right connections together each time you open it.</p>
-        <div class="feature-uses">
-          <div><h3>A studio clock</h3><p>Choose <strong>Browser app</strong> and enter a web address, or select <strong>Fleet service</strong> and pick the timer on your Mac. Test it on the phone you plan to use. Some services need a desktop connection.</p></div>
-          <div><h3>A video editor</h3><p>Choose <strong>Desktop program</strong>. Connect the project server and media drive. Each editor chooses their own installed copy of Resolve. Test that everyone can open the same clip at the expected path.</p></div>
-          <div><h3>A database connection</h3><p>Choose <strong>Service connection</strong> for a local address another program can use. Already in <a class="inline-link" href="../sites/">Services</a>? Choose <strong>Create app from service</strong> to start with that host selected.</p></div>
-        </div>
-        <a class="detail-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.21/docs/APPS.md#try-a-real-service">Run the Studio clock example →</a>
-      </section>
-      <section aria-labelledby="sharing-title">
-        <h2 class="display-s" id="sharing-title">Whose clock should Alex use?</h2>
-        <p>Choose <strong>Share app</strong> on the icon. Select Alex’s fleet. For apps with destinations, use <strong>Open at</strong> to point Alex straight to the Break cue.</p>
-        <div class="workspace-guide">
-          <figure class="workspace-shot">
-            <a href="../../assets/apps/share.webp"><img src="../../assets/apps/share.webp" width="1090" height="780" alt="Use mine selected for Studio clock, with the timer and Exports folder listed for Alex." loading="lazy"></a>
-            <figcaption>In this example the sender also chose to give Alex’s whole fleet access to the timer and the Exports folder.</figcaption>
-          </figure>
-          <div class="quick-start">
-            <h3>Use mine</h3>
-            <p>Alex sees your live timer. Keep the Mac available. If Alex already has access, send just the invitation. On desktop, <strong>Grant &amp; send</strong> can also share the entire listed service or folder with Alex’s fleet, even when the link opens one cue.</p>
-            <h3>Run their own</h3>
-            <p>Alex gets a separate setup. Your private connections, files and saved content stay with you. Alex can connect a different timer under <strong>Settings → Apps → Studio clock → Edit connections</strong>.</p>
-          </div>
-        </div>
-        <p>The invitation alone grants no access. The icon’s arrow shows shared connections. Blue points in, purple points out and green means both. Tap the arrow to see the resource and manage its access in <a class="inline-link" href="../sharing/">Sharing</a>. Deleting a message or uninstalling the app leaves that access in place.</p>
-      </section>
-      <section id="fleet-libraries" aria-labelledby="fleet-title">
-        <h2 class="display-s" id="fleet-title">Browse a friend’s apps</h2>
-        <p>Open <a class="inline-link" href="../../app/#library">App Library</a> and choose a fleet. You’ll see connected fleets with apps to offer. Both devices need to be online with AllMyStuff open and unlocked.</p>
-        <div class="workspace-guide">
-          <figure class="fleet-pair">
-            <a href="../../assets/apps/fleet-library.png"><img src="../../assets/apps/fleet-library.png" width="390" height="844" alt="App Library showing Cloud Harbor and North Studio with counts of public and requestable apps." loading="lazy"></a>
-            <a href="../../assets/apps/fleet-updates.png"><img src="../../assets/apps/fleet-updates.png" width="390" height="844" alt="Updates for two apps from Cloud Harbor. Crew Planner requires approval and Daybreak is available immediately." loading="lazy"></a>
-            <figcaption>Cloud Harbor offers two apps. When new versions arrive, both appear under Updates.</figcaption>
-          </figure>
-          <div class="quick-start">
-            <h3>Pick an app</h3>
-            <p>Search by name or tap a tag. Choose <strong>Get</strong> for a public app or <strong>Request</strong> to ask for a copy. The publisher can approve or decline from the bell.</p>
-            <h3>Review the copy</h3>
-            <p>Open the ready notification, check the app and choose <strong>Install &amp; open</strong>. Your friend’s saves, drives and service access stay with them.</p>
-            <h3>Make it your own</h3>
-            <p>On an installed public copy, choose <a class="inline-link" href="../../assets/apps/make-my-own.png"><strong>••• → Make my own</strong></a>. Give it a name and tags. Private is the default. Your version has separate saves and updates. The original keeps its icon and progress.</p>
-          </div>
-        </div>
-      </section>
-      <section id="library" aria-labelledby="library-title">
-        <h2 class="display-s" id="library-title">Find, change or remove an app</h2>
-        <p>Open <a class="inline-link" href="../../app/#library">App Library</a> on Home or choose <strong>Apps → App Library</strong> in the Home menu. Search by name, publisher or ID, or filter by <strong>Yours</strong>, <strong>Received</strong>, <strong>Built-in</strong> or <strong>Hidden</strong>.</p>
-        <div class="workspace-guide">
-          <figure class="workspace-shot">
-            <a href="../../assets/apps/high-tide-library.png">
-              <picture>
-                <source media="(max-width: 540px)" srcset="../../assets/apps/high-tide-library-phone.png" width="390" height="844">
-                <img src="../../assets/apps/high-tide-library.png" width="1050" height="800" alt="App Library with the management menu open for High Tide." loading="lazy">
-              </picture>
-            </a>
-            <figcaption>Choose ••• on the app to see what you can change.</figcaption>
-          </figure>
-          <div class="quick-start">
-            <h3>Remove from Home</h3>
-            <p>Hides the icon in this layout and clears its Quick launch slot. The app stays installed. Use <strong>Hidden → Add to Home</strong> to bring it back.</p>
-            <h3>Remove from fleet</h3>
-            <p>Uninstalls a user app for everyone in the fleet after confirmation. Saved data and existing shares remain. Built-in apps can be hidden.</p>
-            <h3>Change a connection</h3>
-            <p>In <a class="inline-link" href="../settings/">Settings → Apps</a>, select your app or an independent copy and choose <strong>Edit connections</strong>. A hosted app keeps its sender’s connections.</p>
-          </div>
-        </div>
-      </section>
-      <section id="updates" aria-labelledby="edit-title">
-        <h2 class="display-s" id="edit-title">Update the app your friend already has</h2>
-        <div class="workspace-guide">
-          <figure class="workspace-shot">
-            <a href="../../assets/apps/high-tide-edit.png">
-              <picture>
-                <source media="(max-width: 540px)" srcset="../../assets/apps/high-tide-edit-phone.png" width="390" height="844">
-                <img src="../../assets/apps/high-tide-edit.png" width="1050" height="800" alt="High Tide update ready to save or share." loading="lazy">
-              </picture>
-            </a>
-            <figcaption>The editor suggests the next version. You can save without sending.</figcaption>
-          </figure>
-          <div class="quick-start">
-            <h3>On your device</h3>
-            <p>On the original sending device, choose <strong>Edit app</strong>. Ask your agent to test the change, keep the app ID and raise the version. Choose <strong>Save changes</strong> to update your listing. For a private app, use <strong>Save &amp; share</strong> to send a new Chat card.</p>
-            <h3>On your friend’s device</h3>
-            <p>The App Library badge counts available updates. Open <strong>Updates</strong> and choose <strong>Update</strong> or <strong>Request update</strong>. Requestable apps need a fresh approval for each version. For a Chat card, choose <strong>Review update</strong>.</p>
-            <p>Check the sender, version and any edits the update would replace. Choose <strong>Update &amp; open</strong> to keep the icon and local saves.</p>
-          </div>
-        </div>
-      </section>
-      <section aria-labelledby="agent-apps">
-        <h2 class="display-s" id="agent-apps">Start with a different idea</h2>
-        <p>Ask your agent to make a packing list for weekend trips, a scoreboard for bowling night or a shortcut to a timer you run. Include one detail that matters to you, like keeping the score when you close the app.</p>
-        <a class="detail-link" href="../../#agent-skill">Try another example →</a>
-      </section>
-      <section id="whats-new" aria-labelledby="release-title">
-        <h2 class="display-s" id="release-title">What’s new in 0.6.21</h2>
-        <p>If a shared game opens to an empty board, update AllMyStuff and reopen the game. Packaged apps now run every script in order, so artwork and controls load together. You can keep your installed copy and saves.</p>
-        <p>On Windows, open <strong>Play together</strong> without interrupting the game. When you browse a friend’s apps, <strong>Back</strong> returns you to <a class="inline-link" href="../../app/#library">App Library</a> with your search intact.</p>
-        <a class="detail-link" href="https://github.com/mrjeeves/AllMyStuff/releases/tag/v0.6.21">Get the release →</a>
-        <a class="detail-link" href="../../changelog/">Browse the release timeline →</a>
-      </section>
-      <section id="sync-page" aria-labelledby="sync-title">
-        <h2 class="display-s" id="sync-title">Give each screen its own layout</h2>
-        <p>Keep your daily tools close on your phone and give bigger projects room on your computer.</p>
-        <div class="workspace-guide">
-          <figure class="workspace-shot">
-            <a href="../../assets/features/workspaces/apps.webp" aria-label="View Home at full size">
-              <img src="../../assets/features/workspaces/apps.webp" width="1620" height="1050" alt="Home with the Tideline background, two widgets and five Quick launch apps." loading="lazy" decoding="async">
-            </a>
-            <figcaption>Home with the default Quick launch bar. <a href="../../assets/apps/layouts.webp">See the Layouts menu ↗</a></figcaption>
-          </figure>
-          <div class="quick-start">
-            <h3>Make a Studio layout</h3>
-            <ol>
-              <li>Open the menu beside <strong>Add device</strong> on Home, or right-click an empty space.</li>
-              <li>Choose <strong>Layouts → Save current layout</strong> and name it Studio. Pick the layout you want on each device.</li>
-              <li>Long-press an app to arrange it. Choose <strong>Background</strong> from the Home menu to change the wallpaper for every device using that layout.</li>
-            </ol>
-          </div>
-        </div>
-        <div class="feature-uses">
-          <div><h3>Find your favorites</h3><p>Quick launch starts with Settings, Support, Files &amp; drives, Remote control and Chat. Devices is on the Home grid. Your customized shortcuts stay in place.</p></div>
-          <div><h3>Lock idle windows</h3><p>Set a fleet PIN in <a class="inline-link" href="../security/">Security</a>. AllMyStuff windows lock after 30 minutes of inactivity by default. Choose your own delay and review failed attempts in Notifications.</p></div>
-          <div><h3>Send a shortcut</h3><p>In <a class="inline-link" href="../chat/">Chat</a>, send someone straight to their own Remote control app or a Settings panel. They can open the card without installing anything or granting you access.</p></div>
-        </div>
-      </section>
-
-      <nav class="feature-related" aria-label="Related features">
-        <h2 class="display-s">Related features</h2>
-        <ul>
-          <li><a href="../sites/">Services →</a></li>
-          <li><a href="../chat/">Chat →</a></li>
-          <li><a href="../mapped-drives/">Mapped drives <span aria-hidden="true">→</span></a></li>
-          <li><a href="../always-on/">Always On <span aria-hidden="true">→</span></a></li>
-          <li><a href="../private-networking/">Private networking <span aria-hidden="true">→</span></a></li>
-        </ul>
-      </nav>
+      <div id="whats-new"><a id="release-title" href="https://github.com/mrjeeves/AllMyStuff/releases/latest">Latest release notes ↗</a></div>
     </div>
   </main>
 
