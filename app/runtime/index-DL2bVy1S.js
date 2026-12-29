@@ -467,7 +467,7 @@ function ne(e, t = (n) => {
     }
   };
 }
-const sn = "0.6.20";
+const sn = "0.6.21";
 function fr() {
   return l("sharing_connection", { payload: { action: "create_contact" } });
 }
