@@ -80,6 +80,24 @@
   color: #d7d9ed;
   font-size: 14px;
 }
+.pitch small a { text-decoration: underline; text-underline-offset: 3px; }
+.sunwake figcaption {
+  margin-top: 14px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 clamp(10px, 4vw, 34px);
+  font-size: clamp(14px, 1.3vw, 17px);
+  font-weight: 600;
+}
+.sunwake figcaption a {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 44px;
+  color: var(--mint);
+}
+.sunwake figcaption a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .scene, .previews a {
   display: block;
   overflow: hidden;
@@ -316,7 +334,8 @@
   .pitch h1 { font-size: clamp(40px, 11vw, 64px); margin: 12px 0 14px; }
   .pitch-links { margin-top: 20px; }
   .pitch-links .btn { justify-content: center; padding: 12px; }
-  .apps-intro .wrap { gap: 22px; padding-block: 24px; }
+  .apps-intro .wrap { gap: 22px; padding: 24px 0 10px; }
+  .sunwake figcaption { margin-top: 6px; }
   .pitch small { margin-top: 10px; font-size: 13px; }
   .scene { border-radius: 14px; }
   .previews { margin-top: 12px; }
