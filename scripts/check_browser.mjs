@@ -17,6 +17,72 @@ initChat({module:await readFile(new URL("../app/runtime/ams-chat-v2_bg.wasm",imp
 const module = await readFile(new URL("../app/runtime/ams-browser-core_bg.wasm", import.meta.url));
 initSync({ module });
 
+// The public catalog must stay useful without a network connection. Exercise
+// the actual deferred script without fetching a release or the game package.
+const listing = await readFile(new URL("../assets/sunwake.js", import.meta.url), "utf8");
+const publisher = "https://github.com/mrjeeves/Sunwake/releases";
+const nextRelease = {
+  name: "Sunwake", id: "games.sunwake", version: "3.10.2", bytes: 3250000,
+  sha256: "a".repeat(64), multiplayer: true, players: 4,
+  release: publisher + "/tag/v3.10.2", download: publisher + "/download/v3.10.2/Sunwake.amsapp",
+};
+
+async function renderListing(manifest) {
+  const requests = [];
+  const nodes = {};
+  await runInNewContext(listing, {
+    AbortController, setTimeout, clearTimeout,
+    document: {
+      querySelectorAll(selector) {
+        const field = selector.match(/^\[data-sunwake-(\w+)\]$/)[1];
+        return [nodes[field] = {}];
+      },
+    },
+    async fetch(url, options) {
+      requests.push([url, options.credentials, options.redirect, options.referrerPolicy]);
+      if (!manifest) throw new Error("offline");
+      return { ok: true, text: async () => JSON.stringify(manifest) };
+    },
+  });
+  assert.deepEqual(requests, [[
+    "https://raw.githubusercontent.com/mrjeeves/Sunwake/main/latest.json", "omit", "error", "no-referrer",
+  ]]);
+  return nodes;
+}
+
+test("Sunwake shows one release and binds its metadata to the matching download", async () => {
+  const page = await renderListing(nextRelease);
+  assert.equal(page.version.textContent, "v3.10.2");
+  assert.equal(page.size.textContent, "3.25 MB");
+  assert.equal(page.bytes.textContent, "3,250,000 bytes");
+  assert.equal(page.players.textContent, "Up to 4 players");
+  assert.equal(page.digest.textContent, nextRelease.sha256);
+  assert.equal(page.release.href, nextRelease.release);
+  assert.equal(page.download.href, nextRelease.download);
+  assert.equal(page.details.hidden, false);
+});
+
+test("offline or inconsistent Sunwake feeds leave the original links untouched", async () => {
+  assert.deepEqual(await renderListing(null), {});
+  for (const change of [
+    { id: "another.game" }, { bytes: -1 }, { sha256: "missing" }, { version: "../latest" },
+    { version: "3.10.3" }, { download: "https://example.org/Sunwake.amsapp" },
+    { release: publisher + "/tag/v1.0.0" },
+  ]) {
+    assert.deepEqual(await renderListing({ ...nextRelease, ...change }), {});
+  }
+  for (const route of ["", "features/apps/", "features/apps/sunwake/"]) {
+    const html = await readFile(new URL("../" + route + "index.html", import.meta.url), "utf8");
+    assert.match(html, /assets\/sunwake\.js/);
+    assert.match(html, /data-sunwake-size/);
+    assert.doesNotMatch(html, /High Tide|high-tide/i);
+    if (route !== "features/apps/") {
+      assert.ok(html.includes(publisher + "/latest/download/Sunwake.amsapp"));
+      assert.ok(html.includes("https://sunwake-flight.sappysouffle33.chatgpt.site/"));
+    }
+  }
+});
+
 function deviceId(bytes) {
   const alphabet = "abcdefghijklmnopqrstuvwxyz234567";
   let bits = 0, word = 0, id = "";

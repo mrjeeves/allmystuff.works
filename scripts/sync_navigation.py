@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class Feature:
     href: str
     title: str
+    task: str | None
 
 
 class FeatureGrid(HTMLParser):
@@ -28,11 +29,24 @@ class FeatureGrid(HTMLParser):
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attributes = dict(attrs)
         if tag == "a" and attributes.get("data-guide"):
-            self.features.append(Feature(attributes["href"], attributes["data-guide"]))
+            self.features.append(Feature(attributes["href"], attributes["data-guide"], attributes.get("data-task")))
 
 
 def header(prefix: str, current: str, features: list[Feature]) -> str:
-    subnav = "\n" + feature_nav(prefix, current, features) if prefix and current != "docs/" else ""
+    subnav = ""
+    if current.startswith("features/") and current != "features/apps/":
+        key = current.rstrip("/").split("/")[-1]
+        category, label = next((slug, title) for slug, (title, group) in guides.CATEGORIES.items() if key in group)
+        title = (guides.DOWNLOADS[key]["name"] if key in guides.DOWNLOADS
+                 else next(item.title for item in features if item.href == current))
+        subnav = f"""
+    <nav class="wrap app-path" aria-label="Breadcrumb">
+      <a href="{prefix}features/apps/">Apps</a>
+      <a href="{prefix}features/apps/#{category}">{escape(label)}</a>
+      <span aria-current="page">{escape(title)}</span>
+    </nav>"""
+    elif prefix and current not in ("docs/", "features/apps/"):
+        subnav = "\n" + feature_nav(prefix, current, features)
     return f"""  <header class="site-header">
     <nav class="wrap site-nav" aria-label="Main navigation">
       <a class="site-brand" href="{prefix or './'}">
@@ -40,7 +54,7 @@ def header(prefix: str, current: str, features: list[Feature]) -> str:
         <span>allmystuff<span>.works</span></span>
       </a>
       <div class="site-links">
-        <a href="{prefix}#features">Apps</a>
+        <a href="{prefix}features/apps/"{' aria-current="page"' if current == 'features/apps/' else ''}>Apps</a>
         <a href="{prefix}layers/">How it works</a>
         <a href="{prefix}download/">Download</a>
         <a href="{prefix}#agent-skill">Agent skill</a>
@@ -70,7 +84,7 @@ def footer(prefix: str) -> str:
           <div>
             <h2>Explore</h2>
             <ul>
-              <li><a href="{prefix}#features">Apps and guides</a></li>
+              <li><a href="{prefix}features/apps/">Apps and guides</a></li>
               <li><a href="{prefix}hardware/">Hardware KVM</a></li>
               <li><a href="{prefix}layers/">How it works</a></li>
               <li><a href="{prefix}service/#private-line"{private_line_id}>Private Line</a></li>
@@ -161,11 +175,14 @@ def navigation_updates(ams: Path | None = None) -> dict[Path, str]:
         updated = replace_block(updated, "site-footer", footer(prefix), relative_page)
         if route == "docs/":
             updated = replace_block(updated, "guide-directory", guides.directory(grid.features, links), relative_page)
+        if route == "features/apps/":
+            updated = replace_block(updated, "app-catalog", guides.catalog(grid.features, links), relative_page)
         if directory.parent == Path("features"):
             feature_pages.add(route)
             if directory.name not in links:
                 raise ValueError(f"Missing AMS task for {route}")
-            updated = replace_block(updated, "guide-links", guides.related(directory.name, links), relative_page)
+            task = next(item.task for item in grid.features if item.href == route)
+            updated = replace_block(updated, "guide-links", guides.related(directory.name, links, task), relative_page)
         if html != updated:
             updates[page] = updated
     if not (ROOT / "docs/index.html").is_file():

@@ -1,18 +1,51 @@
 .feature-story {
   padding: clamp(22px, 4vw, 48px) 0 clamp(38px, 6vw, 82px);
-  background: radial-gradient(ellipse at 22% 0, var(--violet-soft), transparent 62%);
+  background: linear-gradient(#090a16b5, #090a16 620px), url("../app/runtime/wallpapers/tideline.webp") center top / max(100%, 960px) auto no-repeat;
 }
 .feature-hero {
   max-width: 84ch;
   margin-bottom: clamp(22px, 3vw, 36px);
 }
-.feature-hero h1 { font-size: clamp(40px, 5.5vw, 68px); }
-.feature-hero .lede { margin-top: 8px; }
+.feature-hero h1 { font-size: clamp(36px, 5vw, 64px); line-height: 1.06; }
+.feature-hero .lede { clear: both; padding-top: 18px; color: #e6e4ed; }
 .guide-more { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 20px; margin-top: 14px; font-size: 15px; color: var(--label); }
 .guide-more a:last-child { color: #ffb5dd; }
 .guide-more a:hover { text-decoration: underline; }
-.app-origin { display: inline-flex; gap: 10px; align-items: center; color: var(--label); margin-bottom: 14px; }
-.app-origin img { border-radius: 24%; }
+.guide-more .open-tool {
+  padding: 10px 16px;
+  border-radius: 24px;
+  background: #ff88c5;
+  color: #1b0a1c;
+  font-weight: 600;
+}
+.guide-more .open-tool:hover { background: white; text-decoration: none; }
+.app-origin { display: block; color: var(--label); margin-bottom: 3px; font-size: 15px; }
+.app-origin img {
+  float: left;
+  width: clamp(60px, 7vw, 88px);
+  height: auto;
+  margin-right: 16px;
+  border-radius: 24%;
+}
+.app-origin::before { content: "Built in · "; }
+@media (min-width: 960px) {
+  .feature-story > .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
+    align-items: center;
+    column-gap: 4%;
+  }
+  .feature-story > .wrap > :not(.feature-hero, .skill-request) { grid-column: 1 / -1; }
+  .feature-story .skill-request { grid-template-columns: minmax(0, 1fr); }
+  .feature-story .skill-actions { flex-direction: row; }
+}
+@media (max-width: 560px) {
+  .guide-more { gap: 12px 18px; }
+  .guide-more a:last-child { flex-basis: 100%; text-wrap: pretty; }
+  .app-origin img { width: 48px; margin-right: 10px; }
+  .app-origin { font-size: 13px; }
+  .feature-hero h1 { font-size: clamp(28px, 8vw, 36px); }
+}
 .app-origin:hover { text-decoration: underline; }
 #whats-new { scroll-margin-top: 24px; }
 #whats-new .workspace-guide { margin-top: 20px; }

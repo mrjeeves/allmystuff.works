@@ -32,6 +32,18 @@
 }
 .site-links a:hover, .site-footer a:hover { color: var(--text); }
 .site-links a[aria-current="page"] { color: #ffb5dd; }
+.app-path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding-block: 6px 12px;
+  font-size: 14px;
+  color: var(--dim);
+}
+.app-path > * { padding-block: 6px; }
+.app-path > * + *::before { content: "›"; padding-inline: 12px; color: var(--dim); }
+.app-path a:hover { color: #ffb5dd; }
+.app-path span { color: var(--text); font-weight: 600; }
 .site-nav .nav-install {
   justify-self: end;
   border-radius: 8px;

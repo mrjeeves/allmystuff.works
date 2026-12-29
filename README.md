@@ -19,6 +19,24 @@ just dev
 
 The home page uses screenshots of the Tideline wallpaper with a demo fleet, sample conversations and simulated performance readings. Only `/app/` starts an AMS session.
 
+## Apps catalog
+
+The [Apps page](features/apps/index.html) builds its shelves from the same tasks
+as the guide directory. Edit `CATEGORIES` and `DOWNLOADS` in
+[`scripts/guides.py`](scripts/guides.py) and run `python scripts/sync_navigation.py`.
+Each category has a stable fragment link. By default its card shows the first
+three app icons. Games uses a cover from Sunwake. All listings and guide chapters
+remain accessible without JavaScript.
+
+The homepage, catalog and [Sunwake page](features/apps/sunwake/index.html) read
+[the publisher's release file](https://raw.githubusercontent.com/mrjeeves/Sunwake/main/latest.json)
+on page load. [The loader](assets/sunwake.js) checks the app ID, version, size,
+digest format and release URLs. It pairs the displayed build with its tagged
+download. No package is fetched until a visitor clicks Download. The checksum
+is supplied by the publisher. The site does not verify the downloaded file.
+If the metadata is unavailable, the stable GitHub latest download and browser
+player still work. Changes to the player host or screenshots need a site review.
+
 ## Update the guides
 
 1. Edit the instructions and task table in [AMS docs/README.md](https://github.com/mrjeeves/AllMyStuff/blob/main/docs/README.md) and the chapter it links to. Preserve bookmarks when moving sections.
