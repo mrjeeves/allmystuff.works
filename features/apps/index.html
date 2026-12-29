@@ -4,8 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Make, share and play apps · AllMyStuff</title>
-  <meta name="description" content="Ask your agent to build a game, browse a friend’s App Library or turn a service on your computer into an app you can share.">
+  <meta name="description" content="See how Sunwake fits a six-player 3D world in a 3 MB app. Make an app with your agent, send it in Chat and take it across your devices.">
   <link rel="canonical" href="https://allmystuff.works/features/apps/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="A whole world. One 3 MB app. · AllMyStuff">
+  <meta property="og:description" content="Explore Sunwake, make an app with your agent and share it with friends in Chat.">
+  <meta property="og:url" content="https://allmystuff.works/features/apps/">
+  <meta property="og:image" content="https://allmystuff.works/assets/apps/sunwake/harbor.jpg">
+  <meta property="og:image:alt" content="Sunwake’s paper plane flying over a harbor at sunset.">
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
   <link rel="stylesheet" href="../../ds/cec/tokens/fonts.css">
   <link rel="stylesheet" href="../../ds/cec/tokens/colors.css">
@@ -62,37 +68,38 @@
     <header class="apps-intro">
       <div class="wrap">
         <div class="pitch">
-          <a class="app-origin" href="../../docs/#apps"><img width="30" height="30" src="../../assets/apps/icon-library.svg" alt="">Apps</a>
-          <h1>Make an app.<br><span>Take it with you.</span></h1>
-          <p>Ask your agent to build a game like High Tide, a packing list or a shortcut to your studio. Put it on your devices or send it to a friend in Chat.</p>
+          <a class="app-origin" href="../../docs/#apps"><img width="30" height="30" src="../../assets/apps/icon-library.svg" alt="">AllMyStuff Apps</a>
+          <h1>A whole world.<br><span>One 3 MB app.</span></h1>
+          <p>Fly over the harbor, catch a train and explore with up to five friends. Send the entire 3D world of <strong>Sunwake</strong> in Chat.</p>
           <div class="pitch-links">
             <a class="btn btn-primary" href="#create">Make an app <span aria-hidden="true">↓</span></a>
             <a class="btn btn-ghost" href="../../app/#library">Open App Library <span aria-hidden="true">→</span></a>
           </div>
+          <small>Sunwake v2.48.0 · 3,008,932 bytes packaged</small>
         </div>
 
-        <div class="example">
-          <img id="tide-preview" src="../../assets/apps/high-tide-play.png" width="1050" height="920" alt="High Tide, a five-round card game made with AllMyStuff.">
-          <section class="tide" aria-label="Try High Tide, a solo game on this page" hidden>
-            <div class="tide-head">
-              <span id="round"></span>
-              <h2>High Tide</h2>
-              <button type="button" id="reset-hand" aria-label="Restart High Tide">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.2 7M3 4v7h7"/></svg>
-              </button>
-            </div>
-            <div class="tableau">
-              <div class="score">You <b id="player-points">0</b></div>
-              <div class="played" aria-hidden="true">
-                <span></span><i>vs</i><span></span>
-              </div>
-              <div class="score">Tide <b id="tide-points">0</b></div>
-            </div>
-            <p role="status" aria-atomic="true" id="result">Play a card below. High card wins.</p>
-            <div class="hand" role="group" aria-label="Your hand"></div>
-            <button type="button" id="play-again" hidden>Play again</button>
-          </section>
-        </div>
+        <figure class="sunwake" aria-label="Sunwake screenshots">
+          <a class="scene" href="../../assets/apps/sunwake/harbor.jpg">
+            <img src="../../assets/apps/sunwake/harbor.jpg" width="1440" height="900" fetchpriority="high" alt="Sunwake. A paper plane banks over the harbor in the evening sun.">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+          </a>
+          <div class="previews" role="group" aria-label="Choose a scene">
+            <a href="../../assets/apps/sunwake/harbor.jpg" aria-current="true"><img src="../../assets/apps/sunwake/harbor.jpg" width="1440" height="900" alt="Sunwake. A paper plane banks over the harbor in the evening sun."></a>
+            <a href="../../assets/apps/sunwake/moon-orchard.jpg"><img src="../../assets/apps/sunwake/moon-orchard.jpg" width="1024" height="592" alt="Fly past the waterwheel and over a forest in autumn."></a>
+            <a href="../../assets/apps/sunwake/lotus-express.jpg"><img src="../../assets/apps/sunwake/lotus-express.jpg" width="1339" height="810" alt="Ride the Lotus Express across the island railway."></a>
+            <a href="../../assets/apps/sunwake/moon-lane.jpg"><img src="../../assets/apps/sunwake/moon-lane.jpg" width="1024" height="592" alt="Explore a cobbled street lit by lanterns after dark."></a>
+            <a href="../../assets/apps/sunwake/moonrise.jpg"><img src="../../assets/apps/sunwake/moonrise.jpg" width="1041" height="605" alt="An airship floats over the rooftops under the northern lights."></a>
+          </div>
+          <dialog class="viewer" aria-label="Sunwake gallery">
+            <div></div>
+            <form method="dialog">
+              <button type="button" aria-label="Previous scene">←</button>
+              <span role="status"></span>
+              <button type="button" aria-label="Next scene">→</button>
+              <button autofocus>Close</button>
+            </form>
+          </dialog>
+        </figure>
       </div>
     </header>
 
@@ -125,7 +132,7 @@
       <section id="create" aria-labelledby="start-title">
         <div class="explain">
           <h2 id="start-title">From an idea to a Home icon</h2>
-          <p>An app can carry everything it needs, like the High Tide demo above, or connect to a service you run, like a studio timer.</p>
+          <p>Sunwake carries its world, artwork and game code in one file. You can also make an app that connects to something you run, like a studio timer.</p>
           <ol class="steps">
             <li>Open and unlock AllMyStuff on your computer. <a href="../../#agent-skill">Give your agent the AllMyStuff skill</a>.</li>
             <li>Pick an example, copy the request and edit it in your agent. Review the plan before it installs anything.</li>
@@ -133,7 +140,7 @@
           </ol>
           <details id="uses-title">
             <summary>Already have a page or service?</summary>
-            <p>Open <strong>App Library → Create app</strong>. Choose <a href="../../assets/apps/high-tide-create.png">Self-contained app</a> to package a page and its files together.</p>
+            <p>Open <strong>App Library → Create app</strong>. Choose <strong>Self-contained app</strong> to package a page and its files together.</p>
             <p>For a live timer on your computer, choose <strong>Fleet service</strong>. For a program like Resolve, choose <strong>Desktop program</strong> and connect the project server and media folder. Each editor uses their own installed program.</p>
             <a href="../sites/">How to connect a service →</a>
           </details>
@@ -145,11 +152,11 @@
         <aside class="skill-request" id="ask" aria-labelledby="skill-heading">
           <h3 id="skill-heading"><img width="30" height="30" src="../../assets/apps/icon-agents.webp" alt="">Ask your agent</h3>
           <div id="agent-apps" class="request-choices" role="group" aria-label="Choose an example" hidden>
-            <button type="button" aria-pressed="true">Card game</button>
+            <button type="button" aria-pressed="true">Flight game</button>
             <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to make a private packing list for weekend trips. Group items by bag and remember what I’ve checked off. Show me the plan first. After I approve, install it and test that my list survives closing and reopening the app.">Packing list</button>
             <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to turn the studio timer running on my Mac into a Home icon. Find the service and show me which devices can open it. Ask before installing the app or changing access.">Studio clock</button>
           </div>
-          <blockquote id="feature-request" aria-live="polite" tabindex="-1">Use the AllMyStuff skill to make a private game from the High Tide template. Add a best-of-three match and save my place between hands. Show me the plan first. After I approve, install it and test resuming a match.</blockquote>
+          <blockquote id="feature-request" aria-live="polite" tabindex="-1">Use the AllMyStuff skill to make a private 3D game where I fly a glider through floating rings. Add touch and keyboard controls, save my best time and let a friend join mid-flight. Show me a playable prototype before you install it.</blockquote>
           <div class="skill-actions">
             <button type="button" data-copy="feature-request" hidden>Copy request</button>
             <a data-draft hidden>Draft in Codex ↗</a>
@@ -191,7 +198,7 @@
           <p>Choose <strong>Share app</strong> on its icon. Check the conversation and whether your friend can pass it along. They choose <strong>Review app</strong> and get a copy with their own saves.</p>
           <div id="play-together">
             <h3 id="friends-title">A seat in your game</h3>
-            <p>In <a href="../chat/">Chat</a>, choose <strong>Play</strong> beside the call button and pick a multiplayer game. Your friend chooses <strong>Join game</strong>. Already playing? Invite them from <strong>Play together</strong>.</p>
+            <p>In <a href="../chat/">Chat</a>, choose <strong>Play</strong> beside the call button and pick a multiplayer game like Sunwake. Your friend chooses <strong>Join game</strong>. Already playing? Invite them from <strong>Play together</strong>.</p>
             <details>
               <summary>Voice, turns and reconnecting</summary>
               <p>Open <strong>Game chat</strong> to message the room. <strong>Join voice</strong> starts muted. Hold to talk or unmute.</p>
@@ -232,9 +239,9 @@
           </details>
         </div>
         <figure class="handoff">
-          <a href="../../assets/apps/high-tide-play.png"><img src="../../assets/apps/high-tide-play.png" width="1050" height="920" alt="An opening hand in High Tide on a computer." loading="lazy"></a>
-          <a href="../../assets/apps/high-tide-round-phone.png"><img src="../../assets/apps/high-tide-round-phone.png" width="390" height="844" alt="Round two of High Tide on a phone." loading="lazy"></a>
-          <figcaption>Each game decides what to save. A live handoff needs both devices, even if you already have the app on your phone.</figcaption>
+          <a href="../../assets/apps/sunwake/desktop.jpg"><img src="../../assets/apps/sunwake/desktop.jpg" width="1280" height="768" alt="Sunwake on a computer, flying toward the harbor." loading="lazy"></a>
+          <a href="../../assets/apps/sunwake/phone.jpg"><img src="../../assets/apps/sunwake/phone.jpg" width="390" height="844" alt="Sunwake on a phone with touch flight controls." loading="lazy"></a>
+          <figcaption>Sunwake on desktop and phone. Each game decides which parts of your progress to save.</figcaption>
         </figure>
       </section>
 
@@ -263,10 +270,8 @@
             <p><strong>Remove from fleet</strong> uninstalls the app for everyone in your fleet after confirmation. Saved data and existing shares remain. Built-in apps can be hidden.</p>
           </details>
         </div>
-        <figure class="screens">
-          <a href="../../assets/apps/fleet-updates.png"><img src="../../assets/apps/fleet-updates.png" width="390" height="844" alt="App Library offering Request update and Update for two apps." loading="lazy"></a>
-          <a href="../../assets/apps/high-tide-edit-phone.png"><img src="../../assets/apps/high-tide-edit-phone.png" width="390" height="844" alt="The publisher reviewing a High Tide version before saving or sharing." loading="lazy"></a>
-          <figcaption>Players get updates in App Library. Creators publish from Edit app.</figcaption>
+        <figure class="updates-screen">
+          <a href="../../assets/apps/fleet-updates.png"><img src="../../assets/apps/fleet-updates.png" width="390" height="844" alt="The Updates section offers Request update for Crew Planner and Update for Daybreak." loading="lazy"></a>
         </figure>
       </section>
     </div>

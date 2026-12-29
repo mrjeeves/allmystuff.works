@@ -23,66 +23,48 @@ function showTopic() {
 showTopic();
 window.addEventListener("hashchange", showTopic);
 
-// A local solo hand with the rules of the AMS High Tide template.
-// No installation, network session or saved game is created here.
-const game = document.querySelector(".tide");
-const hand = game.querySelector(".hand");
-const [mine, theirs] = game.querySelectorAll(".played span");
-const result = game.querySelector("#result");
-const again = game.querySelector("#play-again");
-const deck = [1, 2, 3, 4, 5];
-let opponent;
-let playerScore;
-let tideScore;
+// Scene links also open the original captures when JavaScript is disabled.
+const scene = document.querySelector(".scene");
+const preview = scene.querySelector("img");
+const choices = [...document.querySelectorAll(".previews a")];
+const viewer = document.querySelector(".viewer");
+let selected = 0;
 
-function playCard(button, rank) {
-  const keyboard = button.matches(":focus-visible");
-  const [other] = opponent.splice(Math.floor(Math.random() * opponent.length), 1);
-  mine.textContent = rank + "♠";
-  theirs.textContent = other + "♥";
-  button.disabled = true;
-  if (rank > other) playerScore++;
-  if (other > rank) tideScore++;
-  game.querySelector("#player-points").textContent = playerScore;
-  game.querySelector("#tide-points").textContent = tideScore;
-  const next = hand.querySelector("button:enabled");
-  if (next) {
-    const point = rank === other ? "Tie." : rank > other ? "Your point!" : "Tide’s point.";
-    result.textContent = rank + " vs " + other + ". " + point + " Pick a card.";
-    game.querySelector("#round").textContent = "Round " + (6 - opponent.length) + " / 5";
-    if (keyboard) next.focus({ preventScroll: true });
-  } else {
-    const outcome = playerScore === tideScore ? "Draw!" : playerScore > tideScore ? "You win!" : "Tide wins!";
-    result.textContent = rank + " vs " + other + ". " + outcome + " " + playerScore + " – " + tideScore;
-    again.hidden = false;
-    again.focus({ preventScroll: true });
+function selectScene(index) {
+  choices[selected].removeAttribute("aria-current");
+  selected = (index + choices.length) % choices.length;
+  const choice = choices[selected];
+  choice.setAttribute("aria-current", "true");
+  scene.href = choice.href;
+  preview.src = choice.href;
+  preview.alt = choice.querySelector("img").alt;
+  if (viewer.open) {
+    viewer.querySelector("div").replaceChildren(preview.cloneNode());
+    viewer.querySelector("[role=status]").textContent = (selected + 1) + " / " + choices.length;
   }
 }
 
-function startHand() {
-  opponent = [...deck];
-  playerScore = tideScore = 0;
-  game.querySelector("#round").textContent = "Round 1 / 5";
-  game.querySelector("#player-points").textContent = 0;
-  game.querySelector("#tide-points").textContent = 0;
-  mine.textContent = theirs.textContent = "";
-  result.textContent = "Play a card below. High card wins.";
-  again.hidden = true;
-  hand.replaceChildren(...deck.map(rank => {
-    const card = document.createElement("button");
-    card.type = "button";
-    card.setAttribute("aria-label", "Play " + rank + " of spades");
-    card.textContent = rank;
-    card.addEventListener("click", () => playCard(card, rank));
-    return card;
-  }));
+for (const [index, choice] of choices.entries()) {
+  choice.addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    selectScene(index);
+  });
 }
 
-game.querySelector("#reset-hand").addEventListener("click", startHand);
-again.addEventListener("click", () => {
-  startHand();
-  hand.firstElementChild.focus({ preventScroll: true });
-});
-startHand();
-document.getElementById("tide-preview").hidden = true;
-game.hidden = false;
+if (viewer.showModal) {
+  scene.setAttribute("aria-haspopup", "dialog");
+  scene.addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    viewer.showModal();
+    selectScene(selected);
+  });
+  const [previous, next] = viewer.querySelectorAll("button");
+  previous.addEventListener("click", () => selectScene(selected - 1));
+  next.addEventListener("click", () => selectScene(selected + 1));
+  viewer.addEventListener("keydown", event => {
+    if (event.key === "ArrowLeft") selectScene(selected - 1);
+    if (event.key === "ArrowRight") selectScene(selected + 1);
+  });
+}
