@@ -173,14 +173,13 @@
             <svg viewBox="0 0 260 160" fill="none">
               <defs>
                 <linearGradient id="secure-wire"><stop stop-color="#ff67bd"/><stop offset=".5" stop-color="#beb0ff"/><stop offset="1" stop-color="#53ffe0"/></linearGradient>
-                <path id="strand" d="M-4 80C45 -8 79 150 130 80S215 4 264 80"/>
+                <g id="strands">
+                  <path id="strand" d="M0 80 C42 12 88 12 130 80 S218 148 260 80"/>
+                  <use href="#strand" transform="translate(260 0) scale(-1 1)"/>
+                </g>
               </defs>
-              <g stroke="url(#secure-wire)" stroke-width="2.2">
-                <use href="#strand"/><use href="#strand" transform="translate(0 160) scale(1 -1)"/>
-              </g>
-              <g class="signals" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 92">
-                <use href="#strand"/><use href="#strand" transform="translate(260 160) scale(-1 -1)"/>
-              </g>
+              <use href="#strands" stroke="url(#secure-wire)" stroke-width="2.2"/>
+              <use href="#strands" class="signals" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 92"/>
               <circle cx="130" cy="80" r="43" fill="#100f23" stroke="url(#secure-wire)" stroke-width="2"/>
               <g stroke="#82ffdf" stroke-width="4" stroke-linecap="round">
                 <path d="M118 76v-9a12 12 0 0124 0v9"/>
