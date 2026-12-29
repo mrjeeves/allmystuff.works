@@ -47,9 +47,9 @@ repeats at the specified minute interval.
 
 ## Refresh the browser runtime
 
-The site currently serves [AMS v0.6.19](https://github.com/mrjeeves/AllMyStuff/tree/v0.6.19)
-with [MyOwnMesh v0.4.12](https://github.com/mrjeeves/MyOwnMesh/tree/v0.4.12).
-The build stamp is `0.6.19+f6f0cff7babde8ae`.
+The browser app uses [AMS v0.6.19 with the mesh routing fix](https://github.com/mrjeeves/AllMyStuff/tree/87082bfc7e674411d6b1aaa7d988a99569581df3)
+and [MyOwnMesh v0.4.12](https://github.com/mrjeeves/MyOwnMesh/tree/v0.4.12).
+The build stamp is `0.6.19+964102554a1b5535`.
 See the [release timeline](https://allmystuff.works/changelog/) and
 [previous deployment notes](https://github.com/mrjeeves/allmystuff.works/blob/628ef1b1e505935783474d1081c21b2e111c5625/README.md)
 for older changes.
