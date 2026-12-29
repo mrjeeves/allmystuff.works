@@ -17,7 +17,7 @@ node --test scripts/check_browser.mjs
 just dev
 ```
 
-The home page uses sample screenshots. Only `/app/` starts an AMS session.
+The home page uses screenshots of the Tideline wallpaper with a demo fleet, sample conversations and simulated performance readings. Only `/app/` starts an AMS session.
 
 ## Update the guides
 
@@ -47,16 +47,16 @@ repeats at the specified minute interval.
 
 ## Refresh the browser runtime
 
-The site currently serves [AMS v0.6.18](https://github.com/mrjeeves/AllMyStuff/tree/v0.6.18)
+The site currently serves [AMS v0.6.19](https://github.com/mrjeeves/AllMyStuff/tree/v0.6.19)
 with [MyOwnMesh v0.4.12](https://github.com/mrjeeves/MyOwnMesh/tree/v0.4.12).
-The build stamp is `0.6.18+28901ccbf58dcd75`.
+The build stamp is `0.6.19+f6f0cff7babde8ae`.
 See the [release timeline](https://allmystuff.works/changelog/) and
-[previous deployment notes](https://github.com/mrjeeves/allmystuff.works/blob/c638951e395747e547cc8a5cd38e58059535efa5/README.md)
+[previous deployment notes](https://github.com/mrjeeves/allmystuff.works/blob/628ef1b1e505935783474d1081c21b2e111c5625/README.md)
 for older changes.
 
 ### Build and publish
 
-1. Follow the [browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/v0.6.18/gui/BROWSER.md) for the selected release or download its tested `allmystuff-browser` CI artifact.
+1. Follow the [browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/v0.6.19/gui/BROWSER.md) for the selected release or download its tested `allmystuff-browser` CI artifact.
 2. Replace the entire `app/runtime/` directory with `gui/dist-browser/app/runtime/`. Copy the matching shell, notification worker, refresh assets and `assets/releases.json` from the same build. Preserve unrelated site files and newer screenshots. Correct release notes in AMS under `gui/changes/` and regenerate the export there.
 3. Check the build stamp and release links on the home page, in the Chat guide and in `scripts/check_browser.mjs`. Run both checks above, open `/app/` in a disposable profile and confirm the version and device ID survive a reload.
 

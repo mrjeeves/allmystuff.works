@@ -85,9 +85,9 @@
       <div class="workspace-guide">
         <figure class="workspace-shot">
           <a href="../../assets/features/workspaces/security.webp" aria-label="View full-size Security screenshot">
-            <img src="../../assets/features/workspaces/security.webp" width="1620" height="1050" alt="Security in AllMyStuff with settings for the idle timer, failed attempts and lockout duration." decoding="async">
+            <img src="../../assets/features/workspaces/security.webp" width="1620" height="1050" alt="Security with the fleet PIN setup button and recent failed unlocks." decoding="async">
           </a>
-          <figcaption><span>Security in AllMyStuff with settings for the idle timer, failed attempts and lockout duration.</span> <a href="../../assets/features/workspaces/security.webp">View full-size sample <span aria-hidden="true">↗</span></a></figcaption>
+          <figcaption><span>Security with the fleet PIN setup button and recent failed unlocks.</span> <a href="../../assets/features/workspaces/security.webp">View full-size sample <span aria-hidden="true">↗</span></a></figcaption>
         </figure>
         <section class="quick-start" aria-labelledby="start-title">
           <h2 class="display-s" id="start-title">Set a PIN</h2>
@@ -103,10 +103,14 @@
         <h2 class="display-s" id="uses-title">What happens after setup</h2>
         <div class="feature-uses">
           <div><h3>Set the timer</h3><p>In <strong>Settings → Apps → Security</strong>, change the delay or turn auto-lock off. Set how many wrong attempts cause a lockout and how long it lasts. Use your recovery file if you forget the PIN.</p></div>
-          <div><h3>Review an alert</h3><p>Open a failed unlock in Notifications to see the device, time, lockout and connection or Support activity. The fleet keeps the last 16 reports per device. Offline reports arrive when the device reconnects.</p></div>
+          <div><h3>Review an alert</h3><p>Open Notifications to see whether a PIN check failed during unlock or while changing settings. Use <strong>Show all</strong> to review individual attempts. The fleet keeps the last 16 reports per device. Offline reports arrive when the device reconnects.</p></div>
           <div><h3>Choose what to capture</h3><p>Screen and camera stills are optional. With everyone’s consent, approve sources on that device in Security or its settings. Approved sources stay live until you stop them or close that window. A failed unlock can share small previews with the fleet. Larger stills stay local.</p></div>
         </div>
       </section>
+
+      <h2 class="display-s">Private alerts while your browser is closed</h2>
+      <p>In the web app, allow notifications and open <strong>Settings → Notifications → Security alerts while closed</strong>. Select one computer from your own fleet and choose <strong>Enable security alerts</strong>. Keep its desktop app running. Both devices need 0.6.19 or later.</p>
+      <p>Private alerts are off by default. If you turn them on, a notification asks you to check Security in AllMyStuff. Unlock the app to see the details. <a class="inline-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.19/docs/MESSAGES.md#security-alerts-for-a-closed-browser">How private alerts work</a></p>
 
       <p class="lede">Enter the PIN in one window to unlock the others on that device. The web app asks again after you close the last tab. The PIN protects the view in AllMyStuff. Background services keep running, so use your device’s screen lock too.</p>
       <nav class="feature-related" aria-label="Related features">
