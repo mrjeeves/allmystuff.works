@@ -4,8 +4,8 @@ const appRoot = new URL("./",self.location.href);
 // The build fills this exact list. Never intercept a file, a hosted app,
 // a user response, a build check, or anything outside this static bundle.
 if (self.registration.scope === appRoot.href) {
-  const build = "0.6.18+28901ccbf58dcd75";
-  const files = ["/app/","/app/icon-192.png","/app/icon-512.png","/app/jsQR-LICENSE.txt","/app/manifest.webmanifest","/app/runtime/ReleaseTimeline-C5KKu2Lj.js","/app/runtime/ams-app.css","/app/runtime/ams-app.js","/app/runtime/ams-browser-core.js","/app/runtime/ams-browser-core_bg.wasm","/app/runtime/ams-browser.js","/app/runtime/ams-chat-v2.js","/app/runtime/ams-chat-v2_bg.wasm","/app/runtime/app-b81A3SEq.js","/app/runtime/app-commands-CMezNva2.js","/app/runtime/browser-app.svelte-BxhljdUk.js","/app/runtime/chat-video-preview-C7841ceT.js","/app/runtime/connection-layers.svg","/app/runtime/core-BGGCaPHL.js","/app/runtime/dpi-BJst8UGT.js","/app/runtime/event-BZd9QWXi.js","/app/runtime/image-DqqtM_a-.js","/app/runtime/index-ByG71eIk.js","/app/runtime/index-CkROt015.js","/app/runtime/index-D2kVRHeY.js","/app/runtime/index-D5y60kgM.js","/app/runtime/index-DGaht1uw.js","/app/runtime/jsQR-9A0TEVrY.js","/app/runtime/menu-CxChmmcm.js","/app/runtime/native-CDi4YD_s.js","/app/runtime/qrcode-generator-LICENSE.txt","/app/runtime/wallpapers/badlands.webp","/app/runtime/wallpapers/beacon.mp4","/app/runtime/wallpapers/beacon.webp","/app/runtime/wallpapers/blue-hour.webp","/app/runtime/wallpapers/caustic.mp4","/app/runtime/wallpapers/caustic.webp","/app/runtime/wallpapers/first-snow.mp4","/app/runtime/wallpapers/first-snow.webp","/app/runtime/wallpapers/lantern-tide.mp4","/app/runtime/wallpapers/lantern-tide.webp","/app/runtime/wallpapers/mosslight.webp","/app/runtime/wallpapers/night-ferry.mp4","/app/runtime/wallpapers/night-ferry.webp","/app/runtime/wallpapers/orbit.webp","/app/runtime/wallpapers/prism.webp","/app/runtime/wallpapers/silk.webp","/app/runtime/wallpapers/sky-port.webp","/app/runtime/wallpapers/solar-wind.mp4","/app/runtime/wallpapers/solar-wind.webp","/app/runtime/wallpapers/stillwater.webp","/app/runtime/wallpapers/thumbs/badlands.webp","/app/runtime/wallpapers/thumbs/beacon.webp","/app/runtime/wallpapers/thumbs/blue-hour.webp","/app/runtime/wallpapers/thumbs/caustic.webp","/app/runtime/wallpapers/thumbs/first-snow.webp","/app/runtime/wallpapers/thumbs/lantern-tide.webp","/app/runtime/wallpapers/thumbs/mosslight.webp","/app/runtime/wallpapers/thumbs/night-ferry.webp","/app/runtime/wallpapers/thumbs/orbit.webp","/app/runtime/wallpapers/thumbs/prism.webp","/app/runtime/wallpapers/thumbs/silk.webp","/app/runtime/wallpapers/thumbs/sky-port.webp","/app/runtime/wallpapers/thumbs/solar-wind.webp","/app/runtime/wallpapers/thumbs/stillwater.webp","/app/runtime/wallpapers/thumbs/tideline.webp","/app/runtime/wallpapers/tideline.webp","/app/runtime/webview-CqJoMSyE.js","/app/runtime/webviewWindow-BquEVR5s.js","/app/runtime/window-BiBi3NFn.js","/app/runtime/window-icon-ByJh0trE.js","/apple-touch-icon.png","/assets/app-start.css","/assets/browser-app.js","/assets/features/workspaces/performance.webp","/assets/features/workspaces/remote-control.webp","/assets/features/workspaces/rooms.webp","/assets/features/workspaces/sharing.webp","/assets/features/workspaces/sites.webp","/assets/features/workspaces/support.webp","/assets/features/workspaces/terminal.webp","/assets/home-screen.css","/assets/home-screen.js","/assets/pull-refresh.css","/assets/pull-refresh.js","/assets/releases.json","/favicon.svg"];
+  const build = "0.6.19+f6f0cff7babde8ae";
+  const files = ["/app/","/app/icon-192.png","/app/icon-512.png","/app/jsQR-LICENSE.txt","/app/manifest.webmanifest","/app/runtime/ReleaseTimeline-D9tT97o-.js","/app/runtime/ams-app.css","/app/runtime/ams-app.js","/app/runtime/ams-browser-core.js","/app/runtime/ams-browser-core_bg.wasm","/app/runtime/ams-browser.js","/app/runtime/ams-chat-v2.js","/app/runtime/ams-chat-v2_bg.wasm","/app/runtime/app-b81A3SEq.js","/app/runtime/app-commands-BlG23LJR.js","/app/runtime/browser-app.svelte-DLa64G-1.js","/app/runtime/chat-video-preview-C7841ceT.js","/app/runtime/connection-layers.svg","/app/runtime/core-BGGCaPHL.js","/app/runtime/dpi-BJst8UGT.js","/app/runtime/event-BZd9QWXi.js","/app/runtime/image-DqqtM_a-.js","/app/runtime/index-BrC18DwF.js","/app/runtime/index-CkROt015.js","/app/runtime/index-D2kVRHeY.js","/app/runtime/index-D5y60kgM.js","/app/runtime/index-DGaht1uw.js","/app/runtime/jsQR-9A0TEVrY.js","/app/runtime/menu-CxChmmcm.js","/app/runtime/native-CDi4YD_s.js","/app/runtime/qrcode-generator-LICENSE.txt","/app/runtime/wallpapers/badlands.webp","/app/runtime/wallpapers/beacon.mp4","/app/runtime/wallpapers/beacon.webp","/app/runtime/wallpapers/blue-hour.webp","/app/runtime/wallpapers/caustic.mp4","/app/runtime/wallpapers/caustic.webp","/app/runtime/wallpapers/first-snow.mp4","/app/runtime/wallpapers/first-snow.webp","/app/runtime/wallpapers/lantern-tide.mp4","/app/runtime/wallpapers/lantern-tide.webp","/app/runtime/wallpapers/mosslight.webp","/app/runtime/wallpapers/night-ferry.mp4","/app/runtime/wallpapers/night-ferry.webp","/app/runtime/wallpapers/orbit.webp","/app/runtime/wallpapers/prism.webp","/app/runtime/wallpapers/silk.webp","/app/runtime/wallpapers/sky-port.webp","/app/runtime/wallpapers/solar-wind.mp4","/app/runtime/wallpapers/solar-wind.webp","/app/runtime/wallpapers/stillwater.webp","/app/runtime/wallpapers/thumbs/badlands.webp","/app/runtime/wallpapers/thumbs/beacon.webp","/app/runtime/wallpapers/thumbs/blue-hour.webp","/app/runtime/wallpapers/thumbs/caustic.webp","/app/runtime/wallpapers/thumbs/first-snow.webp","/app/runtime/wallpapers/thumbs/lantern-tide.webp","/app/runtime/wallpapers/thumbs/mosslight.webp","/app/runtime/wallpapers/thumbs/night-ferry.webp","/app/runtime/wallpapers/thumbs/orbit.webp","/app/runtime/wallpapers/thumbs/prism.webp","/app/runtime/wallpapers/thumbs/silk.webp","/app/runtime/wallpapers/thumbs/sky-port.webp","/app/runtime/wallpapers/thumbs/solar-wind.webp","/app/runtime/wallpapers/thumbs/stillwater.webp","/app/runtime/wallpapers/thumbs/tideline.webp","/app/runtime/wallpapers/tideline.webp","/app/runtime/webview-CqJoMSyE.js","/app/runtime/webviewWindow-BquEVR5s.js","/app/runtime/window-BiBi3NFn.js","/app/runtime/window-icon-DUD9fQFM.js","/apple-touch-icon.png","/assets/app-start.css","/assets/browser-app.js","/assets/features/workspaces/performance.webp","/assets/features/workspaces/remote-control.webp","/assets/features/workspaces/rooms.webp","/assets/features/workspaces/sharing.webp","/assets/features/workspaces/sites.webp","/assets/features/workspaces/support.webp","/assets/features/workspaces/terminal.webp","/assets/home-screen.css","/assets/home-screen.js","/assets/pull-refresh.css","/assets/pull-refresh.js","/assets/releases.json","/favicon.svg"];
   const urls = new Set(files.map(file => new URL(file,appRoot).href));
   const prefix = "ams-shell-v1-";
   const cacheName = prefix + build;
@@ -68,6 +68,13 @@ if (self.registration.scope === appRoot.href) {
 
 // A push is only a hint. Do not render arbitrary payloads, actions or URLs.
 self.addEventListener("push", event => {
+  if (self.registration.scope.startsWith(new URL("push/security/",appRoot).href)) {
+    event.waitUntil(self.registration.showNotification("AllMyStuff", {
+      body:"Review security activity in AMS.", tag:"ams-security", renotify:false,
+      icon:new URL("icon-192.png",appRoot).href, data:{security:true}
+    }));
+    return;
+  }
   event.waitUntil(Promise.all([wakeOpenChats(), notifyChat()]));
 });
 
@@ -124,20 +131,20 @@ async function showChat() {
 self.addEventListener("notificationclick", event => {
   const { data } = event.notification;
   event.notification.close();
-  event.waitUntil(openApp(data?.id, data?.chat === true));
+  event.waitUntil(openApp(data?.id, data?.chat === true, data?.security === true));
 });
 
-async function openApp(id, chat) {
+async function openApp(id, chat, security) {
   const url = new URL(appRoot);
   // Look up the destination locally, never follow a URL supplied in a message.
   const localId = Number.isSafeInteger(id) && id > 0 ? id : 0;
-  url.hash = chat ? "push-chat" : "notice=" + localId;
+  url.hash = security ? "push-security" : chat ? "push-chat" : "notice=" + localId;
   const windows = await self.clients.matchAll({type:"window",includeUncontrolled:true});
   for (const client of windows) {
     if (!appWindow(client)) continue;
     try {
       await client.focus();
-      client.postMessage(chat ? {type:"ams-chat"} : {type:"ams-notification", id:localId});
+      client.postMessage(security ? {type:"ams-security"} : chat ? {type:"ams-chat"} : {type:"ams-notification", id:localId});
       return;
     } catch { /* It may have closed while focusing. */ }
   }

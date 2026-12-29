@@ -21,9 +21,9 @@
   <link rel="stylesheet" href="ds/cec/tokens/spacing.css">
   <link rel="stylesheet" href="ds/cec/tokens/base.css">
   <link rel="stylesheet" href="assets/site.css">
-  <link rel="stylesheet" href="assets/home.css?v=guides-1">
-  <script src="assets/home.js?v=0.6.18" defer></script>
-  <script src="assets/skill.js?v=0.6.18" defer></script>
+  <link rel="stylesheet" href="assets/home.css?v=0.6.19">
+  <script src="assets/home.js?v=0.6.19" defer></script>
+  <script src="assets/skill.js?v=0.6.19" defer></script>
 </head>
 <body id="top">
   <!-- site-header:start -->
@@ -52,7 +52,7 @@
         <div class="showcase">
           <header class="intro">
             <a class="platforms" href="changelog/">
-              <span>Free and open source</span> <span>New in v0.6.18 <span aria-hidden="true">→</span></span>
+              <span>Free and open source</span> <span>New in v0.6.19 <span aria-hidden="true">→</span></span>
             </a>
             <h1 id="hero-title">Your devices.<br><em>One Home.</em></h1>
             <p>Control your computer from your phone. Grab a file you left at home. <a class="home-skill" href="#make-apps">Build an app with your agent</a> and send it to a friend in Chat.</p>
@@ -96,7 +96,7 @@
                         <span class="lights"></span>
                         <span class="address"><svg viewBox="0 0 16 16"><path d="M5 7V5a3 3 0 0 1 6 0v2"/><rect x="3" y="7" width="10" height="7" rx="2"/></svg>allmystuff.works/app</span>
                       </span>
-                      <img src="assets/features/workspaces/apps.webp" width="1620" height="1050" fetchpriority="high" alt="AllMyStuff Home with the Sunset background, widgets, apps and Quick launch.">
+                      <img src="assets/features/workspaces/apps.webp" width="1620" height="1050" fetchpriority="high" alt="AllMyStuff Home with the Tideline background, widgets, apps and Quick launch.">
                     </span>
                   </span>
                 </a>
@@ -116,7 +116,7 @@
                         <rect x="34.5" y="1.5" width="15" height="9" rx="2.2"/><path d="M51.2 5v2"/>
                       </svg>
                     </span>
-                    <img src="assets/apps/phone.webp" width="390" height="844" fetchpriority="high" alt="Home on a phone with Settings, Support, Files, Remote and Chat in Quick launch.">
+                    <img src="assets/apps/phone.webp" width="390" height="844" fetchpriority="high" alt="Home on a phone with the Tideline background and Settings, Support, Files, Remote and Chat in Quick launch.">
                     <span class="gesture" aria-hidden="true"></span>
                   </span>
                 </a>
@@ -163,137 +163,64 @@
           <img src="assets/apps/high-tide-round-phone.png" alt="" width="390" height="844" loading="lazy">
         </a>
       </section>
+    </div>
 
-      <section id="make-apps" aria-labelledby="features-title">
-        <div class="tour-intro">
-          <p class="eyebrow"><img src="assets/apps/icon-film.webp" width="32" height="32" alt=""> Create with an agent</p>
-          <h2 class="display-m" id="features-title">From an idea to a game on your phone</h2>
-          <p>Try High Tide, a five-round card game. Pick a step to see the result and copy a request for your agent.</p>
-        </div>
-        <div class="tour" data-skill>
-          <div class="tour-actions">
-            <div class="steps" role="group" aria-label="High Tide walkthrough">
-              <a href="assets/apps/high-tide-play.png" data-phone="assets/apps/high-tide-play-phone.png" data-alt="High Tide with five cards ready to play.">
-                <span class="step-number">01</span>
-                <span><strong>Make it</strong><span class="step-copy">Start with the template. Ask your agent to add automatic saves and test resuming a solo hand.</span></span>
-              </a>
-              <a href="assets/apps/high-tide-round-phone.png" data-phone="assets/apps/high-tide-round-phone.png" data-alt="Round two of High Tide on a phone."
-                data-request="Use the AllMyStuff skill to check whether my copy of High Tide saves and restores solo rounds. If it does, show me how to enable progress sync and take control on my phone. Ask before making changes.">
-                <span class="step-number">02</span>
-                <span><strong>Take it</strong><span class="step-copy">Turn on progress sync. Open the same game on your phone and choose Take control to resume a solo hand.</span></span>
-              </a>
-              <a href="assets/apps/high-tide-share.png" data-phone="assets/apps/high-tide-share-phone.png" data-alt="A Chat invitation for Alex to install a copy of High Tide."
-                data-request="Use the AllMyStuff skill to preview sending Alex a copy of High Tide in Chat. Show me which conversation will receive it and whether Alex can pass it along. Wait for me to confirm before sending.">
-                <span class="step-number">03</span>
-                <span><strong>Share it</strong><span class="step-copy">Send Alex a copy in Chat. To invite Alex into a match, choose Play together in the game.</span></span>
-              </a>
-              <a href="assets/apps/high-tide-edit.png" data-phone="assets/apps/high-tide-edit-phone.png" data-alt="Reviewing the High Tide update before choosing Save &amp; share."
-                data-request="Use the AllMyStuff skill to add a best-of-three mode to my original High Tide. Keep the app ID and visibility, raise the version and test the change. Preview how Alex will get the update from App Library or Chat before publishing it.">
-                <span class="step-number">04</span>
-                <span><strong>Update it</strong><span class="step-copy">Add a best-of-three mode. Alex can accept the update and keep the same icon and saves.</span></span>
-              </a>
-            </div>
-            <div class="agent-example">
-              <div class="example-heading">
-                <h3>Ask your agent</h3>
-                <button class="copy-action" type="button" data-copy="tour-request" hidden>Copy request</button>
-              </div>
-              <blockquote id="tour-request" tabindex="-1" aria-live="polite">Use the AllMyStuff skill to make High Tide from the card game template. Check for an existing copy first. Add automatic saves for solo rounds and restore them on launch. Show me the plan. Once I approve, install it and test closing and resuming a hand.</blockquote>
-              <p class="skill-draft"><a data-draft hidden>Draft in Codex ↗</a></p>
-              <span class="visually-hidden" role="status"></span>
-            </div>
+    <section class="privacy" aria-labelledby="privacy-title">
+      <div class="wrap link-story">
+        <figure class="link-figure">
+          <div class="link-art" aria-hidden="true">
+            <div class="link-phone"><img src="assets/apps/tideline-files.webp" alt="" width="390" height="844" loading="lazy"></div>
+            <svg viewBox="0 0 260 160" fill="none">
+              <defs>
+                <linearGradient id="secure-wire"><stop stop-color="#ff67bd"/><stop offset=".5" stop-color="#beb0ff"/><stop offset="1" stop-color="#53ffe0"/></linearGradient>
+                <path id="strand" d="M-4 80C45 -8 79 150 130 80S215 4 264 80"/>
+              </defs>
+              <g stroke="url(#secure-wire)" stroke-width="2.2">
+                <use href="#strand"/><use href="#strand" transform="translate(0 160) scale(1 -1)"/>
+              </g>
+              <g class="signals" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 92">
+                <use href="#strand"/><use href="#strand" transform="translate(260 160) scale(-1 -1)"/>
+              </g>
+              <circle cx="130" cy="80" r="43" fill="#100f23" stroke="url(#secure-wire)" stroke-width="2"/>
+              <g stroke="#82ffdf" stroke-width="4" stroke-linecap="round">
+                <path d="M118 76v-9a12 12 0 0124 0v9"/>
+                <rect x="111" y="75" width="38" height="27" rx="6"/>
+                <path d="M130 86v5"/>
+              </g>
+            </svg>
+            <div class="link-pc"><img src="assets/features/workspaces/apps.webp" width="1620" height="1050" alt="" loading="lazy"></div>
           </div>
-          <article class="stage">
-            <h3 class="visually-hidden" aria-live="polite">Make it</h3>
-            <a class="product-shot" href="assets/apps/high-tide-play.png">
-              <picture>
-                <source media="(max-width: 540px)" srcset="assets/apps/high-tide-play-phone.png">
-                <img src="assets/apps/high-tide-play.png" alt="High Tide with five cards ready to play." loading="lazy">
-              </picture>
-            </a>
-          </article>
+          <figcaption>AllMyStuff v0.6.19 <span>MyOwnMesh v0.4.12</span></figcaption>
+        </figure>
+        <div class="link-copy">
+          <h2 class="display-m" id="privacy-title">A private link between your devices</h2>
+          <p>Pair your phone and computer without an account. When you connect with a friend, you can chat right away. You choose which folders, services or screens they can use.</p>
+          <a href="features/sharing/">See how sharing works →</a>
+          <h3>Hybrid post-quantum key exchange</h3>
+          <p>Compatible desktop and browser apps combine X25519 and ML‑KEM‑768 to set up the data channel. That helps keep files private even if someone records the transfer today and tries to decrypt it years later.</p>
+          <a href="layers/#post-quantum">How the encryption works →</a>
         </div>
-        <div class="tour-links">
-          <a href="#agent-skill">Try a different idea →</a>
-          <a href="features/apps/">How apps work →</a>
-          <a href="features/apps/#sharing-title">Share a service you run →</a>
-        </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="agent-panel" id="agent-skill" aria-labelledby="agent-title">
-        <div class="agent-intro">
-          <h2 class="display-m" id="agent-title">What would you ask your agent?</h2>
-          <p>Give your agent the AllMyStuff skill. With the desktop app open and unlocked, it can find your computers, check a connection or build an app for you.</p>
-
-          <a class="btn btn-primary codex-install" href="codex://new?prompt=Install%20the%20AllMyStuff%20skill%20for%20Codex%20from%20https%3A%2F%2Fallmystuff.works%2FSKILL.md%20with%20its%20linked%20guides%20in%20references%2F.%20Compare%20any%20existing%20copy%20and%20preserve%20my%20edits.%20Tell%20me%20how%20to%20load%20it.">Install skill in Codex <span aria-hidden="true">↗</span></a>
-          <p class="agent-note">Review and send the request in Codex. Restart Codex to load the skill. Your device permissions stay the same.</p>
-
-          <a class="source-link" href="https://allmystuff.works/SKILL.md">Read SKILL.md <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="agent-steps">
-          <div class="agent-example">
-            <div class="example-heading">
-              <h3>Try a request</h3>
-              <button class="copy-action" type="button" data-copy="first-request" hidden>Copy request</button>
-            </div>
-            <div class="request-choices" role="group" aria-label="Example task" hidden>
-              <button type="button" aria-pressed="true">Find a file</button>
-              <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to check which of my computers are online and ready for remote control. Show me the available displays and explain anything that needs attention. Leave all sessions closed.">Check devices</button>
-              <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to make a packing list for weekend trips. Add a count of what’s left and a reset button. Show me the phone layout and a portable copy before installing.">Packing list</button>
-              <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to build a scorekeeper for our bowling nights. Give up to six players a name, a running total and an undo button. Make it fit my phone and preview a copy I can send to friends. Ask before installing or sending.">Scorekeeper</button>
-              <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to turn the studio timer on my Mac into a Home icon. Show me how Alex could use my live timer or connect a copy to another timer. Ask before installing, changing access or sending anything.">Studio timer</button>
-            </div>
-            <blockquote id="first-request" tabindex="-1" aria-live="polite">Use the AllMyStuff skill to find the newest video in the Exports folder on my studio PC. Show me the filename, size and date. Ask before copying it to this laptop.</blockquote>
-            <p class="skill-draft"><a data-draft hidden>Draft in Codex ↗</a></p>
-          </div>
-
-          <details class="install-options">
-            <summary>Setup prompts and other agents</summary>
-            <div class="install-option">
-              <div class="example-heading">
-                <h3>Paste into Codex</h3>
-                <button class="copy-action" type="button" data-copy="install-prompt" hidden>Copy prompt</button>
-              </div>
-              <pre id="install-prompt" tabindex="-1">Install the AllMyStuff skill for Codex from https://allmystuff.works/SKILL.md with its linked guides in references/. Compare any existing copy and preserve my edits. Tell me how to load it.</pre>
-            </div>
-            <div class="install-option">
-              <div class="example-heading">
-                <h3>Paste into another agent</h3>
-                <button class="copy-action" type="button" data-copy="agent-prompt" hidden>Copy prompt</button>
-              </div>
-              <pre id="agent-prompt" tabindex="-1">Install the AllMyStuff skill from https://allmystuff.works/SKILL.md for this agent, including its linked reference guides. Compare any existing copy and preserve local edits. Then check which devices I can reach from here. Ask before installing software or changing access.</pre>
-            </div>
-            <div class="install-option">
-              <div class="example-heading">
-                <h3>Install from a terminal</h3>
-                <button class="copy-action" type="button" data-copy="install-command" hidden>Copy command</button>
-              </div>
-              <p>Run with Node.js 22.20 or later and select your agent when prompted.</p>
-              <pre id="install-command" tabindex="-1">npx skills add https://allmystuff.works -g</pre>
-            </div>
-          </details>
-
-        </div>
-        <span class="visually-hidden" id="copy-status" role="status"></span>
-      </section>
-
+    <div class="wrap directory tools">
       <section class="collection" id="built-in" aria-labelledby="built-in-title">
         <div class="collection-intro">
           <h2 class="display-m" id="built-in-title">Explore the built-in apps</h2>
-          <p>Pick an icon to preview an app, or <a class="inline-link" href="docs/">search all guides</a> by task.</p>
+          <p>Select an icon for a preview, or <a class="inline-link" href="docs/">search all guides</a> by task.</p>
         </div>
         <div class="launcher-demo">
           <div class="app-grid" role="group" aria-label="Preview an app">
             <a href="features/remote-control/" data-guide="Remote control" data-location="Quick launch" data-task="remote-control"
-              data-summary="Pick a screen on your PC. Check the render from your phone or take control to fix it." data-alt="Four displays on Desk PC with the primary display selected for control.">
+              data-summary="Pick a screen on your PC. Check the render from your phone or take control to fix it." data-alt="Remote control with a list of online computers, display selection and the Control and View buttons.">
               <img src="assets/apps/icon-remote.webp" alt="" width="60" height="60" loading="lazy">Remote control
             </a>
             <a href="features/files/" data-guide="Files &amp; drives" data-location="Quick launch" data-task="files"
               data-summary="Grab the latest export from your studio computer. Pin the project folder to Home for tomorrow." data-alt="Fleetfiles in Browse with project folders, a spreadsheet and a design file.">
               <img src="assets/apps/icon-files.webp" alt="" width="60" height="60" loading="lazy">Files &amp; drives
             </a>
-            <a href="features/chat/" data-guide="Chat" data-location="Quick launch" data-task="chat"
-              data-summary="Send an app, start a call or invite a friend to play. A game invitation takes them straight to your room." data-alt="A private Studio clock invitation in Chat, ready for review.">
+            <a href="features/chat/" data-guide="Chat" data-location="Quick launch" data-task="chat" data-preview="assets/apps/play-in-chat.webp"
+              data-summary="Send an app, start a call or invite a friend to play. A game invitation takes them straight to your room." data-alt="A conversation about a card game with the Play button beside Start call.">
               <img src="assets/apps/icon-rooms.webp" alt="" width="60" height="60" loading="lazy">Chat
             </a>
             <a href="features/support/" data-guide="Support" data-location="Quick launch" data-task="support"
@@ -329,7 +256,7 @@
               <img src="assets/apps/icon-settings.webp" alt="" width="60" height="60" loading="lazy">Settings
             </a>
             <a href="features/security/" data-guide="Security" data-location="Home" data-task="security"
-              data-summary="Lock idle AllMyStuff windows with a fleet PIN. Open an alert to see where an unlock failed and which connections were active." data-alt="Security in AllMyStuff with settings for the idle timer, failed attempts and lockout duration.">
+              data-summary="Lock idle AllMyStuff windows with a fleet PIN. Open an alert to see where an unlock failed and which connections were active." data-alt="Security with the fleet PIN setup button and recent failed unlocks.">
               <img src="assets/apps/icon-security.webp" alt="" width="60" height="60" loading="lazy">Security
             </a>
           </div>
@@ -352,19 +279,133 @@
           <a href="features/apps/" data-guide="Apps">Make an app with your agent →</a>
         </div>
       </section>
+
+      <section id="make-apps" aria-labelledby="features-title">
+        <div class="tour-intro">
+          <p class="eyebrow"><img src="assets/apps/icon-film.webp" width="32" height="32" alt=""> Create with an agent</p>
+          <h2 class="display-m" id="features-title">Make a game you can take anywhere</h2>
+          <p>Start with High Tide, a five-round card game. Choose a step to see what happens and copy the request for your agent.</p>
+        </div>
+        <div class="tour" data-skill>
+          <div class="tour-actions">
+            <div class="steps" role="group" aria-label="High Tide walkthrough">
+              <a href="assets/apps/high-tide-play.png" data-phone="assets/apps/high-tide-play-phone.png" data-alt="High Tide with five cards ready to play.">
+                <span class="step-number">01</span>
+                <span><strong>Make it</strong><span class="step-copy">Start with the card game template. Ask your agent to save each round so you can finish it later.</span></span>
+              </a>
+              <a href="assets/apps/high-tide-round-phone.png" data-phone="assets/apps/high-tide-round-phone.png" data-alt="Round two of High Tide on a phone."
+                data-request="Use the AllMyStuff skill to check whether my copy of High Tide saves and restores solo rounds. If it does, show me how to enable progress sync and take control on my phone. Ask before making changes.">
+                <span class="step-number">02</span>
+                <span><strong>Take it</strong><span class="step-copy">Turn on progress sync. Open the same game on your phone and choose Take control to resume a solo hand.</span></span>
+              </a>
+              <a href="assets/apps/high-tide-share.png" data-phone="assets/apps/high-tide-share-phone.png" data-alt="A Chat invitation for Alex to install a copy of High Tide."
+                data-request="Use the AllMyStuff skill to preview sending Alex a copy of High Tide in Chat. Show me which conversation will receive it and whether Alex can pass it along. Wait for me to confirm before sending.">
+                <span class="step-number">03</span>
+                <span><strong>Share it</strong><span class="step-copy">Send a copy in Chat. To play together instead, choose Play beside the call button.</span></span>
+              </a>
+              <a href="assets/apps/high-tide-edit.png" data-phone="assets/apps/high-tide-edit-phone.png" data-alt="Reviewing the High Tide update before choosing Save &amp; share."
+                data-request="Use the AllMyStuff skill to add a best-of-three mode to my original High Tide. Keep the app ID and visibility, raise the version and test the change. Preview how Alex will get the update from App Library or Chat before publishing it.">
+                <span class="step-number">04</span>
+                <span><strong>Update it</strong><span class="step-copy">Add a best-of-three mode. Alex can accept the update and keep the same icon and saves.</span></span>
+              </a>
+            </div>
+            <div class="agent-example">
+              <div class="example-heading">
+                <h3>Ask your agent</h3>
+                <button class="copy-action" type="button" data-copy="tour-request" hidden>Copy request</button>
+              </div>
+              <blockquote id="tour-request" tabindex="-1" aria-live="polite">Use the AllMyStuff skill to make High Tide from the card game template. Check for an existing copy first. Add automatic saves for solo rounds and restore them on launch. Show me the plan. Once I approve, install it and test closing and resuming a hand.</blockquote>
+              <p class="skill-draft"><a data-draft hidden>Draft in Codex ↗</a></p>
+              <span class="visually-hidden" role="status"></span>
+            </div>
+          </div>
+          <article class="stage">
+            <h3 class="visually-hidden" aria-live="polite">Make it</h3>
+            <a class="product-shot" href="assets/apps/high-tide-play.png">
+              <picture>
+                <source media="(max-width: 540px)" srcset="assets/apps/high-tide-play-phone.png">
+                <img src="assets/apps/high-tide-play.png" alt="High Tide with five cards ready to play." loading="lazy">
+              </picture>
+            </a>
+          </article>
+        </div>
+        <div class="tour-links">
+          <a href="#agent-skill">Get the skill →</a>
+          <a href="features/apps/">How apps work →</a>
+          <a href="features/apps/#sharing-title">Share a service →</a>
+        </div>
+      </section>
+
+      <section class="agent-panel" id="agent-skill" aria-labelledby="agent-title">
+        <div class="agent-intro">
+          <h2 class="display-m" id="agent-title">Give your agent the AllMyStuff skill</h2>
+          <p>Open and unlock the desktop app. Your agent can help you find files, check connections or make something of your own.</p>
+
+          <a class="btn btn-primary codex-install" href="codex://new?prompt=Install%20the%20AllMyStuff%20skill%20for%20Codex%20from%20https%3A%2F%2Fallmystuff.works%2FSKILL.md%20with%20its%20linked%20guides%20in%20references%2F.%20Compare%20any%20existing%20copy%20and%20preserve%20my%20edits.%20Tell%20me%20how%20to%20load%20it.">Install skill in Codex <span aria-hidden="true">↗</span></a>
+          <p class="agent-note">Review the request in Codex. After installation, restart Codex to load the skill.</p>
+
+          <a class="source-link" href="https://allmystuff.works/SKILL.md">Read SKILL.md <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="agent-steps">
+          <details class="more-ideas">
+            <summary>Try another idea with your agent</summary>
+            <div class="agent-example">
+              <div class="example-heading">
+                <h3>Example requests</h3>
+                <button class="copy-action" type="button" data-copy="first-request" hidden>Copy request</button>
+              </div>
+              <div class="request-choices" role="group" aria-label="Example task" hidden>
+                <button type="button" aria-pressed="true">Find a file</button>
+                <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to check which of my computers are online and ready for remote control. Show me the available displays and explain anything that needs attention. Leave all sessions closed.">Check devices</button>
+                <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to make a packing list for weekend trips. Add a count of what’s left and a reset button. Show me the phone layout and a portable copy before installing.">Packing list</button>
+                <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to build a scorekeeper for our bowling nights. Give up to six players a name, a running total and an undo button. Make it fit my phone and preview a copy I can send to friends. Ask before installing or sending.">Scorekeeper</button>
+                <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to turn the studio timer on my Mac into a Home icon. Show me how Alex could use my live timer or connect a copy to another timer. Ask before installing, changing access or sending anything.">Studio timer</button>
+              </div>
+              <blockquote id="first-request" tabindex="-1" aria-live="polite">Use the AllMyStuff skill to find the newest video in the Exports folder on my studio PC. Show me the filename, size and date. Ask before copying it to this laptop.</blockquote>
+              <p class="skill-draft"><a data-draft hidden>Draft in Codex ↗</a></p>
+            </div>
+          </details>
+          <details class="install-options">
+            <summary>Setup for Codex, other agents and the terminal</summary>
+            <div class="install-option">
+              <div class="example-heading">
+                <h3>Paste into Codex</h3>
+                <button class="copy-action" type="button" data-copy="install-prompt" hidden>Copy prompt</button>
+              </div>
+              <pre id="install-prompt" tabindex="-1">Install the AllMyStuff skill for Codex from https://allmystuff.works/SKILL.md with its linked guides in references/. Compare any existing copy and preserve my edits. Tell me how to load it.</pre>
+            </div>
+            <div class="install-option">
+              <div class="example-heading">
+                <h3>Paste into another agent</h3>
+                <button class="copy-action" type="button" data-copy="agent-prompt" hidden>Copy prompt</button>
+              </div>
+              <pre id="agent-prompt" tabindex="-1">Install the AllMyStuff skill from https://allmystuff.works/SKILL.md for this agent, including its linked reference guides. Compare any existing copy and preserve local edits. Then check which devices I can reach from here. Ask before installing software or changing access.</pre>
+            </div>
+            <div class="install-option">
+              <div class="example-heading">
+                <h3>Install from a terminal</h3>
+                <button class="copy-action" type="button" data-copy="install-command" hidden>Copy command</button>
+              </div>
+              <p>Run with Node.js 22.20 or later and select your agent when prompted.</p>
+              <pre id="install-command" tabindex="-1">npx skills add https://allmystuff.works -g</pre>
+            </div>
+          </details>
+
+        </div>
+        <span class="visually-hidden" id="copy-status" role="status"></span>
+      </section>
     </div>
 
-    <section class="wrap handshake" aria-labelledby="handshake-title">
-      <picture>
-        <source media="(prefers-reduced-motion: reduce)" srcset="assets/remote-access.svg#still">
-        <img src="assets/remote-access.svg" width="2080" height="640" alt="">
-      </picture>
-      <div>
-        <p class="handshake-release">AllMyStuff v0.6.18 <span>MyOwnMesh v0.4.12</span></p>
-        <h2 id="handshake-title">You choose what to share.</h2>
-        <p>Connecting with a friend lets you chat. You decide separately who can open a folder, use a service or control your screen. Review both directions in Sharing.</p>
-        <a href="features/sharing/">Review shared access →</a>
-        <a href="layers/#post-quantum">How encryption works →</a>
+    <section class="start-here" aria-labelledby="start-title">
+      <div class="wrap">
+        <div>
+          <h2 class="display-m" id="start-title">Start with the device in your hand.</h2>
+          <p>Open AllMyStuff here, then <a href="features/private-networking/#fleet-setup">connect a second device</a>.</p>
+        </div>
+        <div class="launchers">
+          <a class="launch primary" href="app/">Open web app <span aria-hidden="true">→</span></a>
+          <a class="launch secondary" href="download/">Get desktop app</a>
+        </div>
       </div>
     </section>
   </main>

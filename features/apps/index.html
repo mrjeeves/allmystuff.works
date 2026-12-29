@@ -12,8 +12,8 @@
   <link rel="stylesheet" href="../../ds/cec/tokens/typography.css">
   <link rel="stylesheet" href="../../ds/cec/tokens/spacing.css">
   <link rel="stylesheet" href="../../ds/cec/tokens/base.css">
-  <link rel="stylesheet" href="../../assets/site.css?v=0.6.18">
-  <link rel="stylesheet" href="../../assets/feature.css?v=0.6.18">
+  <link rel="stylesheet" href="../../assets/site.css?v=0.6.19">
+  <link rel="stylesheet" href="../../assets/feature.css?v=0.6.19">
   <script src="../../assets/skill.js" defer></script>
 </head>
 <body class="feature-page">
@@ -131,7 +131,7 @@
           <li>When you see <strong>Take control from …?</strong>, choose <strong>Take control</strong>. AllMyStuff checks the save before closing the old copy and opening it here. Choose <strong>Cancel</strong> to keep playing there.</li>
         </ol>
         <p><strong>Playing with friends?</strong> In built-in drop-in rooms, the host and guests can switch devices without a new invitation. Update everyone’s copy of AllMyStuff first. If another player can’t confirm the switch, keep playing on the original device and try again.</p>
-        <p>If the first device is asleep, you can continue from the last synced save. What carries over depends on what the game saves. <a class="inline-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.18/docs/GAMES.md#moving-a-game">How moving a game works</a></p>
+        <p>When you open a synced game, AllMyStuff checks for a running copy first. Games that support handoff can skip the title screen after you take control. If the first device is asleep, you can continue from the last synced save. What carries over depends on what the game saves. <a class="inline-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.19/docs/GAMES.md#moving-a-game">How moving a game works</a></p>
         <p><strong>For a portable copy</strong>, ask your agent to export a <code>.amsapp</code> file. Open it through <strong>App Library → Install app</strong> on the other device. The package leaves out saves, local settings and private connections.</p>
       </section>
       <section aria-labelledby="play-title">
@@ -150,7 +150,7 @@
             <h3>Give a friend a copy</h3>
             <p>Choose <strong>Share app</strong> on the icon. Check the conversation and whether the recipient can pass the game along. They choose <strong>Review app</strong> to install their own copy. Your saves stay with you.</p>
             <h3>Invite them to a match</h3>
-            <p>In Chat, open the share menu and choose <strong>Play a game</strong>. Pick a multiplayer game. Your friend chooses <strong>Join game</strong> to enter your room. They can review any install or update first.</p>
+            <p>In Chat, choose <strong>Play</strong> beside the call button or <strong>Play a game</strong> in the share menu. Pick a multiplayer game. Your friend chooses <strong>Join game</strong> to enter your room. They can review any install or update first.</p>
             <p>Already playing? Choose <strong>Play together</strong> in the game. In games that support drop-in play, friends can join while you keep going.</p>
           </div>
         </div>
@@ -183,7 +183,7 @@
           <div><h3>A video editor</h3><p>Choose <strong>Desktop program</strong>. Connect the project server and media drive. Each editor chooses their own installed copy of Resolve. Test that everyone can open the same clip at the expected path.</p></div>
           <div><h3>A database connection</h3><p>Choose <strong>Service connection</strong> for a local address another program can use. Already in <a class="inline-link" href="../sites/">Services</a>? Choose <strong>Create app from service</strong> to start with that host selected.</p></div>
         </div>
-        <a class="detail-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.18/docs/APPS.md#try-a-real-service">Run the Studio clock example →</a>
+        <a class="detail-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.19/docs/APPS.md#try-a-real-service">Run the Studio clock example →</a>
       </section>
       <section aria-labelledby="sharing-title">
         <h2 class="display-s" id="sharing-title">Whose clock should Alex use?</h2>
@@ -271,9 +271,10 @@
         <a class="detail-link" href="../../#agent-skill">Try another example →</a>
       </section>
       <section id="whats-new" aria-labelledby="release-title">
-        <h2 class="display-s" id="release-title">What’s new in 0.6.18</h2>
-        <p>Choose <strong>Home → Background → Motion → Beacon</strong> for a quiet lighthouse at sunset. Try a different scene each morning, rotate a collection or share a <a class="inline-link" href="../chat/#wallpapers">wallpaper feed in Chat</a>. Each layout keeps its own background.</p>
-        <a class="detail-link" href="https://github.com/mrjeeves/AllMyStuff/releases/tag/v0.6.18">Get the release →</a>
+        <h2 class="display-s" id="release-title">What’s new in 0.6.19</h2>
+        <p>Start a multiplayer game from <a class="inline-link" href="../chat/">Chat</a> with the new <strong>Play</strong> button. When you move to another device, a game that supports handoff can take you straight back into play.</p>
+        <p>For the green surf on Home, choose the <strong>Tideline</strong> wallpaper. Try a different scene each morning, rotate a collection or share a <a class="inline-link" href="../chat/#wallpapers">wallpaper feed in Chat</a>. Each layout keeps its own background.</p>
+        <a class="detail-link" href="https://github.com/mrjeeves/AllMyStuff/releases/tag/v0.6.19">Get the release →</a>
         <a class="detail-link" href="../../changelog/">Browse the release timeline →</a>
       </section>
       <section id="sync-page" aria-labelledby="sync-title">
@@ -282,7 +283,7 @@
         <div class="workspace-guide">
           <figure class="workspace-shot">
             <a href="../../assets/features/workspaces/apps.webp" aria-label="View Home at full size">
-              <img src="../../assets/features/workspaces/apps.webp" width="1620" height="1050" alt="Home with the Sunset background, two widgets and five Quick launch apps." loading="lazy" decoding="async">
+              <img src="../../assets/features/workspaces/apps.webp" width="1620" height="1050" alt="Home with the Tideline background, two widgets and five Quick launch apps." loading="lazy" decoding="async">
             </a>
             <figcaption>Home with the default Quick launch bar. <a href="../../assets/apps/layouts.webp">See the Layouts menu ↗</a></figcaption>
           </figure>
