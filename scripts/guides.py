@@ -68,6 +68,14 @@ def index_text(links: dict[str, list[str]]) -> str:
     return json.dumps(links, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
 
 
+def app_icon(key: str) -> str:
+    page = (ROOT / "features" / key / "index.html").read_text(encoding="utf-8")
+    icon = re.search(r'class="app-origin"[^>]*><img [^>]*src="\.\./\.\./assets/apps/([\w.-]+)"', page)
+    if not icon:
+        raise ValueError(f"Missing app icon in {key}")
+    return icon[1]
+
+
 def directory(features, links: dict[str, list[str]]) -> str:
     names = {item.href.split("/")[1]: item.title for item in features}
     slugs = [key for group in GROUPS.values() for key in group]
@@ -78,14 +86,10 @@ def directory(features, links: dict[str, list[str]]) -> str:
         lines.append(f'      <section><h2>{escape(heading)}</h2>\n        <ul>')
         for key, keywords in group.items():
             title, target = links[key]
-            page = (ROOT / "features" / key / "index.html").read_text(encoding="utf-8")
-            icon = re.search(r'class="app-origin"[^>]*><img [^>]*src="\.\./\.\./assets/apps/([\w.-]+)"', page)
-            if not icon:
-                raise ValueError(f"Missing app icon in {key}")
             name = escape(names[key])
             lines.append(f'''          <li id="{key}" data-keywords="{escape(keywords)}">
             <a class="topic" href="../features/{key}/">
-              <img src="../assets/apps/{icon[1]}" alt="" width="40" height="40">
+              <img src="../assets/apps/{app_icon(key)}" alt="" width="40" height="40">
               <span><strong>{name}</strong>{escape(title)}</span>
             </a>
             <a class="steps" href="{SOURCE}{escape(target)}" aria-label="{name} instructions on GitHub">Steps <span aria-hidden="true">↗</span></a>
@@ -94,9 +98,83 @@ def directory(features, links: dict[str, list[str]]) -> str:
     return "\n".join(lines)
 
 
-def related(key: str, links: dict[str, list[str]]) -> str:
+# The public catalog adds downloadable apps alongside the built-in task groups.
+DOWNLOADS = {
+    "sunwake": {
+        "name": "Sunwake",
+        "icon": "sunwake/icon.png",
+        "summary": 'Flight adventure · <span data-sunwake-size>Download</span> <span data-sunwake-version></span>',
+    },
+}
+
+# Stable deep links and short labels for the same groups as the task directory.
+CATEGORIES = {
+    "games": ("Games", {"sunwake": "flight game paper plane glider multiplayer friends adventure"}),
+    "connect": ("Connections", GROUPS["Connect your devices"]),
+    "remote": ("Remote tools", GROUPS["Work on another computer"]),
+    "access": ("Files & access", GROUPS["Files and access"]),
+    "personal": ("Apps & chat", GROUPS["Apps and conversations"]),
+}
+
+
+def catalog(features, links: dict[str, list[str]]) -> str:
+    names = {item.href.split("/")[1]: item.title for item in features}
+    names["apps"] = "App Library"
+    names.update({key: app["name"] for key, app in DOWNLOADS.items()})
+    icons = {key: app_icon(key) for key in links}
+    icons.update({key: app["icon"] for key, app in DOWNLOADS.items()})
+    keys = [key for _, group in CATEGORIES.values() for key in group]
+    if sorted(keys) != sorted(names):
+        raise ValueError("Each app needs one listing in the website catalog.")
+    cards, shelves = [], []
+    for slug, (label, group) in CATEGORIES.items():
+        heading = escape(label)
+        # Use a cover when available, or assemble a stack from the shelf itself.
+        if slug == "games":
+            art = '<img class="cover" src="../../assets/apps/sunwake/moonrise.jpg" alt="">'
+        else:
+            art = '<span class="stack">' + "".join(
+                f'<img src="../../assets/apps/{icons[key]}" width="48" height="48" alt="">'
+                for key in list(group)[:3]
+            ) + '</span>'
+        count = len(group)
+        cards.append(f'''          <a href="#{slug}" class="category {slug}">
+            {art}
+            <strong>{heading}</strong><small>{count} {"app" if count == 1 else "apps"} →</small>
+          </a>''')
+        rows = []
+        for key, keywords in group.items():
+            if key in DOWNLOADS:
+                href = f"{key}/"
+                summary = DOWNLOADS[key]["summary"]
+            else:
+                href = "#fleet-libraries" if key == "apps" else f"../{key}/"
+                summary = escape(links[key][0])
+            rows.append(f'''            <li data-keywords="{escape(keywords)}">
+              <a href="{href}">
+                <img src="../../assets/apps/{icons[key]}" width="54" height="54" alt="">
+                <span><strong>{escape(names[key])}</strong><small>{summary}</small></span>
+              </a>
+            </li>''')
+        label = "Download for AMS" if all(key in DOWNLOADS for key in group) else "Built in"
+        shelves.append(f'''        <section id="{slug}" class="shelf">
+          <h3><span>{heading}</span> <small>{label}</small></h3>
+          <ul>
+{chr(10).join(rows)}
+          </ul>
+        </section>''')
+    return "\n".join(['        <nav class="categories" aria-label="App categories">', *cards,
+                      '        </nav>', *shelves])
+
+
+def related(key: str, links: dict[str, list[str]], task: str | None) -> str:
     title, target = links[key]
-    return f'''        <nav class="guide-more" aria-label="Documentation">
+    launch = ""
+    if task:
+        launch = f'\n          <a class="open-tool" href="../../app/#{escape(task)}">Open in web app →</a>'
+    elif key in {"always-on", "mapped-drives", "performance"}:
+        launch = '\n          <a class="open-tool" href="../../download/">Get desktop app ↓</a>'
+    return f'''        <nav class="guide-more" aria-label="App and guides">{launch}
           <a href="../../docs/#{key}">All guides</a>
           <a href="{SOURCE}{escape(target)}">{escape(title)} <span aria-hidden="true">↗</span></a>
         </nav>'''

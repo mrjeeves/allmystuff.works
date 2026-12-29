@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Make, share and play apps · AllMyStuff</title>
-  <meta name="description" content="See how Sunwake fits a six-player 3D world in a 3 MB app. Make an app with your agent, send it in Chat and take it across your devices.">
+  <title>Browse apps and games · AllMyStuff</title>
+  <meta name="description" content="Browse built-in tools, play Sunwake and learn how to create, install, share and update AllMyStuff apps.">
   <link rel="canonical" href="https://allmystuff.works/features/apps/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="A whole world. One 3 MB app. · AllMyStuff">
+  <meta property="og:title" content="Browse apps and games · AllMyStuff">
   <meta property="og:description" content="Explore Sunwake, make an app with your agent and share it with friends in Chat.">
   <meta property="og:url" content="https://allmystuff.works/features/apps/">
   <meta property="og:image" content="https://allmystuff.works/assets/apps/sunwake/harbor.jpg">
@@ -19,9 +19,10 @@
   <link rel="stylesheet" href="../../ds/cec/tokens/spacing.css">
   <link rel="stylesheet" href="../../ds/cec/tokens/base.css">
   <link rel="stylesheet" href="../../assets/site.css?v=0.6.21">
-  <link rel="stylesheet" href="../../assets/apps.css">
+  <link rel="stylesheet" href="../../assets/apps.css?v=catalog-1">
   <script src="../../assets/skill.js" defer></script>
-  <script src="../../assets/apps.js" defer></script>
+  <script src="../../assets/sunwake.js" defer></script>
+  <script src="../../assets/apps.js?v=catalog-1" defer></script>
 </head>
 <body class="feature-page">
   <!-- site-header:start -->
@@ -32,7 +33,7 @@
         <span>allmystuff<span>.works</span></span>
       </a>
       <div class="site-links">
-        <a href="../../#features">Apps</a>
+        <a href="../../features/apps/" aria-current="page">Apps</a>
         <a href="../../layers/">How it works</a>
         <a href="../../download/">Download</a>
         <a href="../../#agent-skill">Agent skill</a>
@@ -41,71 +42,203 @@
       </div>
       <a class="btn btn-ghost btn-sm nav-install" href="../../app/">Open app <span aria-hidden="true">→</span></a>
     </nav>
-    <nav class="feature-subnav" aria-label="App guides">
-      <ul class="wrap feature-jump-list" role="list">
-        <li><a href="../../features/remote-control/">Remote control</a></li>
-        <li><a href="../../features/files/">Files &amp; drives</a></li>
-        <li><a href="../../features/chat/">Chat</a></li>
-        <li><a href="../../features/support/">Support</a></li>
-        <li><a href="../../features/devices/">Devices</a></li>
-        <li><a href="../../features/sites/">Services</a></li>
-        <li><a href="../../features/sharing/">Sharing</a></li>
-        <li><a href="../../features/terminal/">Terminal</a></li>
-        <li><a href="../../features/agents/">Agents</a></li>
-        <li><a href="../../features/performance/">Performance</a></li>
-        <li><a href="../../features/settings/">Settings</a></li>
-        <li><a href="../../features/security/">Security</a></li>
-        <li><a href="../../features/private-networking/">Networking</a></li>
-        <li><a href="../../features/mapped-drives/">Mapped drives</a></li>
-        <li><a href="../../features/always-on/">Always On</a></li>
-        <li><a href="../../features/apps/" aria-current="page">Apps</a></li>
-      </ul>
-    </nav>
   </header>
   <!-- site-header:end -->
 
   <main class="feature-story apps-guide">
-    <header class="apps-intro">
+    <div class="catalog" id="browse">
       <div class="wrap">
-        <div class="pitch">
-          <a class="app-origin" href="../../docs/#apps"><img width="30" height="30" src="../../assets/apps/icon-library.svg" alt="">AllMyStuff Apps</a>
-          <h1>A whole world.<br><span>One 3 MB app.</span></h1>
-          <p>Fly through ten regions in <strong>Sunwake</strong>. Send the whole 3D game in Chat or invite up to five friends to join your flight.</p>
-          <div class="pitch-links">
-            <a class="btn btn-primary" href="#create">Make an app <span aria-hidden="true">↓</span></a>
-            <a class="btn btn-ghost" href="../../app/#library">Open App Library <span aria-hidden="true">→</span></a>
-          </div>
-          <small><a href="https://github.com/mrjeeves/Sunwake/releases/tag/v2.48.0">Sunwake v2.48.0</a> · 3,008,932 bytes packaged</small>
-        </div>
+        <header class="catalog-top">
+          <h1><a class="app-origin" href="#browse"><img width="46" height="46" src="../../assets/apps/icon-library.svg" alt="">Apps</a></h1>
+          <label hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <input type="search" placeholder="Search apps and games" aria-label="Search apps and games">
+          </label>
+          <a class="personal-library" href="../../app/#library">My App Library →</a>
+        </header>
 
-        <figure class="sunwake" aria-label="Sunwake screenshots">
-          <a class="scene" href="../../assets/apps/sunwake/harbor.jpg">
-            <img src="../../assets/apps/sunwake/harbor.jpg" width="1440" height="900" fetchpriority="high" alt="Sunwake. A paper plane banks over the harbor in the evening sun.">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+        <div class="spotlights">
+          <a class="feature-game" href="sunwake/">
+            <img src="../../assets/apps/sunwake/harbor.jpg" width="1440" height="900" fetchpriority="high" alt="Sunwake">
+            <div>
+              <small>Flight adventure · <span data-sunwake-players>Multiplayer</span></small>
+              <strong>A world in <span data-sunwake-size>one file</span></strong>
+              <span>Explore Sunwake →</span>
+            </div>
           </a>
-          <div class="previews" role="group" aria-label="Choose a scene">
-            <a href="../../assets/apps/sunwake/harbor.jpg" aria-current="true"><img src="../../assets/apps/sunwake/harbor.jpg" width="1440" height="900" alt="Sunwake. A paper plane banks over the harbor in the evening sun."></a>
-            <a href="../../assets/apps/sunwake/moon-orchard.jpg"><img src="../../assets/apps/sunwake/moon-orchard.jpg" width="1024" height="592" alt="Fly past the waterwheel and over a forest in autumn."></a>
-            <a href="../../assets/apps/sunwake/lotus-express.jpg"><img src="../../assets/apps/sunwake/lotus-express.jpg" width="1339" height="810" alt="Ride the Lotus Express across the island railway."></a>
-            <a href="../../assets/apps/sunwake/moon-lane.jpg"><img src="../../assets/apps/sunwake/moon-lane.jpg" width="1024" height="592" alt="Explore a cobbled street lit by lanterns after dark."></a>
-            <a href="../../assets/apps/sunwake/moonrise.jpg"><img src="../../assets/apps/sunwake/moonrise.jpg" width="1041" height="605" alt="An airship floats over the rooftops under the northern lights."></a>
-          </div>
-          <figcaption>
-            <a href="https://sunwake-flight.sappysouffle33.chatgpt.site/" target="_blank" rel="noopener noreferrer">Play Sunwake <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/mrjeeves/Sunwake/releases/latest/download/Sunwake.amsapp" referrerpolicy="no-referrer">Download for AMS <span aria-hidden="true">↓</span></a>
-          </figcaption>
-          <dialog class="viewer" aria-label="Sunwake gallery">
-            <div></div>
-            <form method="dialog">
-              <button type="button" aria-label="Previous scene">←</button>
-              <span role="status"></span>
-              <button type="button" aria-label="Next scene">→</button>
-              <button autofocus>Close</button>
-            </form>
-          </dialog>
-        </figure>
+          <a class="feature-create" href="#create">
+            <div class="creator-art" aria-hidden="true">
+              <img src="../../assets/apps/icon-rooms.webp" alt="">
+              <img src="../../assets/apps/icon-agents.webp" alt="">
+              <img src="../../assets/apps/icon-files.webp" alt="">
+            </div>
+            <div>
+              <small>Build with an agent</small>
+              <strong>Make your own app</strong>
+              <span>Start with an idea →</span>
+            </div>
+          </a>
+        </div>
+        <div class="shelf-heading" id="all">
+          <h2>Categories</h2>
+          <a href="#all" hidden>See all apps →</a>
+          <a href="#browse" hidden>← Categories</a>
+          <span role="status"></span>
+        </div>
+  <!-- app-catalog:start -->
+        <nav class="categories" aria-label="App categories">
+          <a href="#games" class="category games">
+            <img class="cover" src="../../assets/apps/sunwake/moonrise.jpg" alt="">
+            <strong>Games</strong><small>1 app →</small>
+          </a>
+          <a href="#connect" class="category connect">
+            <span class="stack"><img src="../../assets/apps/icon-devices.webp" width="48" height="48" alt=""><img src="../../assets/apps/icon-network.svg" width="48" height="48" alt=""><img src="../../assets/apps/icon-settings.webp" width="48" height="48" alt=""></span>
+            <strong>Connections</strong><small>4 apps →</small>
+          </a>
+          <a href="#remote" class="category remote">
+            <span class="stack"><img src="../../assets/apps/icon-remote.webp" width="48" height="48" alt=""><img src="../../assets/apps/icon-terminal.webp" width="48" height="48" alt=""><img src="../../assets/apps/icon-sites.webp" width="48" height="48" alt=""></span>
+            <strong>Remote tools</strong><small>4 apps →</small>
+          </a>
+          <a href="#access" class="category access">
+            <span class="stack"><img src="../../assets/apps/icon-files.webp" width="48" height="48" alt=""><img src="../../assets/apps/icon-files.webp" width="48" height="48" alt=""><img src="../../assets/apps/icon-sharing.webp" width="48" height="48" alt=""></span>
+            <strong>Files &amp; access</strong><small>4 apps →</small>
+          </a>
+          <a href="#personal" class="category personal">
+            <span class="stack"><img src="../../assets/apps/icon-library.svg" width="48" height="48" alt=""><img src="../../assets/apps/icon-agents.webp" width="48" height="48" alt=""><img src="../../assets/apps/icon-rooms.webp" width="48" height="48" alt=""></span>
+            <strong>Apps &amp; chat</strong><small>4 apps →</small>
+          </a>
+        </nav>
+        <section id="games" class="shelf">
+          <h3><span>Games</span> <small>Download for AMS</small></h3>
+          <ul>
+            <li data-keywords="flight game paper plane glider multiplayer friends adventure">
+              <a href="sunwake/">
+                <img src="../../assets/apps/sunwake/icon.png" width="54" height="54" alt="">
+                <span><strong>Sunwake</strong><small>Flight adventure · <span data-sunwake-size>Download</span> <span data-sunwake-version></span></small></span>
+              </a>
+            </li>
+          </ul>
+        </section>
+        <section id="connect" class="shelf">
+          <h3><span>Connections</span> <small>Built in</small></h3>
+          <ul>
+            <li data-keywords="pair phone computer QR connect number invite claim laptop">
+              <a href="../devices/">
+                <img src="../../assets/apps/icon-devices.webp" width="54" height="54" alt="">
+                <span><strong>Devices</strong><small>Add a computer to your fleet</small></span>
+              </a>
+            </li>
+            <li data-keywords="mesh networks venue discovery LAN Wi-Fi wifi">
+              <a href="../private-networking/">
+                <img src="../../assets/apps/icon-network.svg" width="54" height="54" alt="">
+                <span><strong>Networking</strong><small>Choose which meshes a device joins</small></span>
+              </a>
+            </li>
+            <li data-keywords="service background unattended reboot headless">
+              <a href="../always-on/">
+                <img src="../../assets/apps/icon-settings.webp" width="54" height="54" alt="">
+                <span><strong>Always On</strong><small>Keep a computer reachable after you quit</small></span>
+              </a>
+            </li>
+            <li data-keywords="lock PIN recovery password">
+              <a href="../security/">
+                <img src="../../assets/apps/icon-security.webp" width="54" height="54" alt="">
+                <span><strong>Security</strong><small>Set a fleet PIN and save a recovery file</small></span>
+              </a>
+            </li>
+          </ul>
+        </section>
+        <section id="remote" class="shelf">
+          <h3><span>Remote tools</span> <small>Built in</small></h3>
+          <ul>
+            <li data-keywords="screen view control desktop KVM keyboard mouse">
+              <a href="../remote-control/">
+                <img src="../../assets/apps/icon-remote.webp" width="54" height="54" alt="">
+                <span><strong>Remote control</strong><small>Control a screen or view a monitor</small></span>
+              </a>
+            </li>
+            <li data-keywords="shell SSH amst CLI console">
+              <a href="../terminal/">
+                <img src="../../assets/apps/icon-terminal.webp" width="54" height="54" alt="">
+                <span><strong>Terminal</strong><small>Run a command on another computer</small></span>
+              </a>
+            </li>
+            <li data-keywords="services website server ports map TCP">
+              <a href="../sites/">
+                <img src="../../assets/apps/icon-sites.webp" width="54" height="54" alt="">
+                <span><strong>Services</strong><small>Open a private site or database</small></span>
+              </a>
+            </li>
+            <li data-keywords="CPU GPU RAM memory traffic usage speed">
+              <a href="../performance/">
+                <img src="../../assets/apps/icon-performance.webp" width="54" height="54" alt="">
+                <span><strong>Performance</strong><small>Check load and network activity</small></span>
+              </a>
+            </li>
+          </ul>
+        </section>
+        <section id="access" class="shelf">
+          <h3><span>Files &amp; access</span> <small>Built in</small></h3>
+          <ul>
+            <li data-keywords="Fleetfiles storage history transfer download offline">
+              <a href="../files/">
+                <img src="../../assets/apps/icon-files.webp" width="54" height="54" alt="">
+                <span><strong>Files &amp; drives</strong><small>Find, keep or recover a file</small></span>
+              </a>
+            </li>
+            <li data-keywords="drives mapping folders SMB share">
+              <a href="../mapped-drives/">
+                <img src="../../assets/apps/icon-files.webp" width="54" height="54" alt="">
+                <span><strong>Mapped drives</strong><small>Mount a remote drive or shared folder</small></span>
+              </a>
+            </li>
+            <li data-keywords="permissions grants share external managers revoke">
+              <a href="../sharing/">
+                <img src="../../assets/apps/icon-sharing.webp" width="54" height="54" alt="">
+                <span><strong>Sharing</strong><small>Review who can access what</small></span>
+              </a>
+            </li>
+            <li data-keywords="temporary access help Toolbox technician">
+              <a href="../support/">
+                <img src="../../assets/apps/icon-support.webp" width="54" height="54" alt="">
+                <span><strong>Support</strong><small>Give or get temporary help</small></span>
+              </a>
+            </li>
+          </ul>
+        </section>
+        <section id="personal" class="shelf">
+          <h3><span>Apps &amp; chat</span> <small>Built in</small></h3>
+          <ul>
+            <li data-keywords="app library create install make my own share updates games multiplayer voice">
+              <a href="#fleet-libraries">
+                <img src="../../assets/apps/icon-library.svg" width="54" height="54" alt="">
+                <span><strong>App Library</strong><small>Browse, create and share apps</small></span>
+              </a>
+            </li>
+            <li data-keywords="Codex Claude skill install automation">
+              <a href="../agents/">
+                <img src="../../assets/apps/icon-agents.webp" width="54" height="54" alt="">
+                <span><strong>Agents</strong><small>Set up the AllMyStuff skill</small></span>
+              </a>
+            </li>
+            <li data-keywords="calls alerts messages attachments notifications video">
+              <a href="../chat/">
+                <img src="../../assets/apps/icon-rooms.webp" width="54" height="54" alt="">
+                <span><strong>Chat</strong><small>Send a message, file or call invitation</small></span>
+              </a>
+            </li>
+            <li data-keywords="customize widgets Home layouts icons shortcuts">
+              <a href="../settings/">
+                <img src="../../assets/apps/icon-settings.webp" width="54" height="54" alt="">
+                <span><strong>Settings</strong><small>Arrange Home, widgets and Quick launch</small></span>
+              </a>
+            </li>
+          </ul>
+        </section>
+  <!-- app-catalog:end -->
+        <p class="no-results" hidden>Try a different name or task, like “file” or “connect”.</p>
       </div>
-    </header>
+    </div>
 
     <nav aria-label="Apps guide" class="topics">
       <div class="wrap">
@@ -136,7 +269,7 @@
       <section id="create" aria-labelledby="start-title">
         <div class="explain">
           <h2 id="start-title">From an idea to a Home icon</h2>
-          <p>Sunwake carries its world, artwork and game code in one file. You can also make an app that connects to something you run, like a studio timer.</p>
+          <p><a href="sunwake/">Sunwake</a> carries its world, artwork and game code in one file. You can also make an app that connects to something you run, like a studio timer.</p>
           <ol class="steps">
             <li>Open and unlock AllMyStuff on your computer. <a href="../../#agent-skill">Give your agent the AllMyStuff skill</a>.</li>
             <li>Pick an example, copy the request and edit it in your agent. Review the plan before it installs anything.</li>
@@ -254,6 +387,7 @@
           <h2 id="library-title">Keep your apps up to date</h2>
           <p>In <a href="../../app/#library">App Library</a>, open <strong>Updates</strong> to see what’s new from the original publisher. Choose <strong>Update</strong> or <strong>Request update</strong>. Requestable apps need approval for each version.</p>
           <p>Check for edits you might lose. <strong>Update &amp; open</strong> keeps your icon and local saves.</p>
+          <p>Installed a file from a website? Check the publisher’s page for new versions. For example, <a href="sunwake/#install">get Sunwake updates here</a>.</p>
           <details id="updates">
             <summary id="edit-title">Publish a new version of my app</summary>
             <p>On the device that shared it, choose <strong>••• → Edit app</strong>. Keep the same app ID, raise the version and test the change. Set tags to help friends find it and choose <strong>Save changes</strong>.</p>
@@ -282,7 +416,7 @@
 
     <div class="wrap reading">
   <!-- guide-links:start -->
-        <nav class="guide-more" aria-label="Documentation">
+        <nav class="guide-more" aria-label="App and guides">
           <a href="../../docs/#apps">All guides</a>
           <a href="https://github.com/mrjeeves/AllMyStuff/blob/main/docs/APPS.md">Browse, create and share apps <span aria-hidden="true">↗</span></a>
         </nav>
@@ -306,7 +440,7 @@
           <div>
             <h2>Explore</h2>
             <ul>
-              <li><a href="../../#features">Apps and guides</a></li>
+              <li><a href="../../features/apps/">Apps and guides</a></li>
               <li><a href="../../hardware/">Hardware KVM</a></li>
               <li><a href="../../layers/">How it works</a></li>
               <li><a href="../../service/#private-line">Private Line</a></li>
