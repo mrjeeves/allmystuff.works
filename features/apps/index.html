@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="../../ds/cec/tokens/typography.css">
   <link rel="stylesheet" href="../../ds/cec/tokens/spacing.css">
   <link rel="stylesheet" href="../../ds/cec/tokens/base.css">
-  <link rel="stylesheet" href="../../assets/site.css?v=0.6.23">
+  <link rel="stylesheet" href="../../assets/site.css?v=0.6.24">
   <link rel="stylesheet" href="../../assets/apps.css?v=catalog-1">
   <script src="../../assets/skill.js" defer></script>
   <script src="../../assets/sunwake.js" defer></script>
@@ -310,12 +310,12 @@
           <p><a href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib">Preview our Domain Library →</a> Open <strong>Games</strong> and choose <strong>Get</strong> beside Sunwake to get one game or <strong>Add library</strong> to save the collection. You can do either without joining a fleet.</p>
           <details>
             <summary>How do I add another library?</summary>
-            <p>In <strong>App Library → Domain libraries → Add library</strong>, paste the publisher’s link or open their <code>.amslib</code> file. Check the site name before choosing <strong>Preview</strong>. Saving a library leaves installation up to you.</p>
+            <p>In <strong>App Library → Domain libraries → Add library</strong>, paste the publisher’s link or open their <code>.amslib</code> file. Check the site name before choosing <strong>Preview</strong>. Look for the site name on its card. If the publisher hasn’t chosen an icon, AMS uses artwork from up to four apps in the library.</p>
           </details>
           <details>
             <summary>Publish apps on my website</summary>
             <p>In <strong>Fleet libraries → Yours</strong>, choose <strong>Publish a library</strong> and select your Public originals. Add a category and cover if you like. Back up the private key separately. Upload the public files to your HTTPS site, with the signed library file last.</p>
-            <p>Use the same key and a higher revision to offer updates. Your agent can <a href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.23/skills/allmystuff/references/domain-libraries.md">build and check the catalog</a> before you publish.</p>
+            <p>Use the same key and a higher revision to offer updates. Your agent can <a href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.24/skills/allmystuff/references/domain-libraries.md">build and check the catalog</a> before you publish.</p>
           </details>
           <h3>From a friend</h3>
           <p>Open <a href="../../app/#library">App Library</a> and choose a fleet under <strong>Fleet libraries</strong>. You’ll see apps from people you’re connected to. Search by name or pick a tag.</p>
@@ -386,7 +386,7 @@
             <summary>Can I keep my multiplayer seat?</summary>
             <p>Use <strong>Take control</strong> while the game is running to keep your seat in a built-in drop-in room. If another player can’t confirm the move, retry from the first device.</p>
             <p>Already closing the game? In supported games, use <strong>Back</strong> to save. Open the same version on another fleet device within an hour and choose <strong>Rejoin room</strong> if a friend kept the room open. You’ll rejoin as a new player.</p>
-            <a href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.23/docs/GAMES.md#moving-a-game">How moving a game works ↗</a>
+            <a href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.24/docs/GAMES.md#moving-a-game">How moving a game works ↗</a>
           </details>
         </div>
         <figure class="handoff">
@@ -402,6 +402,12 @@
           <p>In <a href="../../app/#library">App Library</a>, open <strong>Updates</strong> to see what’s new from the original publisher. Choose <strong>Update</strong> or <strong>Request update</strong>. Requestable apps need approval for each version.</p>
           <p>Check for edits you might lose. Updating keeps your icon and local saves. Choose <strong>Open</strong> when you’re ready to use the new version.</p>
           <p>Apps installed from a Domain Library show updates in App Library. For a manual download, <a href="sunwake/#install">link the matching Sunwake version</a> to follow future releases.</p>
+          <details id="switch-source">
+            <summary>Get an installed app from a different library</summary>
+            <p>Find the app in the new fleet or Domain Library. Choose <strong>Switch</strong> and compare the source and version. If you see <strong>Review</strong>, AMS can check whether the copies match and offer <strong>Link updates</strong>.</p>
+            <p>When you switch, <strong>Keep data</strong> lets the new copy read and change your saves and documents. Choose <strong>Clear data</strong> to start over. Save a copy first if you want to keep your original.</p>
+            <p>The change applies across your fleet. Future updates come from the new library.</p>
+          </details>
           <details id="updates">
             <summary id="edit-title">Publish a new version of my app</summary>
             <p>On the device that shared it, choose <strong>••• → Edit app</strong>. Keep the same app ID, raise the version and test the change. Set tags to help friends find it and choose <strong>Save changes</strong>.</p>
