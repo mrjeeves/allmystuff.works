@@ -1,4 +1,4 @@
-import { ar as A, as as l, at as G, au as P, q as T, av as R, aw as M, ax as W, ay as H, az as Q, aA as V, aB as X, aC as Y, aD as J, aE as Z, aF as _ } from "./browser-app.svelte-2yjsSFxm.js";
+import { ar as A, as as l, at as G, au as P, q as T, av as C, aw as M, ax as W, ay as H, az as Q, aA as V, aB as X, aC as Y, aD as J, aE as Z, aF as _ } from "./browser-app.svelte-DooOrf6E.js";
 const E = /* @__PURE__ */ new Map(), f = /* @__PURE__ */ new Map(), K = () => Date.now() + 6e5;
 async function ee(r, c, j) {
   const k = r.securityScope, m = () => {
@@ -39,14 +39,14 @@ async function ee(r, c, j) {
     const L = {
       id: a.app.id,
       version: a.app.version,
-      source: R(i),
+      source: C(i),
       previous: h?.app.version,
       replacesEdits: !!h?.customizedFrom,
       app: a.app
     };
     if (q) return L;
     if (!c.yes || Date.parse(i.page.body.expires) <= Date.now()) throw Error("Review a current release before installing with --yes.");
-    const B = await r.install(F, [], h, R(i));
+    const B = await r.install(F, [], h, C(i));
     return E.delete(e), { ...L, instance: B, installed: !0 };
   }
   const s = r.installed.find((e) => e.app.id === (o.id ?? (o.url ? M(o.url).id : void 0))), u = s && A(r, s);
@@ -61,17 +61,18 @@ async function ee(r, c, j) {
     const e = !!o["stop-checks"], t = r.installed.filter((a) => A(r, a)?.pin.url === w.url).map((a) => a.app.id), i = x({ site: w, keepInstalled: !0, keepUpdateChecks: !e, affected: t });
     return i || (await r.rememberSite(w, !0, e), { removed: w.url });
   }
-  const U = o.file ? await W(H.encode(o.file)) : void 0, b = U?.pin ?? w ?? (u && l(u.pin.url) === o.library ? u.pin : void 0);
-  if (!o.url && !b) throw Error("Choose --url, --file or --library.");
-  const S = M(o.url ?? b.url), d = await Q(r, S.url, b);
+  const R = o.file ? await W(H.encode(o.file)) : void 0, U = R?.pin ?? w ?? (u && l(u.pin.url) === o.library ? u.pin : void 0);
+  if (!o.url && !U) throw Error("Choose --url, --file or --library.");
+  const S = M(o.url ?? U.url), d = await Q(r, S.url, U);
   if (m(), d.cachedAt && n !== "browse") throw Error("Reconnect and refresh the library.");
-  if (U && V(U.pin, d.pin), n === "add") {
+  if (R && V(R.pin, d.pin), n === "add") {
     const e = x({ pin: d.pin });
     return e || (await r.rememberSite(d.pin), { library: l(d.pin.url), pin: d.pin });
   }
   const D = o.path?.split("/") ?? (S.path.length ? S.path : u?.path ?? []), p = (await X(d, D)).at(-1);
   if (m(), n === "browse") return {
     pin: p.pin,
+    icon: d.body.icon,
     path: D,
     cachedAt: p.cachedAt,
     collections: p.body.categories,
@@ -80,13 +81,13 @@ async function ee(r, c, j) {
   const y = p.body.apps?.find((e) => e.id === (o.id ?? S.id));
   if (!y || !["get", "link"].includes(n)) throw Error("Choose a listed app and category.");
   if (p.cachedAt) throw Error("Reconnect and refresh the library.");
-  const g = { item: y, page: p }, C = J(r, g);
-  if (n === "link" ? C !== "Link" : C !== "Get" && C !== "Update") throw Error("No matching install or update from this source.");
-  const I = x({ state: C, release: R(g), id: y.id, instance: s?.instance });
+  const g = { item: y, page: p }, b = J(r, g);
+  if (n === "link" ? b !== "Link" : b !== "Get" && b !== "Update") throw Error("No matching install or update from this source.");
+  const I = x({ state: b, release: C(g), id: y.id, instance: s?.instance });
   if (I) return I;
   const N = await Z(g);
   if (m(), n === "link" && s)
-    return _(s, N), await r.followSite(s, R(g)), { linked: y.id };
+    return _(s, N), await r.followSite(s, C(g)), { linked: y.id };
   if (E.size >= 16) throw Error("Finish a pending download or wait for it to expire.");
   const O = "domain-" + crypto.randomUUID();
   return E.set(O, { entry: N, prior: s, offer: g, scope: k, expires: K() }), { request: O, state: "Ready", item: y };
