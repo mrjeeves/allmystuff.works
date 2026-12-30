@@ -1,4 +1,4 @@
-import { getCurrentWebview as a, Webview as u } from "./webview-CqJoMSyE.js";
+import { getCurrentWebview as a, Webview as u } from "./webview-CTAqCo8d.js";
 import { Window as w } from "./window-BiBi3NFn.js";
 import { listen as p, once as s } from "./event-BZd9QWXi.js";
 import { i as l } from "./core-BGGCaPHL.js";

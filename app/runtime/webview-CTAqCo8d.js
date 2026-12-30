@@ -1,15 +1,15 @@
 import { P as a, a as y, S as w, b } from "./dpi-BJst8UGT.js";
 import { listen as _, once as v, emit as g, emitTo as d, TauriEvent as r } from "./event-BZd9QWXi.js";
 import { i as s } from "./core-BGGCaPHL.js";
-import { Window as f, getCurrentWindow as m } from "./window-BiBi3NFn.js";
+import { getCurrentWindow as f, Window as m } from "./window-BiBi3NFn.js";
 function D() {
-  return new p(m(), window.__TAURI_INTERNALS__.metadata.currentWebview.label, {
+  return new p(f(), window.__TAURI_INTERNALS__.metadata.currentWebview.label, {
     // @ts-expect-error `skip` is not defined in the public API but it is handled by the constructor
     skip: !0
   });
 }
 async function c() {
-  return s("plugin:webview|get_all_webviews").then((u) => u.map((e) => new p(new f(e.windowLabel, {
+  return s("plugin:webview|get_all_webviews").then((u) => u.map((e) => new p(new m(e.windowLabel, {
     // @ts-expect-error `skip` is not defined in the public API but it is handled by the constructor
     skip: !0
   }), e.label, {
