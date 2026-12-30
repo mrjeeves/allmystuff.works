@@ -1,4 +1,6 @@
 app/runtime/** -text linguist-generated=true
+/libraries/*.amslib -text
+/libraries/*.amsapp binary
 /SKILL.md text eol=lf
 /references/*.md text eol=lf
 /.well-known/agent-skills/index.json text eol=lf

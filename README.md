@@ -65,16 +65,16 @@ repeats at the specified minute interval.
 
 ## Refresh the browser runtime
 
-The browser app uses [AMS v0.6.22](https://github.com/mrjeeves/AllMyStuff/tree/v0.6.22)
+The browser app uses [AMS v0.6.23](https://github.com/mrjeeves/AllMyStuff/tree/v0.6.23)
 and [MyOwnMesh v0.4.12](https://github.com/mrjeeves/MyOwnMesh/tree/v0.4.12).
-The build stamp is `0.6.22+0192ac654eb8b187`.
+The web build includes the [offline link fix](https://github.com/mrjeeves/AllMyStuff/commit/3fc2d20be5a953f5e0f18fffe679d54fc9b0c366) and carries the stamp `0.6.23+48c54d279d1e36f8`.
 See the [release timeline](https://allmystuff.works/changelog/) and
 [previous deployment notes](https://github.com/mrjeeves/allmystuff.works/blob/628ef1b1e505935783474d1081c21b2e111c5625/README.md)
 for older changes.
 
 ### Build and publish
 
-1. Follow the [browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/v0.6.22/gui/BROWSER.md) for the selected release or download its tested `allmystuff-browser` CI artifact.
+1. Follow the [browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/v0.6.23/gui/BROWSER.md) for the selected release or download its tested `allmystuff-browser` CI artifact.
 2. Replace the entire `app/runtime/` directory with `gui/dist-browser/app/runtime/`. Copy the matching shell, notification worker, refresh assets and `assets/releases.json` from the same build. Preserve unrelated site files and newer screenshots. Correct release notes in AMS under `gui/changes/` and regenerate the export there.
 3. Check the build stamp and release links on the home page, in the Chat guide and in `scripts/check_browser.mjs`. Run both checks above, open `/app/` in a disposable profile and confirm the version and device ID survive a reload.
 
@@ -118,3 +118,18 @@ Preview the mirror locally with these commands.
 python scripts/sync_skill.py ../AllMyStuff/skills/allmystuff/SKILL.md
 just build
 ```
+
+## Featured Domain Library
+
+The signed root under `libraries/` is the catalog offered by allmystuff.works. The release loader separately reports Sunwake’s latest upstream download. Use the reviewed release tag to update the curated offering. Keep the publisher key outside this repository. Never use the AMS binary release key.
+
+1. Check the exact tag’s `Sunwake.amsapp` and `latest.json`. Raise the revision and renew the expiry in `scripts/featured.json` before expiry. Keep the same URL, library ID and key. Update the curated version on the game page.
+2. Run these commands with the AMS CLI and Node.js 22.18+ in a clean staging folder. The recipe resolves its cover relative to the recipe file.
+
+```sh
+allmystuff apps domain build scripts/featured.json --release ../Sunwake/latest.json --file ../Sunwake/Sunwake.amsapp --key-ref allmystuff-works --out ../library-stage --dry-run
+allmystuff apps domain build scripts/featured.json --release ../Sunwake/latest.json --file ../Sunwake/Sunwake.amsapp --key-ref allmystuff-works --out ../library-stage --yes
+allmystuff apps domain check ../library-stage/featured.amslib
+```
+
+3. Copy the public output files into `libraries/`, retaining older packages. Update the signed root last. Check the website and web app together. After deployment run `allmystuff apps domain check https://allmystuff.works/libraries/featured.amslib` to verify CORS, signatures, child listings and bytes. To share the entire collection, post its web link in AMS Chat.

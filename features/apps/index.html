@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="../../ds/cec/tokens/typography.css">
   <link rel="stylesheet" href="../../ds/cec/tokens/spacing.css">
   <link rel="stylesheet" href="../../ds/cec/tokens/base.css">
-  <link rel="stylesheet" href="../../assets/site.css?v=0.6.22">
+  <link rel="stylesheet" href="../../assets/site.css?v=0.6.23">
   <link rel="stylesheet" href="../../assets/apps.css?v=catalog-1">
   <script src="../../assets/skill.js" defer></script>
   <script src="../../assets/sunwake.js" defer></script>
@@ -109,7 +109,7 @@
           </a>
         </nav>
         <section id="games" class="shelf">
-          <h3><span>Games</span> <small>Download for AMS</small></h3>
+          <h3><span>Games</span> <small><a href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib">Browse our library →</a></small></h3>
           <ul>
             <li data-keywords="flight game paper plane glider multiplayer friends adventure">
               <a href="sunwake/">
@@ -283,7 +283,7 @@
           </details>
           <details>
             <summary>Who can find my app?</summary>
-            <p>In <strong>Create app</strong> or <strong>Edit app</strong>, choose <strong>Private</strong> to share only by invitation. Choose <strong>Requestable</strong> to approve each request or <strong>Public</strong> to let connected fleets download a copy. Add tags so friends can find it in <a href="#fleet-libraries">App Library</a>.</p>
+            <p>New apps start as <strong>Requestable</strong>. Connected fleets can ask for a copy. Choose <strong>Private</strong> for invitations only or <strong>Public</strong> for direct downloads. Open <strong>Fleet libraries → Yours</strong> to see what others can find.</p>
           </details>
         </div>
         <aside class="skill-request" id="ask" aria-labelledby="skill-heading">
@@ -292,6 +292,7 @@
             <button type="button" aria-pressed="true">Flight game</button>
             <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to make a private packing list for weekend trips. Group items by bag and remember what I’ve checked off. Show me the plan first. After I approve, install it and test that my list survives closing and reopening the app.">Packing list</button>
             <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to turn the studio timer running on my Mac into a Home icon. Find the service and show me which devices can open it. Ask before installing the app or changing access.">Studio clock</button>
+            <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to preview a Domain Library for my website. Show me my Public originals and ask which ones to include. Suggest categories and prepare a local build. Keep the signing key private and ask before publishing.">Publish a library</button>
           </div>
           <blockquote id="feature-request" aria-live="polite" tabindex="-1">Use the AllMyStuff skill to make a private 3D game where I fly a glider through floating rings. Add touch and keyboard controls, save my best time and let a friend join mid-flight. Show me a playable prototype before you install it.</blockquote>
           <div class="skill-actions">
@@ -304,7 +305,19 @@
 
       <section id="fleet-libraries" aria-labelledby="fleet-title">
         <div class="explain">
-          <h2 id="fleet-title">Browse a friend’s apps</h2>
+          <h2 id="fleet-title">Find apps from websites and friends</h2>
+          <h3 id="domain-libraries">From a website</h3>
+          <p><a href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib">Preview our Domain Library →</a> Open <strong>Games</strong> and choose <strong>Get</strong> beside Sunwake to get one game or <strong>Add library</strong> to save the collection. You can do either without joining a fleet.</p>
+          <details>
+            <summary>How do I add another library?</summary>
+            <p>In <strong>App Library → Domain libraries → Add library</strong>, paste the publisher’s link or open their <code>.amslib</code> file. Check the site name before choosing <strong>Preview</strong>. Saving a library leaves installation up to you.</p>
+          </details>
+          <details>
+            <summary>Publish apps on my website</summary>
+            <p>In <strong>Fleet libraries → Yours</strong>, choose <strong>Publish a library</strong> and select your Public originals. Add a category and cover if you like. Back up the private key separately. Upload the public files to your HTTPS site, with the signed library file last.</p>
+            <p>Use the same key and a higher revision to offer updates. Your agent can <a href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.23/skills/allmystuff/references/domain-libraries.md">build and check the catalog</a> before you publish.</p>
+          </details>
+          <h3>From a friend</h3>
           <p>Open <a href="../../app/#library">App Library</a> and choose a fleet under <strong>Fleet libraries</strong>. You’ll see apps from people you’re connected to. Search by name or pick a tag.</p>
           <dl>
             <div><dt>Public</dt><dd>Choose <strong>Get</strong> to download a copy.</dd></div>
@@ -373,7 +386,7 @@
             <summary>Can I keep my multiplayer seat?</summary>
             <p>Use <strong>Take control</strong> while the game is running to keep your seat in a built-in drop-in room. If another player can’t confirm the move, retry from the first device.</p>
             <p>Already closing the game? In supported games, use <strong>Back</strong> to save. Open the same version on another fleet device within an hour and choose <strong>Rejoin room</strong> if a friend kept the room open. You’ll rejoin as a new player.</p>
-            <a href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.22/docs/GAMES.md#moving-a-game">How moving a game works ↗</a>
+            <a href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.23/docs/GAMES.md#moving-a-game">How moving a game works ↗</a>
           </details>
         </div>
         <figure class="handoff">
@@ -388,7 +401,7 @@
           <h2 id="library-title">Keep your apps up to date</h2>
           <p>In <a href="../../app/#library">App Library</a>, open <strong>Updates</strong> to see what’s new from the original publisher. Choose <strong>Update</strong> or <strong>Request update</strong>. Requestable apps need approval for each version.</p>
           <p>Check for edits you might lose. Updating keeps your icon and local saves. Choose <strong>Open</strong> when you’re ready to use the new version.</p>
-          <p>Installed a file from a website? Check the publisher’s page for new versions. For example, <a href="sunwake/#install">get Sunwake updates here</a>.</p>
+          <p>Apps installed from a Domain Library show updates in App Library. For a manual download, <a href="sunwake/#install">link the matching Sunwake version</a> to follow future releases.</p>
           <details id="updates">
             <summary id="edit-title">Publish a new version of my app</summary>
             <p>On the device that shared it, choose <strong>••• → Edit app</strong>. Keep the same app ID, raise the version and test the change. Set tags to help friends find it and choose <strong>Save changes</strong>.</p>
