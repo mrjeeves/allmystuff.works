@@ -712,6 +712,66 @@ test("camera and screen offers use different routes and reassemble channel frame
   }
 });
 
+test("Each library action offers AMS first and the identical browser destination second", async () => {
+  for (const [file, count] of [["index.html", 1], ["features/apps/index.html", 2], ["features/apps/sunwake/index.html", 2]]) {
+    const html = (await readFile(new URL("../" + file, import.meta.url), "utf8")).replaceAll("&amp;", "&");
+    assert.match(html, /assets\/library-links\.js" defer/);
+    const links = [...html.matchAll(/href="(ams:\/\/library\/add\?|\/app\/#library\?)([^"]+)">([^<]+)/g)];
+    assert.equal(links.length, 2 * count, file);
+    for (let i = 0; i < links.length; i += 2) {
+      const [, prefix, query] = links[i];
+      assert.equal(prefix, "ams://library/add?");
+      assert.deepEqual(links[i + 1].slice(1), ["/app/#library?", query, "Open in browser"]);
+    }
+  }
+});
+
+test("Desktop fallback keeps the app and category, and stops on handoff or navigation", async () => {
+  const code = await readFile(new URL("../assets/library-links.js", import.meta.url), "utf8");
+  const query = "url=https%3A%2F%2Fexample.org%2Fgames.amslib&path=games&app=games.sunwake";
+  const native = "ams://library/add?" + query, web = "/app/#library?" + query;
+  function launch(navigator = {}) {
+    const window = new EventTarget(), document = new EventTarget(), link = new EventTarget();
+    const visits = [], timers = new Set();
+    link.href = native;
+    link.getAttribute = key => link[key];
+    document.hasFocus = () => true;
+    document.querySelectorAll = () => [link];
+    runInNewContext(code, {
+      window, document, navigator, location: { assign: url => visits.push(url) },
+      setTimeout(fn) { timers.add(fn); return fn; }, clearTimeout(fn) { timers.delete(fn); },
+    });
+    const click = (props = {}) => {
+      document.dispatchEvent(new Event("click"));
+      link.dispatchEvent(Object.assign(new Event("click"), {button: 0, ...props}));
+    };
+    const finish = () => { for (const fn of timers) fn(); return visits; };
+    return {window, document, link, click, finish};
+  }
+  const missing = launch();
+  assert.equal(missing.link.href, native);
+  assert.deepEqual(missing.finish(), []);
+  missing.click();
+  missing.click();
+  assert.deepEqual(missing.finish(), [web]);
+  for (const action of ["blur", "pagehide", "visibilitychange", "click"]) {
+    const tab = launch();
+    tab.click();
+    const target = ["blur", "pagehide"].includes(action) ? tab.window : tab.document;
+    target.dispatchEvent(new Event(action));
+    assert.deepEqual(tab.finish(), [], action);
+  }
+  const modified = launch();
+  modified.click({ctrlKey: true});
+  assert.deepEqual(modified.finish(), []);
+  for (const device of [{userAgent:"iPhone"}, {userAgent:"Android"}, {platform:"MacIntel", maxTouchPoints:5}]) {
+    const phone = launch(device);
+    assert.equal(phone.link.href, web);
+    phone.click();
+    assert.deepEqual(phone.finish(), []);
+  }
+});
+
 test("Featured library signs the exact Sunwake package linked by desktop and web",async()=>{
   const {createPublicKey,verify,createHash}=await import("node:crypto");
   const dir=new URL("../libraries/",import.meta.url);

@@ -121,6 +121,8 @@ just build
 
 ## Featured Domain Library
 
+Use the publisher’s `ams://library/add?` link for the main action and put the matching `/app/#library?` link beside it as **Open in browser**. Keep the same encoded library URL, category path and app ID in both. Include `assets/library-links.js` on the page. It sends phones directly to the web preview and offers the same preview automatically when a desktop click leaves the page focused. A browser prompt can interrupt that fallback, so always include the direct web link.
+
 The signed root under `libraries/` is the catalog offered by allmystuff.works. The release loader separately reports Sunwake’s latest upstream download. Use the reviewed release tag to update the curated offering. Keep the publisher key outside this repository. Never use the AMS binary release key.
 
 1. Check the exact tag’s `Sunwake.amsapp` and `latest.json`. Raise the revision and renew the expiry in `scripts/featured.json` before expiry. Keep the same URL, library ID and key. Update the curated version on the game page.

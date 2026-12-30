@@ -160,14 +160,14 @@
 }
 .shelf ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; margin: 14px 0 0; padding: 0; }
 .shelf li:only-child { grid-column: 1 / -1; }
-#games a {
+#games li a {
   background: linear-gradient(90deg, #140f23 1%, #130f24ba 50%, #140f235c), url("apps/sunwake/lotus-express.jpg") center 48% / cover;
   min-height: 114px;
 }
 #games a small { color: #efeaf9; }
 #games [data-sunwake-version]:not(:empty)::before { content: " · "; }
 .single-shelf h3 { display: none; }
-.shelf a {
+.shelf li a {
   display: flex;
   gap: 14px;
   align-items: center;
@@ -176,8 +176,8 @@
   background: #161626ec;
   border: 1px solid var(--border);
 }
-.shelf a:hover { background: #222039; border-color: var(--mint); }
-.shelf a::after { content: "›"; font-size: 23px; margin-left: auto; color: var(--dim); }
+.shelf li a:hover { background: #222039; border-color: var(--mint); }
+.shelf li a::after { content: "›"; font-size: 23px; margin-left: auto; color: var(--dim); }
 .shelf a img, .game-name img { border-radius: 23%; flex-shrink: 0; }
 .shelf strong { display: block; font-size: 18px; }
 .shelf small { font-size: 15px; color: var(--dim); }
@@ -191,7 +191,7 @@
 @media (max-width: 900px) {
   .spotlights { grid-template-columns: 1.5fr 1fr; }
   .category { min-height: 136px; padding: 12px; }
-  .shelf a { gap: 10px; padding: 12px; }
+  .shelf li a { gap: 10px; padding: 12px; }
   .shelf a img { width: 44px; height: 44px; }
 }
 @media (max-width: 740px) {
@@ -388,6 +388,27 @@
 .explain strong, .chapters figcaption strong { color: var(--text); font-weight: 600; }
 .explain a, .reading a { color: var(--mint); font-weight: 600; text-underline-offset: 4px; }
 .explain a:hover, .reading a:hover { text-decoration: underline; }
+.library-links { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; margin-block: 14px 20px; }
+.library-links > a {
+  background: linear-gradient(#ff96ce, #ff5ab1);
+  color: #200b22;
+  padding: 10px 16px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  border-radius: 10px;
+}
+.library-links > a:hover { filter: brightness(1.08); text-decoration: none; }
+.library-links small a {
+  display: inline-block;
+  padding-block: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: #d7d9ed;
+}
+.library-links small a:hover { color: white; }
 .explain .steps { list-style: none; counter-reset: step; margin-block: 24px; }
 .steps li { counter-increment: step; padding-left: 44px; position: relative; }
 .steps li + li { margin-top: 18px; }
