@@ -386,6 +386,12 @@ test("the offline installer can cache the entire published web build", async () 
     "/app/runtime/ams-app.js", "/app/runtime/ams-browser-core_bg.wasm", "/app/runtime/ams-chat-v2_bg.wasm"]) {
     assert.ok(saved.has(file), file);
   }
+  const link = "https://example.org/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib";
+  let page;
+  events.get("fetch")({request:{url:link, method:"GET", mode:"navigate", headers:new Headers()},
+    respondWith(reply) { page = reply; }});
+  assert.ok(page, "a saved Domain Library link opens offline");
+  assert.equal(await (await page).text(), saved.get("/app/").toString());
   const asset = "https://example.org/app/runtime/ams-app.js";
   let cached;
   events.get("fetch")({request:new Request(asset), respondWith(reply) { cached = reply; }});
