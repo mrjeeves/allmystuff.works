@@ -705,3 +705,38 @@ test("camera and screen offers use different routes and reassemble channel frame
     assert.deepEqual(f.jpeg(), bytes);
   }
 });
+
+test("Featured library signs the exact Sunwake package linked by desktop and web",async()=>{
+  const {createPublicKey,verify,createHash}=await import("node:crypto");
+  const dir=new URL("../libraries/",import.meta.url);
+  const rootURL="https://allmystuff.works/libraries/featured.amslib";
+  const key="zhn6q9OU8vkpnFupYC86MZHQg1Z4Ij1E1IK5-q_g0Ag";
+  function page(bytes){
+    const end=bytes.indexOf(10),header=JSON.parse(bytes.subarray(0,end)),body=bytes.subarray(end+1);
+    assert.equal(header.format,"ams.library/v1");assert.equal(header.key,key);
+    const pub=createPublicKey({key:{kty:"OKP",crv:"Ed25519",x:key},format:"jwk"});
+    assert.ok(verify(null,Buffer.concat([Buffer.from(header.format+"\n"),body]),pub,Buffer.from(header.signature,"base64url")));
+    const p=JSON.parse(body);
+    assert.equal(p.url,rootURL);assert.equal(p.id,"featured");assert.ok(Date.parse(p.expires)>Date.now());
+    return p;
+  }
+  async function checked(f){
+    assert.match(f.href,/^\.\/[a-f0-9]{64}\.[a-z]+$/);
+    const bytes=await readFile(new URL(f.href,dir));
+    assert.equal(bytes.length,f.bytes);
+    assert.equal(createHash("sha256").update(bytes).digest("hex"),f.sha256);
+    return bytes;
+  }
+  const root=page(await readFile(new URL("featured.amslib",dir)));
+  const games=root.categories.find(c=>c.id==="games");await checked(games.art);
+  const sub=page(await checked(games));assert.equal(sub.page,"games");
+  const game=sub.apps.find(a=>a.id==="games.sunwake");
+  const bytes=await checked(game.package);
+  assert.equal(bytes.subarray(0,8).toString(),"AMSAPP2\n");
+  const a=JSON.parse(bytes.subarray(8,bytes.indexOf(10,8)));
+  assert.equal(a.visibility,"public");assert.equal(a.version,game.version);assert.equal(a.id,game.id);
+  const site=(await readFile(new URL("../features/apps/sunwake/index.html",import.meta.url),"utf8")).replaceAll("&amp;","&");
+  const query=new URLSearchParams({url:rootURL,path:sub.page,app:game.id});
+  for(const prefix of ["ams://library/add?","/app/#library?"])assert.ok(site.includes(prefix+query));
+  assert.ok(site.includes("v"+game.version));
+});

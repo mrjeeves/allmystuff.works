@@ -67,7 +67,7 @@ repeats at the specified minute interval.
 
 The browser app uses [AMS v0.6.22](https://github.com/mrjeeves/AllMyStuff/tree/v0.6.22)
 and [MyOwnMesh v0.4.12](https://github.com/mrjeeves/MyOwnMesh/tree/v0.4.12).
-The build stamp is `0.6.22+0192ac654eb8b187`.
+The build stamp is `0.6.22+8ed9033272988da6`.
 See the [release timeline](https://allmystuff.works/changelog/) and
 [previous deployment notes](https://github.com/mrjeeves/allmystuff.works/blob/628ef1b1e505935783474d1081c21b2e111c5625/README.md)
 for older changes.
@@ -118,3 +118,18 @@ Preview the mirror locally with these commands.
 python scripts/sync_skill.py ../AllMyStuff/skills/allmystuff/SKILL.md
 just build
 ```
+
+## Featured Domain Library
+
+The signed root under `libraries/` is the catalog offered by allmystuff.works. The release loader separately reports Sunwake’s latest upstream download. Use the reviewed release tag to update the curated offering. Keep the publisher key outside this repository. Never use the AMS binary release key.
+
+1. Check the exact tag’s `Sunwake.amsapp` and `latest.json`. Raise the revision and renew the expiry in `scripts/featured.json` before expiry. Keep the same URL, library ID and key. Update the curated version on the game page.
+2. Run these commands with the AMS CLI and Node.js 22.18+ in a clean staging folder. The recipe resolves its cover relative to the recipe file.
+
+```sh
+allmystuff apps domain build scripts/featured.json --release ../Sunwake/latest.json --file ../Sunwake/Sunwake.amsapp --key-ref allmystuff-works --out ../library-stage --dry-run
+allmystuff apps domain build scripts/featured.json --release ../Sunwake/latest.json --file ../Sunwake/Sunwake.amsapp --key-ref allmystuff-works --out ../library-stage --yes
+allmystuff apps domain check ../library-stage/featured.amslib
+```
+
+3. Copy the public output files into `libraries/`, retaining older packages. Update the signed root last. Check the website and web app together. After deployment run `allmystuff apps domain check https://allmystuff.works/libraries/featured.amslib` to verify CORS, signatures, child listings and bytes. To share the entire collection, post its web link in AMS Chat.

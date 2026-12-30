@@ -1,0 +1,18 @@
+{
+  "url": "https://allmystuff.works/libraries/featured.amslib",
+  "id": "featured",
+  "title": "Featured apps",
+  "revision": 1,
+  "expires": "2027-12-30T00:00:00Z",
+  "categories": [
+    {
+      "id": "games",
+      "title": "Games",
+      "cover": "../assets/apps/sunwake/moonrise.jpg",
+      "accent": "lagoon",
+      "apps": [
+        "$release"
+      ]
+    }
+  ]
+}

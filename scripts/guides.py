@@ -157,6 +157,8 @@ def catalog(features, links: dict[str, list[str]]) -> str:
               </a>
             </li>''')
         label = "Download for AMS" if all(key in DOWNLOADS for key in group) else "Built in"
+        if slug == "games":
+            label = '<a href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib">Browse our library →</a>'
         shelves.append(f'''        <section id="{slug}" class="shelf">
           <h3><span>{heading}</span> <small>{label}</small></h3>
           <ul>

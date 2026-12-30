@@ -54,6 +54,8 @@ def resolve_reference(page: Path, value: str) -> Path | None:
     if value.startswith("//") or "{{" in value:
         return None
     parsed = urlsplit(value)
+    if parsed.scheme == "ams" and parsed.netloc == "library" and parsed.path == "/add":
+        return None  # Tested against the signed catalog in check_browser.mjs
     if parsed.scheme.lower() in SKIP_SCHEMES or not parsed.path:
         return None
     path = Path(unquote(parsed.path.lstrip("/")))
