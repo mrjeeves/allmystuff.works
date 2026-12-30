@@ -157,13 +157,18 @@ def catalog(features, links: dict[str, list[str]]) -> str:
               </a>
             </li>''')
         label = "Download for AMS" if all(key in DOWNLOADS for key in group) else "Built in"
+        actions = ""
         if slug == "games":
-            label = '<a href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib">Browse our library →</a>'
+            actions = '''
+          <div class="library-links">
+            <a href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib">Open library in AMS ↗</a>
+            <small><a href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib">Open in browser</a></small>
+          </div>'''
         shelves.append(f'''        <section id="{slug}" class="shelf">
           <h3><span>{heading}</span> <small>{label}</small></h3>
           <ul>
 {chr(10).join(rows)}
-          </ul>
+          </ul>{actions}
         </section>''')
     return "\n".join(['        <nav class="categories" aria-label="App categories">', *cards,
                       '        </nav>', *shelves])
