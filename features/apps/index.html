@@ -301,13 +301,18 @@
           <h2 id="fleet-title">Find apps from websites and friends</h2>
           <h3 id="domain-libraries">Our Domain Library</h3>
           <p>Start with <a href="../../download/">AllMyStuff for desktop</a>. Ask your agent to <a href="sunwake/">install Sunwake</a> or open our signed library and choose <strong>Games → Sunwake → Get</strong>. App Library checks here for updates.</p>
-          <div class="library-links">
-            <a href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib">Open Domain Library in AMS ↗</a>
+  <!-- library-choices:start -->
+          <div class="device-choices" role="group" aria-label="Open the AllMyStuff Domain Library">
+            <a class="computer" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>
+              <span><strong>Desktop or laptop</strong><small>Open in AMS ↗</small></span>
+            </a>
+            <a class="mobile" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10.5 19h3"/></svg>
+              <span><strong>Phone or tablet</strong><small>Open web app →</small></span>
+            </a>
           </div>
-          <details>
-            <summary>Only have a phone or tablet?</summary>
-            <p><a href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib">View the same library in the web app</a></p>
-          </details>
+  <!-- library-choices:end -->
           <details>
             <summary>How do I add another library?</summary>
             <p>In <strong>App Library → Domain libraries → Add library</strong>, paste the publisher’s library link. Check the site name before choosing <strong>Preview</strong>. Look for the site name on its card. If the publisher hasn’t chosen an icon, AMS uses artwork from up to four apps in the library.</p>

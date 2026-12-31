@@ -57,11 +57,19 @@
             </a>
             <h1 id="hero-title">Your devices.<br><em>One Home.</em></h1>
             <p>Soon you’ll just tell your computers what you want. AllMyStuff connects them, so the one you ask can use them all.</p>
-            <div class="launchers">
-              <a class="launch primary" href="download/">Get desktop app <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
-              <a class="launch secondary" href="#agent-skill">Give your agent the skill</a>
-            </div>
-            <p class="home-tip">Already set up? <a href="faq/#add-phone">Pair your phone →</a></p>
+  <!-- start-choices:start -->
+          <div class="device-choices" role="group" aria-label="Get AllMyStuff">
+            <a class="computer" href="download/">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>
+              <span><strong>Desktop or laptop</strong><small>Download AMS ↓</small></span>
+            </a>
+            <a class="mobile" href="app/">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10.5 19h3"/></svg>
+              <span><strong>Phone or tablet</strong><small>Open web app →</small></span>
+            </a>
+          </div>
+  <!-- start-choices:end -->
+            <p class="home-tip"><a href="#agent-skill">Give your agent the skill →</a></p>
           </header>
 
           <div class="showcase-art">
@@ -331,7 +339,19 @@
           <span role="status"></span>
   <!-- sunwake-prompt:end -->
           </div>
-          <a class="game-guide" href="features/apps/sunwake/#install">Install from the Domain Library yourself →</a>
+          <p class="route-label">Or open Sunwake in our Domain Library</p>
+  <!-- game-choices:start -->
+          <div class="device-choices" role="group" aria-label="Open Sunwake in the Domain Library">
+            <a class="computer" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=games&amp;app=games.sunwake">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>
+              <span><strong>Desktop or laptop</strong><small>Open in AMS ↗</small></span>
+            </a>
+            <a class="mobile" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=games&amp;app=games.sunwake">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10.5 19h3"/></svg>
+              <span><strong>Phone or tablet</strong><small>Open web app →</small></span>
+            </a>
+          </div>
+  <!-- game-choices:end -->
         </div>
       </section>
     </div>
@@ -342,10 +362,18 @@
           <h2 class="display-m" id="start-title">Computers are about to disappear into the background.</h2>
           <p>Get yours ready. Start with the device in your hand.</p>
         </div>
-        <div class="launchers">
-          <a class="launch primary" href="download/">Get desktop app <span aria-hidden="true">↓</span></a>
-          <a class="launch secondary" href="#agent-skill">Give your agent the skill</a>
-        </div>
+  <!-- end-choices:start -->
+          <div class="device-choices" role="group" aria-label="Get AllMyStuff">
+            <a class="computer" href="download/">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>
+              <span><strong>Desktop or laptop</strong><small>Download AMS ↓</small></span>
+            </a>
+            <a class="mobile" href="app/">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10.5 19h3"/></svg>
+              <span><strong>Phone or tablet</strong><small>Open web app →</small></span>
+            </a>
+          </div>
+  <!-- end-choices:end -->
       </div>
     </section>
   </main>

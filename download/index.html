@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="../ds/cec/styles.css">
 <link rel="stylesheet" href="download.css">
 <script src="download.js" defer></script>
-  <script src="../assets/skill.js" defer></script>
+  <script src="../assets/skill.js?v=0.6.29" defer></script>
 </head>
 <body>
 <div style="min-height: 100vh; background: var(--bg); color: var(--text); font-family: var(--font-body); overflow-x: clip;">
@@ -81,7 +81,7 @@
         <div id="for-you">
           <div id="picker" hidden>
             <fieldset class="choices platforms">
-              <legend id="platform-prompt">Choose your computer</legend>
+              <legend id="platform-prompt">Desktop or laptop</legend>
               <label>
                 <input type="radio" name="platform" value="windows">
                 <span>
@@ -148,7 +148,7 @@
               <span>Get the latest release</span>
             </a>
             <button type="button" id="switch-method" hidden></button>
-            <a class="web-app" href="../app/">Open the web app <span aria-hidden="true">→</span></a>
+            <a class="web-app" href="../app/">Phone or tablet? Open the web app <span aria-hidden="true">→</span></a>
           </div>
           <p id="fy-meta" role="status">For Windows, macOS and Linux. <a href="#packages">See all downloads</a></p>
           <noscript><p>On macOS and Linux, we recommend the <a href="#oneliner">terminal installer</a>. For Windows, choose the .exe under Assets on GitHub.</p></noscript>
@@ -164,7 +164,7 @@
       </div>
       <div class="skill-actions">
         <button type="button" data-copy="feature-request" hidden>Copy request</button>
-        <a data-draft hidden>Draft in Codex ↗</a>
+        <a data-draft hidden>Open in Codex ↗</a>
       </div>
       <span role="status"></span>
     </aside>

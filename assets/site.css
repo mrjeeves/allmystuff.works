@@ -248,3 +248,54 @@
   .apps-guide .skill-request .request-choices:not([hidden]) { display: flex; }
   .apps-guide .request-choices button { flex: 1 1 75px; min-height: 44px; }
 }
+
+/* Keep the desktop handler and browser route visible together at every width. */
+.device-choices {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 10px;
+  width: 100%;
+  max-width: 500px;
+}
+.device-choices a:is(.computer, .mobile) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 8px;
+  border: 1px solid #79688f;
+  border-radius: 14px;
+  background: #211c35;
+  color: #faf6ff;
+  text-align: left;
+  text-decoration: none;
+  font: 500 16px/1.3 var(--font-body);
+}
+.device-choices a.computer {
+  color: #2e0b21;
+  background: linear-gradient(170deg,#ff9ad2,#ff65b6);
+  border-color: #ffbbde;
+  box-shadow: 0 6px 22px #ff299225;
+}
+.device-choices a:hover { filter: brightness(1.14); }
+.device-choices svg {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+.device-choices strong { display: block; font-weight: 700; }
+.device-choices a small { display: block; font: 500 14px/1.4 var(--font-body); margin: 2px 0 0; color: inherit; }
+.device-choices .mobile small { color: #e0d7f2; }
+@container (max-width: 435px) {
+  .device-choices a:is(.computer, .mobile) { flex-direction: column; text-align: center; gap: 6px; padding: 12px 4px; font-size: 15px; }
+  .device-choices a small { font-size: 13px; }
+}
+@container (max-width: 335px) {
+  .device-choices a:is(.computer, .mobile) { font-size: 13px; }
+  .device-choices a small { font-size: 12px; }
+}

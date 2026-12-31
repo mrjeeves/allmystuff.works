@@ -694,17 +694,22 @@ const sitePage = async path => (await readFile(new URL("../" + path + "index.htm
 test("Sunwake uses the Domain Library, with browser access by explicit choice only", async () => {
   const root = "https://allmystuff.works/libraries/featured.amslib";
   const home = await sitePage("");
-  assert.match(home, /class="launch primary" href="download\/"/);
+  assert.equal((home.match(/class="computer" href="download\/"/g) || []).length, 2);
+  assert.equal((home.match(/class="mobile" href="app\/"/g) || []).length, 2);
   const pages = [home, await sitePage("features/apps/"), await sitePage("features/apps/sunwake/")];
   for (const [i, html] of pages.entries()) {
     assert.doesNotMatch(html, /mrjeeves\/Sunwake|sunwake-flight|sunwake\.js|library-links\.js|href="[^"]*\.(?:amsapp|amslib)" download|Play in browser/i);
     assert.match(html, /class="[^"]*nav-install" href="(?:\.\.\/)*download\/"/);
-    if (!i) continue;
+    assert.match(html, /<strong>Desktop or laptop<\/strong>/);
+    assert.match(html, /<strong>Phone or tablet<\/strong>/);
     const params = new URLSearchParams({url:root});
-    if (i === 2) { params.set("path", "games"); params.set("app", "games.sunwake"); }
+    if (i !== 1) { params.set("path", "games"); params.set("app", "games.sunwake"); }
     const links = [...html.matchAll(/href="(ams:\/\/library\/add\?|\/app\/#library\?)([^"]+)"/g)];
     assert.deepEqual(links.map(m => m[1]+m[2]), ["ams://library/add?"+params, "/app/#library?"+params]);
-    assert.ok(html.lastIndexOf("<details>",links[1].index) > html.lastIndexOf("</details>",links[1].index));
+    const choices = html.slice(html.lastIndexOf('<div class="device-choices"',links[0].index),links[1].index);
+    assert.match(choices,/class="computer"/);
+    assert.match(choices,/class="mobile"/);
+    assert.doesNotMatch(choices,/<details/);
   }
   const prompt = html => html.match(/<blockquote id="sunwake-request"[^>]*>([\s\S]*?)<\/blockquote>/)[1];
   assert.equal(prompt(home),prompt(pages[2]));

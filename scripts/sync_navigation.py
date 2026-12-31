@@ -157,7 +157,11 @@ def navigation_updates(ams: Path | None = None) -> dict[Path, str]:
         route = directory.as_posix() + "/"
         updated = replace_block(html, "site-header", header(prefix, route, features), relative_page)
         updated = replace_block(updated, "site-footer", footer(prefix), relative_page)
-        if route in {"./", "features/apps/sunwake/"}:
+        if page == ROOT / "index.html":
+            for block in ("start-choices", "end-choices"):
+                updated = replace_block(updated, block, guides.device_choices("ams"), relative_page)
+        if page == ROOT / "index.html" or route == "features/apps/sunwake/":
+            updated = replace_block(updated, "game-choices", guides.device_choices("sunwake"), relative_page)
             updated = replace_block(updated, "sunwake-prompt", guides.sunwake_prompt(), relative_page)
         if route == "features/apps/sunwake/":
             updated = replace_block(updated, "sunwake-release", f"              <span>{guides.sunwake_label()}</span>", relative_page)
@@ -169,6 +173,7 @@ def navigation_updates(ams: Path | None = None) -> dict[Path, str]:
         if route == "docs/":
             updated = replace_block(updated, "guide-directory", guides.directory(links), relative_page)
         if route == "features/apps/":
+            updated = replace_block(updated, "library-choices", guides.device_choices("library"), relative_page)
             updated = replace_block(updated, "app-catalog", guides.catalog(links), relative_page)
         if directory.parent == Path("features"):
             feature_pages.add(route)

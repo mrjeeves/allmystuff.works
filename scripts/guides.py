@@ -96,6 +96,31 @@ def sunwake_label() -> str:
     return f'v{escape(app["version"])} · {app["package"]["bytes"] / 1_000_000:.1f} MB'
 
 
+def device_choices(target: str) -> str:
+    """Offer both routes without trying to detect a local install or redirecting."""
+    if target == "ams":
+        desktop, mobile = "download/", "app/"
+        action, label = "Download AMS", "Get AllMyStuff"
+    else:
+        query = "url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib"
+        label = "Open the AllMyStuff Domain Library"
+        if target == "sunwake":
+            query += "&amp;path=games&amp;app=games.sunwake"
+            label = "Open Sunwake in the Domain Library"
+        desktop, mobile = "ams://library/add?" + query, "/app/#library?" + query
+        action = "Open in AMS"
+    return f"""          <div class="device-choices" role="group" aria-label="{label}">
+            <a class="computer" href="{desktop}">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>
+              <span><strong>Desktop or laptop</strong><small>{action} {"↓" if target == "ams" else "↗"}</small></span>
+            </a>
+            <a class="mobile" href="{mobile}">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10.5 19h3"/></svg>
+              <span><strong>Phone or tablet</strong><small>Open web app →</small></span>
+            </a>
+          </div>"""
+
+
 def sunwake_prompt() -> str:
     return """          <blockquote id="sunwake-request" tabindex="-1">Use the AllMyStuff skill to install Sunwake from the Domain Library below. Keep my saves and follow updates there. Ask before switching sources or downgrading.
 <code>https://allmystuff.works/<wbr>libraries/featured.amslib</code></blockquote>

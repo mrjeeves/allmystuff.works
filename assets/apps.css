@@ -274,27 +274,6 @@
 .explain strong, .chapters figcaption strong { color: var(--text); font-weight: 600; }
 .explain a, .reading a { color: var(--mint); font-weight: 600; text-underline-offset: 4px; }
 .explain a:hover, .reading a:hover { text-decoration: underline; }
-.library-links { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; margin-block: 14px 20px; }
-.library-links > a {
-  background: linear-gradient(#ff96ce, #ff5ab1);
-  color: #200b22;
-  padding: 10px 16px;
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.5;
-  border-radius: 10px;
-}
-.library-links > a:hover { filter: brightness(1.08); text-decoration: none; }
-.library-links small a {
-  display: inline-block;
-  padding-block: 8px;
-  font-size: 14px;
-  font-weight: 500;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  color: #d7d9ed;
-}
-.library-links small a:hover { color: white; }
 .explain .steps { list-style: none; counter-reset: step; margin-block: 24px; }
 .steps li { counter-increment: step; padding-left: 44px; position: relative; }
 .steps li + li { margin-top: 18px; }
@@ -457,3 +436,6 @@
 .game-detail .game-prompt .skill-actions button { padding: 8px 14px; }
 .game-detail .game-prompt .skill-actions a { color: #32142d; }
 .game-detail .explain code { overflow-wrap: anywhere; }
+
+.game-detail .pitch .route-label { margin: 22px 0 10px; font: 600 17px/1.4 var(--font-body); }
+.explain .device-choices { margin-block: 18px; }
