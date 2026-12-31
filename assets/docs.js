@@ -9,7 +9,7 @@ function filterGuides() {
   for (const group of groups) {
     let visible = 0;
     for (const row of group.querySelectorAll("li")) {
-      const text = (row.querySelector(".topic").textContent + " " + row.dataset.keywords).toLowerCase();
+      const text = row.dataset.keywords.toLowerCase();
       row.hidden = !terms.every(term => text.includes(term));
       if (!row.hidden) visible++;
     }

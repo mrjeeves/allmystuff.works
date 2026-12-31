@@ -12,10 +12,10 @@
   <link rel="stylesheet" href="../../ds/cec/tokens/typography.css">
   <link rel="stylesheet" href="../../ds/cec/tokens/spacing.css">
   <link rel="stylesheet" href="../../ds/cec/tokens/base.css">
-  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/site.css?v=0.6.29">
   <link rel="stylesheet" href="../../assets/feature.css">
   <link rel="stylesheet" href="../../assets/chat.css">
-  <script src="../../assets/skill.js" defer></script>
+  <script src="../../assets/skill.js?v=0.6.29" defer></script>
 </head>
 <body class="feature-page">
   <!-- site-header:start -->
@@ -27,17 +27,17 @@
       </a>
       <div class="site-links">
         <a href="../../features/apps/">Apps</a>
+        <a href="../../features/agents/">Agents</a>
         <a href="../../layers/">How it works</a>
         <a href="../../download/">Download</a>
-        <a href="../../#agent-skill">Agent skill</a>
         <a href="../../docs/">Docs</a>
         <a href="../../faq/">FAQ</a>
       </div>
-      <a class="btn btn-ghost btn-sm nav-install" href="../../app/">Open app <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost btn-sm nav-install" href="../../download/">Get AMS <span aria-hidden="true">↓</span></a>
     </nav>
     <nav class="wrap app-path" aria-label="Breadcrumb">
       <a href="../../features/apps/">Apps</a>
-      <a href="../../features/apps/#personal">Apps &amp; chat</a>
+      <a href="../../features/apps/#access">Bring a friend</a>
       <span aria-current="page">Chat</span>
     </nav>
   </header>
@@ -47,18 +47,19 @@
     <div class="wrap">
       <header class="feature-hero chat-intro">
         <div>
-          <a class="app-origin" href="../../#built-in"><img width="34" height="34" src="../../assets/apps/icon-rooms.webp" alt="">Quick launch</a>
+          <a class="app-origin" href="../apps/#access"><img width="34" height="34" src="../../assets/apps/icon-rooms.webp" alt="">Quick launch</a>
         <h1 class="display-xl">Chat</h1>
           <p class="lede">Send a file, start a call or invite friends to play. In a turn-based game, the same Chat card keeps the group up to date.</p>
   <!-- guide-links:start -->
         <nav class="guide-more" aria-label="App and guides">
-          <a class="open-tool" href="../../app/#chat">Open in web app →</a>
           <a href="../../docs/#chat">All guides</a>
           <a href="https://github.com/mrjeeves/AllMyStuff/blob/main/docs/MESSAGES.md#chat">Send a message, file or call invitation <span aria-hidden="true">↗</span></a>
+          <a href="../sharing/">Next · Sharing →</a>
+          <a class="open-tool" href="../../app/#chat">Open in web app →</a>
         </nav>
   <!-- guide-links:end -->
         </div>
-        <a class="btn btn-primary" href="../../app/#chat">Open Chat <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary" href="../../download/">Get desktop app <span aria-hidden="true">→</span></a>
       </header>
       <aside class="skill-request" id="ask" aria-labelledby="skill-heading">
         <div>
@@ -73,7 +74,7 @@
         </div>
         <div class="skill-actions">
           <button type="button" data-copy="feature-request" hidden>Copy request</button>
-          <a data-draft hidden>Draft in Codex ↗</a>
+          <a data-draft hidden>Open in Codex ↗</a>
         </div>
         <span role="status"></span>
       </aside>
@@ -182,12 +183,12 @@
             <p>Choose <strong>Share app in Chat</strong> and select an app or <strong>Create an app</strong>. A self-contained game travels with the invitation. For a service, choose <strong>Use mine</strong> to connect to your host or <strong>Run their own</strong> for an independent copy. Your friend can choose <strong>Review app</strong> before installing.</p>
             <p>When you share an app from Home or forward a message, Chat opens the conversation you picked and shows what you sent.</p>
             <p>Have a new version? On the original sending device, open <strong>App Library → ••• → Edit app</strong>. Save a higher version to offer an <a class="inline-link" href="../apps/#updates">App Library update</a> for a listed copy. Use <strong>Save &amp; share</strong> for a private invitation. Your friend reviews the update before installing it.</p>
-            <p>On desktop, <strong>Grant &amp; send</strong> gives the receiving fleet access to each listed service or folder in full. If delivery fails, check <strong>Home → Sharing</strong> for access already granted. Removing the app or deleting the message leaves that access in place. <a class="inline-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.28/docs/APPS.md#share-in-chat">Read the app sharing guide</a>.</p>
+            <p>On desktop, <strong>Grant &amp; send</strong> gives the receiving fleet access to each listed service or folder in full. If delivery fails, check <strong>Home → Sharing</strong> for access already granted. Removing the app or deleting the message leaves that access in place. <a class="inline-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.29/docs/APPS.md#share-in-chat">Read the app sharing guide</a>.</p>
           </details>
           <details id="wallpapers">
             <summary>How do I share a wallpaper or follow a collection?</summary>
             <p>Choose the resource icon next to the paperclip, then <strong>Wallpaper</strong>. Preview a collection before choosing <strong>Send card</strong>. A list shares a copy. A feed URL lets friends follow future changes.</p>
-            <p>To try one, copy the link to the <a class="inline-link" href="../../wallpapers/rotate.json">five-minute rotation</a> or <a class="inline-link" href="../../wallpapers/calendar.json">calendar</a>. Paste it into <strong>Home → Background → Wallpaper feed → Feed URL</strong>. Choose <strong>Load preview</strong> to contact the publisher, then <strong>Follow on this layout</strong>. You can also <a class="inline-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.28/docs/WALLPAPERS.md">publish your own feed</a>.</p>
+            <p>To try one, copy the link to the <a class="inline-link" href="../../wallpapers/rotate.json">five-minute rotation</a> or <a class="inline-link" href="../../wallpapers/calendar.json">calendar</a>. Paste it into <strong>Home → Background → Wallpaper feed → Feed URL</strong>. Choose <strong>Load preview</strong> to contact the publisher, then <strong>Follow on this layout</strong>. You can also <a class="inline-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.29/docs/WALLPAPERS.md">publish your own feed</a>.</p>
           </details>
           <details>
             <summary>How do I share a mesh?</summary>
@@ -231,7 +232,7 @@
             <summary>Who can read messages, and how do I verify a device?</summary>
             <p>Fleet and group messages are encrypted between participating devices. Devices in the conversation can read messages they forward. Network relays outside the conversation cannot read the message contents.</p>
             <p>Open <strong>Details → People → Compare keys</strong> on both devices. Compare every group of digits in person or over a call. If they differ, stop and verify the devices before sending sensitive information.</p>
-            <p>Desktop encrypts its local Chat archive. The browser keeps history and files in site storage. Clearing site data removes those local copies. <a class="inline-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.28/docs/CHAT.md">Read the security and compatibility notes</a>.</p>
+            <p>Desktop encrypts its local Chat archive. The browser keeps history and files in site storage. Clearing site data removes those local copies. <a class="inline-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.29/docs/CHAT.md">Read the security and compatibility notes</a>.</p>
           </details>
         </div>
       </section>
@@ -257,7 +258,7 @@
             <img src="../../favicon.svg" alt="" width="28" height="28">
             <span>allmystuff<span>.works</span></span>
           </a>
-          <p>Free and open source. Use it in your browser or on Windows, macOS, and Linux.</p>
+          <p>Free and open source for Windows, macOS and Linux.</p>
         </div>
         <nav class="footer-nav" aria-label="Footer navigation">
           <div>
@@ -266,17 +267,17 @@
               <li><a href="../../features/apps/">Apps and guides</a></li>
               <li><a href="../../hardware/">Hardware KVM</a></li>
               <li><a href="../../layers/">How it works</a></li>
+              <li><a href="../../self-host/">Self-hosting</a></li>
               <li><a href="../../service/#private-line">Private Line</a></li>
             </ul>
           </div>
           <div>
             <h2>Get started</h2>
             <ul>
-              <li><a href="../../app/">Open the web app</a></li>
               <li><a href="../../download/">Download the desktop app</a></li>
-              <li><a href="../../#agent-skill">Install the agent skill</a></li>
+              <li><a href="../../features/agents/#agent-skill">Install the agent skill</a></li>
               <li><a href="../../features/private-networking/#fleet-setup">Connect a device</a></li>
-              <li><a href="../../linux/">Linux compatibility</a></li>
+              <li><a href="../../app/">Open the web app</a></li>
             </ul>
           </div>
           <div>
@@ -285,7 +286,6 @@
               <li><a href="../../docs/">Documentation</a></li>
               <li><a href="../../features/support/">Using Support</a></li>
               <li><a href="../../faq/">FAQ</a></li>
-              <li><a href="../../self-host/">Self-hosting guide</a></li>
               <li><a href="../../changelog/">What’s changed</a></li>
               <li><a href="https://github.com/mrjeeves/AllMyStuff/releases/latest">Latest release</a></li>
             </ul>

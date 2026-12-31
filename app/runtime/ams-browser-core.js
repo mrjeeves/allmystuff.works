@@ -74,6 +74,35 @@ export class BrowserFleetChange {
         wasm.__wbg_browserfleetchange_free(ptr, 0);
     }
     /**
+     * @returns {string | undefined}
+     */
+    approval_request() {
+        try {
+            const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
+            wasm.browserfleetchange_approval_request(retptr, this.__wbg_ptr);
+            var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
+            var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
+            let v1;
+            if (r0 !== 0) {
+                v1 = getStringFromWasm0(r0, r1).slice();
+                wasm.__wbindgen_export4(r0, r1 * 1, 1);
+            }
+            return v1;
+        } finally {
+            wasm.__wbindgen_add_to_stack_pointer(16);
+        }
+    }
+    /**
+     * @param {string} proof
+     * @returns {boolean}
+     */
+    attach_approval(proof) {
+        const ptr0 = passStringToWasm0(proof, wasm.__wbindgen_export2, wasm.__wbindgen_export3);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.browserfleetchange_attach_approval(this.__wbg_ptr, ptr0, len0);
+        return ret !== 0;
+    }
+    /**
      * @param {Uint8Array} signature
      * @param {Uint8Array} witness_signature
      * @returns {string | undefined}

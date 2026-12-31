@@ -14,7 +14,6 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-/* A catalog can have a custom cover or use the first three icons on its shelf. */
 .catalog {
   padding-block: clamp(24px, 3vw, 46px);
   background: linear-gradient(#090a16aa, #090a16ed 660px), url("../app/runtime/wallpapers/tideline.webp") center top / 100% auto no-repeat;
@@ -56,114 +55,15 @@
 .catalog-top input::placeholder { color: #b7b6cf; }
 .personal-library, .shelf-heading a { color: var(--mint); font-weight: 600; }
 .catalog :is(.personal-library, .shelf-heading a):hover { text-decoration: underline; }
-.spotlights, .categories { display: grid; gap: clamp(12px, 1.5vw, 22px); }
-.spotlights { grid-template-columns: 1.85fr 1fr; }
-.spotlights > a, .category {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  overflow: hidden;
-  color: white;
-  border-radius: 22px;
-  border: 1px solid #ffffff2e;
-}
-.spotlights > a {
-  min-height: clamp(295px, 28vw, 390px);
-  padding: clamp(20px, 2.4vw, 38px);
-}
-.spotlights > a:hover, .category:hover { border-color: var(--mint); }
-.spotlights small {
-  font-size: 14px;
-  font-weight: 600;
-  color: #fff1d2;
-}
-.spotlights strong {
-  display: block;
-  margin: 5px 0 12px;
-  font: 700 clamp(30px, 3.1vw, 46px)/1.05 var(--font-display);
-}
-.spotlights strong + span {
-  display: inline-block;
-  font-weight: 600;
-  font-size: 15px;
-  background: #ffffffed;
-  color: #1c1033;
-  border-radius: 24px;
-  padding: 9px 16px;
-}
-.spotlights a:hover strong + span { background: var(--mint); }
-.feature-game img, .cover, .feature-game::before, .games::before {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: -2;
-}
-.feature-game img { object-position: left top; }
-.feature-game::before, .games::before {
-  content: "";
-  z-index: -1;
-  background: linear-gradient(20deg, #0c0a1c 2%, #0c0a1c96 33%, transparent 60%);
-}
-.feature-create {
-  background: radial-gradient(circle at 60% 14%, #ce8cff, transparent 43%),
-    repeating-radial-gradient(circle at 60% 14%, #c484ff1f, transparent 13%),
-    linear-gradient(170deg, #7635c8, #32135f 80%);
-}
-.creator-art { position: relative; flex: 1; min-height: 110px; }
-.creator-art img {
-  border-radius: 23%;
-  position: absolute;
-  top: 46%;
-  left: 50%;
-  width: clamp(78px, 8vw, 114px);
-  transform: translate(-50%, -50%) rotate(7deg);
-  filter: drop-shadow(0 12px 14px #13052862);
-}
-.creator-art img:first-child { transform: translate(-123%, -42%) rotate(-15deg) scale(.8); }
-.creator-art img:last-child { transform: translate(20%, -33%) rotate(20deg) scale(.77); z-index: -1; }
 .shelf-heading { margin: 32px 0 16px; flex-wrap: wrap; gap: 12px; }
 .shelf-heading h2, .shelf h3 { font-size: 30px; line-height: 1.15; }
 .shelf-heading h2 { margin-right: auto; }
 .shelf-heading span { color: var(--dim); }
 .shelf-heading span:empty { display: none; }
-.categories { grid-template-columns: repeat(5, minmax(0,1fr)); }
-.category {
-  min-height: 164px;
-  padding: 16px;
-  border-radius: 16px;
-  background: linear-gradient(155deg, var(--tint, #332546), #100f24 115%);
-}
-.games::before { background: linear-gradient(transparent 12%, #0c0a1ce8 98%); }
-.category strong { font: 600 clamp(21px, 2vw, 28px)/1.1 var(--font-display); }
-.category small { font-size: 14px; margin-top: 4px; color: #e6e0f6; }
-.connect { --tint: #235881; }
-.remote { --tint: #882452; }
-.access { --tint: #0c6a63; }
-.personal { --tint: #5c369c; }
-.stack { display: flex; padding: 2px 0 20px; }
-.stack img { width: min(34%, 50px); height: auto; border-radius: 23%; box-shadow: -3px 6px 12px #07061155; }
-.stack img + img { margin-left: -7%; }
-.stack img:first-child { transform: rotate(-9deg); }
-.stack img:last-child { transform: rotate(9deg); }
 .shelf { padding-block: 12px; }
 .shelf h3 { display: flex; align-items: center; gap: 12px; }
-.shelf h3 small {
-  font: 500 13px var(--font-body);
-  padding: 5px 10px;
-  color: var(--mint);
-  background: #10302f;
-  border-radius: 18px;
-}
 .shelf ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; margin: 14px 0 0; padding: 0; }
 .shelf li:only-child { grid-column: 1 / -1; }
-#games li a {
-  background: linear-gradient(90deg, #140f23 1%, #130f24ba 50%, #140f235c), url("apps/sunwake/lotus-express.jpg") center 48% / cover;
-  min-height: 114px;
-}
 #games a small { color: #efeaf9; }
 #games [data-sunwake-version]:not(:empty)::before { content: " · "; }
 .single-shelf h3 { display: none; }
@@ -189,8 +89,6 @@
 .game-facts span { background: #111424ab; border-radius: 8px; padding: 6px 10px; font-size: 14px; }
 .game-detail .explain, .game-detail .skill-request { min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 900px) {
-  .spotlights { grid-template-columns: 1.5fr 1fr; }
-  .category { min-height: 136px; padding: 12px; }
   .shelf li a { gap: 10px; padding: 12px; }
   .shelf a img { width: 44px; height: 44px; }
 }
@@ -201,19 +99,7 @@
   .app-origin { gap: 9px; }
   .app-origin img { width: 36px; height: 36px; }
   .personal-library, .shelf-heading a { font-size: 14px; }
-  .spotlights, .shelf ul { grid-template-columns: minmax(0, 1fr); }
-  .spotlights > .feature-game { min-height: clamp(260px, 64vw, 380px); }
-  .feature-game::before { background: linear-gradient(5deg, #0c0a1ce6 8%, #0c0a1c75 46%, transparent 64%); }
-  .spotlights > .feature-create { min-height: 128px; flex-direction: row-reverse; align-items: center; justify-content: space-between; gap: 8px; padding: 16px; }
-  .feature-create strong { font-size: 25px; margin-bottom: 6px; }
-  .feature-create strong + span { background: none; color: var(--text); padding: 0; }
-  .creator-art { min-height: 70px; min-width: 78px; max-width: 140px; }
-  .creator-art img { width: min(48%, 65px); }
-  .categories { grid-template-columns: 1fr 1fr; }
-  .category { min-height: 114px; }
-  .category.games { grid-column: 1 / -1; }
-  .stack { padding-bottom: 12px; }
-  .stack img { width: min(33%, 42px); }
+  .shelf ul { grid-template-columns: minmax(0, 1fr); }
   .game-name img { width: 66px; height: 66px; }
   .game-facts span { font-size: 13px; padding: 6px; }
   .shelf-heading { margin-top: 24px; }
@@ -539,3 +425,35 @@
 @media (forced-colors: active) {
   .topics a[aria-current] { text-decoration: underline; }
 }
+/* The feature map is also the guide directory's search index. */
+.map-intro { max-width: 70ch; color: var(--dim); line-height: 1.5; }
+.categories { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.categories a { color: #ded9fa; border-radius: 24px; background: #211d38cc; padding: 9px 16px; border: 1px solid #54486c; font-weight: 600; }
+.categories a:hover { color: var(--mint); border-color: currentColor; }
+.shelf h3 { font-size: 24px; color: var(--mint); }
+.shelf:nth-of-type(even) h3 { color: #ffa2d6; }
+.shelf li:not([hidden]) { display: flex; background: #171629e6; border: 1px solid var(--border); border-radius: 14px; }
+.shelf li a { flex: 1; background: transparent; border: 0; }
+.shelf li :is(button, a):hover { background: #28253b; }
+.shelf li button { display: grid; place-items: center; border: 0; background: transparent; border-radius: 14px; padding: 12px; cursor: zoom-in; }
+.shelf li button img { width: 54px; border-radius: 23%; }
+.shelf li button + a { padding-left: 4px; }
+.shelf li small { display: block; line-height: 1.42; margin-top: 3px; }
+.shelf li a img { object-fit: contain; }
+#app-preview { color: var(--text); margin: auto; background: #131221; width: min(92vw, 800px); border: 1px solid #514b67; border-radius: 18px; padding: 16px; max-height: 90dvh; }
+#app-preview::backdrop { background: #050414ca; }
+#app-preview :is(nav,form) { display: flex; align-items: center; gap: 12px 24px; flex-wrap: wrap; }
+#app-preview h2 { font-size: 23px; flex: 1; }
+#app-preview button { font: 24px/1 var(--font-body); color: inherit; background: #322941; border: 0; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; }
+#app-preview img { width: 100%; max-height: 52dvh; object-fit: contain; }
+#app-preview .full-image { display: block; margin-block: 14px; }
+#app-preview p { color: var(--dim); line-height: 1.5; }
+#app-preview nav { margin-top: 16px; color: var(--mint); font-weight: 600; }
+#app-preview nav a:hover { text-decoration: underline; }
+.game-detail .game-prompt { margin-top: 22px; padding: 20px; }
+.game-detail .game-prompt h3 { font-size: 24px; }
+.game-detail .game-prompt blockquote { margin: 12px 0 16px; font-size: 16px; line-height: 1.5; }
+.game-detail .game-prompt .skill-actions { font-size: 14px; gap: 10px; }
+.game-detail .game-prompt .skill-actions button { padding: 8px 14px; }
+.game-detail .game-prompt .skill-actions a { color: #32142d; }
+.game-detail .explain code { overflow-wrap: anywhere; }

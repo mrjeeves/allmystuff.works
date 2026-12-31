@@ -173,7 +173,7 @@
 /* Requests are readable without scripting. Actions appear when available. */
 .skill-request {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px clamp(18px, 3vw, 42px);
   align-items: center;
   margin: 0 0 clamp(22px, 3vw, 36px);
@@ -220,9 +220,20 @@
 .skill-actions button:hover { background: #6746af; }
 .skill-request [role=status]:empty { display: none; }
 .skill-request [role=status] { grid-column: 1 / -1; font-size: 14px; color: var(--dim); }
-@media (min-width: 801px) {
-  .skill-actions { flex-direction: column; }
+.skill-actions a[data-draft]:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  background: #ffd5ed;
+  color: #32142d;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 9px;
+  min-height: 42px;
+  padding: 8px 14px;
 }
+.skill-actions a[data-draft]:hover { background: #fff1fa; }
+.skill-actions a[data-draft][hidden] { display: none; }
+#sunwake-request code { display: block; text-wrap: balance; margin-top: 8px; color: #a6eadf; font: 14px/1.5 var(--font-body); overflow-wrap: anywhere; }
 @media (max-width: 800px) {
   .skill-request { grid-template-columns: minmax(0, 1fr); }
   .skill-request .request-choices button { padding: 7px 9px; }

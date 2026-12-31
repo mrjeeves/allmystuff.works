@@ -1,4 +1,4 @@
-import { aq as u, ar as p, as as f } from "./browser-app.svelte-CIhvqbSM.js";
+import { aq as u, ar as p, as as f } from "./browser-app.svelte-CcJ99CyT.js";
 async function h(a) {
   const t = document.createElement("div"), i = u(p, { target: t, props: { id: a, size: 64 } });
   try {

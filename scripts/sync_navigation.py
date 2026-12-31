@@ -3,7 +3,6 @@ from __future__ import annotations
 import argparse
 from dataclasses import dataclass
 from html import escape
-from html.parser import HTMLParser
 from pathlib import Path
 
 import guides
@@ -16,29 +15,15 @@ ROOT = Path(__file__).resolve().parents[1]
 class Feature:
     href: str
     title: str
-    task: str | None
-
-
-class FeatureGrid(HTMLParser):
-    """Guide links double as the site's navigation, even without JavaScript."""
-
-    def __init__(self) -> None:
-        super().__init__()
-        self.features: list[Feature] = []
-
-    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        attributes = dict(attrs)
-        if tag == "a" and attributes.get("data-guide"):
-            self.features.append(Feature(attributes["href"], attributes["data-guide"], attributes.get("data-task")))
 
 
 def header(prefix: str, current: str, features: list[Feature]) -> str:
     subnav = ""
     if current.startswith("features/") and current != "features/apps/":
         key = current.rstrip("/").split("/")[-1]
-        category, label = next((slug, title) for slug, (title, group) in guides.CATEGORIES.items() if key in group)
-        title = (guides.DOWNLOADS[key]["name"] if key in guides.DOWNLOADS
-                 else next(item.title for item in features if item.href == current))
+        group = guides.group_for(key)
+        category, label = group["id"], group["title"]
+        title = guides.ENTRIES[key]["name"]
         subnav = f"""
     <nav class="wrap app-path" aria-label="Breadcrumb">
       <a href="{prefix}features/apps/">Apps</a>
@@ -55,13 +40,13 @@ def header(prefix: str, current: str, features: list[Feature]) -> str:
       </a>
       <div class="site-links">
         <a href="{prefix}features/apps/"{' aria-current="page"' if current == 'features/apps/' else ''}>Apps</a>
-        <a href="{prefix}layers/">How it works</a>
-        <a href="{prefix}download/">Download</a>
-        <a href="{prefix}#agent-skill">Agent skill</a>
+        <a href="{prefix}features/agents/"{' aria-current="page"' if current == 'features/agents/' else ''}>Agents</a>
+        <a href="{prefix}layers/"{' aria-current="page"' if current == 'layers/' else ''}>How it works</a>
+        <a href="{prefix}download/"{' aria-current="page"' if current == 'download/' else ''}>Download</a>
         <a href="{prefix}docs/"{' aria-current="page"' if current == "docs/" else ""}>Docs</a>
-        <a href="{prefix}faq/">FAQ</a>
+        <a href="{prefix}faq/"{' aria-current="page"' if current == 'faq/' else ''}>FAQ</a>
       </div>
-      <a class="btn btn-ghost btn-sm nav-install" href="{prefix}app/">Open app <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost btn-sm nav-install" href="{prefix}download/">Get AMS <span aria-hidden="true">↓</span></a>
     </nav>{subnav}
   </header>"""
 
@@ -78,7 +63,7 @@ def footer(prefix: str) -> str:
             <img src="{prefix}favicon.svg" alt="" width="28" height="28">
             <span>allmystuff<span>.works</span></span>
           </a>
-          <p>Free and open source. Use it in your browser or on Windows, macOS, and Linux.</p>
+          <p>Free and open source for Windows, macOS and Linux.</p>
         </div>
         <nav class="footer-nav" aria-label="Footer navigation">
           <div>
@@ -87,17 +72,17 @@ def footer(prefix: str) -> str:
               <li><a href="{prefix}features/apps/">Apps and guides</a></li>
               <li><a href="{prefix}hardware/">Hardware KVM</a></li>
               <li><a href="{prefix}layers/">How it works</a></li>
+              <li><a href="{prefix}self-host/">Self-hosting</a></li>
               <li><a href="{prefix}service/#private-line"{private_line_id}>Private Line</a></li>
             </ul>
           </div>
           <div>
             <h2>Get started</h2>
             <ul>
-              <li><a href="{prefix}app/">Open the web app</a></li>
               <li><a href="{prefix}download/">Download the desktop app</a></li>
-              <li><a href="{prefix}#agent-skill">Install the agent skill</a></li>
+              <li><a href="{prefix}features/agents/#agent-skill">Install the agent skill</a></li>
               <li><a href="{prefix}features/private-networking/#fleet-setup">Connect a device</a></li>
-              <li><a href="{prefix}linux/">Linux compatibility</a></li>
+              <li><a href="{prefix}app/">Open the web app</a></li>
             </ul>
           </div>
           <div>
@@ -106,7 +91,6 @@ def footer(prefix: str) -> str:
               <li><a href="{prefix}docs/">Documentation</a></li>
               <li><a href="{prefix}features/support/"{support_id}>Using Support</a></li>
               <li><a href="{prefix}faq/"{faq_id}>FAQ</a></li>
-              <li><a href="{prefix}self-host/">Self-hosting guide</a></li>
               <li><a href="{prefix}changelog/">What’s changed</a></li>
               <li><a href="https://github.com/mrjeeves/AllMyStuff/releases/latest">Latest release</a></li>
             </ul>
@@ -153,9 +137,9 @@ def replace_block(html: str, name: str, body: str, page: Path) -> str:
 
 
 def navigation_updates(ams: Path | None = None) -> dict[Path, str]:
-    grid = FeatureGrid()
-    grid.feed((ROOT / "index.html").read_text(encoding="utf-8"))
-    routes = {feature.href for feature in grid.features}
+    features = [Feature(f"features/{k}/", v["name"])
+                for k, v in guides.ENTRIES.items() if "href" not in v]
+    routes = {feature.href for feature in features}
     feature_pages = set()
     links = guides.guide_links(ams)
     updates = {}
@@ -171,24 +155,33 @@ def navigation_updates(ams: Path | None = None) -> dict[Path, str]:
         prefix = "../" * len(directory.parts)
         relative_page = page.relative_to(ROOT)
         route = directory.as_posix() + "/"
-        updated = replace_block(html, "site-header", header(prefix, route, grid.features), relative_page)
+        updated = replace_block(html, "site-header", header(prefix, route, features), relative_page)
         updated = replace_block(updated, "site-footer", footer(prefix), relative_page)
+        if route in {"./", "features/apps/sunwake/"}:
+            updated = replace_block(updated, "sunwake-prompt", guides.sunwake_prompt(), relative_page)
+        if route == "features/apps/sunwake/":
+            updated = replace_block(updated, "sunwake-release", f"              <span>{guides.sunwake_label()}</span>", relative_page)
+        if route == "features/agents/":
+            home = (ROOT / "index.html").read_text(encoding="utf-8")
+            panel = home[home.index('      <section class="agent-panel"'):]
+            panel = panel[:panel.index("</section>") + len("</section>")]
+            updated = replace_block(updated, "skill-panel", panel, relative_page)
         if route == "docs/":
-            updated = replace_block(updated, "guide-directory", guides.directory(grid.features, links), relative_page)
+            updated = replace_block(updated, "guide-directory", guides.directory(links), relative_page)
         if route == "features/apps/":
-            updated = replace_block(updated, "app-catalog", guides.catalog(grid.features, links), relative_page)
+            updated = replace_block(updated, "app-catalog", guides.catalog(links), relative_page)
         if directory.parent == Path("features"):
             feature_pages.add(route)
             if directory.name not in links:
                 raise ValueError(f"Missing AMS task for {route}")
-            task = next(item.task for item in grid.features if item.href == route)
-            updated = replace_block(updated, "guide-links", guides.related(directory.name, links, task), relative_page)
+            updated = replace_block(updated, "guide-links", guides.related(directory.name, links), relative_page)
         if html != updated:
             updates[page] = updated
     if not (ROOT / "docs/index.html").is_file():
         raise ValueError("Missing guide directory at docs/index.html")
-    if routes != feature_pages or len(grid.features) != len(routes):
-        raise ValueError("The homepage grid must link to each feature page once.")
+    if (routes != feature_pages or set(links) != {p.split("/")[1] for p in routes}
+            or sum(len(g["entries"]) for g in guides.GROUPS) != len(guides.ENTRIES)):
+        raise ValueError("The shared feature map must list every AMS guide exactly once.")
     return updates
 
 

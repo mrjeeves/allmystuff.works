@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+from functools import cache
 import re
 from html import escape
 from pathlib import Path
@@ -9,33 +10,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "scripts/guide_links.json"
 SOURCE = "https://github.com/mrjeeves/AllMyStuff/blob/main/docs/"
-# Group tasks here. The home page supplies the app names and each guide owns its icon.
-GROUPS = {
-    "Connect your devices": {
-        "devices": "pair phone computer QR connect number invite claim laptop",
-        "private-networking": "mesh networks venue discovery LAN Wi-Fi wifi",
-        "always-on": "service background unattended reboot headless",
-        "security": "lock PIN recovery password",
-    },
-    "Work on another computer": {
-        "remote-control": "screen view control desktop KVM keyboard mouse",
-        "terminal": "shell SSH amst CLI console",
-        "sites": "services website server ports map TCP",
-        "performance": "CPU GPU RAM memory traffic usage speed",
-    },
-    "Files and access": {
-        "files": "Fleetfiles storage history transfer download offline",
-        "mapped-drives": "drives mapping folders SMB share",
-        "sharing": "permissions grants share external managers revoke",
-        "support": "temporary access help Toolbox technician",
-    },
-    "Apps and conversations": {
-        "apps": "app library create install make my own share updates games multiplayer voice",
-        "agents": "Codex Claude skill install automation",
-        "chat": "calls alerts messages attachments notifications video",
-        "settings": "customize widgets Home layouts icons shortcuts",
-    },
-}
+GROUPS = json.loads((ROOT / "scripts/feature_map.json").read_text(encoding="utf-8"))
+ENTRIES = {key: item for group in GROUPS for key, item in group["entries"].items()}
+
+
+def group_for(key: str) -> dict:
+    return next(group for group in GROUPS if key in group["entries"])
 
 
 def guide_links(ams: Path | None = None) -> dict[str, list[str]]:
@@ -76,112 +56,105 @@ def app_icon(key: str) -> str:
     return icon[1]
 
 
-def directory(features, links: dict[str, list[str]]) -> str:
-    names = {item.href.split("/")[1]: item.title for item in features}
-    slugs = [key for group in GROUPS.values() for key in group]
-    if len(set(slugs)) != len(slugs) or set(slugs) != set(names) or set(names) != set(links):
-        raise ValueError("Each app needs one directory entry, homepage guide and AMS task link.")
+def listings(group, links):
+    for key, entry in group["entries"].items():
+        title = entry["name"]
+        action = links[key][0] if key in links else entry["summary"]
+        keywords = " ".join((title, key, group["title"], entry["keywords"], action, entry["summary"]))
+        icon = entry.get("icon") or "apps/" + app_icon(key)
+        yield key, escape(title), escape(entry.get("href", f"features/{key}/")), escape(icon), escape(keywords)
+
+
+def directory(links: dict[str, list[str]]) -> str:
     lines = []
-    for heading, group in GROUPS.items():
-        lines.append(f'      <section><h2>{escape(heading)}</h2>\n        <ul>')
-        for key, keywords in group.items():
-            title, target = links[key]
-            name = escape(names[key])
-            lines.append(f'''          <li id="{key}" data-keywords="{escape(keywords)}">
-            <a class="topic" href="../features/{key}/">
-              <img src="../assets/apps/{app_icon(key)}" alt="" width="40" height="40">
-              <span><strong>{name}</strong>{escape(title)}</span>
-            </a>
-            <a class="steps" href="{SOURCE}{escape(target)}" aria-label="{name} instructions on GitHub">Steps <span aria-hidden="true">↗</span></a>
+    for group in GROUPS:
+        lines.append(f'      <section><h2>{escape(group["title"])}</h2>\n        <ul>')
+        for key, name, href, icon, keywords in listings(group, links):
+            action, target = links.get(key, (ENTRIES[key]["summary"], None))
+            steps = (f'<a class="steps" href="{SOURCE}{escape(target)}" aria-label="{name} instructions on GitHub">Steps ↗</a>'
+                     if target else "")
+            lines.append(f'''          <li id="{key}" data-keywords="{keywords}">
+            <a class="topic" href="../{href}">
+              <img src="../assets/{icon}" alt="" width="40" height="40">
+              <span><strong>{name}</strong>{escape(action)}</span>
+            </a>{steps}
           </li>''')
         lines.append('        </ul>\n      </section>')
     return "\n".join(lines)
 
 
-# The public catalog adds downloadable apps alongside the built-in task groups.
-DOWNLOADS = {
-    "sunwake": {
-        "name": "Sunwake",
-        "icon": "sunwake/icon.png",
-        "summary": 'Flight adventure · <span data-sunwake-size>Download</span> <span data-sunwake-version></span>',
-    },
-}
-
-# Stable deep links and short labels for the same groups as the task directory.
-CATEGORIES = {
-    "games": ("Games", {"sunwake": "flight game paper plane glider multiplayer friends adventure"}),
-    "connect": ("Connections", GROUPS["Connect your devices"]),
-    "remote": ("Remote tools", GROUPS["Work on another computer"]),
-    "access": ("Files & access", GROUPS["Files and access"]),
-    "personal": ("Apps & chat", GROUPS["Apps and conversations"]),
-}
+@cache
+def sunwake_label() -> str:
+    # Read only the committed listing. CI verifies the signatures and package.
+    directory = ROOT / "libraries"
+    root = json.loads((directory / "featured.amslib").read_bytes().split(b"\n", 1)[1])
+    games = next(c for c in root["categories"] if c["id"] == "games")
+    if not re.fullmatch(r"\./[0-9a-f]{64}\.amslib", games["href"]):
+        raise ValueError("Unexpected Games listing path")
+    listing = json.loads((directory / games["href"]).read_bytes().split(b"\n", 1)[1])
+    app = next(a for a in listing["apps"] if a["id"] == "games.sunwake")
+    return f'v{escape(app["version"])} · {app["package"]["bytes"] / 1_000_000:.1f} MB'
 
 
-def catalog(features, links: dict[str, list[str]]) -> str:
-    names = {item.href.split("/")[1]: item.title for item in features}
-    names["apps"] = "App Library"
-    names.update({key: app["name"] for key, app in DOWNLOADS.items()})
-    icons = {key: app_icon(key) for key in links}
-    icons.update({key: app["icon"] for key, app in DOWNLOADS.items()})
-    keys = [key for _, group in CATEGORIES.values() for key in group]
-    if sorted(keys) != sorted(names):
-        raise ValueError("Each app needs one listing in the website catalog.")
+def sunwake_prompt() -> str:
+    return """          <blockquote id="sunwake-request" tabindex="-1">Use the AllMyStuff skill to install Sunwake from the Domain Library below. Keep my saves and follow updates there. Ask before switching sources or downgrading.
+<code>https://allmystuff.works/<wbr>libraries/featured.amslib</code></blockquote>
+          <div class="skill-actions">
+            <button type="button" data-copy="sunwake-request" hidden>Copy request</button>
+            <a data-draft hidden>Open in Codex ↗</a>
+          </div>
+          <span role="status"></span>"""
+
+
+def catalog(links: dict[str, list[str]]) -> str:
     cards, shelves = [], []
-    for slug, (label, group) in CATEGORIES.items():
-        heading = escape(label)
-        # Use a cover when available, or assemble a stack from the shelf itself.
-        if slug == "games":
-            art = '<img class="cover" src="../../assets/apps/sunwake/moonrise.jpg" alt="">'
-        else:
-            art = '<span class="stack">' + "".join(
-                f'<img src="../../assets/apps/{icons[key]}" width="48" height="48" alt="">'
-                for key in list(group)[:3]
-            ) + '</span>'
-        count = len(group)
-        cards.append(f'''          <a href="#{slug}" class="category {slug}">
-            {art}
-            <strong>{heading}</strong><small>{count} {"app" if count == 1 else "apps"} →</small>
-          </a>''')
+    for group in GROUPS:
+        slug, heading = group["id"], escape(group["title"])
+        cards.append(f'          <a href="#{slug}">{heading}</a>')
         rows = []
-        for key, keywords in group.items():
-            if key in DOWNLOADS:
-                href = f"{key}/"
-                summary = DOWNLOADS[key]["summary"]
-            else:
-                href = "#fleet-libraries" if key == "apps" else f"../{key}/"
-                summary = escape(links[key][0])
-            rows.append(f'''            <li data-keywords="{escape(keywords)}">
-              <a href="{href}">
-                <img src="../../assets/apps/{icons[key]}" width="54" height="54" alt="">
-                <span><strong>{escape(names[key])}</strong><small>{summary}</small></span>
+        for key, name, href, icon, keywords in listings(group, links):
+            item = ENTRIES[key]
+            if item.get("docsOnly"):
+                continue
+            summary = escape(item["summary"])
+            if key == "sunwake":
+                summary = "From our Domain Library · " + sunwake_label()
+            url = "#fleet-libraries" if key == "apps" else "../../" + href
+            attrs = ' id="games"' if key == "sunwake" else ""
+            if "alt" in item:
+                preview = item.get("preview", f"assets/features/workspaces/{key}.webp")
+                attrs += (f' data-preview="../../{escape(preview)}" data-alt="{escape(item["alt"])}"'
+                          f' data-location="{escape(item["location"])}"')
+            rows.append(f'''            <li data-keywords="{keywords}"{attrs}>
+              <a href="{url}">
+                <img src="../../assets/{icon}" width="54" height="54" alt="">
+                <span><strong>{name}</strong><small>{summary}</small></span>
               </a>
             </li>''')
-        label = "Download for AMS" if all(key in DOWNLOADS for key in group) else "Built in"
-        actions = ""
-        if slug == "games":
-            actions = '''
-          <div class="library-links">
-            <a href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib">Open library in AMS ↗</a>
-            <small><a href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib">Open in browser</a></small>
-          </div>'''
         shelves.append(f'''        <section id="{slug}" class="shelf">
-          <h3><span>{heading}</span> <small>{label}</small></h3>
+          <h3><span>{heading}</span></h3>
           <ul>
 {chr(10).join(rows)}
-          </ul>{actions}
+          </ul>
         </section>''')
     return "\n".join(['        <nav class="categories" aria-label="App categories">', *cards,
                       '        </nav>', *shelves])
 
 
-def related(key: str, links: dict[str, list[str]], task: str | None) -> str:
-    title, target = links[key]
+def related(key: str, links: dict[str, list[str]]) -> str:
+    item = ENTRIES[key]
+    task = item.get("task")
+    nxt = item["next"]
+    target = f'../{nxt}/'
+    next_label = ENTRIES[nxt]["name"]
+    title, source = links[key]
     launch = ""
     if task:
         launch = f'\n          <a class="open-tool" href="../../app/#{escape(task)}">Open in web app →</a>'
     elif key in {"always-on", "mapped-drives", "performance"}:
         launch = '\n          <a class="open-tool" href="../../download/">Get desktop app ↓</a>'
-    return f'''        <nav class="guide-more" aria-label="App and guides">{launch}
+    return f'''        <nav class="guide-more" aria-label="App and guides">
           <a href="../../docs/#{key}">All guides</a>
-          <a href="{SOURCE}{escape(target)}">{escape(title)} <span aria-hidden="true">↗</span></a>
+          <a href="{SOURCE}{escape(source)}">{escape(title)} <span aria-hidden="true">↗</span></a>
+          <a href="{target}">Next · {escape(next_label)} →</a>{launch}
         </nav>'''

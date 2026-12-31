@@ -17,72 +17,6 @@ initChat({module:await readFile(new URL("../app/runtime/ams-chat-v2_bg.wasm",imp
 const module = await readFile(new URL("../app/runtime/ams-browser-core_bg.wasm", import.meta.url));
 initSync({ module });
 
-// The public catalog must stay useful without a network connection. Exercise
-// the actual deferred script without fetching a release or the game package.
-const listing = await readFile(new URL("../assets/sunwake.js", import.meta.url), "utf8");
-const publisher = "https://github.com/mrjeeves/Sunwake/releases";
-const nextRelease = {
-  name: "Sunwake", id: "games.sunwake", version: "3.10.2", bytes: 3250000,
-  sha256: "a".repeat(64), multiplayer: true, players: 4,
-  release: publisher + "/tag/v3.10.2", download: publisher + "/download/v3.10.2/Sunwake.amsapp",
-};
-
-async function renderListing(manifest) {
-  const requests = [];
-  const nodes = {};
-  await runInNewContext(listing, {
-    AbortController, setTimeout, clearTimeout,
-    document: {
-      querySelectorAll(selector) {
-        const field = selector.match(/^\[data-sunwake-(\w+)\]$/)[1];
-        return [nodes[field] = {}];
-      },
-    },
-    async fetch(url, options) {
-      requests.push([url, options.credentials, options.redirect, options.referrerPolicy]);
-      if (!manifest) throw new Error("offline");
-      return { ok: true, text: async () => JSON.stringify(manifest) };
-    },
-  });
-  assert.deepEqual(requests, [[
-    "https://raw.githubusercontent.com/mrjeeves/Sunwake/main/latest.json", "omit", "error", "no-referrer",
-  ]]);
-  return nodes;
-}
-
-test("Sunwake shows one release and binds its metadata to the matching download", async () => {
-  const page = await renderListing(nextRelease);
-  assert.equal(page.version.textContent, "v3.10.2");
-  assert.equal(page.size.textContent, "3.25 MB");
-  assert.equal(page.bytes.textContent, "3,250,000 bytes");
-  assert.equal(page.players.textContent, "Up to 4 players");
-  assert.equal(page.digest.textContent, nextRelease.sha256);
-  assert.equal(page.release.href, nextRelease.release);
-  assert.equal(page.download.href, nextRelease.download);
-  assert.equal(page.details.hidden, false);
-});
-
-test("offline or inconsistent Sunwake feeds leave the original links untouched", async () => {
-  assert.deepEqual(await renderListing(null), {});
-  for (const change of [
-    { id: "another.game" }, { bytes: -1 }, { sha256: "missing" }, { version: "../latest" },
-    { version: "3.10.3" }, { download: "https://example.org/Sunwake.amsapp" },
-    { release: publisher + "/tag/v1.0.0" },
-  ]) {
-    assert.deepEqual(await renderListing({ ...nextRelease, ...change }), {});
-  }
-  for (const route of ["", "features/apps/", "features/apps/sunwake/"]) {
-    const html = await readFile(new URL("../" + route + "index.html", import.meta.url), "utf8");
-    assert.match(html, /assets\/sunwake\.js/);
-    assert.match(html, /data-sunwake-size/);
-    assert.doesNotMatch(html, /High Tide|high-tide/i);
-    if (route !== "features/apps/") {
-      assert.ok(html.includes(publisher + "/latest/download/Sunwake.amsapp"));
-      assert.ok(html.includes("https://sunwake-flight.sappysouffle33.chatgpt.site/"));
-    }
-  }
-});
-
 function deviceId(bytes) {
   const alphabet = "abcdefghijklmnopqrstuvwxyz234567";
   let bits = 0, word = 0, id = "";
@@ -120,7 +54,7 @@ function pair(t, server = bob) {
 test("browser UI, peer profile and website agree on the AMS release", async () => {
   const encoded = browser_profile(alice.id, "Browser", 1, Date.now(), JSON.stringify({capabilities: [], claimable: false}));
   const profile = JSON.parse(encoded);
-  assert.equal(profile.version, "0.6.28");
+  assert.equal(profile.version, "0.6.29");
   const history = JSON.parse(await readFile(new URL("../assets/releases.json", import.meta.url), "utf8"));
   assert.equal(history[0].version, profile.version, "publish the matching AMS release history");
   assert.equal(history.at(-1).version, "0.1.0");
@@ -150,7 +84,7 @@ test("browser UI, peer profile and website agree on the AMS release", async () =
   ]) {
     assert.ok(source.includes(`${asset}?build=${build}"`), `${asset} must load the advertised build`);
   }
-  const mesh = "v0.4.13";
+  const mesh = "v0.4.14";
   assert.ok(homepage.includes(`AllMyStuff v${profile.version} <span>MyOwnMesh ${mesh}</span>`));
   const layers = await readFile(new URL("../layers/index.html", import.meta.url), "utf8");
   assert.ok(layers.includes(`/blob/${mesh}/crates/myownmesh-protocol/src/hybrid.rs`));
@@ -755,64 +689,60 @@ test("camera and screen offers use different routes and reassemble channel frame
   }
 });
 
-test("Each library action offers AMS first and the identical browser destination second", async () => {
-  for (const [file, count] of [["index.html", 1], ["features/apps/index.html", 2], ["features/apps/sunwake/index.html", 2]]) {
-    const html = (await readFile(new URL("../" + file, import.meta.url), "utf8")).replaceAll("&amp;", "&");
-    assert.match(html, /assets\/library-links\.js" defer/);
-    const links = [...html.matchAll(/href="(ams:\/\/library\/add\?|\/app\/#library\?)([^"]+)">([^<]+)/g)];
-    assert.equal(links.length, 2 * count, file);
-    for (let i = 0; i < links.length; i += 2) {
-      const [, prefix, query] = links[i];
-      assert.equal(prefix, "ams://library/add?");
-      assert.deepEqual(links[i + 1].slice(1), ["/app/#library?", query, "Open in browser"]);
-    }
+const sitePage = async path => (await readFile(new URL("../" + path + "index.html", import.meta.url), "utf8")).replaceAll("&amp;", "&");
+
+test("Sunwake uses the Domain Library, with browser access by explicit choice only", async () => {
+  const root = "https://allmystuff.works/libraries/featured.amslib";
+  const home = await sitePage("");
+  assert.match(home, /class="launch primary" href="download\/"/);
+  const pages = [home, await sitePage("features/apps/"), await sitePage("features/apps/sunwake/")];
+  for (const [i, html] of pages.entries()) {
+    assert.doesNotMatch(html, /mrjeeves\/Sunwake|sunwake-flight|sunwake\.js|library-links\.js|href="[^"]*\.(?:amsapp|amslib)" download|Play in browser/i);
+    assert.match(html, /class="[^"]*nav-install" href="(?:\.\.\/)*download\/"/);
+    if (!i) continue;
+    const params = new URLSearchParams({url:root});
+    if (i === 2) { params.set("path", "games"); params.set("app", "games.sunwake"); }
+    const links = [...html.matchAll(/href="(ams:\/\/library\/add\?|\/app\/#library\?)([^"]+)"/g)];
+    assert.deepEqual(links.map(m => m[1]+m[2]), ["ams://library/add?"+params, "/app/#library?"+params]);
+    assert.ok(html.lastIndexOf("<details>",links[1].index) > html.lastIndexOf("</details>",links[1].index));
   }
+  const prompt = html => html.match(/<blockquote id="sunwake-request"[^>]*>([\s\S]*?)<\/blockquote>/)[1];
+  assert.equal(prompt(home),prompt(pages[2]));
+  assert.ok(prompt(home).replace("<wbr>", "").includes(root));
+  assert.match(prompt(home),/Keep my saves/);
 });
 
-test("Desktop fallback keeps the app and category, and stops on handoff or navigation", async () => {
-  const code = await readFile(new URL("../assets/library-links.js", import.meta.url), "utf8");
-  const query = "url=https%3A%2F%2Fexample.org%2Fgames.amslib&path=games&app=games.sunwake";
-  const native = "ams://library/add?" + query, web = "/app/#library?" + query;
-  function launch(navigator = {}) {
-    const window = new EventTarget(), document = new EventTarget(), link = new EventTarget();
-    const visits = [], timers = new Set();
-    link.href = native;
-    link.getAttribute = key => link[key];
-    document.hasFocus = () => true;
-    document.querySelectorAll = () => [link];
-    runInNewContext(code, {
-      window, document, navigator, location: { assign: url => visits.push(url) },
-      setTimeout(fn) { timers.add(fn); return fn; }, clearTimeout(fn) { timers.delete(fn); },
-    });
-    const click = (props = {}) => {
-      document.dispatchEvent(new Event("click"));
-      link.dispatchEvent(Object.assign(new Event("click"), {button: 0, ...props}));
-    };
-    const finish = () => { for (const fn of timers) fn(); return visits; };
-    return {window, document, link, click, finish};
-  }
-  const missing = launch();
-  assert.equal(missing.link.href, native);
-  assert.deepEqual(missing.finish(), []);
-  missing.click();
-  missing.click();
-  assert.deepEqual(missing.finish(), [web]);
-  for (const action of ["blur", "pagehide", "visibilitychange", "click"]) {
-    const tab = launch();
-    tab.click();
-    const target = ["blur", "pagehide"].includes(action) ? tab.window : tab.document;
-    target.dispatchEvent(new Event(action));
-    assert.deepEqual(tab.finish(), [], action);
-  }
-  const modified = launch();
-  modified.click({ctrlKey: true});
-  assert.deepEqual(modified.finish(), []);
-  for (const device of [{userAgent:"iPhone"}, {userAgent:"Android"}, {platform:"MacIntel", maxTouchPoints:5}]) {
-    const phone = launch(device);
-    assert.equal(phone.link.href, web);
-    phone.click();
-    assert.deepEqual(phone.finish(), []);
-  }
+test("Codex opens the same editable request shown below each choice", async () => {
+  const script = await readFile(new URL("../assets/skill.js", import.meta.url), "utf8");
+  const choice = new EventTarget();
+  choice.dataset = {request: "Second task & checks?"};
+  choice.setAttribute = () => {};
+  const request = {id:"first-request",textContent:"First task"};
+  const draft = {}, setup = {dataset:{source:"install-prompt"}};
+  const panel = {
+    querySelector(selector) {
+      if (selector === "blockquote") return request;
+      if (selector.startsWith("[data-draft]")) return draft;
+      if (selector.startsWith(".request-choices")) return {querySelectorAll:()=>[choice]};
+      return {};
+    },
+    querySelectorAll: selector => selector.includes("[data-source]") ? [setup] : [],
+  };
+  runInNewContext(script,{clearTimeout,document:{querySelectorAll:()=>[panel],getElementById:id=>({textContent:id+" text"})}});
+  assert.equal(draft.href,"codex://new?prompt=First%20task");
+  assert.equal(setup.href,"codex://new?prompt=install-prompt%20text");
+  choice.dispatchEvent(new Event("click"));
+  assert.equal(new URL(draft.href).searchParams.get("prompt"), choice.dataset.request);
+  assert.equal(draft.hidden,false);
+});
+
+test("Apps and Docs agree on guide search terms and all screenshot targets", async () => {
+  const apps = await sitePage("features/apps/"), docs = await sitePage("docs/");
+  const appTerms = [...apps.matchAll(/<li data-keywords="([^"]*)"/g)].map(m=>m[1]);
+  const docTerms = [...docs.matchAll(/<li id="([^"]+)" data-keywords="([^"]*)"/g)].filter(m=>m[1]!=="linux").map(m=>m[2]);
+  assert.ok(appTerms.length >= 16);
+  assert.deepEqual(appTerms,docTerms);
+  assert.ok((apps.match(/data-preview="/g) || []).length >= 12);
 });
 
 test("Featured library signs the exact Sunwake package linked by desktop and web",async()=>{
@@ -847,5 +777,7 @@ test("Featured library signs the exact Sunwake package linked by desktop and web
   const site=(await readFile(new URL("../features/apps/sunwake/index.html",import.meta.url),"utf8")).replaceAll("&amp;","&");
   const query=new URLSearchParams({url:rootURL,path:sub.page,app:game.id});
   for(const prefix of ["ams://library/add?","/app/#library?"])assert.ok(site.includes(prefix+query));
-  assert.ok(site.includes("v"+game.version));
+  const label = "v" + game.version + " · " + (bytes.length/1e6).toFixed(1) + " MB";
+  assert.ok(site.includes(label));
+  assert.ok((await sitePage("features/apps/")).includes(label));
 });

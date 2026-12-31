@@ -2,7 +2,7 @@
 for (const panel of document.querySelectorAll(".skill-request, #agent-skill, .tour[data-skill]")) {
   const status = panel.querySelector('[role="status"]');
   const request = panel.querySelector("blockquote");
-  const draft = panel.querySelector("[data-draft]");
+  const draft = panel.querySelector("[data-draft]:not([data-source])");
   const choices = panel.querySelector(".request-choices, .steps");
   const initialRequest = request.textContent.trim();
   const timers = new Map();
@@ -12,6 +12,11 @@ for (const panel of document.querySelectorAll(".skill-request, #agent-skill, .to
     draft.hidden = false;
   }
   showDraft();
+  for (const link of panel.querySelectorAll("[data-draft][data-source]")) {
+    const prompt = document.getElementById(link.dataset.source);
+    link.href = "codex://new?prompt=" + encodeURIComponent(prompt.textContent.trim());
+    link.hidden = false;
+  }
 
   for (const button of panel.querySelectorAll("[data-copy]")) {
     const source = document.getElementById(button.dataset.copy);

@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="../ds/cec/tokens/typography.css">
 <link rel="stylesheet" href="../ds/cec/tokens/spacing.css">
 <link rel="stylesheet" href="../ds/cec/tokens/base.css">
-<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/site.css?v=0.6.29">
 <link rel="stylesheet" href="../ds/cec/styles.css">
 <style>
   body { margin: 0; background: oklch(0.135 0.022 285); }
@@ -65,32 +65,32 @@
       </a>
       <div class="site-links">
         <a href="../features/apps/">Apps</a>
+        <a href="../features/agents/">Agents</a>
         <a href="../layers/">How it works</a>
         <a href="../download/">Download</a>
-        <a href="../#agent-skill">Agent skill</a>
         <a href="../docs/">Docs</a>
-        <a href="../faq/">FAQ</a>
+        <a href="../faq/" aria-current="page">FAQ</a>
       </div>
-      <a class="btn btn-ghost btn-sm nav-install" href="../app/">Open app <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost btn-sm nav-install" href="../download/">Get AMS <span aria-hidden="true">↓</span></a>
     </nav>
     <nav class="feature-subnav" aria-label="App guides">
       <ul class="wrap feature-jump-list" role="list">
-        <li><a href="../features/remote-control/">Remote control</a></li>
-        <li><a href="../features/files/">Files &amp; drives</a></li>
-        <li><a href="../features/chat/">Chat</a></li>
-        <li><a href="../features/support/">Support</a></li>
+        <li><a href="../features/apps/">App Library</a></li>
         <li><a href="../features/devices/">Devices</a></li>
-        <li><a href="../features/sites/">Services</a></li>
-        <li><a href="../features/sharing/">Sharing</a></li>
-        <li><a href="../features/terminal/">Terminal</a></li>
-        <li><a href="../features/agents/">Agents</a></li>
-        <li><a href="../features/performance/">Performance</a></li>
         <li><a href="../features/settings/">Settings</a></li>
+        <li><a href="../features/agents/">Agents</a></li>
+        <li><a href="../features/files/">Files</a></li>
+        <li><a href="../features/mapped-drives/">Mapped drives</a></li>
+        <li><a href="../features/remote-control/">Remote control</a></li>
+        <li><a href="../features/terminal/">Terminal</a></li>
+        <li><a href="../features/performance/">Performance</a></li>
+        <li><a href="../features/sites/">Services</a></li>
+        <li><a href="../features/always-on/">Always On</a></li>
+        <li><a href="../features/chat/">Chat</a></li>
+        <li><a href="../features/sharing/">Sharing</a></li>
+        <li><a href="../features/support/">Support</a></li>
         <li><a href="../features/security/">Security</a></li>
         <li><a href="../features/private-networking/">Networking</a></li>
-        <li><a href="../features/mapped-drives/">Mapped drives</a></li>
-        <li><a href="../features/always-on/">Always On</a></li>
-        <li><a href="../features/apps/">Apps</a></li>
       </ul>
     </nav>
   </header>
@@ -136,7 +136,7 @@
         </details>
         <details>
           <summary>What does it run on?</summary>
-          <p>Open the <a href="../app/">web app</a> on a phone, tablet or computer. Install the desktop app on Windows, macOS or Linux to host a screen, share files or keep a computer available with Always On. <a href="../linux/">What works where, by session →</a></p>
+          <p>Install the <a href="../download/">desktop app</a> on Windows, macOS or Linux to host a screen, share files or keep a computer available with Always On. On a phone or tablet, open the <a href="../app/">web app</a>. <a href="../linux/">What works where, by session →</a></p>
         </details>
         <details id="add-phone">
           <summary>How do I link my phone and get Chat alerts?</summary>
@@ -168,7 +168,7 @@
       <div class="qa">
         <details id="app-library">
           <summary>Where do I find apps my friends have made?</summary>
-          <p>Open <a href="../app/#library">App Library</a> while you’re connected and both sides have AllMyStuff open and unlocked. Pick a fleet to browse. Choose <strong>Get</strong> for a public app or <strong>Request</strong> to ask the creator for a copy. Private apps arrive by invitation.</p>
+          <p>Open <strong>App Library</strong> while you’re connected and both sides have AllMyStuff open and unlocked. Pick a fleet to browse. Choose <strong>Get</strong> for a public app or <strong>Request</strong> to ask the creator for a copy. Private apps arrive by invitation.</p>
           <p>Check <strong>Updates</strong> for new versions. To change an installed public app independently, choose <a href="../features/apps/#fleet-libraries">Make my own</a>. Your version has its own saves and updates.</p>
         </details>
         <details>
@@ -284,7 +284,7 @@
             <img src="../favicon.svg" alt="" width="28" height="28">
             <span>allmystuff<span>.works</span></span>
           </a>
-          <p>Free and open source. Use it in your browser or on Windows, macOS, and Linux.</p>
+          <p>Free and open source for Windows, macOS and Linux.</p>
         </div>
         <nav class="footer-nav" aria-label="Footer navigation">
           <div>
@@ -293,17 +293,17 @@
               <li><a href="../features/apps/">Apps and guides</a></li>
               <li><a href="../hardware/">Hardware KVM</a></li>
               <li><a href="../layers/">How it works</a></li>
+              <li><a href="../self-host/">Self-hosting</a></li>
               <li><a href="../service/#private-line">Private Line</a></li>
             </ul>
           </div>
           <div>
             <h2>Get started</h2>
             <ul>
-              <li><a href="../app/">Open the web app</a></li>
               <li><a href="../download/">Download the desktop app</a></li>
-              <li><a href="../#agent-skill">Install the agent skill</a></li>
+              <li><a href="../features/agents/#agent-skill">Install the agent skill</a></li>
               <li><a href="../features/private-networking/#fleet-setup">Connect a device</a></li>
-              <li><a href="../linux/">Linux compatibility</a></li>
+              <li><a href="../app/">Open the web app</a></li>
             </ul>
           </div>
           <div>
@@ -312,7 +312,6 @@
               <li><a href="../docs/">Documentation</a></li>
               <li><a href="../features/support/">Using Support</a></li>
               <li><a href="../faq/">FAQ</a></li>
-              <li><a href="../self-host/">Self-hosting guide</a></li>
               <li><a href="../changelog/">What’s changed</a></li>
               <li><a href="https://github.com/mrjeeves/AllMyStuff/releases/latest">Latest release</a></li>
             </ul>

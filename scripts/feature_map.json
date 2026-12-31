@@ -1,0 +1,208 @@
+[
+  {
+    "id": "connect",
+    "title": "One Home",
+    "entries": {
+      "apps": {
+        "name": "App Library",
+        "summary": "Install an app once and its icon follows your fleet, including the next device you add.",
+        "next": "devices",
+        "keywords": "app library create install make my own share updates games multiplayer voice",
+        "task": "library"
+      },
+      "devices": {
+        "name": "Devices",
+        "summary": "Joining your fleet brings this device your Home and puts your other computers in reach.",
+        "next": "settings",
+        "keywords": "pair phone computer QR connect number invite claim laptop",
+        "task": "devices",
+        "alt": "Devices in the Home Lab fleet with the details of a MacBook.",
+        "location": "Home"
+      },
+      "settings": {
+        "name": "Settings",
+        "summary": "Use the same layout everywhere or give your phone a Home of its own.",
+        "next": "apps",
+        "keywords": "customize widgets Home layouts icons shortcuts",
+        "task": "settings",
+        "alt": "Apps in Settings, grouped by their position on Home and in Quick launch.",
+        "location": "Quick launch"
+      }
+    }
+  },
+  {
+    "id": "personal",
+    "title": "Just ask",
+    "entries": {
+      "agents": {
+        "name": "Agents",
+        "summary": "Give your agent one request and let it find the right computer for each step.",
+        "next": "apps",
+        "keywords": "Codex Claude skill install automation",
+        "task": "agents",
+        "alt": "The AllMyStuff skill setup prompt with guides for different agents.",
+        "location": "Home"
+      },
+      "sunwake": {
+        "name": "Sunwake",
+        "summary": "Fly a paper glider through a world built with an agent.",
+        "keywords": "flight game paper plane multiplayer games adventure",
+        "href": "features/apps/sunwake/",
+        "icon": "apps/sunwake/icon.png"
+      }
+    }
+  },
+  {
+    "id": "remote",
+    "title": "Reach anything",
+    "entries": {
+      "files": {
+        "name": "Files",
+        "summary": "Find the latest export where it was saved and bring a copy to the screen in front of you.",
+        "next": "mapped-drives",
+        "keywords": "Fleetfiles storage history transfer download offline",
+        "task": "files",
+        "alt": "Fleetfiles in Browse with project folders, a spreadsheet and a design file.",
+        "location": "Quick launch"
+      },
+      "mapped-drives": {
+        "name": "Mapped drives",
+        "summary": "Open a folder on your other computer in the desktop apps you already use.",
+        "next": "always-on",
+        "keywords": "drives mapping folders SMB share"
+      },
+      "remote-control": {
+        "name": "Remote control",
+        "summary": "Check a render on your studio PC and take control from your phone if it needs attention.",
+        "next": "files",
+        "keywords": "screen view control desktop KVM keyboard mouse",
+        "task": "remote-control",
+        "alt": "Remote control with a list of online computers, display selection and the Control and View buttons.",
+        "location": "Quick launch"
+      },
+      "terminal": {
+        "name": "Terminal",
+        "summary": "Pick up a shell on the machine running the job and check its logs from here.",
+        "next": "sites",
+        "keywords": "shell SSH amst CLI console",
+        "task": "terminal",
+        "alt": "Online computers available for a Terminal session.",
+        "location": "Tools"
+      },
+      "performance": {
+        "name": "Performance",
+        "summary": "See which machine has room for the next job before you send it there.",
+        "next": "remote-control",
+        "keywords": "CPU GPU RAM memory traffic usage speed",
+        "alt": "The Performance app with a sample minute of CPU readings in System view.",
+        "location": "Home"
+      },
+      "sites": {
+        "name": "Services",
+        "summary": "Reach the dashboard running on your server without moving it to a public website.",
+        "next": "sharing",
+        "keywords": "services website server ports map TCP",
+        "task": "sites",
+        "alt": "An available HTTP server with options to create an app or map the service.",
+        "location": "Tools"
+      },
+      "always-on": {
+        "name": "Always On",
+        "summary": "Keep a computer reachable after you close its AllMyStuff window.",
+        "next": "remote-control",
+        "keywords": "service background unattended reboot headless"
+      },
+      "hardware": {
+        "name": "Hardware KVM",
+        "summary": "Reach a PC even when the operating system won’t start.",
+        "href": "hardware/",
+        "icon": "kvm-angled.png",
+        "keywords": "computer startup bios power switch remote"
+      },
+      "linux": {
+        "name": "Linux",
+        "docsOnly": true,
+        "summary": "Check compatibility before installing.",
+        "href": "linux/",
+        "keywords": "download compatibility distribution ubuntu",
+        "icon": "features/linux.webp"
+      }
+    }
+  },
+  {
+    "id": "access",
+    "title": "Bring a friend",
+    "entries": {
+      "chat": {
+        "name": "Chat",
+        "summary": "Send a friend a file, a copy of your app or an invitation to play together.",
+        "next": "sharing",
+        "keywords": "calls alerts messages attachments notifications video",
+        "task": "chat",
+        "alt": "A conversation about a card game with the Play button beside Start call.",
+        "location": "Quick launch",
+        "preview": "assets/apps/play-in-chat.webp"
+      },
+      "sharing": {
+        "name": "Sharing",
+        "summary": "Give a friend access to one folder and see exactly what they can use.",
+        "next": "support",
+        "keywords": "permissions grants share external managers revoke",
+        "task": "sharing",
+        "alt": "Sharing with Alex’s fleet. Pink arrows point to Alex and teal arrows point back to you.",
+        "location": "Home"
+      },
+      "support": {
+        "name": "Support",
+        "summary": "Let someone help for a session without adding their device to your fleet.",
+        "next": "security",
+        "keywords": "temporary access help Toolbox technician",
+        "task": "support",
+        "alt": "The Support app with a sample Connect Number and a place to offer help.",
+        "location": "Quick launch"
+      }
+    }
+  },
+  {
+    "id": "yours",
+    "title": "Yours, not ours",
+    "entries": {
+      "security": {
+        "name": "Security",
+        "summary": "Choose who can open Security and how your fleet approves changes.",
+        "next": "private-networking",
+        "keywords": "lock PIN recovery password",
+        "task": "security",
+        "alt": "Security with the fleet PIN setup button and recent failed unlocks.",
+        "location": "Home"
+      },
+      "private-networking": {
+        "name": "Networking",
+        "summary": "Choose where your devices find each other, at home or away.",
+        "next": "devices",
+        "keywords": "mesh networks venue discovery LAN Wi-Fi wifi"
+      },
+      "privacy": {
+        "name": "Privacy",
+        "summary": "See what stays on your devices and what crosses the network.",
+        "href": "privacy/",
+        "keywords": "security data encryption post quantum",
+        "icon": "apps/icon-security.webp"
+      },
+      "hosting": {
+        "name": "Self-hosting",
+        "summary": "Run your own connection services.",
+        "href": "self-host/",
+        "keywords": "host networking relay venue",
+        "icon": "apps/icon-terminal.webp"
+      },
+      "line": {
+        "name": "Private Line",
+        "summary": "Have us run a connection server for you.",
+        "href": "service/#private-line",
+        "keywords": "managed host networking venue",
+        "icon": "apps/icon-sites.webp"
+      }
+    }
+  }
+]

@@ -12,9 +12,9 @@
   <link rel="stylesheet" href="../../ds/cec/tokens/typography.css">
   <link rel="stylesheet" href="../../ds/cec/tokens/spacing.css">
   <link rel="stylesheet" href="../../ds/cec/tokens/base.css">
-  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/site.css?v=0.6.29">
   <link rel="stylesheet" href="../../assets/feature.css">
-  <script src="../../assets/skill.js" defer></script>
+  <script src="../../assets/skill.js?v=0.6.29" defer></script>
 </head>
 <body class="feature-page">
   <!-- site-header:start -->
@@ -26,17 +26,17 @@
       </a>
       <div class="site-links">
         <a href="../../features/apps/">Apps</a>
+        <a href="../../features/agents/">Agents</a>
         <a href="../../layers/">How it works</a>
         <a href="../../download/">Download</a>
-        <a href="../../#agent-skill">Agent skill</a>
         <a href="../../docs/">Docs</a>
         <a href="../../faq/">FAQ</a>
       </div>
-      <a class="btn btn-ghost btn-sm nav-install" href="../../app/">Open app <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost btn-sm nav-install" href="../../download/">Get AMS <span aria-hidden="true">↓</span></a>
     </nav>
     <nav class="wrap app-path" aria-label="Breadcrumb">
       <a href="../../features/apps/">Apps</a>
-      <a href="../../features/apps/#connect">Connections</a>
+      <a href="../../features/apps/#yours">Yours, not ours</a>
       <span aria-current="page">Networking</span>
     </nav>
   </header>
@@ -45,13 +45,14 @@
   <main class="feature-story">
     <div class="wrap">
       <header class="feature-hero">
-        <a class="app-origin" href="../../#built-in"><img width="34" height="34" src="../../assets/apps/icon-network.svg" alt="">Home header</a>
+        <a class="app-origin" href="../apps/#yours"><img width="34" height="34" src="../../assets/apps/icon-network.svg" alt="">Home header</a>
         <h1 class="display-xl">Networking</h1>
-        <p class="lede">Choose where your devices can find each other. Check a connection when an app can’t reach its server.</p>
+        <p class="lede">Choose where your devices find each other, at home or away.</p>
   <!-- guide-links:start -->
         <nav class="guide-more" aria-label="App and guides">
           <a href="../../docs/#private-networking">All guides</a>
           <a href="https://github.com/mrjeeves/AllMyStuff/blob/main/docs/USING-ALLMYSTUFF.md#meshes">Choose which meshes a device joins <span aria-hidden="true">↗</span></a>
+          <a href="../devices/">Next · Devices →</a>
         </nav>
   <!-- guide-links:end -->
       </header>
@@ -63,7 +64,7 @@
         </div>
         <div class="skill-actions">
           <button type="button" data-copy="feature-request" hidden>Copy request</button>
-          <a data-draft hidden>Draft in Codex ↗</a>
+          <a data-draft hidden>Open in Codex ↗</a>
         </div>
         <span role="status"></span>
       </aside>
@@ -84,7 +85,7 @@
           </ol>
           <p><strong>Using a member computer?</strong> In the desktop app, open Devices, review the nearby device, choose an online owner or manager and select <strong>Request approval</strong>. The request expires after five minutes.</p>
           <p><strong>On a trusted local network?</strong> In the desktop app on the new computer, choose <strong>Join my fleet → Other ways to join → Make claimable</strong>. On the first computer, choose <strong>Review</strong> and verify the name. If you manage other fleets, check the destination before choosing <strong>Claim</strong>.</p>
-          <p>For a computer without a screen, use a <a href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.28/docs/USING-ALLMYSTUFF.md#contact-a-headless-device">single-use contact file</a> to request a connection. You still need to approve access separately.</p>
+          <p>For a computer without a screen, use a <a href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.29/docs/USING-ALLMYSTUFF.md#contact-a-headless-device">single-use contact file</a> to request a connection. You still need to approve access separately.</p>
           <a class="detail-link" href="../../layers/">See how connections work <span aria-hidden="true">→</span></a>
           <a class="detail-link" href="https://github.com/mrjeeves/AllMyStuff/blob/main/docs/USING-ALLMYSTUFF.md#claim-a-remote-computer">Remote device claiming guide <span aria-hidden="true">→</span></a>
         </section>
@@ -114,7 +115,7 @@
           </div>
           <div>
             <h3>Keep a removed device out of your fleet</h3>
-            <p>Update all your devices to v0.6.28 or later. When a computer comes back online with an older fleet list, it can no longer restore a device you removed. To bring that device back, choose <strong>Add device</strong> and pair it again.</p>
+            <p>Update all your devices to v0.6.29 or later. When a computer comes back online with an older fleet list, it can no longer restore a device you removed. To bring that device back, choose <strong>Add device</strong> and pair it again.</p>
           </div>
           <div id="connections">
             <h3>Connect or disconnect a friend’s fleet</h3>
@@ -123,7 +124,7 @@
           </div>
           <div id="external-managers">
             <h3>Let another fleet help manage yours</h3>
-            <p>On desktop, an owner can use <strong>Settings → Fleet → External managers</strong> to grant another fleet ongoing access to computers, files and terminals. Before you <a class="inline-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.28/docs/external-managers.md#move-a-bridge-to-another-computer">move the bridge</a>, AllMyStuff checks the current host, the replacement and the other fleet’s host. You can update outdated computers there if you have permission. The grant stays in place. <a class="inline-link" href="../sharing/#management">See which shares management replaces</a>.</p>
+            <p>On desktop, an owner can use <strong>Settings → Fleet → External managers</strong> to grant another fleet ongoing access to computers, files and terminals. Before you <a class="inline-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.29/docs/external-managers.md#move-a-bridge-to-another-computer">move the bridge</a>, AllMyStuff checks the current host, the replacement and the other fleet’s host. You can update outdated computers there if you have permission. The grant stays in place. <a class="inline-link" href="../sharing/#management">See which shares management replaces</a>.</p>
           </div>
           <div>
             <h3>Choose your infrastructure</h3>
@@ -153,7 +154,7 @@
             <img src="../../favicon.svg" alt="" width="28" height="28">
             <span>allmystuff<span>.works</span></span>
           </a>
-          <p>Free and open source. Use it in your browser or on Windows, macOS, and Linux.</p>
+          <p>Free and open source for Windows, macOS and Linux.</p>
         </div>
         <nav class="footer-nav" aria-label="Footer navigation">
           <div>
@@ -162,17 +163,17 @@
               <li><a href="../../features/apps/">Apps and guides</a></li>
               <li><a href="../../hardware/">Hardware KVM</a></li>
               <li><a href="../../layers/">How it works</a></li>
+              <li><a href="../../self-host/">Self-hosting</a></li>
               <li><a href="../../service/#private-line">Private Line</a></li>
             </ul>
           </div>
           <div>
             <h2>Get started</h2>
             <ul>
-              <li><a href="../../app/">Open the web app</a></li>
               <li><a href="../../download/">Download the desktop app</a></li>
-              <li><a href="../../#agent-skill">Install the agent skill</a></li>
+              <li><a href="../../features/agents/#agent-skill">Install the agent skill</a></li>
               <li><a href="../../features/private-networking/#fleet-setup">Connect a device</a></li>
-              <li><a href="../../linux/">Linux compatibility</a></li>
+              <li><a href="../../app/">Open the web app</a></li>
             </ul>
           </div>
           <div>
@@ -181,7 +182,6 @@
               <li><a href="../../docs/">Documentation</a></li>
               <li><a href="../../features/support/">Using Support</a></li>
               <li><a href="../../faq/">FAQ</a></li>
-              <li><a href="../../self-host/">Self-hosting guide</a></li>
               <li><a href="../../changelog/">What’s changed</a></li>
               <li><a href="https://github.com/mrjeeves/AllMyStuff/releases/latest">Latest release</a></li>
             </ul>

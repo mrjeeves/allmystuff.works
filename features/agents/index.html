@@ -12,9 +12,10 @@
   <link rel="stylesheet" href="../../ds/cec/tokens/typography.css">
   <link rel="stylesheet" href="../../ds/cec/tokens/spacing.css">
   <link rel="stylesheet" href="../../ds/cec/tokens/base.css">
-  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/site.css?v=0.6.29">
+  <link rel="stylesheet" href="../../assets/agent-panel.css?v=0.6.29">
   <link rel="stylesheet" href="../../assets/feature.css">
-  <script src="../../assets/skill.js" defer></script>
+  <script src="../../assets/skill.js?v=0.6.29" defer></script>
 </head>
 <body class="feature-page">
   <!-- site-header:start -->
@@ -26,17 +27,17 @@
       </a>
       <div class="site-links">
         <a href="../../features/apps/">Apps</a>
+        <a href="../../features/agents/" aria-current="page">Agents</a>
         <a href="../../layers/">How it works</a>
         <a href="../../download/">Download</a>
-        <a href="../../#agent-skill">Agent skill</a>
         <a href="../../docs/">Docs</a>
         <a href="../../faq/">FAQ</a>
       </div>
-      <a class="btn btn-ghost btn-sm nav-install" href="../../app/">Open app <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost btn-sm nav-install" href="../../download/">Get AMS <span aria-hidden="true">↓</span></a>
     </nav>
     <nav class="wrap app-path" aria-label="Breadcrumb">
       <a href="../../features/apps/">Apps</a>
-      <a href="../../features/apps/#personal">Apps &amp; chat</a>
+      <a href="../../features/apps/#personal">Just ask</a>
       <span aria-current="page">Agents</span>
     </nav>
   </header>
@@ -45,26 +46,95 @@
   <main class="feature-story">
     <div class="wrap">
       <header class="feature-hero">
-        <a class="app-origin" href="../../#built-in"><img width="34" height="34" src="../../assets/apps/icon-agents.webp" alt="">Home</a>
+        <a class="app-origin" href="../apps/#personal"><img width="34" height="34" src="../../assets/apps/icon-agents.webp" alt="">Home</a>
         <h1 class="display-xl">Agents</h1>
-        <p class="lede">Give your agent the AllMyStuff skill. Ask it to connect your tools, test a service or help build an app.</p>
+        <p class="lede">Give your agent one request and let it find the right computer for each step.</p>
   <!-- guide-links:start -->
         <nav class="guide-more" aria-label="App and guides">
-          <a class="open-tool" href="../../app/#agents">Open in web app →</a>
           <a href="../../docs/#agents">All guides</a>
           <a href="https://github.com/mrjeeves/AllMyStuff/blob/main/docs/USING-ALLMYSTUFF.md#agents">Set up the AllMyStuff skill <span aria-hidden="true">↗</span></a>
+          <a href="../apps/">Next · App Library →</a>
+          <a class="open-tool" href="../../app/#agents">Open in web app →</a>
         </nav>
   <!-- guide-links:end -->
       </header>
+  <!-- skill-panel:start -->
+      <section class="agent-panel" id="agent-skill" aria-labelledby="agent-title">
+        <div class="agent-intro">
+          <h2 class="display-m" id="agent-title">Give your agent the AllMyStuff skill</h2>
+          <p><a href="/download/">Get the desktop app</a> and unlock it. Install the skill, then ask your agent which devices it can reach.</p>
+
+          <a class="btn btn-primary codex-install" href="codex://new?prompt=Install%20the%20AllMyStuff%20skill%20for%20Codex%20from%20https%3A%2F%2Fallmystuff.works%2FSKILL.md%20with%20its%20linked%20guides%20in%20references%2F.%20Compare%20any%20existing%20copy%20and%20preserve%20my%20edits.%20Tell%20me%20how%20to%20load%20it.">Install skill in Codex <span aria-hidden="true">↗</span></a>
+          <p class="agent-note">Review the request in Codex. After installation, restart Codex to load the skill.</p>
+
+          <a class="source-link" href="https://allmystuff.works/SKILL.md">Read SKILL.md <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="agent-steps">
+          <details class="more-ideas">
+            <summary>Try an example request</summary>
+            <div class="agent-example">
+              <div class="example-heading">
+                <h3>Example requests</h3>
+              </div>
+              <div class="request-choices" role="group" aria-label="Example task" hidden>
+                <button type="button" aria-pressed="true">Find a file</button>
+                <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to check which of my computers are online and ready for remote control. Show me the available displays and explain anything that needs attention. Leave all sessions closed.">Check devices</button>
+                <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to make a packing list for weekend trips. Add a count of what’s left and a reset button. Show me the phone layout and a portable copy before installing.">Packing list</button>
+                <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to build a scorekeeper for our bowling nights. Give up to six players a name, a running total and an undo button. Make it fit my phone and preview a copy I can send to friends. Ask before installing or sending.">Scorekeeper</button>
+                <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to turn the studio timer on my Mac into a Home icon. Show me how Alex could use my live timer or connect a copy to another timer. Ask before installing, changing access or sending anything.">Studio timer</button>
+              </div>
+              <blockquote id="first-request" tabindex="-1" aria-live="polite">Use the AllMyStuff skill to find the newest video in the Exports folder on my studio PC. Show me the filename, size and date. Ask before copying it to this laptop.</blockquote>
+              <div class="skill-actions">
+                <button class="copy-action" type="button" data-copy="first-request" hidden>Copy request</button>
+                <a data-draft hidden>Open in Codex ↗</a>
+              </div>
+            </div>
+          </details>
+          <details class="install-options">
+            <summary>Setup for Codex, other agents and the terminal</summary>
+            <div class="install-option">
+              <div class="example-heading">
+                <h3>For Codex</h3>
+              </div>
+              <pre id="install-prompt" tabindex="-1">Install the AllMyStuff skill for Codex from https://allmystuff.works/SKILL.md with its linked guides in references/. Compare any existing copy and preserve my edits. Tell me how to load it.</pre>
+              <div class="skill-actions">
+                <button class="copy-action" type="button" data-copy="install-prompt" hidden>Copy prompt</button>
+                <a data-draft data-source="install-prompt" hidden>Open in Codex ↗</a>
+              </div>
+            </div>
+            <div class="install-option">
+              <div class="example-heading">
+                <h3>For any agent</h3>
+              </div>
+              <pre id="agent-prompt" tabindex="-1">Install the AllMyStuff skill from https://allmystuff.works/SKILL.md for this agent, including its linked reference guides. Compare any existing copy and preserve local edits. Then check which devices I can reach from here. Ask before installing software or changing access.</pre>
+              <div class="skill-actions">
+                <button class="copy-action" type="button" data-copy="agent-prompt" hidden>Copy prompt</button>
+                <a data-draft data-source="agent-prompt" hidden>Open in Codex ↗</a>
+              </div>
+            </div>
+            <div class="install-option">
+              <div class="example-heading">
+                <h3>Install from a terminal</h3>
+                <button class="copy-action" type="button" data-copy="install-command" hidden>Copy command</button>
+              </div>
+              <p>Run with Node.js 22.20 or later and select your agent when prompted.</p>
+              <pre id="install-command" tabindex="-1">npx skills add https://allmystuff.works -g</pre>
+            </div>
+          </details>
+
+        </div>
+        <span class="visually-hidden" id="copy-status" role="status"></span>
+      </section>
+  <!-- skill-panel:end -->
       <aside class="skill-request" id="ask" aria-labelledby="skill-heading">
         <div>
           <h2 id="skill-heading"><img src="../../assets/apps/icon-agents.webp" width="26" height="26" alt="">Try the AllMyStuff skill</h2>
           <blockquote id="feature-request" aria-live="polite" tabindex="-1">Use the AllMyStuff skill to check my desktop connection. List my installed apps and show me which ones still need a service, folder or local program.</blockquote>
-          <p><a href="../../#agent-skill">Set up the skill</a> in your agent, then edit the request before sending.</p>
+          <p><a href="#agent-skill">Set up the skill</a> in your agent, then edit the request before sending.</p>
         </div>
         <div class="skill-actions">
           <button type="button" data-copy="feature-request" hidden>Copy request</button>
-          <a data-draft hidden>Draft in Codex ↗</a>
+          <a data-draft hidden>Open in Codex ↗</a>
         </div>
         <span role="status"></span>
       </aside>
@@ -78,11 +148,11 @@
         <section class="quick-start" aria-labelledby="start-title">
           <h2 class="display-s" id="start-title">Get started</h2>
           <ol>
-            <li>On your computer, open <strong>Home → Agents</strong> and choose <strong>Install skill</strong> for your agent or <strong>Copy setup prompt</strong>. Starting without the app? Use the <a class="inline-link" href="../../#agent-skill">setup prompt</a> first.</li>
+            <li>On your computer, open <strong>Home → Agents</strong> and choose <strong>Install skill</strong> for your agent or <strong>Copy setup prompt</strong>. Starting without the app? Use the <a class="inline-link" href="#agent-skill">setup prompt</a> first.</li>
             <li>Reload skills or start a new session. Run your agent on a computer with AllMyStuff access. A cloud workspace may be unable to reach your devices.</li>
             <li>Ask “Help me turn my dashboard into an AllMyStuff app. Check phone support and ask before sharing.” Your agent uses your existing permissions. A visible device can still require approval.</li>
           </ol>
-          <a class="detail-link" href="../../#agent-skill">Copy a request <span aria-hidden="true">→</span></a>
+          <a class="detail-link" href="#ask">Copy a request <span aria-hidden="true">→</span></a>
         </section>
       </div>
       <section aria-labelledby="uses-title">
@@ -99,7 +169,7 @@
           </div>
           <div>
             <h3>Check for updates</h3>
-            <p>Use the setup prompt to compare your copy with the <a class="inline-link" href="https://allmystuff.works/SKILL.md">latest skill</a> and keep your edits. For offline use, the desktop installer and <a class="inline-link" href="https://github.com/mrjeeves/AllMyStuff/releases/download/v0.6.28/allmystuff-skill-0.6.28.zip">skill ZIP</a> include all eleven guides.</p>
+            <p>Use the setup prompt to compare your copy with the <a class="inline-link" href="https://allmystuff.works/SKILL.md">latest skill</a> and keep your edits. For offline use, the desktop installer and <a class="inline-link" href="https://github.com/mrjeeves/AllMyStuff/releases/download/v0.6.29/allmystuff-skill-0.6.29.zip">skill ZIP</a> include all eleven guides.</p>
           </div>
         </div>
       </section>
@@ -125,7 +195,7 @@
             <img src="../../favicon.svg" alt="" width="28" height="28">
             <span>allmystuff<span>.works</span></span>
           </a>
-          <p>Free and open source. Use it in your browser or on Windows, macOS, and Linux.</p>
+          <p>Free and open source for Windows, macOS and Linux.</p>
         </div>
         <nav class="footer-nav" aria-label="Footer navigation">
           <div>
@@ -134,17 +204,17 @@
               <li><a href="../../features/apps/">Apps and guides</a></li>
               <li><a href="../../hardware/">Hardware KVM</a></li>
               <li><a href="../../layers/">How it works</a></li>
+              <li><a href="../../self-host/">Self-hosting</a></li>
               <li><a href="../../service/#private-line">Private Line</a></li>
             </ul>
           </div>
           <div>
             <h2>Get started</h2>
             <ul>
-              <li><a href="../../app/">Open the web app</a></li>
               <li><a href="../../download/">Download the desktop app</a></li>
-              <li><a href="../../#agent-skill">Install the agent skill</a></li>
+              <li><a href="../../features/agents/#agent-skill">Install the agent skill</a></li>
               <li><a href="../../features/private-networking/#fleet-setup">Connect a device</a></li>
-              <li><a href="../../linux/">Linux compatibility</a></li>
+              <li><a href="../../app/">Open the web app</a></li>
             </ul>
           </div>
           <div>
@@ -153,7 +223,6 @@
               <li><a href="../../docs/">Documentation</a></li>
               <li><a href="../../features/support/">Using Support</a></li>
               <li><a href="../../faq/">FAQ</a></li>
-              <li><a href="../../self-host/">Self-hosting guide</a></li>
               <li><a href="../../changelog/">What’s changed</a></li>
               <li><a href="https://github.com/mrjeeves/AllMyStuff/releases/latest">Latest release</a></li>
             </ul>
