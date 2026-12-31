@@ -240,7 +240,6 @@
   .intro > p { font-size: 15px; }
 }
 .privacy {
-  margin-top: clamp(48px, 6vw, 92px);
   background:
     radial-gradient(ellipse at 24% 60%, #024e5154, transparent 49%),
     linear-gradient(115deg, #0b1424, #100f21 78%);
@@ -248,8 +247,8 @@
 }
 .link-story {
   display: grid;
-  grid-template-columns: 1.17fr 1fr;
-  gap: clamp(28px, 5vw, 84px);
+  grid-template-columns: 1fr 1.12fr;
+  gap: clamp(32px, 4vw, 65px);
   align-items: center;
   padding-block: clamp(42px, 5vw, 78px);
 }
@@ -298,31 +297,54 @@
   .signals { animation: transmit 7s linear infinite; }
 }
 @keyframes transmit { to { stroke-dashoffset: -285; } }
-.link-copy h2 { max-width: 19ch; line-height: 1.06; text-wrap: balance; }
-.link-copy h3 { margin-top: 30px; color: #8ff6df; font-size: clamp(24px,2vw,31px); line-height: 1.12; }
-.link-copy p, .start-here p { margin-top: 12px; line-height: 1.55; color: #ddd8ee; text-wrap: pretty; }
-.link-copy a, .start-here p a { display: inline-block; color: #ff94ce; font-weight: 600; }
-.link-copy a { margin-top: 10px; }
-.link-copy a:last-child { color: #8ff6df; }
-.link-copy a:hover, .start-here p a:hover { text-decoration: underline; text-underline-offset: 4px; }
-@media (max-width: 840px) {
+.link-copy .no-login {
+  font-size: clamp(20px,1.8vw,27px);
+  font-weight: 700;
+  color: #ff91ca;
+  margin: 0 0 12px;
+  line-height: 1.2;
+}
+.link-copy h2 span { color: #84f2dc; }
+.link-copy strong { display: block; margin-top: 8px; color: white; text-wrap: balance; }
+.link-copy .path-links a:last-child { color: #8ff6df; }
+@media (max-width: 1024px) {
   .link-story { grid-template-columns: minmax(0,1fr); max-width: 610px; }
   .link-art { width: min(100%,470px); margin: auto; }
-  .link-copy h2 { max-width: none; }
+  .link-copy { grid-row: 1; }
+}
+@media (max-width: 480px) {
+  .privacy .path-links { gap: 6px 16px; font-size: 15px; }
+  .privacy .path-links a { font-size: inherit; }
 }
 .start-here {
   margin-top: clamp(45px,6vw,92px);
   background:
-    radial-gradient(ellipse at 85% 130%, #48338d80, transparent 70%),
-    linear-gradient(105deg,#281127,#20132e 70%,#10101d);
-  border-top: 1px solid #49304a;
+    linear-gradient(98deg,#0d0c20ed,#0d0b20cc 50%,#06232fd4),
+    url("../app/runtime/wallpapers/tideline.webp") center 49%/cover;
+  border-top: 1px solid #39505b;
 }
 .start-here .wrap {
-  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
   padding-block: clamp(40px,5vw,78px);
-  gap: 24px;
+  gap: clamp(24px,6vw,86px);
 }
-.start-here h2 { text-wrap: balance; }
+.start-here h2 span {
+  background: linear-gradient(105deg,#ff8ec7,#ff67bd 48%,#c3a2ff);
+  background-clip: text;
+  color: transparent;
+}
+.start-here .closing-line { color: #94f6e1; font-weight: 600; }
+.fleet-cta { display: grid; justify-items: center; min-width: 0; gap: 18px; text-align: center; }
+.fleet-art { width: 84%; max-width: 424px; height: auto; }
+.fleet-cta h3 { font: 650 clamp(17px,1.55vw,23px)/1.2 var(--font-body); margin: 0; text-wrap: balance; }
+.fleet-cta > a { color: #ffa2d2; text-decoration: underline; text-underline-offset: 4px; font-weight: 600; }
+@media (max-width: 830px) {
+  .start-here .wrap { grid-template-columns: minmax(0,1fr); max-width: 550px; gap: 28px; }
+  .fleet-cta { gap: 14px; }
+  .fleet-art { width: 93%; }
+}
 
 #screenshot {
   margin: auto;
@@ -340,6 +362,7 @@
 #screenshot img { display: block; max-width: 95vw; max-height: calc(96dvh - 70px); }
 @media (forced-colors: active) {
   .intro em { -webkit-text-fill-color: currentColor; }
+  .start-here h2 span { color: CanvasText; }
   .device-choices a { outline: 1px solid; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -400,7 +423,7 @@
 .path-links a:hover, .story-copy p a:hover, .flight a:not([data-draft]):hover { text-decoration: underline; text-underline-offset: 4px; }
 .everywhere {
   grid-template-columns: minmax(0,1.27fr) minmax(0,1fr);
-  border-block: 1px solid var(--border);
+  border-top: 1px solid var(--border);
   gap: 26px clamp(28px,5vw,78px);
 }
 .fine-print { grid-column: 1/-1; margin: 0; color: #b5afca; font-size: 14px; line-height: 1.55; }
@@ -451,6 +474,7 @@
 .new-app::after { content: "✓"; margin-left: auto; color: #8cffde; }
 .reach-art { overflow: hidden; box-shadow: 0 18px 52px #0006; border: 1px solid #4c4565; border-radius: 18px; }
 .reach-art img { width: 100%; height: auto; display: block; }
+.link-copy h2 { font-size: clamp(32px,3.66vw,57px); line-height: 1.04; }
 .link-copy p.quantum { font-size: 16px; }
 .thread { position: relative; display: grid; gap: 16px; padding: clamp(24px,4vw,58px); background: linear-gradient(142deg,#15082966,#00232380),url("../app/runtime/wallpapers/tideline.webp") center/cover; border-radius: 24px; border: 1px solid #2d495c; }
 .their-line, .score-card { display: flex; gap: 12px; align-items: center; }
@@ -480,7 +504,6 @@
   .flight { background: #0c0e24; }
 }
 
-.start-here .wrap > div:first-child { flex: 1 1 480px; }
 @media(max-width: 940px) {
   .split { gap: 28px; }
   .flight .story-copy { max-width: 67%; }
@@ -492,7 +515,6 @@
   .flight > img { position: static; height: auto; aspect-ratio: 1.65; display: block; }
   .flight .story-copy { max-width: none; background: #13152b; }
   .flight::before { content: none; }
-  .link-copy { grid-row: 1; }
   .agent-panel { gap: 18px; }
 }
 @media(max-width: 460px) {
@@ -506,7 +528,6 @@
 }
 .intro .device-choices { margin-top: 25px; }
 .intro > p.home-tip a { font-weight: 600; }
-.start-here .device-choices { flex: 1 1 420px; }
 .flight .story-copy .route-label { margin: 18px 0 10px; font-size: 16px; color: #edf1ff; font-weight: 600; }
 @media (max-width: 820px) { .intro .device-choices { margin: 18px auto 0; } }
 @media (max-width: 480px) { .flight .story-copy { padding: 20px 16px; } }

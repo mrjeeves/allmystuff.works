@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="ds/cec/tokens/base.css">
   <link rel="stylesheet" href="assets/site.css?v=0.6.30">
   <link rel="stylesheet" href="assets/agent-panel.css?v=0.6.30">
-  <link rel="stylesheet" href="assets/home.css?v=0.6.30">
+  <link rel="stylesheet" href="assets/home.css?v=0.6.30-2">
   <script src="assets/home.js?v=0.6.30" defer></script>
   <script src="assets/skill.js?v=0.6.30" defer></script>
 </head>
@@ -177,15 +177,52 @@
           </div>
         </div>
         <div class="story-copy">
-          <h2 id="every-title">Make it once.<br>It’s everywhere.</h2>
-          <p>Your agent builds the scoreboard. Add it to Home once and it shows up on every device in your fleet, including the next one you add.</p>
-          <h3>New device? It’s already home.</h3>
-          <p>Connect a new laptop and your apps are there, with your files in reach. Use the same Home layout or pick one just for this screen.</p>
+          <h2 id="every-title">New laptop?<br>Same scoreboard.</h2>
+          <p>Add the scoreboard your agent made to Home once. When you connect a new laptop to your fleet, it’s waiting on Home alongside your other apps.</p>
           <div class="path-links"><a href="features/private-networking/#fleet-setup">Add a device →</a><a href="features/settings/">Choose a layout →</a></div>
         </div>
         <p class="fine-print">Packaged apps download the first time you open them. Keep another device with the app online and AllMyStuff open for the transfer. Desktop programs still need installing on each computer.</p>
       </section>
+    </div>
 
+    <section class="privacy" aria-labelledby="privacy-title">
+      <div class="wrap link-story">
+        <figure class="link-figure">
+          <div class="link-art" aria-hidden="true">
+            <div class="link-phone"><img src="assets/apps/tideline-files.webp" alt="" width="390" height="844" loading="lazy"></div>
+            <svg viewBox="0 0 260 160" fill="none">
+              <defs>
+                <linearGradient id="secure-wire"><stop stop-color="#ff67bd"/><stop offset=".5" stop-color="#beb0ff"/><stop offset="1" stop-color="#53ffe0"/></linearGradient>
+                <g id="strands">
+                  <path id="strand" d="M0 80 C42 12 88 12 130 80 S218 148 260 80"/>
+                  <use href="#strand" transform="translate(260 0) scale(-1 1)"/>
+                </g>
+              </defs>
+              <use href="#strands" stroke="url(#secure-wire)" stroke-width="2.2"/>
+              <use href="#strands" class="signals" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 92"/>
+              <circle cx="130" cy="80" r="43" fill="#100f23" stroke="url(#secure-wire)" stroke-width="2"/>
+              <g stroke="#82ffdf" stroke-width="4" stroke-linecap="round">
+                <path d="M118 76v-9a12 12 0 0124 0v9"/>
+                <rect x="111" y="75" width="38" height="27" rx="6"/>
+                <path d="M130 86v5"/>
+              </g>
+            </svg>
+            <div class="link-pc"><img src="assets/features/workspaces/apps.webp" width="1620" height="1050" alt="" loading="lazy"></div>
+          </div>
+          <figcaption>AllMyStuff v0.6.30 <span>MyOwnMesh v0.4.14</span></figcaption>
+        </figure>
+        <div class="link-copy">
+          <p class="no-login">No account. No login.</p>
+          <h2 class="display-m" id="privacy-title">Your devices need to know each other.<br><span>We don’t need to know you.</span></h2>
+          <p>This is usually where someone asks you to create an account. With AllMyStuff, you approve the connection on your new laptop. <strong>You own both devices. We don’t get a vote.</strong></p>
+          <p>Your devices connect directly when they can. If they need a relay, it can’t read your files. You can even <a href="self-host/">run your own</a>.</p>
+          <p class="quantum">AllMyStuff and <a href="https://myownmesh.net/">MyOwnMesh</a> are open source. Compatible connections use <a href="layers/#post-quantum">hybrid post-quantum encryption</a>.</p>
+          <div class="path-links"><a href="layers/">How it works →</a><a href="self-host/">Host your own →</a><a href="privacy/">Privacy →</a></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap story">
       <section class="reach split" id="reach" aria-labelledby="reach-title">
         <div class="story-copy">
           <h2 id="reach-title">An agent is only as useful as what it can reach.</h2>
@@ -268,45 +305,7 @@
         <span class="visually-hidden" id="copy-status" role="status"></span>
       </section>
       </div>
-    </div>
 
-    <section class="privacy" aria-labelledby="privacy-title">
-      <div class="wrap link-story">
-        <figure class="link-figure">
-          <div class="link-art" aria-hidden="true">
-            <div class="link-phone"><img src="assets/apps/tideline-files.webp" alt="" width="390" height="844" loading="lazy"></div>
-            <svg viewBox="0 0 260 160" fill="none">
-              <defs>
-                <linearGradient id="secure-wire"><stop stop-color="#ff67bd"/><stop offset=".5" stop-color="#beb0ff"/><stop offset="1" stop-color="#53ffe0"/></linearGradient>
-                <g id="strands">
-                  <path id="strand" d="M0 80 C42 12 88 12 130 80 S218 148 260 80"/>
-                  <use href="#strand" transform="translate(260 0) scale(-1 1)"/>
-                </g>
-              </defs>
-              <use href="#strands" stroke="url(#secure-wire)" stroke-width="2.2"/>
-              <use href="#strands" class="signals" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 92"/>
-              <circle cx="130" cy="80" r="43" fill="#100f23" stroke="url(#secure-wire)" stroke-width="2"/>
-              <g stroke="#82ffdf" stroke-width="4" stroke-linecap="round">
-                <path d="M118 76v-9a12 12 0 0124 0v9"/>
-                <rect x="111" y="75" width="38" height="27" rx="6"/>
-                <path d="M130 86v5"/>
-              </g>
-            </svg>
-            <div class="link-pc"><img src="assets/features/workspaces/apps.webp" width="1620" height="1050" alt="" loading="lazy"></div>
-          </div>
-          <figcaption>AllMyStuff v0.6.30 <span>MyOwnMesh v0.4.14</span></figcaption>
-        </figure>
-        <div class="link-copy">
-          <h2 class="display-m" id="privacy-title">If it can reach everything, it had better be yours.</h2>
-          <p>No account required. Your files stay on your devices. They connect directly when they can. When they can’t, a relay forwards encrypted traffic it can’t read.</p>
-          <p>AllMyStuff is open source, right down to <a href="https://myownmesh.net/">MyOwnMesh</a>, the network underneath. Run your own connection servers or have us run a <a href="service/#private-line">Private Line</a>.</p>
-          <p class="quantum"><a href="layers/#post-quantum">Hybrid post-quantum encryption</a> on compatible connections helps protect today’s transfers against future attacks.</p>
-          <div class="path-links"><a href="layers/">How it works →</a><a href="self-host/">Host your own →</a><a href="privacy/">Privacy →</a></div>
-        </div>
-      </div>
-    </section>
-
-    <div class="wrap story">
       <section class="friends split" aria-labelledby="friend-title">
         <div class="story-copy">
           <h2 id="friend-title">Bring your friends.</h2>
@@ -359,9 +358,46 @@
     <section class="start-here" id="download" aria-labelledby="start-title">
       <div class="wrap">
         <div>
-          <h2 class="display-m" id="start-title">Computers are about to disappear into the background.</h2>
-          <p>Get yours ready. Start with the device in your hand.</p>
+          <h2 class="display-m" id="start-title">More computers.<br><span>Still one Home.</span></h2>
+          <p>Remember that laptop you replaced? Ask your agent to turn it into a game server. Add a mini PC for backups. Put a workstation on rendering duty.</p>
+          <p class="closing-line">Every computer you add gives your agent more to work with.</p>
         </div>
+        <div class="fleet-cta">
+          <svg class="fleet-art" viewBox="0 0 440 94" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <defs>
+              <linearGradient id="fleet-thread" gradientUnits="userSpaceOnUse" x1="52" x2="330"><stop stop-color="#ff80c0"/><stop offset=".48" stop-color="#c4a2ff"/><stop offset="1" stop-color="#7af7da"/></linearGradient>
+              <linearGradient id="fleet-panels" x2=".5" y2="1"><stop stop-color="#8054ae"/><stop offset="1" stop-color="#251d46"/></linearGradient>
+            </defs>
+            <path stroke="url(#fleet-thread)" d="M52 45h42m80 0h56m56 0h44" stroke-dasharray="2 6"/>
+            <g fill="#120f27" stroke="#ff8bc8"><rect x="13" y="12" width="37" height="66" rx="9"/>
+              <rect x="18" y="18" width="27" height="49" rx="5" fill="url(#fleet-panels)" stroke="none"/>
+              <path d="M27 72h9" /></g>
+            <image href="favicon.svg" x="22" y="33" width="19" height="19"/>
+            <g stroke="#dfb1fe" fill="#16132d">
+              <rect x="96" y="20" width="73" height="46" rx="5"/>
+              <path d="M87 66h91l-4 6h-83z"/>
+            </g>
+            <g fill="url(#fleet-panels)">
+              <path d="M101 60v-35h63v35z"/>
+              <path d="M101 46l14-6 14 6 20-7 15 8v13h-63" fill="#ff9bc484"/>
+              <path d="M101 54l13-3 14 3 24-7 12 3v10h-63" fill="#1b123e"/>
+              <circle cx="142" cy="38" r="5" fill="#ffe1ad"/>
+            </g>
+            <g stroke="#a4d5ff" fill="#16132d">
+              <path d="M229 45l8-17h38l9 17v15h-55z" fill="#24345a"/>
+              <rect x="229" y="44" width="55" height="18" rx="4"/>
+              <path d="M236 53h15"/><circle cx="276" cy="53" r="1.7" fill="#81f4db" stroke="none"/>
+            </g>
+            <g stroke="#8bf0da" fill="#101b2c">
+              <rect x="331" y="14" width="88" height="53" rx="5"/>
+              <path d="M375 67v10m-14 0h28"/>
+              <rect x="337" y="20" width="76" height="41" rx="2" fill="#1c525a" stroke="none"/>
+              <path d="M337 49l11-5 14 5 30-18 21 11v19h-76" fill="#43a592" stroke="none"/>
+              <path d="M337 54l22-4 20 3 24-9 10 2v15h-76" fill="#123645" stroke="none"/>
+            </g>
+            <circle cx="371" cy="35" r="6" fill="#b6fce4"/>
+          </svg>
+          <h3>Start with the device in your hand.</h3>
   <!-- end-choices:start -->
           <div class="device-choices" role="group" aria-label="Get AllMyStuff">
             <a class="computer" href="download/">
@@ -374,6 +410,8 @@
             </a>
           </div>
   <!-- end-choices:end -->
+          <a href="#agent-skill">Give your agent the skill →</a>
+        </div>
       </div>
     </section>
   </main>
