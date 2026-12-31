@@ -12,9 +12,10 @@
   <link rel="stylesheet" href="../../ds/cec/tokens/typography.css">
   <link rel="stylesheet" href="../../ds/cec/tokens/spacing.css">
   <link rel="stylesheet" href="../../ds/cec/tokens/base.css">
-  <link rel="stylesheet" href="../../assets/site.css?v=0.6.29">
+  <link rel="stylesheet" href="../../assets/site.css?v=0.6.30">
   <link rel="stylesheet" href="../../assets/feature.css">
-  <script src="../../assets/skill.js?v=0.6.29" defer></script>
+  <link rel="stylesheet" href="../../assets/guide-steps.css?v=0.6.30">
+  <script src="../../assets/skill.js?v=0.6.30" defer></script>
 </head>
 <body class="feature-page">
   <!-- site-header:start -->
@@ -42,19 +43,14 @@
   </header>
   <!-- site-header:end -->
 
-  <main class="feature-story">
+  <main class="feature-story steps-guide private-networking-guide">
     <div class="wrap">
       <header class="feature-hero">
         <a class="app-origin" href="../apps/#yours"><img width="34" height="34" src="../../assets/apps/icon-network.svg" alt="">Home header</a>
         <h1 class="display-xl">Networking</h1>
-        <p class="lede">Choose where your devices find each other, at home or away.</p>
-  <!-- guide-links:start -->
-        <nav class="guide-more" aria-label="App and guides">
-          <a href="../../docs/#private-networking">All guides</a>
-          <a href="https://github.com/mrjeeves/AllMyStuff/blob/main/docs/USING-ALLMYSTUFF.md#meshes">Choose which meshes a device joins <span aria-hidden="true">↗</span></a>
-          <a href="../devices/">Next · Devices →</a>
-        </nav>
-  <!-- guide-links:end -->
+        <p class="lede">Connect your next device, then choose where your fleet can find it.</p>
+        <a class="step-link" href="#fleet-setup">Connect a device ↓</a>
+
       </header>
       <aside class="skill-request" id="ask" aria-labelledby="skill-heading">
         <div>
@@ -68,71 +64,109 @@
         </div>
         <span role="status"></span>
       </aside>
-      <div class="workspace-guide">
-        <figure class="workspace-shot">
-          <a href="../../assets/features/workspaces/private-networking.webp" aria-label="View full-size Private networking screenshot">
-            <img src="../../assets/features/workspaces/private-networking.webp" width="1620" height="1050" alt="Networking with venues, meshes and the fleet connection diagram." decoding="async">
-          </a>
-          <figcaption><span>Networking with venues, meshes and the fleet connection diagram.</span> <a href="../../assets/features/workspaces/private-networking.webp">View full-size sample <span aria-hidden="true">↗</span></a></figcaption>
-        </figure>
-        <section class="quick-start" id="fleet-setup" aria-labelledby="start-title">
-          <h2 class="display-s" id="start-title">Connect a device</h2>
-          <p><strong>Adding a phone?</strong> Open <strong>Home → Add device</strong> on an owner or manager device. Tap <strong>Scan PC QR code</strong> in AMS on the phone. <a href="../../faq/#add-phone">Follow the phone setup steps</a>.</p>
-          <ol>
-            <li>Open <strong>Home → Add device → Other device</strong> on an owner or manager device. If you’re starting a fleet, your first claim creates it. You can also choose <strong>Start with just this computer</strong>.</li>
-            <li>Choose <strong>Join my fleet</strong> on the new computer. Enter its Connect Number on the first computer and choose <strong>Send request</strong>.</li>
-            <li>On the new computer, check the requesting device and the fleet name. Choose <strong>Join fleet</strong> to accept. The request expires after three minutes. Both screens confirm when the device joins.</li>
+      <section class="pick-guide" id="fleet-setup" aria-labelledby="start-title">
+        <h2 class="display-s" id="start-title">Connect a device</h2>
+        <p>Use a computer that owns or manages your fleet. Keep AllMyStuff open on both devices.</p>
+        <fieldset>
+          <legend>What are you adding?</legend>
+          <label class="guide-option phone">
+            <input type="radio" name="device" value="phone" aria-controls="phone-steps" checked>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
+            <span><strong>Phone or tablet</strong><small>Scan a private QR code</small></span>
+          </label>
+          <label class="guide-option pc">
+            <input type="radio" name="device" value="pc" aria-controls="pc-steps">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M4 16l-2 3v1h20v-1l-2-3"/></svg>
+            <span><strong>Another computer</strong><small>Use its Connect Number</small></span>
+          </label>
+          <article class="flow" id="phone-steps">
+            <h3>Pair a phone or tablet</h3>
+          <ol class="steps-list">
+            <li><h4>On your computer</h4><p>Open <strong>Home → Add device</strong>. Leave the private QR code on screen. It lasts five minutes.</p></li>
+            <li><h4>On your phone</h4><p>Open AllMyStuff and tap <strong>Scan PC QR code</strong>. Point the phone at the private code on your computer.</p></li>
+            <li><h4>Back on your computer</h4><p>Match the phone’s name and Connect Number to the request. If both match, choose <strong>Approve phone</strong>.</p></li>
           </ol>
-          <p><strong>Using a member computer?</strong> In the desktop app, open Devices, review the nearby device, choose an online owner or manager and select <strong>Request approval</strong>. The request expires after five minutes.</p>
-          <p><strong>On a trusted local network?</strong> In the desktop app on the new computer, choose <strong>Join my fleet → Other ways to join → Make claimable</strong>. On the first computer, choose <strong>Review</strong> and verify the name. If you manage other fleets, check the destination before choosing <strong>Claim</strong>.</p>
-          <p>For a computer without a screen, use a <a href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.29/docs/USING-ALLMYSTUFF.md#contact-a-headless-device">single-use contact file</a> to request a connection. You still need to approve access separately.</p>
-          <a class="detail-link" href="../../layers/">See how connections work <span aria-hidden="true">→</span></a>
-          <a class="detail-link" href="https://github.com/mrjeeves/AllMyStuff/blob/main/docs/USING-ALLMYSTUFF.md#claim-a-remote-computer">Remote device claiming guide <span aria-hidden="true">→</span></a>
-        </section>
-      </div>
-      <section aria-labelledby="uses-title">
-        <h2 class="display-s" id="uses-title">What you can do</h2>
-        <div class="feature-uses">
-          <div>
-            <h3>Choose which devices join a mesh</h3>
-            <p>Adding a mesh saves it across your fleet. It starts off on the other devices. Open <strong>Devices</strong> and use the mesh button on a device to turn its connection on or off. Deleting the mesh removes it across the fleet, including devices that reconnect later.</p>
+        <details><summary>Need to install AllMyStuff on your phone first?</summary>
+          <p>On the computer, choose <strong>Phone or tablet setup</strong>. Scan the installation code with your camera. Add AllMyStuff to your Home Screen, open the icon and name the phone. Choose <strong>I opened the app</strong> on the computer to get the private pairing code.</p>
+        </details>
+        <details><summary>No camera? Use the Connect Number</summary>
+          <p>Enter the computer’s Connect Number on the phone and tap <strong>Ask to join</strong>. Check the phone’s number on the computer, then choose <strong>Send fleet invitation</strong>. Check the fleet name on the phone and tap <strong>Join fleet</strong>.</p>
+        </details>
+          </article>
+          <article class="flow" id="pc-steps">
+            <h3>Pair a computer</h3>
+          <ol class="steps-list">
+            <li><h4>On the new computer</h4><p>Open AllMyStuff and choose <strong>Join my fleet</strong>. Leave its nine-digit Connect Number visible.</p></li>
+            <li><h4>On your first computer</h4><p>Choose <strong>Home → Add device → Other device</strong>. Enter the new computer’s number and select <strong>Send request</strong>.</p></li>
+            <li><h4>Back on the new computer</h4><p>Check the fleet and requesting device. Choose <strong>Join fleet</strong> within three minutes. Both screens confirm when it joins.</p></li>
+          </ol>
+        <details><summary>Can I use a trusted local network?</summary>
+          <p>On the new desktop, choose <strong>Join my fleet → Other ways to join → Make claimable</strong>. On the first computer select <strong>Review</strong>. Check the device and destination fleet before choosing <strong>Claim</strong>.</p>
+        </details>
+        <details><summary>What if the new computer has no screen?</summary>
+          <p>Use a <a class="inline-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.30/docs/USING-ALLMYSTUFF.md#contact-a-headless-device">single-use contact file</a> to request a connection. You still approve access separately.</p>
+        </details>
+          </article>
+        </fieldset>
+        <p class="guide-tip">Only add devices you trust. Fleet owners and managers can control a joined computer and access its files.</p>
+        <details><summary>Starting your first fleet or joining as a member?</summary>
+          <p>Your first claim creates your fleet. You can also choose <strong>Start with just this computer</strong>. If you’re a member, open <strong>Devices</strong> on desktop, review the nearby device, choose an online owner or manager and select <strong>Request approval</strong>. The request expires in five minutes.</p>
+        </details>
+      </section>
+      <section class="guide-split" aria-labelledby="uses-title">
+        <div>
+          <h2 class="display-s" id="uses-title">Finding each other</h2>
+          <p>Your <strong>fleet</strong> is the group of devices you manage. A <strong>mesh</strong> helps devices find each other. A <strong>venue</strong> is where they meet.</p>
+          <p>Joining a mesh leaves access to files and screens unchanged. Choose what to share in <a class="inline-link" href="../sharing/">Sharing</a>.</p>
+          <a class="detail-link" href="../../layers/">See how connections work →</a>
+          <a class="detail-link" href="https://github.com/mrjeeves/AllMyStuff/blob/main/docs/USING-ALLMYSTUFF.md#claim-a-remote-computer">Remote device claiming guide ↗</a>
+        </div>
+        <figure class="workspace-shot">
+          <a href="../../assets/features/workspaces/private-networking.webp" aria-label="Enlarge screenshot">
+            <img src="../../assets/features/workspaces/private-networking.webp" width="1950" height="1275" alt="Settings → Networking with mesh and venue controls." decoding="async">
+          </a>
+          <figcaption><span>Settings → Networking</span> <a href="../../assets/features/workspaces/private-networking.webp">View full size ↗</a></figcaption>
+        </figure>
+      </section>
+      <section class="guide-more-info" aria-labelledby="manage-networks">
+        <h2 class="display-s" id="manage-networks">Manage your connections</h2>
+        <details><summary>Choose which devices join a mesh</summary>
+          <p>Adding a mesh saves it across your fleet. It starts off on the other devices. Open <strong>Devices</strong> and use the mesh button on a device to turn its connection on or off. Deleting the mesh removes it across the fleet, including devices that reconnect later.</p>
             <p>In <strong>Settings → Networking → Join a mesh</strong>, enter a name and select one or more venues. A <a class="inline-link" href="../chat/">Chat invitation</a> can include venues. If it only includes the name, your device uses saved venues or Public for a new mesh.</p>
-          </div>
-          <div>
-            <h3>Find a new device</h3>
-            <p>In <strong>Devices</strong>, choose <strong>Local</strong> in the mesh filter. Look for <strong>Possibly nearby</strong> on devices that may share your internet connection. Even a new browser can appear before it joins a mesh. Match the number on the other screen, send a request and approve it there.</p>
+        </details>
+        <details><summary>Find a new device</summary>
+          <p>In <strong>Devices</strong>, choose <strong>Local</strong> in the mesh filter. Look for <strong>Possibly nearby</strong> on devices that may share your internet connection. Even a new browser can appear before it joins a mesh. Match the number on the other screen, send a request and approve it there.</p>
             <p>To see how connected devices overlap, select meshes in the filter and switch to the Venn view. A browser can connect through a shared venue without contacting <code>ams.local</code>.</p>
-          </div>
-          <div>
-            <h3>Control each venue</h3>
-            <p>Under <strong>Venues &amp; meshes</strong>, Sync Lock keeps matching switches together. Unlock one to change just that venue. To take a mesh to another device, choose <strong>Export Mesh</strong> on its Chat card and use <strong>Import from file</strong> in Networking.</p>
-          </div>
-          <div>
-            <h3>Check your connections</h3>
-            <p>When you open the web app or return to it, a single progress panel shows your fleet and saved networks reconnecting. Give it a moment before retrying.</p>
+        </details>
+        <details><summary>Control each venue</summary>
+          <p>Under <strong>Venues &amp; meshes</strong>, Sync Lock keeps matching switches together. Unlock one to change just that venue. To take a mesh to another device, choose <strong>Export Mesh</strong> on its Chat card and use <strong>Import from file</strong> in Networking.</p>
+        </details>
+        <details><summary>Check your connections</summary>
+          <p>When you open the web app or return to it, a single progress panel shows your fleet and saved networks reconnecting. Give it a moment before retrying.</p>
             <p>Open <strong>This Device → Network</strong> to see which connections are busy. Each percentage shows that connection’s share of the traffic measured in the list. Expand a row to see send and receive speeds and session totals.</p>
             <p>Select the fleet diagram in <strong>Networking</strong> to explore Full Mesh, Ring and Hub. An owner can change the connection type in the desktop app.</p>
-          </div>
-          <div>
-            <h3>Keep a removed device out of your fleet</h3>
-            <p>Update all your devices to v0.6.29 or later. When a computer comes back online with an older fleet list, it can no longer restore a device you removed. To bring that device back, choose <strong>Add device</strong> and pair it again.</p>
-          </div>
-          <div id="connections">
-            <h3>Connect or disconnect a friend’s fleet</h3>
-            <p>A mesh helps devices find each other. When you connect fleets in <a class="inline-link" href="../chat/">Chat</a>, the two approving devices appear first. Other devices introduce themselves when they reach out. Update both sides for this privacy change.</p>
+        </details>
+        <details><summary>Keep a removed device out of your fleet</summary>
+          <p>Update all your devices to v0.6.29 or later. When a computer comes back online with an older fleet list, it can no longer restore a device you removed. To bring that device back, choose <strong>Add device</strong> and pair it again.</p>
+        </details>
+        <details><summary>Connect or disconnect a friend’s fleet</summary>
+          <p id="connections">A mesh helps devices find each other. When you connect fleets in <a class="inline-link" href="../chat/">Chat</a>, the two approving devices appear first. Other devices introduce themselves when they reach out. Update both sides for this privacy change.</p>
             <p>If a direct link is the only way to reach a fleet, you can review or disconnect it under <strong>Sharing → Visibility</strong>. You can also open <strong>Settings → Networking → Fleet bridges</strong> on the device that made the link. Look for <strong>Direct</strong>. Access to files and remote control requires separate permission.</p>
-          </div>
-          <div id="external-managers">
-            <h3>Let another fleet help manage yours</h3>
-            <p>On desktop, an owner can use <strong>Settings → Fleet → External managers</strong> to grant another fleet ongoing access to computers, files and terminals. Before you <a class="inline-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.29/docs/external-managers.md#move-a-bridge-to-another-computer">move the bridge</a>, AllMyStuff checks the current host, the replacement and the other fleet’s host. You can update outdated computers there if you have permission. The grant stays in place. <a class="inline-link" href="../sharing/#management">See which shares management replaces</a>.</p>
-          </div>
-          <div>
-            <h3>Choose your infrastructure</h3>
-            <p>Use the shared venue or run your own. The network guide explains signaling, direct connections, and encrypted traffic over relays.</p>
-          </div>
-        </div>
+        </details>
+        <details><summary>Let another fleet help manage yours</summary>
+          <p id="external-managers">On desktop, an owner can use <strong>Settings → Fleet → External managers</strong> to grant another fleet ongoing access to computers, files and terminals. Before you <a class="inline-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.30/docs/external-managers.md#move-a-bridge-to-another-computer">move the bridge</a>, AllMyStuff checks the current host, the replacement and the other fleet’s host. You can update outdated computers there if you have permission. The grant stays in place. <a class="inline-link" href="../sharing/#management">See which shares management replaces</a>.</p>
+        </details>
+        <details><summary>Choose your infrastructure</summary>
+          <p>Use the shared venue or run your own. The network guide explains signaling, direct connections, and encrypted traffic over relays.</p>
+        </details>
       </section>
-
+  <!-- guide-links:start -->
+        <nav class="guide-more" aria-label="App and guides">
+          <a href="../../docs/#private-networking">All guides</a>
+          <a href="https://github.com/mrjeeves/AllMyStuff/blob/main/docs/USING-ALLMYSTUFF.md#meshes">Choose which meshes a device joins <span aria-hidden="true">↗</span></a>
+          <a href="../devices/">Next · Devices →</a>
+        </nav>
+  <!-- guide-links:end -->
       <nav class="feature-related" aria-label="Related features">
         <h2 class="display-s">Related features</h2>
         <ul>

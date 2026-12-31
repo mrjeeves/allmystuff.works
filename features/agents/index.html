@@ -12,10 +12,11 @@
   <link rel="stylesheet" href="../../ds/cec/tokens/typography.css">
   <link rel="stylesheet" href="../../ds/cec/tokens/spacing.css">
   <link rel="stylesheet" href="../../ds/cec/tokens/base.css">
-  <link rel="stylesheet" href="../../assets/site.css?v=0.6.29">
-  <link rel="stylesheet" href="../../assets/agent-panel.css?v=0.6.29">
+  <link rel="stylesheet" href="../../assets/site.css?v=0.6.30">
+  <link rel="stylesheet" href="../../assets/agent-panel.css?v=0.6.30">
   <link rel="stylesheet" href="../../assets/feature.css">
-  <script src="../../assets/skill.js?v=0.6.29" defer></script>
+  <link rel="stylesheet" href="../../assets/guide-steps.css?v=0.6.30">
+  <script src="../../assets/skill.js?v=0.6.30" defer></script>
 </head>
 <body class="feature-page">
   <!-- site-header:start -->
@@ -43,21 +44,22 @@
   </header>
   <!-- site-header:end -->
 
-  <main class="feature-story">
+  <main class="feature-story steps-guide agents-guide">
     <div class="wrap">
       <header class="feature-hero">
         <a class="app-origin" href="../apps/#personal"><img width="34" height="34" src="../../assets/apps/icon-agents.webp" alt="">Home</a>
         <h1 class="display-xl">Agents</h1>
-        <p class="lede">Give your agent one request and let it find the right computer for each step.</p>
-  <!-- guide-links:start -->
-        <nav class="guide-more" aria-label="App and guides">
-          <a href="../../docs/#agents">All guides</a>
-          <a href="https://github.com/mrjeeves/AllMyStuff/blob/main/docs/USING-ALLMYSTUFF.md#agents">Set up the AllMyStuff skill <span aria-hidden="true">↗</span></a>
-          <a href="../apps/">Next · App Library →</a>
-          <a class="open-tool" href="../../app/#agents">Open in web app →</a>
-        </nav>
-  <!-- guide-links:end -->
+        <p class="lede">Give your agent one skill to work across your computers. It can check a server, move a file or build an app for your whole fleet.</p>
+        <a class="step-link" href="#agent-skill">Set up your agent ↓</a>
       </header>
+      <aside class="agent-route" aria-label="Example request and devices">
+        <p>“Find the latest video on my studio PC and copy it to this laptop.”</p>
+        <div>
+          <span><img src="../../assets/apps/icon-files.webp" width="40" height="40" alt="">Studio PC<small>Find the export</small></span>
+          <span><img src="../../assets/apps/icon-agents.webp" width="40" height="40" alt="">Your agent<small>Check with you</small></span>
+          <span><img src="../../assets/apps/icon-devices.webp" width="40" height="40" alt="">Laptop<small>Copy the file</small></span>
+        </div>
+      </aside>
   <!-- skill-panel:start -->
       <section class="agent-panel" id="agent-skill" aria-labelledby="agent-title">
         <div class="agent-intro">
@@ -70,7 +72,7 @@
           <a class="source-link" href="https://allmystuff.works/SKILL.md">Read SKILL.md <span aria-hidden="true">↗</span></a>
         </div>
         <div class="agent-steps">
-          <details class="more-ideas">
+          <details class="more-ideas" id="ask" open>
             <summary>Try an example request</summary>
             <div class="agent-example">
               <div class="example-heading">
@@ -83,9 +85,9 @@
                 <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to build a scorekeeper for our bowling nights. Give up to six players a name, a running total and an undo button. Make it fit my phone and preview a copy I can send to friends. Ask before installing or sending.">Scorekeeper</button>
                 <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to turn the studio timer on my Mac into a Home icon. Show me how Alex could use my live timer or connect a copy to another timer. Ask before installing, changing access or sending anything.">Studio timer</button>
               </div>
-              <blockquote id="first-request" tabindex="-1" aria-live="polite">Use the AllMyStuff skill to find the newest video in the Exports folder on my studio PC. Show me the filename, size and date. Ask before copying it to this laptop.</blockquote>
+              <blockquote id="feature-request" tabindex="-1" aria-live="polite">Use the AllMyStuff skill to find the newest video in the Exports folder on my studio PC. Show me the filename, size and date. Ask before copying it to this laptop.</blockquote>
               <div class="skill-actions">
-                <button class="copy-action" type="button" data-copy="first-request" hidden>Copy request</button>
+                <button class="copy-action" type="button" data-copy="feature-request" hidden>Copy request</button>
                 <a data-draft hidden>Open in Codex ↗</a>
               </div>
             </div>
@@ -126,54 +128,42 @@
         <span class="visually-hidden" id="copy-status" role="status"></span>
       </section>
   <!-- skill-panel:end -->
-      <aside class="skill-request" id="ask" aria-labelledby="skill-heading">
+      <section class="guide-split" aria-labelledby="start-title">
         <div>
-          <h2 id="skill-heading"><img src="../../assets/apps/icon-agents.webp" width="26" height="26" alt="">Try the AllMyStuff skill</h2>
-          <blockquote id="feature-request" aria-live="polite" tabindex="-1">Use the AllMyStuff skill to check my desktop connection. List my installed apps and show me which ones still need a service, folder or local program.</blockquote>
-          <p><a href="#agent-skill">Set up the skill</a> in your agent, then edit the request before sending.</p>
-        </div>
-        <div class="skill-actions">
-          <button type="button" data-copy="feature-request" hidden>Copy request</button>
-          <a data-draft hidden>Open in Codex ↗</a>
-        </div>
-        <span role="status"></span>
-      </aside>
-      <div class="workspace-guide">
-        <figure class="workspace-shot">
-          <a href="../../assets/features/workspaces/agents.webp" aria-label="View full-size Agents screenshot">
-            <img src="../../assets/features/workspaces/agents.webp" width="1620" height="1050" alt="The AllMyStuff skill setup prompt with guides for different agents." decoding="async">
-          </a>
-          <figcaption><span>The AllMyStuff skill setup prompt with guides for different agents.</span> <a href="../../assets/features/workspaces/agents.webp">View full-size sample <span aria-hidden="true">↗</span></a></figcaption>
-        </figure>
-        <section class="quick-start" aria-labelledby="start-title">
-          <h2 class="display-s" id="start-title">Get started</h2>
-          <ol>
-            <li>On your computer, open <strong>Home → Agents</strong> and choose <strong>Install skill</strong> for your agent or <strong>Copy setup prompt</strong>. Starting without the app? Use the <a class="inline-link" href="#agent-skill">setup prompt</a> first.</li>
-            <li>Reload skills or start a new session. Run your agent on a computer with AllMyStuff access. A cloud workspace may be unable to reach your devices.</li>
-            <li>Ask “Help me turn my dashboard into an AllMyStuff app. Check phone support and ask before sharing.” Your agent uses your existing permissions. A visible device can still require approval.</li>
+          <h2 class="display-s" id="start-title">Already have AllMyStuff?</h2>
+          <ol class="steps-list">
+            <li><h4>Open Home → Agents</h4><p>Choose your agent’s setup guide or select <strong>Copy setup prompt</strong>. The skill teaches your agent how to use the AllMyStuff tools on this computer.</p></li>
+            <li><h4>Start a new agent session</h4><p>Keep AllMyStuff open and unlocked. Run the agent on a computer with access to your fleet. A cloud workspace may be unable to reach it.</p></li>
+            <li><h4>Try a request</h4><p>Pick an <a class="inline-link" href="#ask">example above</a> and review it before sending. Your agent uses your existing access. Some actions need approval.</p></li>
           </ol>
-          <a class="detail-link" href="#ask">Copy a request <span aria-hidden="true">→</span></a>
-        </section>
-      </div>
-      <section aria-labelledby="uses-title">
-        <h2 class="display-s" id="uses-title">Give your agent a task it can verify</h2>
-        <p>With AllMyStuff open and unlocked, your agent can use <code>allmystuff apps</code> to package a game, test it on your computer, preview an invitation or check for updates from a friend’s library. <a class="inline-link" href="../apps/#ask">Try building an app or publishing a library</a>.</p>
-        <div class="feature-uses">
-          <div>
-            <h3>Prepare a desktop app</h3>
-            <p>“Set up Resolve with my project server and media drive. Check the mapped address and test a file before opening Resolve.”</p>
-          </div>
-          <div>
-            <h3>Connect a service</h3>
-            <p>“Open my studio dashboard on this laptop. Check that the dashboard can read its mapped drive and give me the working address.”</p>
-          </div>
-          <div>
-            <h3>Check for updates</h3>
-            <p>Use the setup prompt to compare your copy with the <a class="inline-link" href="https://allmystuff.works/SKILL.md">latest skill</a> and keep your edits. For offline use, the desktop installer and <a class="inline-link" href="https://github.com/mrjeeves/AllMyStuff/releases/download/v0.6.29/allmystuff-skill-0.6.29.zip">skill ZIP</a> include all eleven guides.</p>
-          </div>
         </div>
+        <figure class="workspace-shot">
+          <a href="../../assets/features/workspaces/agents.webp" aria-label="Enlarge screenshot">
+            <img src="../../assets/features/workspaces/agents.webp" width="1950" height="1275" alt="The AllMyStuff skill setup prompt with guides for different agents." decoding="async">
+          </a>
+          <figcaption><span>Home → Agents on desktop</span> <a href="../../assets/features/workspaces/agents.webp">View full size ↗</a></figcaption>
+        </figure>
       </section>
-
+      <section class="guide-more-info" aria-labelledby="uses-title">
+        <h2 class="display-s" id="uses-title">What else can I ask?</h2>
+        <details><summary>Build a tool for my fleet</summary>
+          <p>“Turn my studio dashboard into a Home icon. Check phone support and ask me before sharing.” <a class="inline-link" href="../apps/#ask">Try building an app →</a></p>
+        </details>
+        <details><summary>Set up a desktop program</summary>
+          <p>“Connect Resolve to my project server and media drive. Test a file before opening Resolve.” Both the program and the mapped drive need to be available on the computer you use.</p>
+        </details>
+        <details><summary>Update the skill or install it offline</summary>
+          <p>Ask your agent to compare its copy with <a class="inline-link" href="https://allmystuff.works/SKILL.md">the latest skill</a> and keep your edits. The desktop installer and <a class="inline-link" href="https://github.com/mrjeeves/AllMyStuff/releases/download/v0.6.30/allmystuff-skill-0.6.30.zip">skill ZIP</a> include all eleven guides.</p>
+        </details>
+      </section>
+  <!-- guide-links:start -->
+        <nav class="guide-more" aria-label="App and guides">
+          <a href="../../docs/#agents">All guides</a>
+          <a href="https://github.com/mrjeeves/AllMyStuff/blob/main/docs/USING-ALLMYSTUFF.md#agents">Set up the AllMyStuff skill <span aria-hidden="true">↗</span></a>
+          <a href="../apps/">Next · App Library →</a>
+          <a class="open-tool" href="../../app/#agents">Open in web app →</a>
+        </nav>
+  <!-- guide-links:end -->
       <nav class="feature-related" aria-label="Related features">
         <h2 class="display-s">Related features</h2>
         <ul>

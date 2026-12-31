@@ -171,16 +171,18 @@
         "name": "Security",
         "summary": "Choose who can open Security and how your fleet approves changes.",
         "next": "private-networking",
-        "keywords": "lock PIN recovery password",
+        "keywords": "lock Fleet PIN Owner PIN Manager PIN authenticator approvals recovery password",
         "task": "security",
-        "alt": "Security with the fleet PIN setup button and recent failed unlocks.",
+        "alt": "The three PINs in Security, with Fleet PIN active and the optional lock screen off.",
         "location": "Home"
       },
       "private-networking": {
         "name": "Networking",
         "summary": "Choose where your devices find each other, at home or away.",
         "next": "devices",
-        "keywords": "mesh networks venue discovery LAN Wi-Fi wifi"
+        "keywords": "mesh networks venue discovery LAN Wi-Fi wifi pairing add phone connect device QR",
+        "alt": "Settings → Networking with mesh and venue controls.",
+        "location": "Settings"
       },
       "privacy": {
         "name": "Privacy",

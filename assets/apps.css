@@ -58,6 +58,22 @@
 .shelf-heading { margin: 32px 0 16px; flex-wrap: wrap; gap: 12px; }
 .shelf-heading h2, .shelf h3 { font-size: 30px; line-height: 1.15; }
 .shelf-heading h2 { margin-right: auto; }
+.shelf-heading h2:focus:not(:focus-visible) { outline: none; }
+.shelf-heading .all-apps:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 24px;
+  background: #103739;
+  border: 1px solid #438783;
+  font-size: 16px;
+}
+.shelf-heading .all-apps:hover { background: #16474a; }
+@media (max-width: 600px) {
+  .shelf-heading .all-apps:not([hidden]) { margin-right: 50%; white-space: nowrap; }
+  .shelf-heading h2 { font-size: 25px; }
+}
 .shelf-heading span { color: var(--dim); }
 .shelf-heading span:empty { display: none; }
 .shelf { padding-block: 12px; }
