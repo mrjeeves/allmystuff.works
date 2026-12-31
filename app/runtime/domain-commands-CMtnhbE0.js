@@ -1,4 +1,4 @@
-import { as as A, at as l, au as B, av as P, t as T, aw as C, ax as M, ay as W, az as H, aA as Q, aB as V, aC as X, aD as Y, aE as G, aF as Z, aG as _ } from "./browser-app.svelte-CmNH5zX4.js";
+import { at as A, au as l, av as B, aw as H, t as P, ax as C, ay as M, az as T, aA as W, aB as Q, aC as V, aD as X, aE as Y, aF as G, aG as Z, aH as _ } from "./browser-app.svelte-XY_2ZYBp.js";
 const E = /* @__PURE__ */ new Map(), f = /* @__PURE__ */ new Map(), J = () => Date.now() + 6e5;
 async function ee(t, c, K) {
   const k = t.securityScope, m = () => {
@@ -33,8 +33,8 @@ async function ee(t, c, K) {
     const e = o.request ?? "", r = E.get(e);
     if (!r || !e.startsWith("domain-")) throw Error("Choose a current domain download.");
     const { offer: i, entry: a, prior: h } = r;
-    P(t, i.page.pin);
-    const F = h ? T(h, a) : a;
+    H(t, i.page.pin);
+    const F = h ? P(h, a) : a;
     t.planInstall(F, [], h);
     const L = {
       id: a.app.id,
@@ -61,7 +61,7 @@ async function ee(t, c, K) {
     const e = !!o["stop-checks"], r = t.installed.filter((a) => A(t, a)?.pin.url === w.url).map((a) => a.app.id), i = x({ site: w, keepInstalled: !0, keepUpdateChecks: !e, affected: r });
     return i || (await t.rememberSite(w, !0, e), { removed: w.url });
   }
-  const R = o.file ? await W(H.encode(o.file)) : void 0, U = R?.pin ?? w ?? (u && l(u.pin.url) === o.library ? u.pin : void 0);
+  const R = o.file ? await T(W.encode(o.file)) : void 0, U = R?.pin ?? w ?? (u && l(u.pin.url) === o.library ? u.pin : void 0);
   if (!o.url && !U) throw Error("Choose --url, --file or --library.");
   const S = M(o.url ?? U.url), d = await Q(t, S.url, U);
   if (m(), d.cachedAt && n !== "browse") throw Error("Reconnect and refresh the library.");

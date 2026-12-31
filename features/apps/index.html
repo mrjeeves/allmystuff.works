@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="../../ds/cec/tokens/typography.css">
   <link rel="stylesheet" href="../../ds/cec/tokens/spacing.css">
   <link rel="stylesheet" href="../../ds/cec/tokens/base.css">
-  <link rel="stylesheet" href="../../assets/site.css?v=0.6.26">
+  <link rel="stylesheet" href="../../assets/site.css?v=0.6.27">
   <link rel="stylesheet" href="../../assets/apps.css?v=catalog-2">
   <script src="../../assets/library-links.js" defer></script>
   <script src="../../assets/skill.js" defer></script>
@@ -324,7 +324,7 @@
           <details>
             <summary>Publish apps on my website</summary>
             <p>In <strong>Fleet libraries → Yours</strong>, choose <strong>Publish a library</strong> and select your Public originals. Add a category and cover if you like. Back up the private key separately. Upload the public files to your HTTPS site, with the signed library file last.</p>
-            <p>Use the same key and a higher revision to offer updates. Your agent can <a href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.26/skills/allmystuff/references/domain-libraries.md">build and check the catalog</a> before you publish.</p>
+            <p>Use the same key and a higher revision to offer updates. For large apps, upload the generated <code>.blocks.json</code> files and enable byte ranges on your server. That lets AMS skip unchanged parts of a download. Your agent can <a href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.27/skills/allmystuff/references/domain-libraries.md">build and check the catalog</a> before you publish.</p>
           </details>
           <h3>From a friend</h3>
           <p>Open <a href="../../app/#library">App Library</a> and choose a fleet under <strong>Fleet libraries</strong>. You’ll see apps from people you’re connected to. Search by name or pick a tag.</p>
@@ -334,6 +334,11 @@
             <div><dt>Private</dt><dd>These stay out of the listings. Ask your friend to send an app card in Chat.</dd></div>
           </dl>
           <p>Check the publisher and version, then choose <strong>Install</strong>. Watch progress on the button. When it’s ready, choose <strong>Open</strong> or <strong>Done</strong>. Your friend keeps their own saves and connections.</p>
+          <details>
+            <summary>Can I play offline?</summary>
+            <p>Open the game once on the device you’ll take with you. AMS keeps the installed files ready, so it can launch a self-contained game offline without unpacking it again. Online matches still need a connection.</p>
+            <p>If a large download stops, retry the same version within seven days to resume from the last saved part. You can check space and clear unused versions in <strong>App Library → App storage</strong>.</p>
+          </details>
           <details>
             <summary>Don’t see their fleet?</summary>
             <p>Keep AllMyStuff open and unlocked on both devices. Check your <a href="../private-networking/">connection</a> and ask your friend to list at least one public or requestable app. Refresh App Library.</p>
@@ -395,7 +400,7 @@
             <summary>Can I keep my multiplayer seat?</summary>
             <p>Use <strong>Take control</strong> while the game is running to keep your seat in a built-in drop-in room. If another player can’t confirm the move, retry from the first device.</p>
             <p>Already closing the game? In supported games, use <strong>Back</strong> to save. Open the same version on another fleet device within an hour and choose <strong>Rejoin room</strong> if a friend kept the room open. You’ll rejoin as a new player.</p>
-            <a href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.26/docs/GAMES.md#moving-a-game">How moving a game works ↗</a>
+            <a href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.27/docs/GAMES.md#moving-a-game">How moving a game works ↗</a>
           </details>
         </div>
         <figure class="handoff">
