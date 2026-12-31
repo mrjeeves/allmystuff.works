@@ -7,7 +7,7 @@ import { runInNewContext } from "node:vm";
 import { test } from "node:test";
 import {
   BrowserRouteSession, BrowserTls, browser_chat, browser_chat_channel, browser_chat_proof,
-  browser_fleet_commit, browser_fleet_network, browser_fleet_payload, browser_verify_fleet,
+  browser_fleet_network, browser_fleet_prepare, browser_verify_fleet,
   browser_chat_thread, browser_incoming_key, browser_profile, initSync, mesh_display_id,
 } from "../app/runtime/ams-browser-core.js";
 
@@ -120,7 +120,7 @@ function pair(t, server = bob) {
 test("browser UI, peer profile and website agree on the AMS release", async () => {
   const encoded = browser_profile(alice.id, "Browser", 1, Date.now(), JSON.stringify({capabilities: [], claimable: false}));
   const profile = JSON.parse(encoded);
-  assert.equal(profile.version, "0.6.27");
+  assert.equal(profile.version, "0.6.28");
   const history = JSON.parse(await readFile(new URL("../assets/releases.json", import.meta.url), "utf8"));
   assert.equal(history[0].version, profile.version, "publish the matching AMS release history");
   assert.equal(history.at(-1).version, "0.1.0");
@@ -150,7 +150,7 @@ test("browser UI, peer profile and website agree on the AMS release", async () =
   ]) {
     assert.ok(source.includes(`${asset}?build=${build}"`), `${asset} must load the advertised build`);
   }
-  const mesh = "v0.4.12";
+  const mesh = "v0.4.13";
   assert.ok(homepage.includes(`AllMyStuff v${profile.version} <span>MyOwnMesh ${mesh}</span>`));
   const layers = await readFile(new URL("../layers/index.html", import.meta.url), "utf8");
   assert.ok(layers.includes(`/blob/${mesh}/crates/myownmesh-protocol/src/hybrid.rs`));
@@ -185,16 +185,30 @@ test("the offline app includes the gallery and every example feed scene", async 
   }
 });
 
+// Use the same prepared WASM change and Web Crypto signatures as AMS fleet-signing.ts.
+async function signFleetChange(key, change) {
+  if (!change) return undefined;
+  const sign = async (payload) =>
+    new Uint8Array(await crypto.subtle.sign("Ed25519", key, payload));
+  let signatures;
+  try {
+    const witness = change.witness_payload();
+    signatures = await Promise.all([sign(change.payload()), witness ? sign(witness) : new Uint8Array()]);
+  } catch (error) {
+    change.free();
+    throw error;
+  }
+  return change.commit(...signatures);
+}
+
 async function signedFleet() {
   const key = await crypto.subtle.importKey("pkcs8", alice.pkcs8, "Ed25519", false, ["sign"]);
   const secret = "ab".repeat(32);
   const network = browser_fleet_network(secret);
   let at = 100;
   const change = async (previous, action, target = "", now = at++) => {
-    const payload = browser_fleet_payload(network, action, target);
-    const signature = new Uint8Array(await crypto.subtle.sign("Ed25519", key, payload));
-    const result = browser_fleet_commit(network, alice.id, previous && JSON.stringify(previous),
-      action, target, now, signature);
+    const result = await signFleetChange(key, browser_fleet_prepare(network, alice.id,
+      previous && JSON.stringify(previous), action, target, now));
     assert.ok(result, "Could not sign " + action);
     return JSON.parse(result).proof;
   };
@@ -203,6 +217,35 @@ async function signedFleet() {
   const second = await change(first, "admit", other.id);
   return { secret, network, first, second, change };
 }
+
+test("an unseen removal wins until an explicit re-admission, including after a legacy echo", async () => {
+  const { network, first, change } = await signedFleet();
+  const removed = await change(first, "remove", bob.id, 110);
+  const stale = await change({ ...first, member_log: [] }, "admit", bob.id, 130);
+  const merge = (a, b) => JSON.parse(browser_verify_fleet(network, alice.id, JSON.stringify(a), JSON.stringify(b)));
+  const joined = merge(stale, removed);
+  assert.deepEqual(joined, merge(removed, stale));
+  assert.deepEqual(joined.removed, [bob.id]);
+  const readmitted = await change(joined.proof, "admit", bob.id, 140);
+  const legacy = structuredClone(removed);
+  for (const item of legacy.member_log) delete item.witness;
+  assert.deepEqual(merge(readmitted, legacy).proof, readmitted);
+  assert.equal(merge(legacy, readmitted).roles[bob.id], "member");
+});
+
+test("stored and incoming member records need a valid witness when supplied", async () => {
+  const { first, network } = await signedFleet();
+  const bad = structuredClone(first);
+  bad.member_log[0].at += 1;
+  const verify = (a, b) => JSON.parse(browser_verify_fleet(network, alice.id, JSON.stringify(a), JSON.stringify(b)));
+  assert.deepEqual(verify(bad, bad).proof.member_log, []);
+  assert.deepEqual(verify(bad, first).proof, first);
+  assert.deepEqual(verify(first, bad).proof, first);
+  const future = structuredClone(first);
+  delete future.member_log[0].witness;
+  future.member_log[0].at = Math.floor(Date.now() / 1000) + 3600;
+  assert.deepEqual(verify(future, first).proof, first);
+});
 
 test("an immediate removal and re-admission converge across stale fleet snapshots", async () => {
   const { network, first, change } = await signedFleet();
