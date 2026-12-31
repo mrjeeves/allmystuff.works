@@ -169,6 +169,11 @@ def navigation_updates(ams: Path | None = None) -> dict[Path, str]:
             home = (ROOT / "index.html").read_text(encoding="utf-8")
             panel = home[home.index('      <section class="agent-panel"'):]
             panel = panel[:panel.index("</section>") + len("</section>")]
+            # Use the shared examples as the guide's prompt instead of asking
+            # visitors to choose between two separate sets of instructions.
+            panel = panel.replace("first-request", "feature-request").replace(
+                '<details class="more-ideas">', '<details class="more-ideas" id="ask" open>'
+            )
             updated = replace_block(updated, "skill-panel", panel, relative_page)
         if route == "docs/":
             updated = replace_block(updated, "guide-directory", guides.directory(links), relative_page)

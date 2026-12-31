@@ -54,7 +54,7 @@ function pair(t, server = bob) {
 test("browser UI, peer profile and website agree on the AMS release", async () => {
   const encoded = browser_profile(alice.id, "Browser", 1, Date.now(), JSON.stringify({capabilities: [], claimable: false}));
   const profile = JSON.parse(encoded);
-  assert.equal(profile.version, "0.6.29");
+  assert.equal(profile.version, "0.6.30");
   const history = JSON.parse(await readFile(new URL("../assets/releases.json", import.meta.url), "utf8"));
   assert.equal(history[0].version, profile.version, "publish the matching AMS release history");
   assert.equal(history.at(-1).version, "0.1.0");
@@ -690,6 +690,36 @@ test("camera and screen offers use different routes and reassemble channel frame
 });
 
 const sitePage = async path => (await readFile(new URL("../" + path + "index.html", import.meta.url), "utf8")).replaceAll("&amp;", "&");
+
+test("Pairing and PIN guides provide distinct labeled paths with matching instructions", async () => {
+  const css = await readFile(new URL("../assets/guide-steps.css", import.meta.url), "utf8");
+  for (const [path, paths] of [
+    ["private-networking", ["phone", "pc"]],
+    ["security", ["fleet", "owner", "manager"]],
+  ]) {
+    const page = await sitePage("features/" + path + "/");
+    const choices = [...page.matchAll(/<input type="radio" name="([^"]+)" value="([^"]+)" aria-controls="([^"]+)"( checked)?>/g)];
+    assert.deepEqual(choices.map(m => m[2]), paths);
+    assert.equal(new Set(choices.map(m => m[1])).size, 1);
+    assert.deepEqual(choices.filter(m => m[4]).map(m => m[2]), [paths[0]]);
+    for (const [, , choice, target] of choices) {
+      assert.ok(page.includes('id="' + target + '"'));
+      assert.ok(css.includes("." + choice + ":has(input:not(:checked)) ~ #" + target));
+    }
+  }
+});
+
+test("The Agents guide uses the same requests as Home and Apps has a return link", async () => {
+  const agents = await sitePage("features/agents/");
+  const home = await sitePage("");
+  const panel = html => html.split('id="agent-skill"')[1].split("</section>")[0];
+  const examples = html => [...panel(html).matchAll(/data-request="([^"]+)"/g)].map(m => m[1]);
+  assert.ok(examples(agents).length > 0);
+  assert.deepEqual(examples(agents), examples(home));
+  assert.equal((agents.match(/id="feature-request"/g) || []).length, 1);
+  assert.ok(panel(agents).includes('data-copy="feature-request"'));
+  assert.match(await sitePage("features/apps/"), /class="all-apps" href="#browse"[^>]*>← All Apps<\/a>/);
+});
 
 test("Sunwake uses the Domain Library, with browser access by explicit choice only", async () => {
   const root = "https://allmystuff.works/libraries/featured.amslib";

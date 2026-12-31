@@ -18,10 +18,10 @@
   <link rel="stylesheet" href="../../ds/cec/tokens/typography.css">
   <link rel="stylesheet" href="../../ds/cec/tokens/spacing.css">
   <link rel="stylesheet" href="../../ds/cec/tokens/base.css">
-  <link rel="stylesheet" href="../../assets/site.css?v=0.6.29">
-  <link rel="stylesheet" href="../../assets/apps.css?v=0.6.29">
-  <script src="../../assets/skill.js?v=0.6.29" defer></script>
-  <script src="../../assets/apps.js?v=0.6.29" defer></script>
+  <link rel="stylesheet" href="../../assets/site.css?v=0.6.30">
+  <link rel="stylesheet" href="../../assets/apps.css?v=0.6.30">
+  <script src="../../assets/skill.js?v=0.6.30" defer></script>
+  <script src="../../assets/apps.js?v=0.6.30" defer></script>
 </head>
 <body class="feature-page">
   <!-- site-header:start -->
@@ -64,9 +64,8 @@
           <nav aria-label="Preview actions"><a class="read-guide">Read guide →</a><a class="ask-guide">Ask your agent →</a><a class="open-task"></a></nav>
         </dialog>
         <div class="shelf-heading" id="all">
-          <h2>Explore by task</h2>
-          <a href="#all" hidden>See all apps →</a>
-          <a href="#browse" hidden>← All tasks</a>
+          <a class="all-apps" href="#browse" hidden>← All Apps</a>
+          <h2 tabindex="-1">Explore by task</h2>
           <span role="status"></span>
         </div>
   <!-- app-catalog:start -->
@@ -196,13 +195,13 @@
         <section id="yours" class="shelf">
           <h3><span>Yours, not ours</span></h3>
           <ul>
-            <li data-keywords="Security security Yours, not ours lock PIN recovery password Set a fleet PIN and save a recovery file Choose who can open Security and how your fleet approves changes." data-preview="../../assets/features/workspaces/security.webp" data-alt="Security with the fleet PIN setup button and recent failed unlocks." data-location="Home">
+            <li data-keywords="Security security Yours, not ours lock Fleet PIN Owner PIN Manager PIN authenticator approvals recovery password Set a fleet PIN and save a recovery file Choose who can open Security and how your fleet approves changes." data-preview="../../assets/features/workspaces/security.webp" data-alt="The three PINs in Security, with Fleet PIN active and the optional lock screen off." data-location="Home">
               <a href="../../features/security/">
                 <img src="../../assets/apps/icon-security.webp" width="54" height="54" alt="">
                 <span><strong>Security</strong><small>Choose who can open Security and how your fleet approves changes.</small></span>
               </a>
             </li>
-            <li data-keywords="Networking private-networking Yours, not ours mesh networks venue discovery LAN Wi-Fi wifi Choose which meshes a device joins Choose where your devices find each other, at home or away.">
+            <li data-keywords="Networking private-networking Yours, not ours mesh networks venue discovery LAN Wi-Fi wifi pairing add phone connect device QR Choose which meshes a device joins Choose where your devices find each other, at home or away." data-preview="../../assets/features/workspaces/private-networking.webp" data-alt="Settings → Networking with mesh and venue controls." data-location="Settings">
               <a href="../../features/private-networking/">
                 <img src="../../assets/apps/icon-network.svg" width="54" height="54" alt="">
                 <span><strong>Networking</strong><small>Choose where your devices find each other, at home or away.</small></span>
@@ -320,7 +319,7 @@
           <details>
             <summary>Publish apps on my website</summary>
             <p>In <strong>Fleet libraries → Yours</strong>, choose <strong>Publish a library</strong> and select your Public originals. Add a category and cover if you like. Back up the private key separately. Upload the public files to your HTTPS site, with the signed library file last.</p>
-            <p>Use the same key and a higher revision to offer updates. For large apps, upload the generated <code>.blocks.json</code> files and enable byte ranges on your server. That lets AMS skip unchanged parts of a download. Your agent can <a href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.29/skills/allmystuff/references/domain-libraries.md">build and check the catalog</a> before you publish.</p>
+            <p>Use the same key and a higher revision to offer updates. For large apps, upload the generated <code>.blocks.json</code> files and enable byte ranges on your server. That lets AMS skip unchanged parts of a download. Your agent can <a href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.30/skills/allmystuff/references/domain-libraries.md">build and check the catalog</a> before you publish.</p>
           </details>
           <h3>From a friend</h3>
           <p>Open <strong>App Library</strong> and choose a fleet under <strong>Fleet libraries</strong>. You’ll see apps from people you’re connected to. Search by name or pick a tag.</p>
@@ -392,7 +391,7 @@
             <summary>Can I keep my multiplayer seat?</summary>
             <p>Use <strong>Take control</strong> while the game is running to keep your seat in a built-in drop-in room. If another player can’t confirm the move, retry from the first device.</p>
             <p>Already closing the game? In supported games, use <strong>Back</strong> to save. Open the same version on another fleet device within an hour and choose <strong>Rejoin room</strong> if a friend kept the room open. You’ll rejoin as a new player.</p>
-            <a href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.29/docs/GAMES.md#moving-a-game">How moving a game works ↗</a>
+            <a href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.30/docs/GAMES.md#moving-a-game">How moving a game works ↗</a>
           </details>
         </div>
         <figure class="handoff">

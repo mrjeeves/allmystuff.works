@@ -6,7 +6,6 @@ const categories = catalog.querySelector(".categories");
 const shelves = [...catalog.querySelectorAll(".shelf")];
 const heading = catalog.querySelector(".shelf-heading");
 const reset = heading.querySelector('[href="#browse"]');
-const all = heading.querySelector('[href="#all"]');
 const results = heading.querySelector("[role=status]");
 const topics = document.querySelector(".topics");
 const guide = document.querySelector(".chapters");
@@ -21,7 +20,6 @@ function browse() {
   const selected = shelves.find(shelf => location.hash === "#" + shelf.id);
   const overview = !terms.length && !selected && location.hash !== "#all";
   categories.hidden = !overview;
-  all.hidden = true;
   guide.hidden = !overview;
   reset.hidden = overview;
   let count = 0;
@@ -99,6 +97,7 @@ function showTopic() {
 
   if (shelves.includes(target) || location.hash === "#all" || target === catalog) {
     window.scrollTo({ top: 0, behavior: "instant" });
+    if (document.activeElement !== search) heading.querySelector("h2").focus({ preventScroll: true });
     return;
   }
   if (!current.contains(target)) return;
@@ -111,4 +110,11 @@ function showTopic() {
 
 showTopic();
 window.addEventListener("hashchange", showTopic);
-window.addEventListener("pageshow", browse);
+// On a direct link the browser can scroll to the shelf after the script runs.
+// Keep the return link visible, including when a font finishes loading late.
+window.addEventListener("pageshow", event => {
+  browse();
+  if (!event.persisted && catalog.classList.contains("single-shelf")) {
+    requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  }
+});

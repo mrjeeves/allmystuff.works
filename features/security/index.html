@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Security · AllMyStuff</title>
-  <meta name="description" content="Protect Security with a Fleet PIN, choose whether to lock idle windows and review fleet changes with an Owner PIN.">
+  <meta name="description" content="See how the Fleet PIN, Owner PIN and Manager PIN protect different parts of your fleet. Set up recovery and choose which changes need approval.">
   <link rel="canonical" href="https://allmystuff.works/features/security/">
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
   <link rel="stylesheet" href="../../ds/cec/tokens/fonts.css">
@@ -12,9 +12,10 @@
   <link rel="stylesheet" href="../../ds/cec/tokens/typography.css">
   <link rel="stylesheet" href="../../ds/cec/tokens/spacing.css">
   <link rel="stylesheet" href="../../ds/cec/tokens/base.css">
-  <link rel="stylesheet" href="../../assets/site.css?v=0.6.29">
+  <link rel="stylesheet" href="../../assets/site.css?v=0.6.30">
   <link rel="stylesheet" href="../../assets/feature.css">
-  <script src="../../assets/skill.js?v=0.6.29" defer></script>
+  <link rel="stylesheet" href="../../assets/guide-steps.css?v=0.6.30">
+  <script src="../../assets/skill.js?v=0.6.30" defer></script>
 </head>
 <body class="feature-page">
   <!-- site-header:start -->
@@ -42,25 +43,17 @@
   </header>
   <!-- site-header:end -->
 
-  <main class="feature-story">
+  <main class="feature-story steps-guide security-guide">
     <div class="wrap">
       <header class="feature-hero">
         <a class="app-origin" href="../apps/#yours"><img width="34" height="34" src="../../assets/apps/icon-security.webp" alt="">Home</a>
         <h1 class="display-xl">Security</h1>
-        <p class="lede">Choose who can open Security and how your fleet approves changes.</p>
-  <!-- guide-links:start -->
-        <nav class="guide-more" aria-label="App and guides">
-          <a href="../../docs/#security">All guides</a>
-          <a href="https://github.com/mrjeeves/AllMyStuff/blob/main/docs/HOME.md#security">Set a fleet PIN and save a recovery file <span aria-hidden="true">↗</span></a>
-          <a href="../private-networking/">Next · Networking →</a>
-          <a class="open-tool" href="../../app/#security">Open in web app →</a>
-        </nav>
-  <!-- guide-links:end -->
+        <p class="lede">Protect what people can see, keep control of who joins and delegate specific changes to managers.</p>
       </header>
       <aside class="skill-request" id="ask" aria-labelledby="skill-heading">
         <div>
           <h2 id="skill-heading"><img src="../../assets/apps/icon-agents.webp" width="26" height="26" alt="">Try the AllMyStuff skill</h2>
-          <blockquote id="feature-request" aria-live="polite" tabindex="-1">Use the AllMyStuff skill to walk me through reviewing the fleet PIN timer and failed unlock reports. Leave my PIN and recovery file private. Don’t change any settings.</blockquote>
+          <blockquote id="feature-request" aria-live="polite" tabindex="-1">Use the AllMyStuff skill to help me check what my Fleet PIN protects, which devices are owners and what managers can approve. Keep PINs and recovery files private. Leave all settings unchanged.</blockquote>
           <p><a href="../../#agent-skill">Set up the skill</a> in your agent, then edit the request before sending.</p>
         </div>
         <div class="skill-actions">
@@ -69,41 +62,104 @@
         </div>
         <span role="status"></span>
       </aside>
-      <div class="workspace-guide">
-        <figure class="workspace-shot">
-          <a href="../../assets/features/workspaces/security.webp" aria-label="View full-size Security screenshot">
-            <img src="../../assets/features/workspaces/security.webp" width="1620" height="1050" alt="Security with the fleet PIN setup button and recent failed unlocks." decoding="async">
-          </a>
-          <figcaption><span>Security with the fleet PIN setup button and recent failed unlocks.</span> <a href="../../assets/features/workspaces/security.webp">View full-size sample <span aria-hidden="true">↗</span></a></figcaption>
-        </figure>
-        <section class="quick-start" aria-labelledby="start-title">
-          <h2 class="display-s" id="start-title">Set a Fleet PIN</h2>
-          <ol>
-            <li>As an owner or manager, open <strong>Security → Fleet PIN</strong>. Choose 4 to 12 digits and enter them twice.</li>
-            <li>Download the recovery file and select your saved copy to confirm it. Keep it somewhere private. Anyone with the file can unlock AllMyStuff.</li>
-            <li>The PIN now protects Security and access to the fleet key. Turn on <strong>Use the AMS lock screen</strong> if you also want idle windows to lock.</li>
+      <section class="pick-guide" aria-labelledby="start-title">
+        <h2 class="display-s" id="start-title">Three PINs, three different jobs</h2>
+        <p>Start with a Fleet PIN. Add an Owner PIN for approvals. Register a Manager PIN only when you want to delegate.</p>
+        <fieldset>
+          <legend>Choose a PIN to see what it protects</legend>
+          <label class="guide-option fleet">
+            <input type="radio" name="pin" value="fleet" aria-controls="fleet-steps" checked>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5zM8.5 11.5l2.5 2.5 4.5-5"/></svg>
+            <span><strong>Fleet PIN</strong><small>Protect Security across your fleet</small></span>
+          </label>
+          <label class="guide-option owner">
+            <input type="radio" name="pin" value="owner" aria-controls="owner-steps">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 6 5 5 5-8 5 8 5-5-3 11H5zM6 21h12"/></svg>
+            <span><strong>Owner PIN</strong><small>Control membership and approvals</small></span>
+          </label>
+          <label class="guide-option manager">
+            <input type="radio" name="pin" value="manager" aria-controls="manager-steps">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="5" r=".85"/><circle cx="12" cy="5" r=".85"/><circle cx="19" cy="5" r=".85"/><circle cx="5" cy="12" r=".85"/><circle cx="12" cy="12" r=".85"/><circle cx="19" cy="12" r=".85"/><circle cx="5" cy="19" r=".85"/><circle cx="12" cy="19" r=".85"/><circle cx="19" cy="19" r=".85"/></svg>
+            <span><strong>Manager PIN</strong><small>Confirm specific actions on one device</small></span>
+          </label>
+          <article class="flow" id="fleet-steps">
+            <h3>Fleet PIN · shared across your fleet</h3>
+            <p>Opening Security, reading failed unlock reports, changing Fleet PIN settings and revealing or copying the fleet key require your PIN. These protections stay on even when the lock screen is off.</p>
+          <ol class="steps-list">
+            <li><h4>Set the PIN</h4><p>As an owner or manager, open <strong>Security → Fleet PIN</strong>. Enter 4 to 12 digits twice. Choose <strong>Continue to recovery file</strong>.</p></li>
+            <li><h4>Save your recovery file</h4><p>Select <strong>Save file &amp; activate PIN</strong> and pick a private location. If your browser downloads the file, select the saved copy to finish.</p></li>
+            <li><h4>Check for PIN active</h4><p>Once AMS verifies the file, look for <strong>PIN active</strong>. Anyone with the recovery file can unlock AMS. Keep it private.</p></li>
           </ol>
-          <a class="detail-link" href="#ask">Ask your agent →</a>
-        </section>
-      </div>
-      <section aria-labelledby="uses-title">
-        <h2 class="display-s" id="uses-title">What happens after setup</h2>
-        <div class="feature-uses">
-          <div><h3>Choose when to lock</h3><p>In Security, set a delay if you use the lock screen. Existing PINs keep their lock screen enabled. For recovery, select the matching backup in <strong>Settings → Apps → Security</strong>.</p></div>
-          <div><h3>Review an alert</h3><p>Open Notifications to see whether a PIN check failed during unlock or while changing settings. Use <strong>Show all</strong> to review individual attempts. The fleet keeps the last 16 reports per device. Offline reports arrive when the device reconnects.</p></div>
-          <div><h3>Choose what to capture</h3><p>Screen and camera stills are optional. With everyone’s consent, approve sources on that device in Security or its settings. Approved sources stay live until you stop them or close that window. A failed unlock can share small previews with the fleet. Larger stills stay local.</p></div>
-        </div>
+        <details><summary>Optional · Lock idle windows too</summary>
+          <p>Turn on <strong>Use the AMS lock screen</strong> and choose a delay. Enter your current PIN and choose <strong>Save settings</strong>. Check the saved delay under <strong>Optional lock screen</strong>.</p><p>Entering the PIN in one locked window unlocks the others on that device. Closing the last tab locks the web app. Background services keep running, so use your device’s own screen lock too.</p>
+        </details>
+          </article>
+          <article class="flow" id="owner-steps">
+            <h3>Owner PIN · shared by enrolled owners</h3>
+            <p>Unlock Fleet Authenticator to approve or decline changes. Once set, the Owner PIN protects ownership changes, enrollment of owner keys, approval rules and the Owner PIN itself.</p>
+          <ol class="steps-list">
+            <li><h4>Set up the first owner</h4><p>Update every device. On an owner device, choose <strong>Security → Owner PIN → Set Owner PIN</strong>. Choose 6 to 16 digits different from your Fleet PIN.</p></li>
+            <li><h4>Verify a separate backup</h4><p>Save and verify the Owner PIN recovery file. The first owner device becomes an authenticator. Enroll a second owner while the first is online.</p></li>
+            <li><h4>Choose what needs approval</h4><p>Open <strong>Roster approvals</strong>. Choose how to handle adding or removing members and changing managers. Review the action and both devices in <strong>Pending changes</strong>.</p></li>
+          </ol>
+        <details><summary>When do I need a code or a passkey?</summary>
+          <p>For a code request, unlock an enrolled authenticator and choose <strong>Show code</strong>. Each six-digit code works once for up to 30 seconds. Keep both devices online.</p><p>A supported passkey can unlock Fleet Authenticator on that owner device. Enrolling owners, changing the rules or changing the PIN still requires the Owner PIN.</p>
+        </details>
+          </article>
+          <article class="flow" id="manager-steps">
+            <h3>Manager PIN · one per registered device</h3>
+            <p>Off by default. A manager can confirm only the actions an owner has delegated. A Manager PIN can never approve ownership or security changes.</p>
+          <ol class="steps-list">
+            <li><h4>An owner chooses the actions</h4><p>After setting an Owner PIN, use <strong>Roster approvals</strong> to select which changes can use a Manager PIN.</p></li>
+            <li><h4>The manager registers</h4><p>On the manager device, choose <strong>Security → Manager PIN → Register Manager PIN</strong>. Set a personal PIN for this device.</p></li>
+            <li><h4>An owner approves once</h4><p>Check the device in <strong>Pending changes</strong>. After approval, the manager enters their PIN for every eligible action, even if the owner is offline.</p></li>
+          </ol>
+        <details><summary>What if a manager forgets their PIN?</summary>
+          <p>An owner revokes the device under <strong>Registered managers</strong>. The manager can then register a new PIN. Revoke the registration before removing a manager or changing their role.</p>
+        </details>
+          </article>
+        </fieldset>
       </section>
-
-      <h2 class="display-s">Approve fleet changes</h2>
-      <p>Update every device first. On an owner device, open <strong>Security → Owner PIN</strong>. Save and verify its separate recovery file. Open Fleet Authenticator to review requests. A supported passkey can unlock it here. Security changes still need your Owner PIN.</p>
-      <p>Choose which actions an enrolled manager can approve with a Manager PIN. Limited devices can use explicit shares and grants without receiving automatic control of the fleet. <a class="inline-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.29/docs/HOME.md#fleet-authenticator">Review approvals and recovery →</a></p>
-
-      <h2 class="display-s">Private alerts while your browser is closed</h2>
-      <p>In the web app, allow notifications and open <strong>Settings → Notifications → Security alerts while closed</strong>. Select one computer from your own fleet and choose <strong>Enable security alerts</strong>. Keep its desktop app running. Both devices need 0.6.19 or later.</p>
-      <p>Private alerts are off by default. If you turn them on, a notification asks you to check Security in AllMyStuff. Unlock the app to see the details. <a class="inline-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.29/docs/MESSAGES.md#security-alerts-for-a-closed-browser">How private alerts work</a></p>
-
-      <p class="lede">Enter the PIN in one window to unlock the others on that device. The web app asks again after you close the last tab. The PIN protects the view in AllMyStuff. Background services keep running, so use your device’s screen lock too.</p>
+      <section class="guide-split" aria-labelledby="uses-title">
+        <div>
+          <h2 class="display-s" id="uses-title">Read your protection at a glance</h2>
+          <p>Here the <strong>Fleet PIN is active</strong> and idle locking is off. People can keep using other apps while Security stays protected.</p>
+          <p>The owner has yet to enable approvals, so Manager PIN registration is off. Owners choose which changes to delegate after setting up Fleet Authenticator.</p>
+          <a class="detail-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.30/docs/HOME.md#fleet-authenticator">Review approvals and recovery ↗</a>
+        </div>
+        <figure class="workspace-shot">
+          <a href="../../assets/features/workspaces/security.webp" aria-label="Enlarge screenshot">
+            <img src="../../assets/features/workspaces/security.webp" width="1470" height="1464" alt="The three PINs in Security, with Fleet PIN active and the optional lock screen off." decoding="async">
+          </a>
+          <figcaption><span>Security on an example owner device</span> <a href="../../assets/features/workspaces/security.webp">View full size ↗</a></figcaption>
+        </figure>
+      </section>
+      <section class="guide-more-info" aria-labelledby="security-help">
+        <h2 class="display-s" id="security-help">Recovery and alerts</h2>
+        <details><summary>Which backup can I use?</summary>
+          <p>In <strong>Settings → Apps → Security</strong> choose the matching Fleet PIN or Owner PIN file. Set a replacement PIN and verify the new backup. An Owner PIN file works only on an enrolled owner device that still has its key. Keep a second owner enrolled.</p>
+        </details>
+        <details><summary>Review failed unlocks and owner activity</summary>
+          <p>Open Notifications to see whether a PIN check failed during unlock or while changing settings. Choose <strong>Show all</strong> for individual attempts. Each device keeps its last 16 reports. Offline reports arrive when it reconnects.</p><p>Owners can choose alerts under <strong>Security → Security activity</strong>. Review pending approvals in Fleet Authenticator.</p>
+        </details>
+        <details><summary>Choose whether to include images</summary>
+          <p>Screen and camera stills are optional. With everyone’s consent, approve sources on that device in Security or its settings. Sources stay live until you stop them or close the window. A failed unlock can share small previews with the fleet. Larger stills stay local.</p>
+        </details>
+        <details><summary>Get private alerts while the browser is closed</summary>
+          <p>Allow notifications in the web app, then open <strong>Settings → Notifications → Security alerts while closed</strong>. Choose a computer in your fleet and select <strong>Enable security alerts</strong>. Keep its desktop app running. Both devices need 0.6.19 or later.</p><p>This is off by default. The alert asks you to open Security to see the details. <a class="inline-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.30/docs/MESSAGES.md#security-alerts-for-a-closed-browser">How private alerts work ↗</a></p>
+        </details>
+        <details><summary>What can a Limited device do?</summary>
+          <p>A Limited device can receive help and use explicit shares or grants. It gets no automatic control over other fleet devices.</p>
+        </details>
+      </section>
+  <!-- guide-links:start -->
+        <nav class="guide-more" aria-label="App and guides">
+          <a href="../../docs/#security">All guides</a>
+          <a href="https://github.com/mrjeeves/AllMyStuff/blob/main/docs/HOME.md#security">Set a fleet PIN and save a recovery file <span aria-hidden="true">↗</span></a>
+          <a href="../private-networking/">Next · Networking →</a>
+          <a class="open-tool" href="../../app/#security">Open in web app →</a>
+        </nav>
+  <!-- guide-links:end -->
       <nav class="feature-related" aria-label="Related features">
         <h2 class="display-s">Related features</h2>
         <ul>
