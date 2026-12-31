@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AllMyStuff · Your devices, files and apps in one place</title>
-  <meta name="description" content="Control your computer from your phone, open files from home and build apps with your agent. Share a copy with a friend or invite them to play in Chat.">
+  <title>AllMyStuff · Your devices. One Home.</title>
+  <meta name="description" content="Give your agent one request across your computers. Add an app to Home once and find it on your phone, your PC and the next device you connect.">
   <meta name="theme-color" content="#0a0914">
   <link rel="canonical" href="https://allmystuff.works/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="AllMyStuff · Your devices, files and apps in one place">
-  <meta property="og:description" content="Control your computer from your phone, open files from home and build apps with your agent. Share a copy with a friend or invite them to play in Chat.">
+  <meta property="og:title" content="AllMyStuff · Your devices. One Home.">
+  <meta property="og:description" content="Give your agent one request across your computers. Add an app to Home once and find it on your phone, your PC and the next device you connect.">
   <meta property="og:url" content="https://allmystuff.works/">
   <meta property="og:image" content="https://allmystuff.works/og.png">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -20,12 +20,11 @@
   <link rel="stylesheet" href="ds/cec/tokens/typography.css">
   <link rel="stylesheet" href="ds/cec/tokens/spacing.css">
   <link rel="stylesheet" href="ds/cec/tokens/base.css">
-  <link rel="stylesheet" href="assets/site.css">
-  <link rel="stylesheet" href="assets/home.css?v=0.6.28">
-  <script src="assets/library-links.js" defer></script>
-  <script src="assets/sunwake.js" defer></script>
-  <script src="assets/home.js?v=0.6.28" defer></script>
-  <script src="assets/skill.js?v=0.6.28" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=0.6.29">
+  <link rel="stylesheet" href="assets/agent-panel.css?v=0.6.29">
+  <link rel="stylesheet" href="assets/home.css?v=0.6.29">
+  <script src="assets/home.js?v=0.6.29" defer></script>
+  <script src="assets/skill.js?v=0.6.29" defer></script>
 </head>
 <body id="top">
   <!-- site-header:start -->
@@ -37,13 +36,13 @@
       </a>
       <div class="site-links">
         <a href="features/apps/">Apps</a>
+        <a href="features/agents/">Agents</a>
         <a href="layers/">How it works</a>
         <a href="download/">Download</a>
-        <a href="#agent-skill">Agent skill</a>
         <a href="docs/">Docs</a>
         <a href="faq/">FAQ</a>
       </div>
-      <a class="btn btn-ghost btn-sm nav-install" href="app/">Open app <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost btn-sm nav-install" href="download/">Get AMS <span aria-hidden="true">↓</span></a>
     </nav>
   </header>
   <!-- site-header:end -->
@@ -54,24 +53,23 @@
         <div class="showcase">
           <header class="intro">
             <a class="platforms" href="changelog/">
-              <span>Free and open source</span> <span>New in v0.6.28 <span aria-hidden="true">→</span></span>
+              <span>Free and open source</span> <span>New in v0.6.29 <span aria-hidden="true">→</span></span>
             </a>
             <h1 id="hero-title">Your devices.<br><em>One Home.</em></h1>
-            <p>Control your computer from your phone. Grab a file you left at home. <a class="home-skill" href="#make-apps">Build an app with your agent</a> and send it to a friend in Chat.</p>
-            <div class="launchers">
-              <a class="launch primary" href="app/">Open web app <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
-              <a class="launch secondary" id="download" href="download/"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11M6 9l4 4 4-4M3 13.5V17h14v-3.5"/></svg><span class="get">Get desktop app</span><span class="short">Desktop app</span></a>
-            </div>
-            <p class="home-tip">Add the web app to your Home Screen. <a href="faq/#add-phone">Pair a computer →</a></p>
-            <div class="handoff">
-              <a href="app/" aria-label="Open the AllMyStuff web app">
-                <img src="assets/open-on-phone.svg" width="111" height="111" alt="QR code for https://allmystuff.works/app/">
-              </a>
-              <div>
-                <strong>Scan to open the web app</strong>
-                <p>To pair your phone, open <a href="faq/#add-phone">Add device</a> on your computer for a private QR code.</p>
-              </div>
-            </div>
+            <p>Soon you’ll just tell your computers what you want. AllMyStuff connects them, so the one you ask can use them all.</p>
+  <!-- start-choices:start -->
+          <div class="device-choices" role="group" aria-label="Get AllMyStuff">
+            <a class="computer" href="download/">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>
+              <span><strong>Desktop or laptop</strong><small>Download AMS ↓</small></span>
+            </a>
+            <a class="mobile" href="app/">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10.5 19h3"/></svg>
+              <span><strong>Phone or tablet</strong><small>Open web app →</small></span>
+            </a>
+          </div>
+  <!-- start-choices:end -->
+            <p class="home-tip"><a href="#agent-skill">Give your agent the skill →</a></p>
           </header>
 
           <div class="showcase-art">
@@ -138,33 +136,138 @@
       <img alt="">
     </dialog>
 
-    <div class="wrap directory" id="features">
-      <section class="highlights" aria-label="What you can do with AllMyStuff">
-        <a class="highlight files" href="features/files/">
-          <div>
-            <h2>Get a file from home</h2>
-            <p>Leave your studio PC online and download the latest video straight to your phone.</p>
-            <span>Explore Files &amp; drives →</span>
-          </div>
-          <img src="assets/phone-files.webp" alt="" width="390" height="844" loading="lazy">
-        </a>
-        <a class="highlight library" href="features/apps/#fleet-libraries">
-          <div>
-            <h2>Find your next app</h2>
-            <p>Get apps from friends or websites. Follow their updates or make your own version.</p>
-            <span>Explore App Library →</span>
-          </div>
-          <img src="assets/apps/fleet-updates.png" alt="" width="390" height="844" loading="lazy">
-        </a>
-        <a class="highlight play" href="features/apps/sunwake/">
-          <div>
-            <h2>Fly together in Sunwake</h2>
-            <p>Explore ten regions in a paper plane. Start on your computer and pick up the flight on your phone.</p>
-            <span>Explore Sunwake →</span>
-          </div>
-          <img src="assets/apps/sunwake/phone.jpg" alt="" width="390" height="844" loading="lazy">
-        </a>
+    <div class="wrap story" id="features">
+      <section class="ask-story split" aria-labelledby="shift">
+        <div class="story-copy">
+          <h2 id="shift">You shouldn’t have to know where anything is.</h2>
+          <p>Which computer has the file. Which app opens it. Which one you left running. You’ve been keeping track of all that for your machines.</p>
+          <p class="punch">Let them do it.</p>
+        </div>
+        <div class="say">
+          <h3>Say it once.</h3>
+          <ol>
+            <li><a href="features/files/#ask"><img src="assets/apps/icon-files.webp" alt="">“Find the newest video in Exports on my studio PC and copy it to this laptop.”</a></li>
+            <li><a href="features/performance/#ask"><img src="assets/apps/icon-performance.webp" alt="">“Is my server running low on space?”</a></li>
+            <li><a href="#everywhere"><svg viewBox="0 0 64 64" aria-hidden="true" class="bowl"><rect width="64" height="64" rx="16" fill="#ff9861"/><g fill="#321f44"><circle cx="34" cy="35" r="20"/><path d="M6 33h19v4H6zM10 23h21v4H10zm0 20h16v4H10z"/></g><g fill="#ffcf99"><circle cx="33" cy="25" r="3"/><circle cx="42" cy="29" r="3"/><circle cx="33" cy="34" r="3"/></g></svg>“Make a scoreboard for bowling night and put it on my phone.”</a></li>
+          </ol>
+        </div>
       </section>
+
+      <section class="everywhere" id="everywhere" aria-labelledby="every-title">
+        <div class="demo" role="img" aria-label="One example Bowling night app, with the same scoreboard on a TV and phone and its icon on a newly connected laptop.">
+          <div class="court" aria-hidden="true">
+            <div class="tv-score"><div class="board">
+              <div class="bowl-title"><svg viewBox="0 0 64 64" aria-hidden="true" class="bowl"><rect width="64" height="64" rx="16" fill="#ff9861"/><g fill="#321f44"><circle cx="34" cy="35" r="20"/><path d="M6 33h19v4H6zM10 23h21v4H10zm0 20h16v4H10z"/></g><g fill="#ffcf99"><circle cx="33" cy="25" r="3"/><circle cx="42" cy="29" r="3"/><circle cx="33" cy="34" r="3"/></g></svg>Bowling night</div>
+              <div class="frame-label">Lane 04 <span>Frame 8 / 10</span></div>
+              <div class="score-line"><i>A</i>Alex<b>128</b></div>
+              <div class="score-line"><i>J</i>Jamie<b>115</b></div>
+              <div class="score-line"><i>S</i>Sam<b>104</b></div>
+            </div></div>
+            <div class="phone-score"><div class="board">
+              <div class="bowl-title"><svg viewBox="0 0 64 64" aria-hidden="true" class="bowl"><rect width="64" height="64" rx="16" fill="#ff9861"/><g fill="#321f44"><circle cx="34" cy="35" r="20"/><path d="M6 33h19v4H6zM10 23h21v4H10zm0 20h16v4H10z"/></g><g fill="#ffcf99"><circle cx="33" cy="25" r="3"/><circle cx="42" cy="29" r="3"/><circle cx="33" cy="34" r="3"/></g></svg>Bowling night</div>
+              <div class="frame-label">Lane 04 <span>Frame 8 / 10</span></div>
+              <div class="score-line"><i>A</i>Alex<b>128</b></div>
+              <div class="score-line"><i>J</i>Jamie<b>115</b></div>
+              <div class="score-line"><i>S</i>Sam<b>104</b></div>
+            </div></div>
+            <div class="lap-score"><div class="mini-home"><b>Home</b><span>New laptop</span></div>
+              <div class="icon-row"><img src="assets/apps/icon-devices.webp" alt=""><img src="assets/apps/icon-agents.webp" alt=""><img src="assets/apps/icon-security.webp" alt=""></div>
+              <div class="new-app"><svg viewBox="0 0 64 64" aria-hidden="true" class="bowl"><rect width="64" height="64" rx="16" fill="#ff9861"/><g fill="#321f44"><circle cx="34" cy="35" r="20"/><path d="M6 33h19v4H6zM10 23h21v4H10zm0 20h16v4H10z"/></g><g fill="#ffcf99"><circle cx="33" cy="25" r="3"/><circle cx="42" cy="29" r="3"/><circle cx="33" cy="34" r="3"/></g></svg>Bowling night</div>
+            </div>
+          </div>
+        </div>
+        <div class="story-copy">
+          <h2 id="every-title">Make it once.<br>It’s everywhere.</h2>
+          <p>Your agent builds the scoreboard. Add it to Home once and it shows up on every device in your fleet, including the next one you add.</p>
+          <h3>New device? It’s already home.</h3>
+          <p>Connect a new laptop and your apps are there, with your files in reach. Use the same Home layout or pick one just for this screen.</p>
+          <div class="path-links"><a href="features/private-networking/#fleet-setup">Add a device →</a><a href="features/settings/">Choose a layout →</a></div>
+        </div>
+        <p class="fine-print">Packaged apps download the first time you open them. Keep another device with the app online and AllMyStuff open for the transfer. Desktop programs still need installing on each computer.</p>
+      </section>
+
+      <section class="reach split" id="reach" aria-labelledby="reach-title">
+        <div class="story-copy">
+          <h2 id="reach-title">An agent is only as useful as what it can reach.</h2>
+          <p>The render is on your studio PC. You’re on your laptop. Your agent can check the job, find the finished video and copy it over.</p>
+          <p>AllMyStuff connects your <a href="features/files/">files</a>, <a href="features/remote-control/">screens</a>, <a href="features/terminal/">terminals</a> and <a href="features/sites/">services</a> wherever you are. If the tool you need doesn’t exist, your agent can build it.</p>
+          <div class="path-links"><a href="features/apps/">Explore what’s connected →</a></div>
+        </div>
+        <article class="reach-art">
+          <h3 class="visually-hidden">Files on another computer</h3>
+          <a class="product-shot" href="assets/features/workspaces/files.webp">
+            <img src="assets/features/workspaces/files.webp" alt="Browsing files from another computer in AllMyStuff." width="1620" height="1050" loading="lazy">
+          </a>
+        </article>
+      </section>
+      <div class="directory">
+      <section class="agent-panel" id="agent-skill" aria-labelledby="agent-title">
+        <div class="agent-intro">
+          <h2 class="display-m" id="agent-title">Give your agent the AllMyStuff skill</h2>
+          <p><a href="/download/">Get the desktop app</a> and unlock it. Install the skill, then ask your agent which devices it can reach.</p>
+
+          <a class="btn btn-primary codex-install" href="codex://new?prompt=Install%20the%20AllMyStuff%20skill%20for%20Codex%20from%20https%3A%2F%2Fallmystuff.works%2FSKILL.md%20with%20its%20linked%20guides%20in%20references%2F.%20Compare%20any%20existing%20copy%20and%20preserve%20my%20edits.%20Tell%20me%20how%20to%20load%20it.">Install skill in Codex <span aria-hidden="true">↗</span></a>
+          <p class="agent-note">Review the request in Codex. After installation, restart Codex to load the skill.</p>
+
+          <a class="source-link" href="https://allmystuff.works/SKILL.md">Read SKILL.md <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="agent-steps">
+          <details class="more-ideas">
+            <summary>Try an example request</summary>
+            <div class="agent-example">
+              <div class="example-heading">
+                <h3>Example requests</h3>
+              </div>
+              <div class="request-choices" role="group" aria-label="Example task" hidden>
+                <button type="button" aria-pressed="true">Find a file</button>
+                <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to check which of my computers are online and ready for remote control. Show me the available displays and explain anything that needs attention. Leave all sessions closed.">Check devices</button>
+                <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to make a packing list for weekend trips. Add a count of what’s left and a reset button. Show me the phone layout and a portable copy before installing.">Packing list</button>
+                <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to build a scorekeeper for our bowling nights. Give up to six players a name, a running total and an undo button. Make it fit my phone and preview a copy I can send to friends. Ask before installing or sending.">Scorekeeper</button>
+                <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to turn the studio timer on my Mac into a Home icon. Show me how Alex could use my live timer or connect a copy to another timer. Ask before installing, changing access or sending anything.">Studio timer</button>
+              </div>
+              <blockquote id="first-request" tabindex="-1" aria-live="polite">Use the AllMyStuff skill to find the newest video in the Exports folder on my studio PC. Show me the filename, size and date. Ask before copying it to this laptop.</blockquote>
+              <div class="skill-actions">
+                <button class="copy-action" type="button" data-copy="first-request" hidden>Copy request</button>
+                <a data-draft hidden>Open in Codex ↗</a>
+              </div>
+            </div>
+          </details>
+          <details class="install-options">
+            <summary>Setup for Codex, other agents and the terminal</summary>
+            <div class="install-option">
+              <div class="example-heading">
+                <h3>For Codex</h3>
+              </div>
+              <pre id="install-prompt" tabindex="-1">Install the AllMyStuff skill for Codex from https://allmystuff.works/SKILL.md with its linked guides in references/. Compare any existing copy and preserve my edits. Tell me how to load it.</pre>
+              <div class="skill-actions">
+                <button class="copy-action" type="button" data-copy="install-prompt" hidden>Copy prompt</button>
+                <a data-draft data-source="install-prompt" hidden>Open in Codex ↗</a>
+              </div>
+            </div>
+            <div class="install-option">
+              <div class="example-heading">
+                <h3>For any agent</h3>
+              </div>
+              <pre id="agent-prompt" tabindex="-1">Install the AllMyStuff skill from https://allmystuff.works/SKILL.md for this agent, including its linked reference guides. Compare any existing copy and preserve local edits. Then check which devices I can reach from here. Ask before installing software or changing access.</pre>
+              <div class="skill-actions">
+                <button class="copy-action" type="button" data-copy="agent-prompt" hidden>Copy prompt</button>
+                <a data-draft data-source="agent-prompt" hidden>Open in Codex ↗</a>
+              </div>
+            </div>
+            <div class="install-option">
+              <div class="example-heading">
+                <h3>Install from a terminal</h3>
+                <button class="copy-action" type="button" data-copy="install-command" hidden>Copy command</button>
+              </div>
+              <p>Run with Node.js 22.20 or later and select your agent when prompted.</p>
+              <pre id="install-command" tabindex="-1">npx skills add https://allmystuff.works -g</pre>
+            </div>
+          </details>
+
+        </div>
+        <span class="visually-hidden" id="copy-status" role="status"></span>
+      </section>
+      </div>
     </div>
 
     <section class="privacy" aria-labelledby="privacy-title">
@@ -191,227 +294,86 @@
             </svg>
             <div class="link-pc"><img src="assets/features/workspaces/apps.webp" width="1620" height="1050" alt="" loading="lazy"></div>
           </div>
-          <figcaption>AllMyStuff v0.6.28 <span>MyOwnMesh v0.4.13</span></figcaption>
+          <figcaption>AllMyStuff v0.6.29 <span>MyOwnMesh v0.4.14</span></figcaption>
         </figure>
         <div class="link-copy">
-          <h2 class="display-m" id="privacy-title">A private link between your devices</h2>
-          <p>Pair your phone and computer without an account. When you connect with a friend, you can chat right away. You choose which folders, services or screens they can use.</p>
-          <a href="features/sharing/">See how sharing works →</a>
-          <h3>Hybrid post-quantum key exchange</h3>
-          <p>Compatible desktop and browser apps combine X25519 and ML‑KEM‑768 to set up the data channel. That helps keep files private even if someone records the transfer today and tries to decrypt it years later.</p>
-          <a href="layers/#post-quantum">How the encryption works →</a>
+          <h2 class="display-m" id="privacy-title">If it can reach everything, it had better be yours.</h2>
+          <p>No account required. Your files stay on your devices. They connect directly when they can. When they can’t, a relay forwards encrypted traffic it can’t read.</p>
+          <p>AllMyStuff is open source, right down to <a href="https://myownmesh.net/">MyOwnMesh</a>, the network underneath. Run your own connection servers or have us run a <a href="service/#private-line">Private Line</a>.</p>
+          <p class="quantum"><a href="layers/#post-quantum">Hybrid post-quantum encryption</a> on compatible connections helps protect today’s transfers against future attacks.</p>
+          <div class="path-links"><a href="layers/">How it works →</a><a href="self-host/">Host your own →</a><a href="privacy/">Privacy →</a></div>
         </div>
       </div>
     </section>
 
-    <div class="wrap directory tools">
-      <section class="collection" id="built-in" aria-labelledby="built-in-title">
-        <div class="collection-intro">
-          <h2 class="display-m" id="built-in-title">Explore the built-in apps</h2>
-          <p>Select an icon for a preview, or <a class="inline-link" href="docs/">search all guides</a> by task.</p>
+    <div class="wrap story">
+      <section class="friends split" aria-labelledby="friend-title">
+        <div class="story-copy">
+          <h2 id="friend-title">Bring your friends.</h2>
+          <p>Send the scoreboard to a friend in Chat. They can install their own copy. Your files and devices stay private.</p>
+          <p>Start a call, share one folder or invite someone to play. You decide what they can use and when access ends.</p>
+          <div class="path-links"><a href="features/sharing/">How sharing works →</a><a href="features/chat/">Explore Chat →</a></div>
         </div>
-        <div class="launcher-demo">
-          <div class="app-grid" role="group" aria-label="Preview an app">
-            <a href="features/remote-control/" data-guide="Remote control" data-location="Quick launch" data-task="remote-control"
-              data-summary="Pick a screen on your PC. Check the render from your phone or take control to fix it." data-alt="Remote control with a list of online computers, display selection and the Control and View buttons.">
-              <img src="assets/apps/icon-remote.webp" alt="" width="60" height="60" loading="lazy">Remote control
-            </a>
-            <a href="features/files/" data-guide="Files &amp; drives" data-location="Quick launch" data-task="files"
-              data-summary="Grab the latest export from your studio computer. Pin the project folder to Home for tomorrow." data-alt="Fleetfiles in Browse with project folders, a spreadsheet and a design file.">
-              <img src="assets/apps/icon-files.webp" alt="" width="60" height="60" loading="lazy">Files &amp; drives
-            </a>
-            <a href="features/chat/" data-guide="Chat" data-location="Quick launch" data-task="chat" data-preview="assets/apps/play-in-chat.webp"
-              data-summary="Send an app, start a call or invite a friend to play. A game invitation takes them straight to your room." data-alt="A conversation about a card game with the Play button beside Start call.">
-              <img src="assets/apps/icon-rooms.webp" alt="" width="60" height="60" loading="lazy">Chat
-            </a>
-            <a href="features/support/" data-guide="Support" data-location="Quick launch" data-task="support"
-              data-summary="Help a friend outside your fleet. They give you a Connect Number and decide what to approve." data-alt="The Support app with a sample Connect Number and a place to offer help.">
-              <img src="assets/apps/icon-support.webp" alt="" width="60" height="60" loading="lazy">Support
-            </a>
-            <a href="features/devices/" data-guide="Devices" data-location="Home" data-task="devices"
-              data-summary="See which computers are online. Choose a machine to check its hardware or open a remote session." data-alt="Devices in the Home Lab fleet with the details of a MacBook.">
-              <img src="assets/apps/icon-devices.webp" alt="" width="60" height="60" loading="lazy">Devices
-            </a>
-            <a href="features/sites/" data-guide="Services" data-location="Tools" data-task="sites"
-              data-summary="Turn a local dashboard into an app, or connect a desktop client to a database on another computer." data-alt="An available HTTP server with options to create an app or map the service.">
-              <img src="assets/apps/icon-sites.webp" alt="" width="60" height="60" loading="lazy">Services
-            </a>
-            <a href="features/sharing/" data-guide="Sharing" data-location="Home" data-task="sharing"
-              data-summary="Trace a shared folder or service from one computer to another. See what you give, what you receive and which permissions need a closer look." data-alt="Sharing with Alex’s fleet. Pink arrows point to Alex and teal arrows point back to you.">
-              <img src="assets/apps/icon-sharing.webp" alt="" width="60" height="60" loading="lazy">Sharing
-            </a>
-            <a href="features/terminal/" data-guide="Terminal" data-location="Tools" data-task="terminal"
-              data-summary="Check a log on your server from your phone. Join an existing shell to pick up where you left off." data-alt="Online computers available for a Terminal session.">
-              <img src="assets/apps/icon-terminal.webp" alt="" width="60" height="60" loading="lazy">Terminal
-            </a>
-            <a href="features/agents/" data-guide="Agents" data-location="Home" data-task="agents"
-              data-summary="Give your agent the AllMyStuff skill. Ask it to connect your tools, test a service or help build an app." data-alt="The AllMyStuff skill setup prompt with guides for different agents.">
-              <img src="assets/apps/icon-agents.webp" alt="" width="60" height="60" loading="lazy">Agents
-            </a>
-            <a href="features/performance/" data-guide="Performance" data-location="Home"
-              data-summary="Watch CPU, memory and network use on your computer while you stream or run a service." data-alt="The Performance app with a sample minute of CPU readings in System view.">
-              <img src="assets/apps/icon-performance.webp" alt="" width="60" height="60" loading="lazy">Performance
-            </a>
-            <a href="features/settings/" data-guide="Settings" data-location="Quick launch" data-task="settings"
-              data-summary="Choose how an app opens on this device. Change its connections, find hidden icons and manage shared access." data-alt="Apps in Settings, grouped by their position on Home and in Quick launch.">
-              <img src="assets/apps/icon-settings.webp" alt="" width="60" height="60" loading="lazy">Settings
-            </a>
-            <a href="features/security/" data-guide="Security" data-location="Home" data-task="security"
-              data-summary="Lock idle AllMyStuff windows with a fleet PIN. Open an alert to see where an unlock failed and which connections were active." data-alt="Security with the fleet PIN setup button and recent failed unlocks.">
-              <img src="assets/apps/icon-security.webp" alt="" width="60" height="60" loading="lazy">Security
-            </a>
-          </div>
-          <article class="workspace" hidden>
-            <a class="product-shot"><img loading="lazy" width="1620" height="1050" alt=""></a>
-            <div class="workspace-copy" aria-live="polite" aria-atomic="true">
-              <h3></h3><span></span>
-              <p></p>
-              <a class="ask-guide">Try with the skill →</a>
-              <a class="read-guide">Read the guide →</a>
-              <a class="open-task"></a>
-            </div>
-          </article>
-        </div>
-        <div class="more-guides">
-          <span>More to explore</span>
-          <a href="features/private-networking/" data-guide="Networking">Manage networking →</a>
-          <a href="features/mapped-drives/" data-guide="Mapped drives">Map a drive →</a>
-          <a href="features/always-on/" data-guide="Always On">Set up Always On →</a>
-          <a href="features/apps/" data-guide="Apps">Browse all apps →</a>
-        </div>
+        <figure class="thread" aria-label="Example conversation sharing the bowling scoreboard">
+          <div class="their-line"><b>J</b><span>Who’s keeping score tonight?</span></div>
+          <div class="my-line">Made us something.</div>
+          <div class="score-card"><svg viewBox="0 0 64 64" aria-hidden="true" class="bowl"><rect width="64" height="64" rx="16" fill="#ff9861"/><g fill="#321f44"><circle cx="34" cy="35" r="20"/><path d="M6 33h19v4H6zM10 23h21v4H10zm0 20h16v4H10z"/></g><g fill="#ffcf99"><circle cx="33" cy="25" r="3"/><circle cx="42" cy="29" r="3"/><circle cx="33" cy="34" r="3"/></g></svg><span><strong>Bowling night</strong>App · Shared copy</span></div>
+        </figure>
       </section>
 
-      <section id="make-apps" aria-labelledby="features-title">
-        <div class="tour-intro">
-          <p class="eyebrow"><img src="assets/apps/icon-library.svg" width="32" height="32" alt=""> Apps made with an agent</p>
-          <h2 class="display-m" id="features-title">Sunwake. A world in <span data-sunwake-size>one file</span></h2>
-          <p>Fly a paper glider, race the train or invite friends to join you. Then try building a game of your own.</p>
-        </div>
-        <div class="tour" data-skill>
-          <div class="tour-actions">
-            <div class="steps" role="group" aria-label="Sunwake walkthrough">
-              <a href="assets/apps/sunwake/harbor.jpg" data-phone="assets/apps/sunwake/harbor.jpg" data-alt="Sunwake’s paper glider above Whalesong Bay.">
-                <span class="step-number">01</span>
-                <span><strong>Play</strong><span class="step-copy">Choose Get Sunwake in AMS. Preview our library, then choose Get, Install and Open to start flying.</span></span>
-              </a>
-              <a href="assets/apps/sunwake/phone.jpg" data-phone="assets/apps/sunwake/phone.jpg" data-alt="Flying across the water in Sunwake with phone controls."
-                data-request="Use the AllMyStuff skill to check my installed Sunwake version and save sync on both devices. Explain how to take control on my phone. Leave my running game and settings alone.">
-                <span class="step-number">02</span>
-                <span><strong>Switch</strong><span class="step-copy">Keep the synced game running. Open Sunwake on another device in your fleet and choose Take control to pick up your flight.</span></span>
-              </a>
-              <a href="assets/apps/sunwake/desktop.jpg" data-phone="assets/apps/sunwake/desktop.jpg" data-alt="Sunwake running on a computer with flight controls and the island map."
-                data-request="Use the AllMyStuff skill to help me invite a friend to join my current Sunwake flight. Ask me which conversation to use and show me the game invitation before sending anything.">
-                <span class="step-number">03</span>
-                <span><strong>Invite</strong><span class="step-copy">Choose Play together in Sunwake or Play in Chat. Fly with friends in the same world. Each pilot keeps their own quests and progress.</span></span>
-              </a>
-              <a href="assets/apps/sunwake/lotus-express.jpg" data-phone="assets/apps/sunwake/lotus-express.jpg" data-alt="The Lotus Express crossing a railway bridge over open water in Sunwake."
-                data-request="Use the AllMyStuff skill to prototype an original game where I race a train between islands. Add touch and keyboard controls and save my best time. Let me play a round before we install it.">
-                <span class="step-number">04</span>
-                <span><strong>Create</strong><span class="step-copy">Pick a moment you enjoyed and turn it into a new game. Ask your agent for a playable first version, then try it on both screens.</span></span>
-              </a>
-            </div>
-            <div class="agent-example">
-              <div class="example-heading">
-                <h3>Ask your agent</h3>
-                <button class="copy-action" type="button" data-copy="tour-request" hidden>Copy request</button>
-              </div>
-              <blockquote id="tour-request" tabindex="-1" aria-live="polite">Use the AllMyStuff skill to check whether I already have Sunwake. Preview https://allmystuff.works/libraries/featured.amslib and compare its signed Games listing with my installed version. Show me the installation plan before making changes.</blockquote>
-              <p class="skill-draft"><a data-draft hidden>Draft in Codex ↗</a></p>
-              <span class="visually-hidden" role="status"></span>
-            </div>
+      <section class="flight" id="make-apps" aria-labelledby="features-title">
+        <img loading="lazy" src="assets/apps/sunwake/harbor.jpg" alt="A paper glider soaring over Whalesong Bay in Sunwake.">
+        <div class="story-copy">
+          <a class="game-name" href="features/apps/sunwake/"><img src="assets/apps/sunwake/icon.png" alt="">Sunwake <span>AllMyStuff Domain Library</span></a>
+          <h2 id="features-title">This started as a conversation.</h2>
+          <p>Sunwake is a paper-plane adventure across ten regions, made with an agent. Start on your computer, pick it up on your phone and bring friends along.</p>
+          <div class="skill-request game-prompt">
+            <h3>Ask your agent to install it</h3>
+  <!-- sunwake-prompt:start -->
+          <blockquote id="sunwake-request" tabindex="-1">Use the AllMyStuff skill to install Sunwake from the Domain Library below. Keep my saves and follow updates there. Ask before switching sources or downgrading.
+<code>https://allmystuff.works/<wbr>libraries/featured.amslib</code></blockquote>
+          <div class="skill-actions">
+            <button type="button" data-copy="sunwake-request" hidden>Copy request</button>
+            <a data-draft hidden>Open in Codex ↗</a>
           </div>
-          <article class="stage">
-            <h3 class="visually-hidden" aria-live="polite">Play</h3>
-            <a class="product-shot" href="assets/apps/sunwake/harbor.jpg">
-              <picture>
-                <source media="(max-width: 540px)" srcset="assets/apps/sunwake/harbor.jpg">
-                <img src="assets/apps/sunwake/harbor.jpg" alt="Sunwake’s paper glider above Whalesong Bay." loading="lazy">
-              </picture>
+          <span role="status"></span>
+  <!-- sunwake-prompt:end -->
+          </div>
+          <p class="route-label">Or open Sunwake in our Domain Library</p>
+  <!-- game-choices:start -->
+          <div class="device-choices" role="group" aria-label="Open Sunwake in the Domain Library">
+            <a class="computer" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=games&amp;app=games.sunwake">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>
+              <span><strong>Desktop or laptop</strong><small>Open in AMS ↗</small></span>
             </a>
-          </article>
+            <a class="mobile" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=games&amp;app=games.sunwake">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10.5 19h3"/></svg>
+              <span><strong>Phone or tablet</strong><small>Open web app →</small></span>
+            </a>
+          </div>
+  <!-- game-choices:end -->
         </div>
-        <div class="tour-links">
-          <a href="features/apps/sunwake/">Sunwake <span data-sunwake-version></span> →</a>
-          <span class="library-links">
-            <a href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=games&amp;app=games.sunwake">Get Sunwake in AMS ↗</a>
-            <small><a href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=games&amp;app=games.sunwake">Open in browser</a></small>
-          </span>
-          <a href="https://sunwake-flight.sappysouffle33.chatgpt.site/" target="_blank" rel="noopener noreferrer">Play now ↗</a>
-          <a data-sunwake-download href="https://github.com/mrjeeves/Sunwake/releases/latest/download/Sunwake.amsapp" referrerpolicy="no-referrer">Download for AMS ↓</a>
-          <a href="features/apps/#domain-libraries">How Domain Libraries work →</a>
-        </div>
-      </section>
-
-      <section class="agent-panel" id="agent-skill" aria-labelledby="agent-title">
-        <div class="agent-intro">
-          <h2 class="display-m" id="agent-title">Give your agent the AllMyStuff skill</h2>
-          <p>Open and unlock the desktop app. Your agent can help you find files, check connections or make something of your own.</p>
-
-          <a class="btn btn-primary codex-install" href="codex://new?prompt=Install%20the%20AllMyStuff%20skill%20for%20Codex%20from%20https%3A%2F%2Fallmystuff.works%2FSKILL.md%20with%20its%20linked%20guides%20in%20references%2F.%20Compare%20any%20existing%20copy%20and%20preserve%20my%20edits.%20Tell%20me%20how%20to%20load%20it.">Install skill in Codex <span aria-hidden="true">↗</span></a>
-          <p class="agent-note">Review the request in Codex. After installation, restart Codex to load the skill.</p>
-
-          <a class="source-link" href="https://allmystuff.works/SKILL.md">Read SKILL.md <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="agent-steps">
-          <details class="more-ideas">
-            <summary>Try another idea with your agent</summary>
-            <div class="agent-example">
-              <div class="example-heading">
-                <h3>Example requests</h3>
-                <button class="copy-action" type="button" data-copy="first-request" hidden>Copy request</button>
-              </div>
-              <div class="request-choices" role="group" aria-label="Example task" hidden>
-                <button type="button" aria-pressed="true">Find a file</button>
-                <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to check which of my computers are online and ready for remote control. Show me the available displays and explain anything that needs attention. Leave all sessions closed.">Check devices</button>
-                <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to make a packing list for weekend trips. Add a count of what’s left and a reset button. Show me the phone layout and a portable copy before installing.">Packing list</button>
-                <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to build a scorekeeper for our bowling nights. Give up to six players a name, a running total and an undo button. Make it fit my phone and preview a copy I can send to friends. Ask before installing or sending.">Scorekeeper</button>
-                <button type="button" aria-pressed="false" data-request="Use the AllMyStuff skill to turn the studio timer on my Mac into a Home icon. Show me how Alex could use my live timer or connect a copy to another timer. Ask before installing, changing access or sending anything.">Studio timer</button>
-              </div>
-              <blockquote id="first-request" tabindex="-1" aria-live="polite">Use the AllMyStuff skill to find the newest video in the Exports folder on my studio PC. Show me the filename, size and date. Ask before copying it to this laptop.</blockquote>
-              <p class="skill-draft"><a data-draft hidden>Draft in Codex ↗</a></p>
-            </div>
-          </details>
-          <details class="install-options">
-            <summary>Setup for Codex, other agents and the terminal</summary>
-            <div class="install-option">
-              <div class="example-heading">
-                <h3>Paste into Codex</h3>
-                <button class="copy-action" type="button" data-copy="install-prompt" hidden>Copy prompt</button>
-              </div>
-              <pre id="install-prompt" tabindex="-1">Install the AllMyStuff skill for Codex from https://allmystuff.works/SKILL.md with its linked guides in references/. Compare any existing copy and preserve my edits. Tell me how to load it.</pre>
-            </div>
-            <div class="install-option">
-              <div class="example-heading">
-                <h3>Paste into another agent</h3>
-                <button class="copy-action" type="button" data-copy="agent-prompt" hidden>Copy prompt</button>
-              </div>
-              <pre id="agent-prompt" tabindex="-1">Install the AllMyStuff skill from https://allmystuff.works/SKILL.md for this agent, including its linked reference guides. Compare any existing copy and preserve local edits. Then check which devices I can reach from here. Ask before installing software or changing access.</pre>
-            </div>
-            <div class="install-option">
-              <div class="example-heading">
-                <h3>Install from a terminal</h3>
-                <button class="copy-action" type="button" data-copy="install-command" hidden>Copy command</button>
-              </div>
-              <p>Run with Node.js 22.20 or later and select your agent when prompted.</p>
-              <pre id="install-command" tabindex="-1">npx skills add https://allmystuff.works -g</pre>
-            </div>
-          </details>
-
-        </div>
-        <span class="visually-hidden" id="copy-status" role="status"></span>
       </section>
     </div>
 
-    <section class="start-here" aria-labelledby="start-title">
+    <section class="start-here" id="download" aria-labelledby="start-title">
       <div class="wrap">
         <div>
-          <h2 class="display-m" id="start-title">Start with the device in your hand.</h2>
-          <p>Open AllMyStuff here, then <a href="features/private-networking/#fleet-setup">connect a second device</a>.</p>
+          <h2 class="display-m" id="start-title">Computers are about to disappear into the background.</h2>
+          <p>Get yours ready. Start with the device in your hand.</p>
         </div>
-        <div class="launchers">
-          <a class="launch primary" href="app/">Open web app <span aria-hidden="true">→</span></a>
-          <a class="launch secondary" href="download/">Get desktop app</a>
-        </div>
+  <!-- end-choices:start -->
+          <div class="device-choices" role="group" aria-label="Get AllMyStuff">
+            <a class="computer" href="download/">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>
+              <span><strong>Desktop or laptop</strong><small>Download AMS ↓</small></span>
+            </a>
+            <a class="mobile" href="app/">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10.5 19h3"/></svg>
+              <span><strong>Phone or tablet</strong><small>Open web app →</small></span>
+            </a>
+          </div>
+  <!-- end-choices:end -->
       </div>
     </section>
   </main>
@@ -425,7 +387,7 @@
             <img src="favicon.svg" alt="" width="28" height="28">
             <span>allmystuff<span>.works</span></span>
           </a>
-          <p>Free and open source. Use it in your browser or on Windows, macOS, and Linux.</p>
+          <p>Free and open source for Windows, macOS and Linux.</p>
         </div>
         <nav class="footer-nav" aria-label="Footer navigation">
           <div>
@@ -434,17 +396,17 @@
               <li><a href="features/apps/">Apps and guides</a></li>
               <li><a href="hardware/">Hardware KVM</a></li>
               <li><a href="layers/">How it works</a></li>
+              <li><a href="self-host/">Self-hosting</a></li>
               <li><a href="service/#private-line" id="private-line">Private Line</a></li>
             </ul>
           </div>
           <div>
             <h2>Get started</h2>
             <ul>
-              <li><a href="app/">Open the web app</a></li>
               <li><a href="download/">Download the desktop app</a></li>
-              <li><a href="#agent-skill">Install the agent skill</a></li>
+              <li><a href="features/agents/#agent-skill">Install the agent skill</a></li>
               <li><a href="features/private-networking/#fleet-setup">Connect a device</a></li>
-              <li><a href="linux/">Linux compatibility</a></li>
+              <li><a href="app/">Open the web app</a></li>
             </ul>
           </div>
           <div>
@@ -453,7 +415,6 @@
               <li><a href="docs/">Documentation</a></li>
               <li><a href="features/support/" id="support">Using Support</a></li>
               <li><a href="faq/" id="faq">FAQ</a></li>
-              <li><a href="self-host/">Self-hosting guide</a></li>
               <li><a href="changelog/">What’s changed</a></li>
               <li><a href="https://github.com/mrjeeves/AllMyStuff/releases/latest">Latest release</a></li>
             </ul>

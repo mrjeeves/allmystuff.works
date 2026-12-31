@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Security · AllMyStuff</title>
-  <meta name="description" content="Lock idle AllMyStuff windows with a fleet PIN. Open an alert to see where an unlock failed and which connections were active.">
+  <meta name="description" content="Protect Security with a Fleet PIN, choose whether to lock idle windows and review fleet changes with an Owner PIN.">
   <link rel="canonical" href="https://allmystuff.works/features/security/">
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
   <link rel="stylesheet" href="../../ds/cec/tokens/fonts.css">
@@ -12,9 +12,9 @@
   <link rel="stylesheet" href="../../ds/cec/tokens/typography.css">
   <link rel="stylesheet" href="../../ds/cec/tokens/spacing.css">
   <link rel="stylesheet" href="../../ds/cec/tokens/base.css">
-  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/site.css?v=0.6.29">
   <link rel="stylesheet" href="../../assets/feature.css">
-  <script src="../../assets/skill.js" defer></script>
+  <script src="../../assets/skill.js?v=0.6.29" defer></script>
 </head>
 <body class="feature-page">
   <!-- site-header:start -->
@@ -26,17 +26,17 @@
       </a>
       <div class="site-links">
         <a href="../../features/apps/">Apps</a>
+        <a href="../../features/agents/">Agents</a>
         <a href="../../layers/">How it works</a>
         <a href="../../download/">Download</a>
-        <a href="../../#agent-skill">Agent skill</a>
         <a href="../../docs/">Docs</a>
         <a href="../../faq/">FAQ</a>
       </div>
-      <a class="btn btn-ghost btn-sm nav-install" href="../../app/">Open app <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost btn-sm nav-install" href="../../download/">Get AMS <span aria-hidden="true">↓</span></a>
     </nav>
     <nav class="wrap app-path" aria-label="Breadcrumb">
       <a href="../../features/apps/">Apps</a>
-      <a href="../../features/apps/#connect">Connections</a>
+      <a href="../../features/apps/#yours">Yours, not ours</a>
       <span aria-current="page">Security</span>
     </nav>
   </header>
@@ -45,14 +45,15 @@
   <main class="feature-story">
     <div class="wrap">
       <header class="feature-hero">
-        <a class="app-origin" href="../../#built-in"><img width="34" height="34" src="../../assets/apps/icon-security.webp" alt="">Home</a>
+        <a class="app-origin" href="../apps/#yours"><img width="34" height="34" src="../../assets/apps/icon-security.webp" alt="">Home</a>
         <h1 class="display-xl">Security</h1>
-        <p class="lede">Lock idle AllMyStuff windows with a fleet PIN. Open an alert to see where an unlock failed and which connections were active.</p>
+        <p class="lede">Choose who can open Security and how your fleet approves changes.</p>
   <!-- guide-links:start -->
         <nav class="guide-more" aria-label="App and guides">
-          <a class="open-tool" href="../../app/#security">Open in web app →</a>
           <a href="../../docs/#security">All guides</a>
           <a href="https://github.com/mrjeeves/AllMyStuff/blob/main/docs/HOME.md#security">Set a fleet PIN and save a recovery file <span aria-hidden="true">↗</span></a>
+          <a href="../private-networking/">Next · Networking →</a>
+          <a class="open-tool" href="../../app/#security">Open in web app →</a>
         </nav>
   <!-- guide-links:end -->
       </header>
@@ -64,7 +65,7 @@
         </div>
         <div class="skill-actions">
           <button type="button" data-copy="feature-request" hidden>Copy request</button>
-          <a data-draft hidden>Draft in Codex ↗</a>
+          <a data-draft hidden>Open in Codex ↗</a>
         </div>
         <span role="status"></span>
       </aside>
@@ -76,27 +77,31 @@
           <figcaption><span>Security with the fleet PIN setup button and recent failed unlocks.</span> <a href="../../assets/features/workspaces/security.webp">View full-size sample <span aria-hidden="true">↗</span></a></figcaption>
         </figure>
         <section class="quick-start" aria-labelledby="start-title">
-          <h2 class="display-s" id="start-title">Set a PIN</h2>
+          <h2 class="display-s" id="start-title">Set a Fleet PIN</h2>
           <ol>
-            <li>As an owner or manager, open <strong>Security → Set up PIN</strong>. Choose 4 to 12 digits and enter them twice.</li>
+            <li>As an owner or manager, open <strong>Security → Fleet PIN</strong>. Choose 4 to 12 digits and enter them twice.</li>
             <li>Download the recovery file and select your saved copy to confirm it. Keep it somewhere private. Anyone with the file can unlock AllMyStuff.</li>
-            <li>Use <strong>Lock now</strong> or let AllMyStuff lock after 30 minutes without activity in an AMS window. Switching apps or turning the screen off doesn’t lock it early.</li>
+            <li>The PIN now protects Security and access to the fleet key. Turn on <strong>Use the AMS lock screen</strong> if you also want idle windows to lock.</li>
           </ol>
-          <a class="detail-link" href="../../app/#security">Open Security →</a>
+          <a class="detail-link" href="#ask">Ask your agent →</a>
         </section>
       </div>
       <section aria-labelledby="uses-title">
         <h2 class="display-s" id="uses-title">What happens after setup</h2>
         <div class="feature-uses">
-          <div><h3>Set the timer</h3><p>In <strong>Settings → Apps → Security</strong>, change the delay or turn auto-lock off. Set how many wrong attempts cause a lockout and how long it lasts. Use your recovery file if you forget the PIN.</p></div>
+          <div><h3>Choose when to lock</h3><p>In Security, set a delay if you use the lock screen. Existing PINs keep their lock screen enabled. For recovery, select the matching backup in <strong>Settings → Apps → Security</strong>.</p></div>
           <div><h3>Review an alert</h3><p>Open Notifications to see whether a PIN check failed during unlock or while changing settings. Use <strong>Show all</strong> to review individual attempts. The fleet keeps the last 16 reports per device. Offline reports arrive when the device reconnects.</p></div>
           <div><h3>Choose what to capture</h3><p>Screen and camera stills are optional. With everyone’s consent, approve sources on that device in Security or its settings. Approved sources stay live until you stop them or close that window. A failed unlock can share small previews with the fleet. Larger stills stay local.</p></div>
         </div>
       </section>
 
+      <h2 class="display-s">Approve fleet changes</h2>
+      <p>Update every device first. On an owner device, open <strong>Security → Owner PIN</strong>. Save and verify its separate recovery file. Open Fleet Authenticator to review requests. A supported passkey can unlock it here. Security changes still need your Owner PIN.</p>
+      <p>Choose which actions an enrolled manager can approve with a Manager PIN. Limited devices can use explicit shares and grants without receiving automatic control of the fleet. <a class="inline-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.29/docs/HOME.md#fleet-authenticator">Review approvals and recovery →</a></p>
+
       <h2 class="display-s">Private alerts while your browser is closed</h2>
       <p>In the web app, allow notifications and open <strong>Settings → Notifications → Security alerts while closed</strong>. Select one computer from your own fleet and choose <strong>Enable security alerts</strong>. Keep its desktop app running. Both devices need 0.6.19 or later.</p>
-      <p>Private alerts are off by default. If you turn them on, a notification asks you to check Security in AllMyStuff. Unlock the app to see the details. <a class="inline-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.28/docs/MESSAGES.md#security-alerts-for-a-closed-browser">How private alerts work</a></p>
+      <p>Private alerts are off by default. If you turn them on, a notification asks you to check Security in AllMyStuff. Unlock the app to see the details. <a class="inline-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.29/docs/MESSAGES.md#security-alerts-for-a-closed-browser">How private alerts work</a></p>
 
       <p class="lede">Enter the PIN in one window to unlock the others on that device. The web app asks again after you close the last tab. The PIN protects the view in AllMyStuff. Background services keep running, so use your device’s screen lock too.</p>
       <nav class="feature-related" aria-label="Related features">
@@ -120,7 +125,7 @@
             <img src="../../favicon.svg" alt="" width="28" height="28">
             <span>allmystuff<span>.works</span></span>
           </a>
-          <p>Free and open source. Use it in your browser or on Windows, macOS, and Linux.</p>
+          <p>Free and open source for Windows, macOS and Linux.</p>
         </div>
         <nav class="footer-nav" aria-label="Footer navigation">
           <div>
@@ -129,17 +134,17 @@
               <li><a href="../../features/apps/">Apps and guides</a></li>
               <li><a href="../../hardware/">Hardware KVM</a></li>
               <li><a href="../../layers/">How it works</a></li>
+              <li><a href="../../self-host/">Self-hosting</a></li>
               <li><a href="../../service/#private-line">Private Line</a></li>
             </ul>
           </div>
           <div>
             <h2>Get started</h2>
             <ul>
-              <li><a href="../../app/">Open the web app</a></li>
               <li><a href="../../download/">Download the desktop app</a></li>
-              <li><a href="../../#agent-skill">Install the agent skill</a></li>
+              <li><a href="../../features/agents/#agent-skill">Install the agent skill</a></li>
               <li><a href="../../features/private-networking/#fleet-setup">Connect a device</a></li>
-              <li><a href="../../linux/">Linux compatibility</a></li>
+              <li><a href="../../app/">Open the web app</a></li>
             </ul>
           </div>
           <div>
@@ -148,7 +153,6 @@
               <li><a href="../../docs/">Documentation</a></li>
               <li><a href="../../features/support/">Using Support</a></li>
               <li><a href="../../faq/">FAQ</a></li>
-              <li><a href="../../self-host/">Self-hosting guide</a></li>
               <li><a href="../../changelog/">What’s changed</a></li>
               <li><a href="https://github.com/mrjeeves/AllMyStuff/releases/latest">Latest release</a></li>
             </ul>

@@ -1,6 +1,6 @@
 import { i as K, C as ge } from "./core-BGGCaPHL.js";
-import { a as S, M as G, s as ye, b as be, c as Ee, r as ke, i as Ce, p as B, d as Ie, e as Se, m as xe, f as V, g as Te, h as Ne, n as T, j as g, k as Ae, l as Re, o as _, q as Q, t as Me, u as Ue, v as De, w as oe, x as ne, y as X, z as re, A as k, B as Oe, C as Pe, D as Y, E as Z, F as Be, G as ze, H as Le, I as _e, J as se, K as Fe, L as Je, N as Ke, O as $, P as je, Q as He, R as A, S as We, T as Ge, U as z, V as Ve, W as j, X as ce, Y as R, Z as q, _ as pe, $ as Qe, a0 as de, a1 as W, a2 as Xe, a3 as Ye, a4 as Ze, a5 as $e, a6 as ee, a7 as qe, a8 as et, a9 as tt, aa as it, ab as at, ac as ot, ad as nt, ae as rt, af as H, ag as st, ah as ct, ai as le, aj as pt, ak as dt, al as lt, am as ft, an as ht, ao as ut, ap as wt } from "./browser-app.svelte-CIhvqbSM.js";
-import { l as fe } from "./index-DTOHa4zr.js";
+import { a as S, M as G, s as ye, b as be, c as Ee, r as ke, i as Ce, p as B, d as Ie, e as Se, m as xe, f as V, g as Te, h as Ne, n as T, j as g, k as Ae, l as Re, o as _, q as Q, t as Me, u as Ue, v as De, w as oe, x as ne, y as X, z as re, A as k, B as Oe, C as Pe, D as Y, E as Z, F as Be, G as ze, H as Le, I as _e, J as se, K as Fe, L as Je, N as Ke, O as $, P as je, Q as He, R as A, S as We, T as Ge, U as z, V as Ve, W as j, X as ce, Y as R, Z as q, _ as pe, $ as Qe, a0 as de, a1 as W, a2 as Xe, a3 as Ye, a4 as Ze, a5 as $e, a6 as ee, a7 as qe, a8 as et, a9 as tt, aa as it, ab as at, ac as ot, ad as nt, ae as rt, af as H, ag as st, ah as ct, ai as le, aj as pt, ak as dt, al as lt, am as ft, an as ht, ao as ut, ap as wt } from "./browser-app.svelte-CcJ99CyT.js";
+import { l as fe } from "./index-Cw1GkN4k.js";
 const L = () => ut([]), O = (a) => it(a, (e) => S.isMyDevice(e));
 function he() {
   return { services: at(L()).flatMap((e) => {
@@ -285,7 +285,7 @@ async function vt(a, e) {
   if (o === "catalog") {
     const i = e.action ?? "browse";
     if (e.domain || e.request?.startsWith("domain-")) {
-      const { domainCommand: t } = await import("./domain-commands-CaJAlJ2-.js");
+      const { domainCommand: t } = await import("./domain-commands-BPEd1-8D.js");
       return t(a, e, h);
     }
     if (i === "alerts" && e.mode !== void 0) {
@@ -342,7 +342,7 @@ async function vt(a, e) {
         apps: p.apps.filter((w) => i === "browse" || w.availability.state === "update").map(({ item: { icon: w, ...x }, availability: b }) => ({ ...x, availability: b }))
       })).filter((p) => p.apps.length);
       if (i !== "updates" || e.fleet) return n;
-      const { updates: s, pinKey: l } = await import("./browser-app.svelte-CIhvqbSM.js").then((p) => p.b7), d = await s(a);
+      const { updates: s, pinKey: l } = await import("./browser-app.svelte-CcJ99CyT.js").then((p) => p.b7), d = await s(a);
       if (!h()) throw Error("The current fleet changed.");
       return [...n, ...d.offers.map(({ page: p, item: w }) => ({
         library: l(p.pin.url),
@@ -518,7 +518,7 @@ async function vt(a, e) {
   }
   if (o === "inspect") return {
     ...await ie(r, a),
-    domain: (await import("./browser-app.svelte-CIhvqbSM.js").then((i) => i.b7)).sourceOf(a, r),
+    domain: (await import("./browser-app.svelte-CcJ99CyT.js").then((i) => i.b7)).sourceOf(a, r),
     canMakeMine: _e(r),
     newerOriginal: Le(r, a.installed, g.fleets)
   };

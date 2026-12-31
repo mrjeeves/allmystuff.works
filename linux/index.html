@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="../ds/cec/tokens/typography.css">
 <link rel="stylesheet" href="../ds/cec/tokens/spacing.css">
 <link rel="stylesheet" href="../ds/cec/tokens/base.css">
-<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/site.css?v=0.6.29">
 <link rel="stylesheet" href="../ds/cec/styles.css">
 <style>
   body { margin: 0; background: oklch(0.135 0.022 285); }
@@ -84,7 +84,7 @@
   .copy-btn:hover { color: var(--text); border-color: var(--border-bright); }
   .copy-btn.copied { color: var(--ok); border-color: var(--ok); }
 </style>
-  <script src="../assets/skill.js" defer></script>
+  <script src="../assets/skill.js?v=0.6.29" defer></script>
 </head>
 <body>
 <div style="min-height: 100vh; background: var(--bg); color: var(--text); font-family: var(--font-body); overflow-x: clip;">
@@ -98,32 +98,32 @@
       </a>
       <div class="site-links">
         <a href="../features/apps/">Apps</a>
+        <a href="../features/agents/">Agents</a>
         <a href="../layers/">How it works</a>
         <a href="../download/">Download</a>
-        <a href="../#agent-skill">Agent skill</a>
         <a href="../docs/">Docs</a>
         <a href="../faq/">FAQ</a>
       </div>
-      <a class="btn btn-ghost btn-sm nav-install" href="../app/">Open app <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost btn-sm nav-install" href="../download/">Get AMS <span aria-hidden="true">↓</span></a>
     </nav>
     <nav class="feature-subnav" aria-label="App guides">
       <ul class="wrap feature-jump-list" role="list">
-        <li><a href="../features/remote-control/">Remote control</a></li>
-        <li><a href="../features/files/">Files &amp; drives</a></li>
-        <li><a href="../features/chat/">Chat</a></li>
-        <li><a href="../features/support/">Support</a></li>
+        <li><a href="../features/apps/">App Library</a></li>
         <li><a href="../features/devices/">Devices</a></li>
-        <li><a href="../features/sites/">Services</a></li>
-        <li><a href="../features/sharing/">Sharing</a></li>
-        <li><a href="../features/terminal/">Terminal</a></li>
-        <li><a href="../features/agents/">Agents</a></li>
-        <li><a href="../features/performance/">Performance</a></li>
         <li><a href="../features/settings/">Settings</a></li>
+        <li><a href="../features/agents/">Agents</a></li>
+        <li><a href="../features/files/">Files</a></li>
+        <li><a href="../features/mapped-drives/">Mapped drives</a></li>
+        <li><a href="../features/remote-control/">Remote control</a></li>
+        <li><a href="../features/terminal/">Terminal</a></li>
+        <li><a href="../features/performance/">Performance</a></li>
+        <li><a href="../features/sites/">Services</a></li>
+        <li><a href="../features/always-on/">Always On</a></li>
+        <li><a href="../features/chat/">Chat</a></li>
+        <li><a href="../features/sharing/">Sharing</a></li>
+        <li><a href="../features/support/">Support</a></li>
         <li><a href="../features/security/">Security</a></li>
         <li><a href="../features/private-networking/">Networking</a></li>
-        <li><a href="../features/mapped-drives/">Mapped drives</a></li>
-        <li><a href="../features/always-on/">Always On</a></li>
-        <li><a href="../features/apps/">Apps</a></li>
       </ul>
     </nav>
   </header>
@@ -172,7 +172,7 @@
       </div>
       <div class="skill-actions">
         <button type="button" data-copy="feature-request" hidden>Copy request</button>
-        <a data-draft hidden>Draft in Codex ↗</a>
+        <a data-draft hidden>Open in Codex ↗</a>
       </div>
       <span role="status"></span>
     </aside>
@@ -361,7 +361,7 @@
             <img src="../favicon.svg" alt="" width="28" height="28">
             <span>allmystuff<span>.works</span></span>
           </a>
-          <p>Free and open source. Use it in your browser or on Windows, macOS, and Linux.</p>
+          <p>Free and open source for Windows, macOS and Linux.</p>
         </div>
         <nav class="footer-nav" aria-label="Footer navigation">
           <div>
@@ -370,17 +370,17 @@
               <li><a href="../features/apps/">Apps and guides</a></li>
               <li><a href="../hardware/">Hardware KVM</a></li>
               <li><a href="../layers/">How it works</a></li>
+              <li><a href="../self-host/">Self-hosting</a></li>
               <li><a href="../service/#private-line">Private Line</a></li>
             </ul>
           </div>
           <div>
             <h2>Get started</h2>
             <ul>
-              <li><a href="../app/">Open the web app</a></li>
               <li><a href="../download/">Download the desktop app</a></li>
-              <li><a href="../#agent-skill">Install the agent skill</a></li>
+              <li><a href="../features/agents/#agent-skill">Install the agent skill</a></li>
               <li><a href="../features/private-networking/#fleet-setup">Connect a device</a></li>
-              <li><a href="../linux/">Linux compatibility</a></li>
+              <li><a href="../app/">Open the web app</a></li>
             </ul>
           </div>
           <div>
@@ -389,7 +389,6 @@
               <li><a href="../docs/">Documentation</a></li>
               <li><a href="../features/support/">Using Support</a></li>
               <li><a href="../faq/">FAQ</a></li>
-              <li><a href="../self-host/">Self-hosting guide</a></li>
               <li><a href="../changelog/">What’s changed</a></li>
               <li><a href="https://github.com/mrjeeves/AllMyStuff/releases/latest">Latest release</a></li>
             </ul>

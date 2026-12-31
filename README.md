@@ -21,26 +21,23 @@ The home page uses screenshots of the Tideline wallpaper with a demo fleet, samp
 
 ## Apps catalog
 
-The [Apps page](features/apps/index.html) builds its shelves from the same tasks
-as the guide directory. Edit `CATEGORIES` and `DOWNLOADS` in
-[`scripts/guides.py`](scripts/guides.py) and run `python scripts/sync_navigation.py`.
-Each category has a stable fragment link. By default its card shows the first
-three app icons. Games uses a cover from Sunwake. All listings and guide chapters
-remain accessible without JavaScript.
+[Apps](features/apps/index.html) and [Docs](docs/index.html) share the groups,
+links and search terms in [scripts/feature_map.json](scripts/feature_map.json).
+Each group has a stable fragment link. Choose a name for the guide or an icon
+for its screenshot when available. Listings and chapters work without JavaScript.
 
-The homepage, catalog and [Sunwake page](features/apps/sunwake/index.html) read
-[the publisher's release file](https://raw.githubusercontent.com/mrjeeves/Sunwake/main/latest.json)
-on page load. [The loader](assets/sunwake.js) checks the app ID, version, size,
-digest format and release URLs. It pairs the displayed build with its tagged
-download. No package is fetched until a visitor clicks Download. The checksum
-is supplied by the publisher. The site does not verify the downloaded file.
-If the metadata is unavailable, the stable GitHub latest download and browser
-player still work. Changes to the player host or screenshots need a site review.
+Run `python scripts/sync_navigation.py` after editing the map or the skill panel
+on the homepage. The same panel appears on the Agents page. Both pages use
+`assets/agent-panel.css` for that section.
+
+The homepage and [Sunwake guide](features/apps/sunwake/index.html) share
+one installation request. The listing size and version come from the signed
+Domain Library during navigation sync. CI verifies the listing and package.
 
 ## Update the guides
 
 1. Edit the instructions and task table in [AMS docs/README.md](https://github.com/mrjeeves/AllMyStuff/blob/main/docs/README.md) and the chapter it links to. Preserve bookmarks when moving sections.
-2. Edit the illustrated walkthrough in `features/<name>/index.html`. Each page has a screenshot and an example request for an agent. The home page supplies the app names and links. Search terms and groups live in [scripts/guides.py](scripts/guides.py).
+2. Edit the illustrated walkthrough in `features/<name>/index.html`. Each page has a screenshot and an example request for an agent. Names, search terms, groups and next steps live in [scripts/feature_map.json](scripts/feature_map.json).
 3. From this website checkout, regenerate the [directory](docs/index.html), guide links and navigation. Use the matching AMS checkout while working on a pair of PRs.
 
 ```sh
@@ -65,16 +62,16 @@ repeats at the specified minute interval.
 
 ## Refresh the browser runtime
 
-The browser app uses [AMS v0.6.28](https://github.com/mrjeeves/AllMyStuff/tree/v0.6.28)
-and [MyOwnMesh v0.4.13](https://github.com/mrjeeves/MyOwnMesh/tree/v0.4.13).
-The tagged build carries the stamp `0.6.28+9ba09bedcc6d93aa`.
+The browser app uses [AMS v0.6.29](https://github.com/mrjeeves/AllMyStuff/tree/v0.6.29)
+and [MyOwnMesh v0.4.14](https://github.com/mrjeeves/MyOwnMesh/tree/v0.4.14).
+The tagged build carries the stamp `0.6.29+b949744306daf37b`.
 See the [release timeline](https://allmystuff.works/changelog/) and
 [previous deployment notes](https://github.com/mrjeeves/allmystuff.works/blob/4d8c1441af14314a74269b616fc0a03ea5ec6a3e/README.md)
 for older changes.
 
 ### Build and publish
 
-1. Follow the [browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/v0.6.28/gui/BROWSER.md) for the selected release or download its tested `allmystuff-browser` CI artifact.
+1. Follow the [browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/v0.6.29/gui/BROWSER.md) for the selected release or download its tested `allmystuff-browser` CI artifact.
 2. Replace the entire `app/runtime/` directory with `gui/dist-browser/app/runtime/`. Copy the matching shell, notification worker, refresh assets and `assets/releases.json` from the same build. Preserve unrelated site files and newer screenshots. Correct release notes in AMS under `gui/changes/` and regenerate the export there.
 3. Check the build stamp and release links on the home page, in the Chat guide and in `scripts/check_browser.mjs`. Run both checks above, open `/app/` in a disposable profile and confirm the version and device ID survive a reload.
 
@@ -121,11 +118,15 @@ just build
 
 ## Featured Domain Library
 
-Use the publisher’s `ams://library/add?` link for the main action and put the matching `/app/#library?` link beside it as **Open in browser**. Keep the same encoded library URL, category path and app ID in both. Include `assets/library-links.js` on the page. It sends phones directly to the web preview and offers the same preview automatically when a desktop click leaves the page focused. A browser prompt can interrupt that fallback, so always include the direct web link.
+Use the desktop handler for library links. Include the same encoded library
+URL, category path and app ID in the optional link for phones. A visitor
+must explicitly choose the web app. Keep installs and updates on the signed
+library channel, including in the prompts offered to agents.
 
-The signed root under `libraries/` is the catalog offered by allmystuff.works. The release loader separately reports Sunwake’s latest upstream download. Use the reviewed release tag to update the curated offering. Keep the publisher key outside this repository. Never use the AMS binary release key.
+The signed root under `libraries/` is the catalog offered by allmystuff.works.
+Keep the publisher key outside this repository. Never use the AMS binary release key.
 
-1. Check the exact tag’s `Sunwake.amsapp` and `latest.json`. Raise the revision and renew the expiry in `scripts/featured.json` before expiry. Keep the same URL, library ID and key. Update the curated version on the game page.
+1. Check the exact tag’s `Sunwake.amsapp` and `latest.json`. Raise the revision and renew the expiry in `scripts/featured.json` before expiry. Keep the same URL, library ID and key. Run `python scripts/sync_navigation.py` after copying in the updated catalog.
 2. Run these commands with the AMS CLI and Node.js 22.18+ in a clean staging folder. The recipe resolves its cover relative to the recipe file.
 
 ```sh

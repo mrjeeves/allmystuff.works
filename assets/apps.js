@@ -2,7 +2,7 @@
 const catalog = document.querySelector(".catalog");
 const search = catalog.querySelector("input");
 const categories = catalog.querySelector(".categories");
-const spotlights = catalog.querySelector(".spotlights");
+
 const shelves = [...catalog.querySelectorAll(".shelf")];
 const heading = catalog.querySelector(".shelf-heading");
 const reset = heading.querySelector('[href="#browse"]');
@@ -13,27 +13,27 @@ const guide = document.querySelector(".chapters");
 const chapters = [...guide.querySelectorAll(":scope > section")];
 const entries = [...catalog.querySelectorAll(".shelf li")].map(item => ({
   item,
-  text: [item.closest(".shelf").querySelector("h3").textContent, item.textContent,
-    item.dataset.keywords].join(" ").toLowerCase(),
+  text: item.dataset.keywords.toLowerCase(),
 }));
 
 function browse() {
   const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const selected = shelves.find(shelf => location.hash === "#" + shelf.id);
   const overview = !terms.length && !selected && location.hash !== "#all";
-  spotlights.hidden = categories.hidden = all.hidden = !overview;
+  categories.hidden = !overview;
+  all.hidden = true;
   guide.hidden = !overview;
   reset.hidden = overview;
   let count = 0;
   for (const { item, text } of entries) {
     item.hidden = terms.length ? !terms.every(word => text.includes(word))
-      : overview || Boolean(selected && !selected.contains(item));
+      : Boolean(selected && !selected.contains(item));
     if (!item.hidden) count++;
   }
   for (const shelf of shelves) shelf.hidden = !shelf.querySelector("li:not([hidden])");
   const single = selected && !terms.length;
   catalog.classList.toggle("single-shelf", !!single);
-  heading.querySelector("h2").textContent = overview ? "Categories" : terms.length ? "Results"
+  heading.querySelector("h2").textContent = overview ? "Explore by task" : terms.length ? "Results"
     : single ? selected.querySelector("h3 span").textContent : "All apps";
   results.textContent = overview ? "" : count + (count === 1 ? " app" : " apps");
   catalog.querySelector(".no-results").hidden = count !== 0 || overview;
@@ -43,6 +43,36 @@ function browse() {
   }
 }
 
+const preview = document.getElementById("app-preview");
+if (typeof preview.showModal === "function") {
+  for (const row of catalog.querySelectorAll("[data-preview]")) {
+    const { preview: src, alt, location: place } = row.dataset;
+    const guide = row.querySelector("a");
+    const name = guide.querySelector("strong").textContent;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.setAttribute("aria-label", "Preview " + name);
+    button.setAttribute("aria-haspopup", "dialog");
+    button.title = "Preview " + name;
+    button.append(guide.querySelector("img"));
+    row.prepend(button);
+    button.addEventListener("click", () => {
+      preview.querySelector("h2").textContent = name + " · " + place;
+      preview.querySelector("img").src = preview.querySelector(".full-image").href = src;
+      preview.querySelector("img").alt = alt;
+      preview.querySelector("p").textContent = guide.querySelector("small").textContent;
+      preview.querySelector(".read-guide").href = guide.href;
+      preview.querySelector(".ask-guide").href = guide.href + "#ask";
+      const open = preview.querySelector(".open-task");
+      open.href = "../../download/";
+      open.textContent = "Get desktop app ↓";
+      preview.showModal();
+    });
+  }
+  preview.addEventListener("click", event => {
+    if (event.target === preview) preview.close();
+  });
+}
 search.parentElement.hidden = false;
 search.addEventListener("input", () => {
   history.replaceState({ search: search.value }, "");

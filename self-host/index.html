@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="../ds/cec/tokens/typography.css">
 <link rel="stylesheet" href="../ds/cec/tokens/spacing.css">
 <link rel="stylesheet" href="../ds/cec/tokens/base.css">
-<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/site.css?v=0.6.29">
 <link rel="stylesheet" href="../ds/cec/styles.css">
 <style>
   body { margin: 0; background: oklch(0.135 0.022 285); }
@@ -96,7 +96,7 @@
 
   code { font-family: var(--font-mono); font-size: 0.88em; background: var(--surface); padding: 1px 5px; border-radius: 3px; }
 </style>
-  <script src="../assets/skill.js" defer></script>
+  <script src="../assets/skill.js?v=0.6.29" defer></script>
 </head>
 <body>
 <div style="min-height: 100vh; background: var(--bg); color: var(--text); font-family: var(--font-body); overflow-x: clip;">
@@ -110,32 +110,32 @@
       </a>
       <div class="site-links">
         <a href="../features/apps/">Apps</a>
+        <a href="../features/agents/">Agents</a>
         <a href="../layers/">How it works</a>
         <a href="../download/">Download</a>
-        <a href="../#agent-skill">Agent skill</a>
         <a href="../docs/">Docs</a>
         <a href="../faq/">FAQ</a>
       </div>
-      <a class="btn btn-ghost btn-sm nav-install" href="../app/">Open app <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost btn-sm nav-install" href="../download/">Get AMS <span aria-hidden="true">↓</span></a>
     </nav>
     <nav class="feature-subnav" aria-label="App guides">
       <ul class="wrap feature-jump-list" role="list">
-        <li><a href="../features/remote-control/">Remote control</a></li>
-        <li><a href="../features/files/">Files &amp; drives</a></li>
-        <li><a href="../features/chat/">Chat</a></li>
-        <li><a href="../features/support/">Support</a></li>
+        <li><a href="../features/apps/">App Library</a></li>
         <li><a href="../features/devices/">Devices</a></li>
-        <li><a href="../features/sites/">Services</a></li>
-        <li><a href="../features/sharing/">Sharing</a></li>
-        <li><a href="../features/terminal/">Terminal</a></li>
-        <li><a href="../features/agents/">Agents</a></li>
-        <li><a href="../features/performance/">Performance</a></li>
         <li><a href="../features/settings/">Settings</a></li>
+        <li><a href="../features/agents/">Agents</a></li>
+        <li><a href="../features/files/">Files</a></li>
+        <li><a href="../features/mapped-drives/">Mapped drives</a></li>
+        <li><a href="../features/remote-control/">Remote control</a></li>
+        <li><a href="../features/terminal/">Terminal</a></li>
+        <li><a href="../features/performance/">Performance</a></li>
+        <li><a href="../features/sites/">Services</a></li>
+        <li><a href="../features/always-on/">Always On</a></li>
+        <li><a href="../features/chat/">Chat</a></li>
+        <li><a href="../features/sharing/">Sharing</a></li>
+        <li><a href="../features/support/">Support</a></li>
         <li><a href="../features/security/">Security</a></li>
         <li><a href="../features/private-networking/">Networking</a></li>
-        <li><a href="../features/mapped-drives/">Mapped drives</a></li>
-        <li><a href="../features/always-on/">Always On</a></li>
-        <li><a href="../features/apps/">Apps</a></li>
       </ul>
     </nav>
   </header>
@@ -148,7 +148,7 @@
     <div class="glow" style="width: 440px; height: 380px; right: -8%; bottom: -22%; background: var(--accent); opacity: 0.10;"></div>
     <div class="wrap" style="position: relative; z-index: 2; max-width: 880px;">
       <span class="eyebrow no-rule">Self-hosting · the do-it-yourself Private Line · $0</span>
-      <h1 style="font-family: var(--font-display); font-weight: 700; font-size: clamp(40px, 5.4vw, 74px); line-height: 1.02; letter-spacing: -0.01em; margin: 20px 0 22px; text-wrap: pretty;">Host your own connection service</h1>
+      <h1 style="font-family: var(--font-display); font-weight: 700; font-size: clamp(40px, 5.4vw, 74px); line-height: 1.02; letter-spacing: -0.01em; margin: 20px 0 22px; text-wrap: pretty;">Run your own connection service</h1>
       <p class="lede" style="max-width: 64ch; margin: 0 0 14px;">Choose a computer that stays online. MyOwnMesh can run the services that help your devices find each other and relay traffic when a direct connection is unavailable.</p>
       <p style="font-size: 16px; color: var(--faint); max-width: 60ch; line-height: 1.55; margin: 0 0 30px;">It's the <a href="../service/#private-line" style="color:var(--accent);">Private Line</a>, a venue of your own, built by hand instead of rented: same job, $0, MIT-licensed. Here's the whole thing, step by step.</p>
       <div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap;">
@@ -174,7 +174,7 @@
       </div>
       <div class="skill-actions">
         <button type="button" data-copy="feature-request" hidden>Copy request</button>
-        <a data-draft hidden>Draft in Codex ↗</a>
+        <a data-draft hidden>Open in Codex ↗</a>
       </div>
       <span role="status"></span>
     </aside>
@@ -491,7 +491,7 @@ Done. Peers can now point at  <span class="v">wss://relay.example.com</span></di
             <img src="../favicon.svg" alt="" width="28" height="28">
             <span>allmystuff<span>.works</span></span>
           </a>
-          <p>Free and open source. Use it in your browser or on Windows, macOS, and Linux.</p>
+          <p>Free and open source for Windows, macOS and Linux.</p>
         </div>
         <nav class="footer-nav" aria-label="Footer navigation">
           <div>
@@ -500,17 +500,17 @@ Done. Peers can now point at  <span class="v">wss://relay.example.com</span></di
               <li><a href="../features/apps/">Apps and guides</a></li>
               <li><a href="../hardware/">Hardware KVM</a></li>
               <li><a href="../layers/">How it works</a></li>
+              <li><a href="../self-host/">Self-hosting</a></li>
               <li><a href="../service/#private-line">Private Line</a></li>
             </ul>
           </div>
           <div>
             <h2>Get started</h2>
             <ul>
-              <li><a href="../app/">Open the web app</a></li>
               <li><a href="../download/">Download the desktop app</a></li>
-              <li><a href="../#agent-skill">Install the agent skill</a></li>
+              <li><a href="../features/agents/#agent-skill">Install the agent skill</a></li>
               <li><a href="../features/private-networking/#fleet-setup">Connect a device</a></li>
-              <li><a href="../linux/">Linux compatibility</a></li>
+              <li><a href="../app/">Open the web app</a></li>
             </ul>
           </div>
           <div>
@@ -519,7 +519,6 @@ Done. Peers can now point at  <span class="v">wss://relay.example.com</span></di
               <li><a href="../docs/">Documentation</a></li>
               <li><a href="../features/support/">Using Support</a></li>
               <li><a href="../faq/">FAQ</a></li>
-              <li><a href="../self-host/">Self-hosting guide</a></li>
               <li><a href="../changelog/">What’s changed</a></li>
               <li><a href="https://github.com/mrjeeves/AllMyStuff/releases/latest">Latest release</a></li>
             </ul>
