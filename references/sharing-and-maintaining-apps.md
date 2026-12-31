@@ -1,6 +1,8 @@
 # Share, receive and maintain apps
 
-Run `allmystuff apps` on the unlocked desktop. Check `apps list --json` and `apps inspect ID --json` for origin, instance, version, delivery and issues. An original (`own`) and independent copy (`copy`) are editable. A sender-connected installation (`hosted` or `client`) keeps the sender's connections and receives their updates. On another device in the same fleet find the synced icon and complete local setup instead of installing again.
+Run `allmystuff apps` against the target user's open, unlocked AMS desktop. For a Windows Always On terminal, [check the account and command type](devices-and-remote-control.md) first. A successful `--version` only verifies the tool. Never copy an App Library session ticket between accounts.
+
+Check `apps list --json` and `apps inspect ID --json` for origin, instance, version, delivery and issues. An original (`own`) and independent copy (`copy`) are editable. A sender-connected installation (`hosted` or `client`) keeps the sender's connections and receives their updates. On another device in the same fleet find the synced icon and complete local setup instead of installing again.
 
 ## Choose a source
 
@@ -76,6 +78,7 @@ Verify one installed row, the same instance, the intended version, compatible bi
 - Web app widgets can show the last visible page on Home. If the app contains private information, mention that during preview. Add `--snapshot off` to `apps widget ID` to keep the icon and clear any saved image. `--snapshot on` restores the default. Check `widgets[].snapshot` on that device. Only the layout syncs. Open the app in AMS to refresh a supported preview.
 - `apps hide ID` hides an icon in the current layout and clears its Quick launch slot. `apps show ID` restores visibility. Layout edits sync. Check linked layouts before changing a shared frame. For an explicitly authorized fleet uninstall, preview `apps remove ID --dry-run` then confirm with `--yes`. Built-ins can be hidden. Removing an installation leaves saved content and separate grants.
 - For packaged apps, keep an updated AMS window open on a fleet device holding that version. First launch can fetch it. `apps cache ID --dry-run` checks local availability. `apps cache ID` fetches and verifies it for offline use. A headless host alone cannot serve the window's cache. For an initial Chat download the sender or a replica must be reachable. Keep a separate source or package backup.
+- If an app is already installed but missing on this device, you can reopen the matching package in Chat. With the CLI, preview the original card with `apps receive CARD --dry-run`. If it reports the same app as installed, `apps receive CARD --yes` caches the verified attachment locally and preserves the installation and saves. Confirm with `apps cache ID --dry-run`. A different version still requires update review.
 - `apps storage --json` reports bytes used by the profile and bytes reclaimable for this fleet. The default 1024 MiB per profile covers total compressed storage and each app's expanded size. Allow room for both versions and check actual free space. Preview `apps storage --limit-mib 2048 --dry-run` or `apps storage --clean --dry-run`. Confirm the requested change with `--yes` and recheck. Cleaning removes unused versions for the current fleet and preserves installed apps and saves.
 
 ## When the user wants the interface

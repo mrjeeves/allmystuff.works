@@ -1,26 +1,26 @@
-import { i as J, C as ge } from "./core-BGGCaPHL.js";
-import { a as I, M as W, s as ye, b as be, c as ke, r as Ee, i as Ce, p as z, d as Se, e as Ie, m as xe, f as G, g as Ne, h as Te, n as N, j as g, k as Ae, l as Me, o as V, q as Re, t as Ue, u as De, v as oe, w as ne, x as Q, y as re, z as k, A as Oe, B as Pe, C as X, D as Y, E as Z, F as ze, G as Be, H as Le, I as se, J as _e, K as Fe, L as $, N as Je, O as Ke, P as A, Q as je, R as He, S as B, T as We, U as K, V as ce, W as M, X as q, Y as pe, Z as Ge, _ as de, $ as H, a0 as Ve, a1 as Qe, a2 as Xe, a3 as Ye, a4 as ee, a5 as Ze, a6 as $e, a7 as qe, a8 as et, a9 as tt, aa as it, ab as at, ac as ot, ad as j, ae as nt, af as rt, ag as le, ah as st, ai as ct, aj as pt, ak as dt, al as lt, am as ft, an as ht } from "./browser-app.svelte-DE_b_GW8.js";
-import { l as fe } from "./index-DD0zRBoz.js";
-const L = () => ft([]), O = (a) => et(a, (e) => I.isMyDevice(e));
-function he() {
-  return { services: tt(L()).flatMap((e) => {
-    const c = it(e);
+import { i as K, C as ye } from "./core-BGGCaPHL.js";
+import { a as S, M as G, s as be, b as Ee, c as ke, r as Ce, i as Ie, p as B, d as Se, e as xe, m as Te, f as V, g as Ne, h as Ae, n as T, j as g, k as Re, l as Me, o as _, q as Q, t as Ue, u as De, v as Oe, w as ne, x as re, y as X, z as se, A as k, B as Pe, C as Be, D as Y, E as Z, F as $, G as ze, H as Le, I as _e, J as ce, K as Fe, L as Je, N as q, O as Ke, P as je, Q as A, R as He, S as We, T as z, U as Ge, V as j, W as pe, X as R, Y as ee, Z as de, _ as Ve, $ as le, a0 as W, a1 as Qe, a2 as Xe, a3 as Ye, a4 as Ze, a5 as te, a6 as $e, a7 as qe, a8 as et, a9 as tt, aa as it, ab as at, ac as ot, ad as nt, ae as H, af as rt, ag as st, ah as fe, ai as ct, aj as pt, ak as dt, al as lt, am as ft, an as ht, ao as ut } from "./browser-app.svelte-CmNH5zX4.js";
+import { l as he } from "./index-CGuq2XHf.js";
+const L = () => ht([]), O = (a) => tt(a, (e) => S.isMyDevice(e));
+function ue() {
+  return { services: it(L()).flatMap((e) => {
+    const c = at(e);
     return c ? [{ key: c.host + ":" + c.site, label: e.title, detail: e.detail, ref: c }] : [];
-  }), folders: at() };
+  }), folders: ot() };
 }
 function D() {
-  return ot().filter((a) => a.kind === "fleet" && a.key !== "own").map((a) => ({ key: a.key, label: a.title, verified: !!j(a), row: a }));
+  return nt().filter((a) => a.kind === "fleet" && a.key !== "own").map((a) => ({ key: a.key, label: a.title, verified: !!H(a), row: a }));
 }
-async function ue(a) {
+async function we(a) {
   if (!k.supportsChanges) throw Error("Chat search is unavailable. Check the desktop and node versions.");
   const e = await k.search("AMS app", !1, void 0, a);
   return { items: e.flatMap((o) => {
-    const l = k.threads.find((w) => w.key === o.thread);
-    return !l || l.inactive || k.prefs[o.thread]?.block === "1" || k.ownDevices.has(o.author) || !o.text.startsWith("AMS app · ") ? [] : [{
+    const f = k.threads.find((m) => m.key === o.thread);
+    return !f || f.inactive || k.prefs[o.thread]?.block === "1" || k.ownDevices.has(o.author) || !o.text.startsWith("AMS app · ") ? [] : [{
       key: o.seq + ":" + o.id,
       name: o.text.split(`
 `, 1)[0].slice(10),
-      from: l.title,
+      from: f.title,
       author: o.author,
       at: o.at,
       hit: o
@@ -30,128 +30,128 @@ async function ue(a) {
 async function me(a) {
   const e = Number(a.split(":")[0]);
   if (!Number.isSafeInteger(e) || e <= 0) throw Error("Use a card key from apps inbox.");
-  const c = (await ue(e + 1)).items.find((w) => w.key === a), o = c && await k.originalMessage(c.hit), l = o && k.threads.find((w) => w.key === o.thread);
-  if (!o || !l || l.inactive || k.prefs[l.key]?.block === "1" || k.ownDevices.has(o.author))
+  const c = (await we(e + 1)).items.find((m) => m.key === a), o = c && await k.originalMessage(c.hit), f = o && k.threads.find((m) => m.key === o.thread);
+  if (!o || !f || f.inactive || k.prefs[f.key]?.block === "1" || k.ownDevices.has(o.author))
     throw Error("The original invitation is unavailable.");
-  return { line: o, thread: l };
+  return { line: o, thread: f };
 }
-async function te(a) {
+async function ie(a) {
   const { line: e, thread: c } = await me(a);
-  if (oe(e.text))
-    return { entry: { ...(await nt(e)).entry, receivedFrom: e.author }, line: e };
-  const o = !e.attachment && ne(e.text);
-  if (!o || !re(o, e.author, k.ownDevices, c.kind === "group"))
+  if (ne(e.text))
+    return { entry: { ...(await rt(e)).entry, receivedFrom: e.author }, line: e };
+  const o = !e.attachment && re(e.text);
+  if (!o || !se(o, e.author, k.ownDevices, c.kind === "group"))
     throw Error("The original invitation is unavailable or addressed to another fleet.");
   return { entry: { ...o, receivedFrom: e.author }, line: e };
 }
 function U(a, e, c) {
-  const o = a.find((w) => w.key === e);
+  const o = a.find((m) => m.key === e);
   if (o) return o;
-  const l = a.filter((w) => w.label.toLowerCase() === e.toLowerCase());
-  if (l.length !== 1) throw Error((l.length ? "Ambiguous " : "Unknown ") + c + ". Use an exact key from apps " + (c === "fleet" ? "fleets" : "resources") + ".");
-  return l[0];
+  const f = a.filter((m) => m.label.toLowerCase() === e.toLowerCase());
+  if (f.length !== 1) throw Error((f.length ? "Ambiguous " : "Unknown ") + c + ". Use an exact key from apps " + (c === "fleet" ? "fleets" : "resources") + ".");
+  return f[0];
 }
-function _(a, e) {
-  const { service: c, folder: o, "extra-service": l, drive: w } = e;
+function F(a, e) {
+  const { service: c, folder: o, "extra-service": f, drive: m } = e;
   if (o && e["clear-folder"]) throw Error("Choose a folder or clear its shortcut.");
-  if (!c && !o && !l && !w && !e["clear-folder"]) {
+  if (!c && !o && !f && !m && !e["clear-folder"]) {
     if (e.op === "bind") throw Error("Specify a service, folder or setup slot.");
     return a;
   }
   if (a.source === "hosted" || a.source === "client")
     throw Error("This invitation keeps its original host and connections.");
-  const h = he(), u = (v) => U(h.services, v, "service").ref, y = (v) => U(h.folders, v, "folder").ref, r = l || w ? {
-    services: l?.map(u) ?? a.attachments?.services ?? [],
-    drives: w?.map(y) ?? a.attachments?.drives ?? []
+  const h = ue(), u = (v) => U(h.services, v, "service").ref, y = (v) => U(h.folders, v, "folder").ref, r = f || m ? {
+    services: f?.map(u) ?? a.attachments?.services ?? [],
+    drives: m?.map(y) ?? a.attachments?.drives ?? []
   } : a.attachments;
-  return H({
+  return W({
     ...a,
     binding: c ? u(c) : a.binding,
     folder: e["clear-folder"] ? void 0 : o ? y(o) : a.folder,
     attachments: r
   });
 }
-function F(a, e, c) {
+function J(a, e, c) {
   if (JSON.parse(a)?.format !== "ams.app/v1") throw Error("Expected an original ams.app/v1 definition.");
-  const { app: o, mode: l } = z(a);
+  const { app: o, mode: f } = B(a);
   if (!e) {
-    const w = c ? {
+    const m = c ? {
       ...o,
-      visibility: c.visibility ?? o.visibility ?? rt,
+      visibility: c.visibility ?? o.visibility ?? st,
       desktop: c.desktop ?? o.desktop
     } : o;
-    return H({ app: w, mode: l, source: "own" });
+    return W({ app: m, mode: f, source: "own" });
   }
   if (e.app.id !== o.id || e.source !== "own")
     throw Error("Update requires your own original with the same ID.");
-  return de(e, o);
+  return le(e, o);
 }
-function T(a, e) {
-  const c = pe(a), o = {
-    launch: M.get(c, "launch", !1),
-    map: M.get(c, "map", !1),
-    mount: M.get(c, "mount", !1)
-  }, l = L();
+function N(a, e) {
+  const c = de(a), o = {
+    launch: R.get(c, "launch", !1),
+    map: R.get(c, "map", !1),
+    mount: R.get(c, "mount", !1)
+  }, f = L();
   return {
     record: a,
-    access: ct(a),
+    access: pt(a),
     delivery: O(a),
     setup: o,
-    steps: st(a, l, e.installed),
-    issues: le(a, l, o.map, e.installed)
+    steps: ct(a, f, e.installed),
+    issues: fe(a, f, o.map, e.installed)
   };
 }
-async function ie(a, e, c = !1) {
-  const o = T(a, e), l = B(a) ? await fe({ subject: K(a), action: "read" }) : void 0;
-  return c && (o.issues = le(a, L(), !0, e.installed)), B(a) && !l && (a.app.setup?.launch ?? "client") === "client" && o.issues.push("Choose a program on this device"), { ...o, program: l };
+async function ae(a, e, c = !1) {
+  const o = N(a, e), f = z(a) ? await he({ subject: j(a), action: "read" }) : void 0;
+  return c && (o.issues = fe(a, L(), !0, e.installed)), z(a) && !f && (a.app.setup?.launch ?? "client") === "client" && o.issues.push("Choose a program on this device"), { ...o, program: f };
 }
-async function ut(a, e, c) {
+async function wt(a, e, c) {
   if (!e.fleet || !["use-mine", "run-their-own", "join-me"].includes(e.mode ?? ""))
     throw Error("Choose a fleet and sharing mode.");
-  const o = U(D(), e.fleet, "fleet"), l = e.mode === "join-me", h = l ? A(a)?.({ action: "status" }, !0)?.link : void 0;
-  if (l && (!a.app.page?.multiplayer || !h)) throw Error("Host a live app room before inviting a player.");
-  const u = O(a).find((p) => p === "copy" === (l || e.mode === "run-their-own"));
+  const o = U(D(), e.fleet, "fleet"), f = e.mode === "join-me", h = f ? A(a)?.({ action: "status" }, !0)?.link : void 0;
+  if (f && (!a.app.page?.multiplayer || !h)) throw Error("Host a live app room before inviting a player.");
+  const u = O(a).find((p) => p === "copy" === (f || e.mode === "run-their-own"));
   if (!u) throw Error("Sharing mode unavailable. Check the app’s origin, visibility and connections.");
   if (e.grant && (u === "copy" || !e["dry-run"] && !e.yes))
     throw Error("Only a confirmed service invitation can grant access.");
-  if (l) {
+  if (f) {
     const p = A(a);
     if (!p || !c()) throw Error("Host the game again.");
-    const m = await p({ action: "invite", fleet: o.key, yes: !0 }, !!e["dry-run"]);
+    const w = await p({ action: "invite", fleet: o.key, yes: !0 }, !!e["dry-run"]);
     return {
       id: a.app.id,
       fleet: o.key,
       recipient: o.label,
       delivery: u,
       link: h,
-      packageBytes: m.packageBytes,
+      packageBytes: w.packageBytes,
       resources: [],
       grants: [],
-      sent: m.sent
+      sent: w.sent
     };
   }
-  const y = se(a, u), r = a.app.visibility === "public" ? void 0 : j(o.row);
+  const y = ce(a, u), r = a.app.visibility === "public" ? void 0 : H(o.row);
   if (a.app.visibility !== "public" && !r) throw Error("Private apps need a verified fleet chat.");
-  const { text: v, file: i } = await pt(y, r), t = () => {
+  const { text: v, file: i } = await dt(y, r), t = () => {
     if (!c() || !O(a).includes(u)) return !1;
     const p = U(D(), e.fleet, "fleet");
-    return p.key === o.key && p.label === o.label && (!r || JSON.stringify(j(p.row)) === JSON.stringify(r));
+    return p.key === o.key && p.label === o.label && (!r || JSON.stringify(H(p.row)) === JSON.stringify(r));
   };
   if (!t()) throw Error("The invitation changed. Review again.");
-  const n = u !== "copy" ? await dt() : [];
+  const n = u !== "copy" ? await lt() : [];
   if (!t()) throw Error("The invitation changed. Review again.");
-  const s = () => ht(a, u, U(D(), o.key, "fleet").row, n), f = e.grant ? s() : void 0;
-  let d = f?.managed;
-  if (!f && n.length)
+  const s = () => ut(a, u, U(D(), o.key, "fleet").row, n), l = e.grant ? s() : void 0;
+  let d = l?.managed;
+  if (!l && n.length)
     try {
       d = s().managed;
     } catch {
     }
   if (!e["dry-run"])
     try {
-      await lt(o.row, v, t, f, s, i);
+      await ft(o.row, v, t, l, s, i);
     } catch (p) {
-      throw f ? Error("Send incomplete. Check Sharing before retrying. Access may have been saved. " + String(p)) : p;
+      throw l ? Error("Send incomplete. Check Sharing before retrying. Access may have been saved. " + String(p)) : p;
     }
   return {
     id: a.app.id,
@@ -160,27 +160,27 @@ async function ut(a, e, c) {
     delivery: u,
     link: h,
     packageBytes: i?.blob?.size,
-    resources: ce(y),
+    resources: pe(y),
     managed: d,
-    grants: f?.scopes.filter((p) => !p.existing) ?? [],
+    grants: l?.scopes.filter((p) => !p.existing) ?? [],
     sent: !e["dry-run"]
   };
 }
-function ae(a) {
-  return a.ready && !a.error && !ee.locked && a.policy === ee.policy && a.securityScope === (I.fleetNetworkId ?? "");
+function oe(a) {
+  return a.ready && !a.error && !te.locked && a.policy === te.policy && a.securityScope === (S.fleetNetworkId ?? "");
 }
 async function mt(a, e) {
-  if (!ae(a)) throw Error("Unlock AMS and wait for the current fleet to finish loading.");
-  const c = e["dry-run"] === !0, { op: o } = e, l = I.fleetNetworkId, w = I.localId, h = () => ae(a) && l === I.fleetNetworkId && w === I.localId, u = (i) => a.installed.find((t) => t.app.id === i);
+  if (!oe(a)) throw Error("Unlock AMS and wait for the current fleet to finish loading.");
+  const c = e["dry-run"] === !0, { op: o } = e, f = S.fleetNetworkId, m = S.localId, h = () => oe(a) && f === S.fleetNetworkId && m === S.localId, u = (i) => a.installed.find((t) => t.app.id === i);
   if (o === "storage") {
     if (e.clean && e["limit-mib"] !== void 0) throw Error("Choose either --clean or --limit-mib.");
     const i = Number(e["limit-mib"]);
-    if (e["limit-mib"] !== void 0 && (!Number.isSafeInteger(i * W) || !Number.isSafeInteger(i) || i < 1))
+    if (e["limit-mib"] !== void 0 && (!Number.isSafeInteger(i * G) || !Number.isSafeInteger(i) || i < 1))
       throw Error("Enter a positive whole number of MiB.");
     if ((e.clean || i) && !c && !e.yes)
       throw Error("Review storage with --dry-run and confirm with --yes.");
-    return i && !c && ye(i), {
-      ...await be(!!e.clean && !c),
+    return i && !c && be(i), {
+      ...await Ee(!!e.clean && !c),
       targetMiB: i || void 0,
       clean: !!e.clean
     };
@@ -188,11 +188,11 @@ async function mt(a, e) {
   if (e.bundleInput) {
     const { path: i, size: t } = e.bundleInput;
     await ke(t);
-    const n = await Ee(i, t);
+    const n = await Ce(i, t);
     if (!n || !h()) throw Error("Package unavailable.");
-    if (await Ce(n, z) !== e.package || !h()) throw Error("The app changed. Review it again.");
+    if (await Ie(n, B) !== e.package || !h()) throw Error("The app changed. Review it again.");
   } else if (e.package) {
-    const i = z(e.package).app.page?.bundle;
+    const i = B(e.package).app.page?.bundle;
     if (i) {
       const t = (o === "edit" || o === "update") && u(e.id)?.app.page?.bundle;
       if (!t || t.sha256 !== i.sha256 || t.bytes !== i.bytes || t.unpacked !== i.unpacked || t.files !== i.files)
@@ -201,68 +201,68 @@ async function mt(a, e) {
   }
   if (o === "widget" || o === "library" || o === "hide" || o === "show") {
     const i = [
-      ...Se.map((p) => ({ key: p, id: "builtin:" + p, name: Ie[p], source: "builtin" })),
+      ...Se.map((p) => ({ key: p, id: "builtin:" + p, name: xe[p], source: "builtin" })),
       ...a.installed.map((p) => ({
-        key: xe(p),
+        key: Te(p),
         id: p.app.id,
         name: p.app.name,
         source: p.source,
         version: p.app.version
       }))
-    ], t = (p) => p.source === "builtin" ? $e(p.key) : q(p.id), n = (p) => {
-      const { key: m, ...x } = p, b = a.installed.find((S) => S.app.id === x.id), C = b && G(b) ? Ze(b) ? "on" : "off" : void 0, R = (a.widgets ?? []).filter((S) => S.pin.key === t(p)).map(({ id: S, size: E, page: P, column: we, row: ve }) => ({ id: S, size: E, page: P, column: we, row: ve, ...C ? { snapshot: C } : {} }));
-      return { ...x, hidden: a.hidden.has(m), quickLaunch: a.shortcuts.includes(m), widgets: R };
+    ], t = (p) => p.source === "builtin" ? qe(p.key) : ee(p.id), n = (p) => {
+      const { key: w, ...x } = p, b = a.installed.find((I) => I.app.id === x.id), E = b && V(b) ? $e(b) ? "on" : "off" : void 0, M = (a.widgets ?? []).filter((I) => I.pin.key === t(p)).map(({ id: I, size: C, page: P, column: ve, row: ge }) => ({ id: I, size: C, page: P, column: ve, row: ge, ...E ? { snapshot: E } : {} }));
+      return { ...x, hidden: a.hidden.has(w), quickLaunch: a.shortcuts.includes(w), widgets: M };
     };
     if (o === "library") return i.map(n);
     const s = i.find((p) => p.id === e.id);
     if (!s) throw Error("Unknown app. Use an ID from apps library.");
     if (o === "widget") {
-      const p = t(s), m = a.installed.find((E) => E.app.id === s.id);
+      const p = t(s), w = a.installed.find((C) => C.app.id === s.id);
       if (e.snapshot !== void 0) {
         if (e.snapshot !== "on" && e.snapshot !== "off") throw Error("Use --snapshot on or off.");
-        if (!m || !G(m)) throw Error("Snapshots require a web app widget.");
+        if (!w || !V(w)) throw Error("Snapshots require a web app widget.");
       }
-      const x = qe.map(
-        (E, P) => ({
+      const x = et.map(
+        (C, P) => ({
           id: "slot-" + P,
-          pin: { key: E, title: E },
+          pin: { key: C, title: C },
           size: "small",
           page: 0,
           row: 0,
           column: P * 2
         })
-      ), b = a.widgets ?? x, C = b.find((E) => E.pin.key === p), R = e.size ?? C?.size ?? "small";
-      if (R !== "small" && R !== "large") throw Error("Use --size small or large.");
-      const S = {
-        id: C?.id ?? crypto.randomUUID(),
-        size: R,
+      ), b = a.widgets ?? x, E = b.find((C) => C.pin.key === p), M = e.size ?? E?.size ?? "small";
+      if (M !== "small" && M !== "large") throw Error("Use --size small or large.");
+      const I = {
+        id: E?.id ?? crypto.randomUUID(),
+        size: M,
         pin: { key: p, title: s.name, pinned: !0 },
-        page: C?.page ?? 0,
-        row: C?.row ?? 2,
-        column: C?.column ?? 0
+        page: E?.page ?? 0,
+        row: E?.row ?? 2,
+        column: E?.column ?? 0
       };
       if (!c) {
-        if (await a.saveWidgets([S, ...b.filter((E) => E !== C)], x), !h() || !n(s).widgets.some((E) => E.id === S.id && E.size === R))
+        if (await a.saveWidgets([I, ...b.filter((C) => C !== E)], x), !h() || !n(s).widgets.some((C) => C.id === I.id && C.size === M))
           throw Error("Widget changed. Check apps library before retrying.");
-        if (m && e.snapshot !== void 0) {
-          if (!a.installed.includes(m)) throw Error("App changed. Check apps library before retrying.");
-          await Ne(Te(m), e.snapshot === "on");
+        if (w && e.snapshot !== void 0) {
+          if (!a.installed.includes(w)) throw Error("App changed. Check apps library before retrying.");
+          await Ne(Ae(w), e.snapshot === "on");
         }
       }
-      return e.snapshot === void 0 ? S : { ...S, snapshot: e.snapshot };
+      return e.snapshot === void 0 ? I : { ...I, snapshot: e.snapshot };
     }
-    const f = n(s), d = o === "hide";
-    if (!c && f.hidden !== d && (await a.showOnHome(s.key, !d), !h() || n(s).hidden !== d))
+    const l = n(s), d = o === "hide";
+    if (!c && l.hidden !== d && (await a.showOnHome(s.key, !d), !h() || n(s).hidden !== d))
       throw Error("Home changed. Check apps library.");
-    return { ...n(s), targetHidden: d, clearsQuickLaunch: d && f.quickLaunch };
+    return { ...n(s), targetHidden: d, clearsQuickLaunch: d && l.quickLaunch };
   }
   if (o === "list") return a.installed.map((i) => {
-    const { id: t, name: n, version: s, view: f, visibility: d } = i.app;
+    const { id: t, name: n, version: s, view: l, visibility: d } = i.app;
     return {
       id: t,
       name: n,
       version: s,
-      view: f,
+      view: l,
       visibility: d ?? "private",
       tags: i.app.tags ?? [],
       source: i.source,
@@ -272,20 +272,20 @@ async function mt(a, e) {
       ...i.app.page?.dropIn ? { dropIn: !0 } : {}
     };
   });
-  if (o === "resources") return he();
-  if (o === "fleets") return D().map(({ key: i, label: t, verified: n, row: s }) => ({ key: i, label: t, verified: n, online: s.peers.some((f) => f.online) }));
+  if (o === "resources") return ue();
+  if (o === "fleets") return D().map(({ key: i, label: t, verified: n, row: s }) => ({ key: i, label: t, verified: n, online: s.peers.some((l) => l.online) }));
   if (o === "inbox") {
     const i = e.before === void 0 ? void 0 : Number(e.before);
     if (i !== void 0 && (!Number.isSafeInteger(i) || i <= 0)) throw Error("Invalid inbox cursor.");
-    const { items: t, before: n } = await ue(i);
+    const { items: t, before: n } = await we(i);
     if (!h()) throw Error("The current fleet changed.");
-    return { items: t.map(({ hit: s, ...f }) => f), before: n };
+    return { items: t.map(({ hit: s, ...l }) => l), before: n };
   }
   let y;
   if (o === "catalog") {
     const i = e.action ?? "browse";
     if (e.domain || e.request?.startsWith("domain-")) {
-      const { domainCommand: t } = await import("./domain-commands-DcaBicps.js");
+      const { domainCommand: t } = await import("./domain-commands-Ci9rfJJr.js");
       return t(a, e, h);
     }
     if (i === "alerts" && e.mode !== void 0) {
@@ -293,27 +293,27 @@ async function mt(a, e) {
       const t = e.mode === "on";
       if (!c) {
         if (!e.yes) throw Error("Confirm changing App Library notifications with --yes.");
-        if (await N.set("apps", t), N.error) throw Error(N.error);
+        if (await T.set("apps", t), T.error) throw Error(T.error);
       }
       return { action: i, enabled: t };
     }
     if (i === "alerts" || i === "read") {
-      const t = await N.appHistory();
+      const t = await T.appHistory();
       if (!h()) throw Error("The current fleet changed.");
       if (i === "read") {
         const n = t.find((s) => String(s.id) === e.request);
         if (!n) throw Error("Choose an alert ID from catalog --action alerts.");
         if (!c) {
           if (!e.yes) throw Error("Confirm marking the notification read with --yes.");
-          await N.change({ action: "read", id: n.id });
+          await T.change({ action: "read", id: n.id });
         }
         return { action: i, alert: String(n.id), event: n.appEvent };
       }
       return {
-        enabled: N.prefs.apps,
-        banners: N.prefs.enabled,
+        enabled: T.prefs.apps,
+        banners: T.prefs.enabled,
         updates: g.updateCount,
-        historyUnavailable: N.storageError,
+        historyUnavailable: T.storageError,
         items: t.map((n) => ({
           alert: String(n.id),
           event: n.appEvent,
@@ -327,9 +327,9 @@ async function mt(a, e) {
     }
     if (i === "preview")
       return {
-        title: Me(I.fleetName),
+        title: Me(S.fleetName),
         own: !0,
-        apps: Ae(a.installed).map(({ icon: t, ...n }) => n)
+        apps: Re(a.installed).map(({ icon: t, ...n }) => n)
       };
     if (i === "browse" || i === "updates") {
       g.scan();
@@ -339,17 +339,17 @@ async function mt(a, e) {
       const n = g.fleets.filter((p) => !e.fleet || e.fleet === p.thread).map((p) => ({
         fleet: p.thread,
         title: p.title,
-        apps: p.apps.filter((m) => i === "browse" || m.availability.state === "update").map(({ item: { icon: m, ...x }, availability: b }) => ({ ...x, availability: b }))
+        apps: p.apps.filter((w) => i === "browse" || w.availability.state === "update").map(({ item: { icon: w, ...x }, availability: b }) => ({ ...x, availability: b }))
       })).filter((p) => p.apps.length);
       if (i !== "updates" || e.fleet) return n;
-      const { updates: s, pinKey: f } = await import("./browser-app.svelte-DE_b_GW8.js").then((p) => p.b5), d = await s(a);
+      const { updates: s, pinKey: l } = await import("./browser-app.svelte-CmNH5zX4.js").then((p) => p.b6), d = await s(a);
       if (!h()) throw Error("The current fleet changed.");
-      return [...n, ...d.offers.map(({ page: p, item: m }) => ({
-        library: f(p.pin.url),
+      return [...n, ...d.offers.map(({ page: p, item: w }) => ({
+        library: l(p.pin.url),
         title: p.pin.title,
         url: p.pin.url,
         path: p.path,
-        apps: [{ ...m, icon: void 0, availability: { state: "update" } }]
+        apps: [{ ...w, icon: void 0, availability: { state: "update" } }]
       }))];
     }
     if (i === "status") return {
@@ -379,7 +379,7 @@ async function mt(a, e) {
       return { ...n, request: g.request(t) };
     }
     if (i === "retry" || i === "dismiss") {
-      const t = g.jobs.find((f) => f.nonce === e.request);
+      const t = g.jobs.find((l) => l.nonce === e.request);
       if (!t) throw Error("Choose a download from catalog --action status.");
       const n = i === "retry" ? g.retryOffer(t.nonce) : void 0, s = { action: i, fleet: t.thread, id: t.item.id, version: t.item.version, state: t.state, visibility: t.item.visibility };
       if (c) return s;
@@ -399,58 +399,66 @@ async function mt(a, e) {
   }
   if (o === "validate" || o === "install" || o === "create" || o === "receive" || y) {
     if (!y && o !== "receive" && !e.package) throw Error("Missing package.");
-    const { audience: i, link: t, ...n } = y ? { ...y, link: void 0, audience: void 0 } : o === "receive" ? (await te(e.id ?? "")).entry : o === "create" ? { ...F(e.package, void 0, e), link: void 0, audience: void 0 } : z(e.package);
+    const { audience: i, link: t, ...n } = y ? { ...y, link: void 0, audience: void 0 } : o === "receive" ? (await ie(e.id ?? "")).entry : o === "create" ? { ...J(e.package, void 0, e), link: void 0, audience: void 0 } : B(e.package);
     if (!h()) throw Error("The current fleet changed.");
-    let s = _(n, e);
-    const f = s.app.id, d = o === "receive" || o === "install" || y ? u(f) : void 0;
+    let s = F(n, e);
+    const l = s.app.id, d = o === "receive" || o === "install" || y ? u(l) : void 0;
     if (o === "receive" || d || y) {
-      if (d && V(d, s)) return { ...T(d, a), installed: !0, link: t };
+      if (d && _(d, s)) {
+        if (!c && e.yes) {
+          await Q(d);
+          const E = u(l);
+          if (!h() || !E || !_(E, s))
+            throw Error("Installation changed. Inspect the app before retrying.");
+        }
+        return { ...N(d, a), installed: !0, link: t };
+      }
       if (d) {
         if (e.service || e.folder || e["extra-service"] || e.drive)
           throw Error("Update first, then use apps bind to change connections.");
-        s = Re(d, s);
+        s = Ue(d, s);
       }
       if (!c && !e.yes) throw Error("Review with --dry-run, then confirm with --yes.");
     }
-    if (o === "validate") return { ...T(s, a), link: t, installed: !!u(f) };
-    if (new TextEncoder().encode(JSON.stringify(s)).length - Ue(s.app) > De)
+    if (o === "validate") return { ...N(s, a), link: t, installed: !!u(l) };
+    if (new TextEncoder().encode(JSON.stringify(s)).length - De(s.app) > Oe)
       throw Error("This setup is too large. Include fewer companion apps.");
-    const { changes: p } = a.planInstall(s, [], d), m = d ? {
+    const { changes: p } = a.planInstall(s, [], d), w = d ? {
       from: d.app.version,
       to: s.app.version,
       replacesEdits: !!d.customizedFrom,
       senderVerified: !!d.receivedFrom
     } : void 0;
-    if (c) return { ...T(s, a), link: t, installing: p.map((C) => C.id), update: m };
-    const x = await a.install(s, [], d), b = u(f);
+    if (c) return { ...N(s, a), link: t, installing: p.map((E) => E.id), update: w };
+    const x = await a.install(s, [], d), b = u(l);
     if (!h() || !b || b.instance !== x)
       throw Error("Installation changed. Inspect the app before retrying.");
-    return y && (g.dismiss(e.request), I.toast("ok", b.app.name + (m ? " updated to v" + b.app.version : " installed"))), { ...T(b, a), installed: !0, link: t, update: m };
+    return y && (g.dismiss(e.request), S.toast("ok", b.app.name + (w ? " updated to v" + b.app.version : " installed"))), { ...N(b, a), installed: !0, link: t, update: w };
   }
   if (o === "room" && e.action === "decline" && e.request?.includes(":")) {
-    const { line: i, thread: t } = await me(e.request), n = i.attachment ? oe(i.text) : void 0, s = i.attachment ? void 0 : ne(i.text), f = n?.room ?? (s && Q(s.app, s.link)), d = n ?? s;
-    if (!h() || !d || !f || d.app.id !== e.id || t.kind !== "fleet" || t.key === "own" || !re(d, i.author, k.ownDevices, !1)) throw Error("Choose a direct game invitation from apps inbox.");
+    const { line: i, thread: t } = await me(e.request), n = i.attachment ? ne(i.text) : void 0, s = i.attachment ? void 0 : re(i.text), l = n?.room ?? (s && X(s.app, s.link)), d = n ?? s;
+    if (!h() || !d || !l || d.app.id !== e.id || t.kind !== "fleet" || t.key === "own" || !se(d, i.author, k.ownDevices, !1)) throw Error("Choose a direct game invitation from apps inbox.");
     const p = { action: "decline", id: d.app.id, thread: t.key, author: i.author };
     if (c) return p;
     if (!e.yes) throw Error("Confirm declining the invitation with --yes.");
-    return { ...p, declined: !0, notified: await Oe(i, d.app.id, f) };
+    return { ...p, declined: !0, notified: await Pe(i, d.app.id, l) };
   }
   const r = u(e.id);
   if (!r) throw Error("Unknown app ID. Run apps list.");
   const v = () => h() && u(e.id) === r;
   if (o === "data") {
     if (!r.app.page) throw Error("Select a self-contained app.");
-    const i = a.data(r, l, w), t = await i.status(), n = String(e.action ?? "status");
+    const i = a.data(r, f, m), t = await i.status(), n = String(e.action ?? "status");
     if (n === "status") return t;
     const s = e.path;
-    s !== void 0 && Pe(s);
-    const f = t.files.find((p) => p.path === s);
-    if (["remove", "export"].includes(n) && !f) throw Error("Choose an existing path from apps data ID.");
+    s !== void 0 && Be(s);
+    const l = t.files.find((p) => p.path === s);
+    if (["remove", "export"].includes(n) && !l) throw Error("Choose an existing path from apps data ID.");
     if (n === "import" && (!s || !Number.isSafeInteger(e.bytes) || e.bytes < 0)) throw Error("Supply a file and path.");
     if (n === "sync" && (!t.available || !["on", "off"].includes(e.mode ?? "") || e.use && (e.mode !== "on" || !t.conflicts.flat().some((p) => p.id === e.use))))
       throw Error("Review the fleet and available versions with apps data ID.");
     const d = e["limit-mib"] === "auto" ? null : Number(e["limit-mib"]);
-    if (n === "quota" && d !== null && (!Number.isInteger(d) || d < 1 || d * W < t.used))
+    if (n === "quota" && d !== null && (!Number.isInteger(d) || d < 1 || d * G < t.used))
       throw Error("Choose a positive limit above current usage, or auto.");
     if (!["quota", "sync", "cache", "import", "export", "remove"].includes(n)) throw Error("Unknown data operation.");
     if (c) return {
@@ -461,14 +469,14 @@ async function mt(a, e) {
       mode: e.mode,
       use: e.use,
       incoming: e.bytes,
-      replacing: n === "import" && !!f
+      replacing: n === "import" && !!l
     };
     if (!v() || !e.yes) throw Error("Review with --dry-run and confirm with --yes.");
-    if (n === "quota" && await i.quota(d), n === "sync" && await i.sync(e.mode === "on", e.use), n === "cache" && (await i.sync(), await i.cache(s)), n === "remove" && await i.request({ action: n, path: s, expected: f.revision }), n === "import") {
+    if (n === "quota" && await i.quota(d), n === "sync" && await i.sync(e.mode === "on", e.use), n === "cache" && (await i.sync(), await i.cache(s)), n === "remove" && await i.request({ action: n, path: s, expected: l.revision }), n === "import") {
       if (!e.inputPath) throw Error("Missing input file.");
-      await i.request({ action: "write", path: s, expected: f?.revision }, {
+      await i.request({ action: "write", path: s, expected: l?.revision }, {
         size: e.bytes,
-        part: async (p) => new Blob([await J("app_package_read", {
+        part: async (p) => new Blob([await K("app_package_read", {
           path: e.inputPath,
           offset: p + 8,
           size: e.bytes + 8
@@ -477,19 +485,19 @@ async function mt(a, e) {
     }
     if (n === "export") {
       if (!e.withFile) throw Error("Supply --out FILE.");
-      const p = await i.request({ action: "read", path: s, expected: f.revision });
+      const p = await i.request({ action: "read", path: s, expected: l.revision });
       if (!(p instanceof Blob)) throw Error("File unavailable.");
-      const { token: m } = await X(p);
+      const { token: w } = await Y(p);
       if (!v())
-        throw await Y(m), Error("App changed.");
-      return { path: s, bytes: p.size, __stage: m };
+        throw await Z(w), Error("App changed.");
+      return { path: s, bytes: p.size, __stage: w };
     }
     if ((n === "import" || n === "remove") && await i.flush(), !v()) throw Error("App changed.");
     return i.status();
   }
   if (o === "sync") {
     if (!r.app.page) throw Error("Only self-contained apps can sync saved progress.");
-    const i = a.progress(r, l, w), t = i.status();
+    const i = a.progress(r, f, m), t = i.status();
     if (e.mode === void 0 && e.use === void 0) return t;
     if (!t.available) throw Error("Join a fleet before syncing progress.");
     if (e.mode !== "on" && e.mode !== "off") throw Error("Choose --mode on or off.");
@@ -503,31 +511,31 @@ async function mt(a, e) {
   if (o === "cache") {
     const i = r.app.page?.bundle;
     if (!r.app.page) throw Error("Only self-contained pages use the app cache.");
-    i && !c && await Z(i);
+    i && !c && await $(i);
     const t = i ? await ze(i) : void 0;
     if (!v()) throw Error("The app changed.");
     return { bundle: i, inline: !i, cached: t };
   }
   if (o === "inspect") return {
-    ...await ie(r, a),
-    domain: (await import("./browser-app.svelte-DE_b_GW8.js").then((i) => i.b5)).sourceOf(a, r),
-    canMakeMine: Le(r),
-    newerOriginal: Be(r, a.installed, g.fleets)
+    ...await ae(r, a),
+    domain: (await import("./browser-app.svelte-CmNH5zX4.js").then((i) => i.b6)).sourceOf(a, r),
+    canMakeMine: _e(r),
+    newerOriginal: Le(r, a.installed, g.fleets)
   };
   if (o === "make-mine") {
     if (!c && !e.yes) throw Error("Preview with --dry-run, then confirm with --yes.");
     const i = await a.createMine(r, e, !!c);
     if (!h()) throw Error("The current fleet changed.");
-    return { ...T(i, a), installed: !c, grants: [] };
+    return { ...N(i, a), installed: !c, grants: [] };
   }
   if (o === "export") {
     if (!O(r).includes("copy")) throw Error("This installation cannot be exported as a copy.");
-    const i = se(r, "copy").app;
+    const i = ce(r, "copy").app;
     if (i.page?.bundle && !c) {
       if (!e.withFile) throw Error("Use --out FILE to export a complete app.");
-      const { archive: t } = await Z(i.page.bundle), { token: n } = await X(_e(JSON.stringify(i), t));
+      const { archive: t } = await $(i.page.bundle), { token: n } = await Y(Fe(JSON.stringify(i), t));
       if (!v())
-        throw await Y(n), Error("App changed.");
+        throw await Z(n), Error("App changed.");
       return { ...i, __stage: n };
     }
     return i;
@@ -535,17 +543,18 @@ async function mt(a, e) {
   if (o === "room") {
     if (!r.app.page?.multiplayer) throw Error("This app has no multiplayer room.");
     if (e = { ...e, guest: void 0, lobby: e.action === "host" }, e.action === "join" && e.request) {
-      const { entry: t, line: n } = await te(e.request), s = Q(t.app, t.link);
-      if (!v() || !n || !s || e.code || t.app.id !== r.app.id || !V(r, t))
+      const { entry: t, line: n } = await ie(e.request), s = X(t.app, t.link);
+      if (!v() || !n || !s || e.code || t.app.id !== r.app.id || !_(r, t))
         throw Error("Review and install the matching game with apps receive first.");
       if (c) return { action: "join", id: r.app.id, thread: n.thread, author: n.author, code: s };
       if (!e.yes) throw Error("Confirm joining the invitation with --yes.");
+      if (await Q(r), !v()) throw Error("The app changed. Review the invitation again.");
       e = { ...e, code: s, guest: n.thread === "own" ? void 0 : { thread: n.thread, author: n.author, code: s } };
     }
     if (e.action === "chats") {
-      const t = Fe(k.latest, k.ownDevices).cards;
-      return $().map(({ key: n, title: s, kind: f }) => {
-        const d = t.get(k.latest.find((m) => m.thread === n)?.id ?? ""), p = d && !d.conflict && Je(r, d.move) ? {
+      const t = Je(k.latest, k.ownDevices).cards;
+      return q().map(({ key: n, title: s, kind: l }) => {
+        const d = t.get(k.latest.find((w) => w.thread === n)?.id ?? ""), p = d && !d.conflict && Ke(r, d.move) ? {
           game: d.move.game,
           number: d.move.number,
           player: d.player,
@@ -553,17 +562,17 @@ async function mt(a, e) {
           yourTurn: d.yourTurn,
           finished: d.move.done
         } : void 0;
-        return { key: n, title: s, kind: f, latest: p };
+        return { key: n, title: s, kind: l, latest: p };
       });
     }
     if (e.action === "invite" || e.action === "turns")
       if (e.action === "turns") {
-        const t = $().find((n) => n.key === (e.group ?? e.fleet) && n.kind === (e.group ? "group" : "fleet"));
+        const t = q().find((n) => n.key === (e.group ?? e.fleet) && n.kind === (e.group ? "group" : "fleet"));
         if (!t) throw Error("Choose a conversation from apps room ID --action chats.");
         e = { ...e, fleet: t.key };
       } else {
         const t = U(D(), e.fleet ?? "", "fleet");
-        if (e = { ...e, fleet: t.key }, Ke(r, t.key), !c && !e.yes) throw Error("Confirm sending the invitation with --yes.");
+        if (e = { ...e, fleet: t.key }, je(r, t.key), !c && !e.yes) throw Error("Confirm sending the invitation with --yes.");
         if (c && !A(r)) return {
           action: "invite",
           id: r.app.id,
@@ -577,9 +586,9 @@ async function mt(a, e) {
       }
     let i = A(r);
     if (!i) {
-      const t = ["invite", "turns", "browse", "nearby", "local", "offline-host", "offline-join"].includes(e.action ?? "") ? e.action : je(e, void 0);
+      const t = ["invite", "turns", "browse", "nearby", "local", "offline-host", "offline-join"].includes(e.action ?? "") ? e.action : He(e, void 0);
       if (t === "status" || c) return { action: t, status: "Offline", connected: 0 };
-      I.showTask({ page: "userApp", selected: r.app.id }), await He();
+      S.showTask({ page: "userApp", selected: r.app.id }), await We();
       for (let n = 0; n < 40 && v() && !A(r); n++) await new Promise((s) => setTimeout(s, 50));
       i = A(r);
     }
@@ -594,30 +603,30 @@ async function mt(a, e) {
     return i(e, c);
   }
   if (o === "setup") {
-    const i = B(r) && (r.app.setup?.launch ?? "client") === "client", t = !!r.binding || !!r.attachments?.services.length, n = !!r.attachments?.drives.length;
+    const i = z(r) && (r.app.setup?.launch ?? "client") === "client", t = !!r.binding || !!r.attachments?.services.length, n = !!r.attachments?.drives.length;
     if (!r.instance || !i && !t && !n)
       throw Error("This app has no local actions to set up.");
-    if (We(r.app) && !r.binding || (r.app.setup?.drives.length || r.app.setup?.services.length) && !r.attachments)
+    if (Ge(r.app) && !r.binding || (r.app.setup?.drives.length || r.app.setup?.services.length) && !r.attachments)
       throw Error("Bind the required connections before setting up launch.");
-    const s = i ? await fe({ subject: K(r), action: "read" }) : void 0;
+    const s = i ? await he({ subject: j(r), action: "read" }) : void 0;
     if (!v()) throw Error("App changed. Inspect it again.");
-    const f = [
+    const l = [
       ...t ? ["Connect services"] : [],
       ...n ? ["Mount drives"] : [],
       ...i ? ["Launch chosen program"] : []
-    ], d = { id: r.app.id, program: s, connections: ce(r), actions: f, saved: !c };
+    ], d = { id: r.app.id, program: s, connections: pe(r), actions: l, saved: !c };
     if (c) return d;
     if (!e.yes || i && !s) throw Error("Select the local program with apps program, then confirm setup with --yes.");
-    if (r.app.client?.alternative && (M.set(q(r.app.id), "native", !0), M.error))
-      throw Error(M.error);
-    return M.setup(pe(r), t, n, i), d;
+    if (r.app.client?.alternative && (R.set(ee(r.app.id), "native", !0), R.error))
+      throw Error(R.error);
+    return R.setup(de(r), t, n, i), d;
   }
   if (o === "program") {
-    if (!B(r) || !r.instance) throw Error("This app has no installed desktop client.");
+    if (!z(r) || !r.instance) throw Error("This app has no installed desktop client.");
     if (!c && !e.yes) throw Error("Confirm the trusted program with --yes.");
-    return { subject: K(r) };
+    return { subject: j(r) };
   }
-  if (o === "share") return ut(r, e, v);
+  if (o === "share") return wt(r, e, v);
   if (o === "remove") {
     if (!c) {
       if (!e.yes) throw Error("Confirm fleet removal with --yes.");
@@ -627,59 +636,59 @@ async function mt(a, e) {
   }
   if (o === "bind" || o === "update" || o === "edit") {
     let i;
-    if (o === "bind") i = _(r, e);
+    if (o === "bind") i = F(r, e);
     else if (o === "edit") {
-      const t = F(e.package ?? "").app;
-      if (t.id !== r.app.id || t.view !== r.app.view || t.client?.kind !== r.app.client?.kind || Ge(t.version, r.app.version) <= 0)
+      const t = J(e.package ?? "").app;
+      if (t.id !== r.app.id || t.view !== r.app.view || t.client?.kind !== r.app.client?.kind || Ve(t.version, r.app.version) <= 0)
         throw Error("Use the same app ID and type with a newer version.");
       if (r.source !== "own" && (r.source !== "copy" || t.visibility !== r.app.visibility))
         throw Error("Only independent copies can be edited. Keep their original visibility.");
-      i = de(r, t), r.source === "copy" && (i = H({ ...i, customizedFrom: r.customizedFrom ?? r.app.version }));
-    } else i = F(e.package ?? "", r);
+      i = le(r, t), r.source === "copy" && (i = W({ ...i, customizedFrom: r.customizedFrom ?? r.app.version }));
+    } else i = J(e.package ?? "", r);
     if (o !== "bind") {
-      i = _(i, e);
+      i = F(i, e);
       for (const { app: t } of i.app.setup?.apps ?? []) {
         if (r.source === "copy" && r.app.setup?.apps.some((s) => JSON.stringify(s.app) === JSON.stringify(t))) continue;
         const n = u(t.id);
-        if (!n || !Ve(n, i.app.visibility ?? "private") || Qe([n], t) !== "installed")
+        if (!n || !Qe(n, i.app.visibility ?? "private") || Xe([n], t) !== "installed")
           throw Error("Install and verify the companion first: " + t.name);
       }
     }
     if (!c && (o === "edit" ? await a.install(i, [], r) : await a.save(i), !h() || JSON.stringify(u(e.id)) !== JSON.stringify(i)))
       throw Error("App changed. Inspect it before retrying.");
-    return { ...T(i, a), previous: r, saved: !c };
+    return { ...N(i, a), previous: r, saved: !c };
   }
   if (o === "launch") {
-    if (e.link && !Xe(e.link, r.app)) throw Error("Invalid app link.");
+    if (e.link && !Ye(e.link, r.app)) throw Error("Invalid app link.");
     if ("allow" in e) throw Error("Use apps setup for local actions and Sharing for resource access.");
-    if (c) return { ...await ie(r, a, !!e.connect), connect: !!e.connect };
-    const i = await Ye(a, r, L, e.link, { current: v, connect: !!e.connect });
+    if (c) return { ...await ae(r, a, !!e.connect), connect: !!e.connect };
+    const i = await Ze(a, r, L, e.link, { current: v, connect: !!e.connect });
     if (!i) throw Error("Check the app’s device requirements.");
     return { id: r.app.id, launched: i };
   }
   throw Error("Unknown app command.");
 }
-async function yt(a) {
-  const e = new ge();
+async function bt(a) {
+  const e = new ye();
   let c = !1;
-  e.onmessage = async ({ id: o, expires: l, request: w }) => {
+  e.onmessage = async ({ id: o, expires: f, request: m }) => {
     let h;
     try {
-      if (c || Date.now() > l || !I.backendConnected) throw Error("Desktop busy or offline. Retry shortly.");
+      if (c || Date.now() > f || !S.backendConnected) throw Error("Desktop busy or offline. Retry shortly.");
       c = !0;
       try {
-        const u = await mt(a, w);
-        h = { ok: !0, command: w.op, dryRun: w["dry-run"] === !0, result: u };
+        const u = await mt(a, m);
+        h = { ok: !0, command: m.op, dryRun: m["dry-run"] === !0, result: u };
       } finally {
         c = !1;
       }
     } catch (u) {
       h = { ok: !1, error: u instanceof Error ? u.message : String(u) };
     }
-    await J("finish_app_command", { id: o, reply: h }).catch(() => console.warn("App command expired"));
-  }, await J("connect_app_commands", { channel: e });
+    await K("finish_app_command", { id: o, reply: h }).catch(() => console.warn("App command expired"));
+  }, await K("connect_app_commands", { channel: e });
 }
 export {
   mt as appCommand,
-  yt as connectAppCommands
+  bt as connectAppCommands
 };
