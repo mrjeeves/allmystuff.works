@@ -2,8 +2,8 @@
   "url": "https://allmystuff.works/libraries/featured.amslib",
   "id": "featured",
   "title": "Featured apps",
-  "revision": 2,
-  "expires": "2027-12-30T00:00:00Z",
+  "revision": 3,
+  "expires": "2027-12-31T00:00:00Z",
   "categories": [
     {
       "id": "games",

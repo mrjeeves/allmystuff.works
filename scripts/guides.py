@@ -84,7 +84,7 @@ def directory(links: dict[str, list[str]]) -> str:
 
 
 @cache
-def sunwake_label() -> str:
+def sunwake_release() -> tuple[str, str]:
     # Read only the committed listing. CI verifies the signatures and package.
     directory = ROOT / "libraries"
     root = json.loads((directory / "featured.amslib").read_bytes().split(b"\n", 1)[1])
@@ -93,7 +93,11 @@ def sunwake_label() -> str:
         raise ValueError("Unexpected Games listing path")
     listing = json.loads((directory / games["href"]).read_bytes().split(b"\n", 1)[1])
     app = next(a for a in listing["apps"] if a["id"] == "games.sunwake")
-    return f'v{escape(app["version"])} · {app["package"]["bytes"] / 1_000_000:.1f} MB'
+    return f'v{escape(app["version"])}', f'{app["package"]["bytes"] / 1_000_000:.1f} MB'
+
+
+def sunwake_label() -> str:
+    return " · ".join(sunwake_release())
 
 
 def device_choices(target: str) -> str:
