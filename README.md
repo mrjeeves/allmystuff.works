@@ -30,9 +30,9 @@ Run `python scripts/sync_navigation.py` after editing the map or the skill panel
 on the homepage. The same panel appears on the Agents page. Both pages use
 `assets/agent-panel.css` for that section.
 
-The homepage and [Sunwake guide](features/apps/sunwake/index.html) share
-one installation request. The listing size and version come from the signed
-Domain Library during navigation sync. CI verifies the listing and package.
+The homepage links to the installation request in the [Sunwake guide](features/apps/sunwake/index.html).
+Navigation sync reads the signed Domain Library to update the homepage download size,
+the Apps listing and the game guide. CI checks the signature, package and transfer map.
 
 ## Update the guides
 
@@ -135,4 +135,4 @@ allmystuff apps domain build scripts/featured.json --release ../Sunwake/latest.j
 allmystuff apps domain check ../library-stage/featured.amslib
 ```
 
-3. Copy the public output files into `libraries/`, retaining older packages. Update the signed root last. Check the website and web app together. After deployment run `allmystuff apps domain check https://allmystuff.works/libraries/featured.amslib` to verify CORS, signatures, child listings and bytes. To share the entire collection, post its web link in AMS Chat.
+3. Copy the public output files into `libraries/`, including each `.blocks.json` transfer map. Keep existing packages and maps. Update the signed root last. Check the website and web app together. After deployment run `allmystuff apps domain check https://allmystuff.works/libraries/featured.amslib` to verify CORS, signatures, child listings and bytes. To share the entire collection, post its web link in AMS Chat.

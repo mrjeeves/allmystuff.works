@@ -805,25 +805,45 @@ test("Featured library signs the exact Sunwake package linked by desktop and web
     assert.equal(p.url,rootURL);assert.equal(p.id,"featured");assert.ok(Date.parse(p.expires)>Date.now());
     return p;
   }
-  async function checked(f){
-    assert.match(f.href,/^\.\/[a-f0-9]{64}\.[a-z]+$/);
+  async function checked(f, suffix){
+    assert.match(f.sha256,/^[0-9a-f]{64}$/);
+    assert.equal(f.href,"./"+f.sha256+suffix);
     const bytes=await readFile(new URL(f.href,dir));
     assert.equal(bytes.length,f.bytes);
     assert.equal(createHash("sha256").update(bytes).digest("hex"),f.sha256);
     return bytes;
   }
   const root=page(await readFile(new URL("featured.amslib",dir)));
-  const games=root.categories.find(c=>c.id==="games");await checked(games.art);
-  const sub=page(await checked(games));assert.equal(sub.page,"games");
+  const recipe=JSON.parse(await readFile(new URL("featured.json",import.meta.url),"utf8"));
+  assert.equal(root.revision,recipe.revision);
+  assert.equal(root.expires,recipe.expires);
+  const games=root.categories.find(c=>c.id==="games");await checked(games.art,".jpg");
+  const sub=page(await checked(games,".amslib"));assert.equal(sub.page,"games");
+  assert.equal(sub.revision,root.revision);
   const game=sub.apps.find(a=>a.id==="games.sunwake");
-  const bytes=await checked(game.package);
+  const [,mapHash]=game.package.href.match(/\.([0-9a-f]{64})\.amsapp$/) ?? [];
+  assert.ok(mapHash, "Sunwake package link must include the transfer map hash");
+  const bytes=await checked(game.package,"."+mapHash+".amsapp");
+  const map=await readFile(new URL(mapHash+".blocks.json",dir));
+  assert.equal(createHash("sha256").update(map).digest("hex"),mapHash);
+  let offset=0;
+  for(const [size,hash] of JSON.parse(map)){
+    assert.ok(Number.isSafeInteger(size) && size>0 && offset+size<=bytes.length);
+    assert.equal(createHash("sha256").update(bytes.subarray(offset,offset+size)).digest("hex"),hash);
+    offset+=size;
+  }
+  assert.equal(offset,bytes.length);
   assert.equal(bytes.subarray(0,8).toString(),"AMSAPP2\n");
   const a=JSON.parse(bytes.subarray(8,bytes.indexOf(10,8)));
   assert.equal(a.visibility,"public");assert.equal(a.version,game.version);assert.equal(a.id,game.id);
   const site=(await readFile(new URL("../features/apps/sunwake/index.html",import.meta.url),"utf8")).replaceAll("&amp;","&");
   const query=new URLSearchParams({url:rootURL,path:sub.page,app:game.id});
   for(const prefix of ["ams://library/add?","/app/#library?"])assert.ok(site.includes(prefix+query));
-  const label = "v" + game.version + " · " + (bytes.length/1e6).toFixed(1) + " MB";
+  const size = (bytes.length/1e6).toFixed(1) + " MB";
+  const label = "v" + game.version + " · " + size;
+  assert.ok((await sitePage("")).split("<!-- sunwake-headline:start -->")[1].split("<!-- sunwake-headline:end -->")[0].includes(size));
+  assert.equal(a.page.players,6);
+  assert.equal(a.page.dropIn,true);
   assert.ok(site.includes(label));
   assert.ok((await sitePage("features/apps/")).includes(label));
 });

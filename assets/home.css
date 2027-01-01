@@ -485,15 +485,15 @@
 .flight > img, .flight::before { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
 .flight::before { content: ""; z-index: -1; background: linear-gradient(90deg,#0c0e24 39%,#101129f5 46%,#15142acc 53%,transparent 69%); }
 .flight .story-copy { max-width: 56%; padding: clamp(24px,4.4vw,64px); }
-.flight .game-name { display: flex; gap: 12px; font-size: 19px; font-weight: 600; align-items: center; margin-bottom: 20px; }
+.flight .game-name { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 24px; font-weight: 650; align-items: center; margin-bottom: 20px; }
 .flight .game-name span { font-size: 15px; color: #9df5df; }
 .flight .game-name img { width: 44px; border-radius: 11px; }
 .flight .story-copy p { color: white; }
-.flight .game-name { flex-wrap: wrap; }
+.flight .story-copy h2 span { color: #92f8df; white-space: nowrap; }
 .flight .device-choices { margin-top: 24px; }
 .flight .install-help { display: inline-block; margin-top: 16px; color: #ffa5d3; font-weight: 600; }
 @media (min-width: 781px) {
-  .flight > img { left: 40%; width: 60%; top: -36%; height: 136%; object-position: 44% 48%; }
+  .flight > img { left: 36%; width: 64%; object-position: 38% center; }
   .flight { background: #0c0e24; }
 }
 
@@ -501,7 +501,7 @@
   .split { gap: 28px; }
   .flight .story-copy { max-width: 67%; }
   .flight::before { background: linear-gradient(90deg,#0c0e24 44%,#101129f5 55%,#15142ac9 62%,transparent 76%); }
-  .flight > img { object-position: 39% 48%; }
+  .flight > img { object-position: 33% center; }
 }
 @media(max-width: 780px) {
   .story { max-width: 610px; }
@@ -511,7 +511,7 @@
   .reach .story-copy { display: contents; }
   .reach .agent-route { grid-row: 2; }
   .reach .story-copy :is(p, .path-links) { margin: 0; }
-  .flight > img { position: static; height: auto; aspect-ratio: 1.65; display: block; }
+  .flight > img { position: static; height: auto; display: block; }
   .flight .story-copy { max-width: none; background: #13152b; }
   .flight::before { content: none; }
   .agent-panel { gap: 18px; }

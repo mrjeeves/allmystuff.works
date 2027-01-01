@@ -160,6 +160,9 @@ def navigation_updates(ams: Path | None = None) -> dict[Path, str]:
         if page == ROOT / "index.html":
             for block in ("start-choices", "end-choices"):
                 updated = replace_block(updated, block, guides.device_choices("ams"), relative_page)
+            _, size = guides.sunwake_release()
+            updated = replace_block(updated, "sunwake-headline",
+                f'          <h2 id="features-title">A whole world in <span>{size}.</span></h2>', relative_page)
         if page == ROOT / "index.html" or route == "features/apps/sunwake/":
             updated = replace_block(updated, "game-choices", guides.device_choices("sunwake"), relative_page)
         if page == ROOT / "index.html" or route == "features/agents/":
