@@ -2,13 +2,13 @@
   "url": "https://allmystuff.works/libraries/featured.amslib",
   "id": "featured",
   "title": "Featured apps",
-  "revision": 3,
-  "expires": "2027-12-31T00:00:00Z",
+  "revision": 4,
+  "expires": "2028-01-01T00:00:00Z",
   "categories": [
     {
       "id": "games",
       "title": "Games",
-      "cover": "../assets/apps/sunwake/moonrise.jpg",
+      "cover": "../assets/apps/sunwake/fig-tree-inn.jpg",
       "accent": "lagoon",
       "apps": [
         "$release"
