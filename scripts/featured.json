@@ -1,17 +1,108 @@
 {
   "url": "https://allmystuff.works/libraries/featured.amslib",
   "id": "featured",
-  "title": "Featured apps",
-  "revision": 4,
+  "title": "AllMyStuff",
+  "revision": 6,
   "expires": "2028-01-01T00:00:00Z",
   "categories": [
+    {
+      "id": "essentials",
+      "title": "Essentials",
+      "accent": "lagoon",
+      "apps": [
+        "../libraries/4dbfc15e58c6a57f7e5e9569ffae8be1f19feb006c1ac11d4b6659ddc8237ad8.amsapp",
+        "../libraries/e1f98b8ddc9f1e1dee74698b0e930d6ac7cba08917150d69cabb6ec018c00b87.amsapp",
+        "../libraries/2ba6998dbe235d116d08c7a0c33eca8618264c95daeb719ba6a16d69d9673757.amsapp",
+        "../libraries/f32985abd95e07bbfd6886d1ef85ba9362bc8c4872486fd90affb1091070d521.amsapp"
+      ],
+      "categories": [
+        {
+          "id": "planning",
+          "title": "Time and planning",
+          "accent": "lagoon",
+          "apps": [
+            "../libraries/a7bdf567d090081b96f4988262ab8446480d38cd03730ed55fc751ad16972869.amsapp",
+            "../libraries/b4cb14aa194592bc7ffb52374b683b82f15755ee44cba73349cdb61b4ae71cc8.amsapp",
+            "../libraries/2be00cd77e3f80916b076baba66257eac5a9d3dbe3f27f53ff08939686ad97f1.amsapp",
+            "../libraries/02103582ec7bb060d4fb363acfd47caf12f473475d85a2db902ba35de10f1d20.amsapp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "productivity",
+      "title": "Productivity",
+      "accent": "violet",
+      "apps": [
+        "../libraries/c457016d531d32f3a9fdc93c3b7edbf02b95591397c9514cb1733f3299d34f77.amsapp",
+        "../libraries/7e2bc9c96a2d83e12c02d8307b146e04c7d454cdb4d6e7acb8e117b4c8284b62.amsapp",
+        "../libraries/011e853a4971b2ae6e664f8b14e2d2cae9e3c6e65be394cdd65f0d7232060a01.amsapp",
+        "../libraries/78c5c3485f3c41fd07086a74a30720aab231b959f5ff7894dedefc9de5ea7b4b.amsapp",
+        "../libraries/64c3cdc6c233d4a28dbb6a5cc104957f7177a2c561c9b92b60a1b552a812b8ee.amsapp",
+        "../libraries/fba6e0917e78851370ad0c0bdb9667489c27414173b15c66f346f9c116fe9e8a.amsapp",
+        "../libraries/7359c0b438cc811c256b54891cbd9fe3cc6335ca3e14e53f2110f9f302cffb78.amsapp"
+      ]
+    },
+    {
+      "id": "creativity",
+      "title": "Creativity",
+      "accent": "rose",
+      "apps": [
+        "../libraries/da438ede8dd779bf3561a01a0eaaaad4892a81e816073ce25c7ffcfb540c341f.amsapp",
+        "../libraries/541de197d31e3e119f5f289886dd4326d5dcb3ca14b0d191ea079e0ef55264f6.amsapp",
+        "../libraries/e6d9cc368aba4e3560716374011773e12df77e2677690b3fe140133dbe9a689b.amsapp",
+        "../libraries/7b3cb8dca51d88f3f05ef72443f9701f45b0398132af8086d92793ce2896a69a.amsapp",
+        "../libraries/3bf91986daba4d4fd63c12f797bd62e55d51df9ede2cb208f153714c5b207f8d.amsapp"
+      ]
+    },
     {
       "id": "games",
       "title": "Games",
       "cover": "../assets/apps/sunwake/fig-tree-inn.jpg",
       "accent": "lagoon",
       "apps": [
-        "$release"
+        "$release",
+        "../libraries/c31f33e7de3e4dab91a195244218890899465857fa37af87daaf787b92966985.28562ff2b90d49c6b35cc6487f9109d8db927367a439c89a2c14c33581f932fa.amsapp",
+        "../libraries/c007cc03ed33db7716f60951592eff208928ba85e9042aed5363ed6ec1c32371.amsapp"
+      ],
+      "categories": [
+        {
+          "id": "classics",
+          "title": "Classics",
+          "accent": "violet",
+          "apps": [
+            "../libraries/87412b7199b3f50a6f27ed19070dfb5caa0c21cdddea3ee3baa91b880b06884e.amsapp",
+            "../libraries/3998bcc5c0414a56661829dad244e21f5b69eeb1bd714caef9c0d602ba13296c.amsapp",
+            "../libraries/dd8752e40b76a0e64daea3517274def1ea19d3a0aeb1a5050b90100025eddabc.amsapp",
+            "../libraries/57bc195134959b316d27104297a628005448c2d6c1bcd1bac814c110cf9b34eb.amsapp",
+            "../libraries/dcf2b085c83d074557b48aa266ae3be47b1e33eb77ab15ec7335fec1fa030714.amsapp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "utilities",
+      "title": "Utilities",
+      "accent": "lagoon",
+      "apps": [
+        "../libraries/fc4acca88b121c8401408cfb2d3ad3428cbae6a7f6d21c291e5b92bd0bec72e0.amsapp",
+        "../libraries/d683642ab95449a41110ae689cfc0c92533619be3ee58087ff39d30f133e1f31.amsapp",
+        "../libraries/dba67a5ce3d84b8ee70f99c368d3785a1b78a90401e5bf2acdd4d97fd1c6e05a.amsapp",
+        "../libraries/c5afb8fdbab7008de12604212d160595226718bb410804905de2d6cb907fccca.amsapp",
+        "../libraries/2f78259e44b3b9423e32bdabb377703b40520261c86a5619e0f69505dd98e69a.amsapp",
+        "../libraries/0c66f9c8801f3b2c7ff63774bbc417b8b41fa8ec495a61b7f9483802addad62d.amsapp",
+        "../libraries/ab479e23fa530c49978bfb998cbc152a6cfd61e86a03d131b99801b5a87236f0.amsapp"
+      ]
+    },
+    {
+      "id": "made-for-ams",
+      "title": "Made for AllMyStuff",
+      "accent": "violet",
+      "apps": [
+        "../libraries/3d4156dec5512c9f30eb15fbe4776c8de1d30970aa5adf5f105270d95821f42d.amsapp",
+        "../libraries/f705f0cdf22967582196ea206d21de89bf199eb62d77c445c8678d0335689da3.amsapp",
+        "../libraries/c24113a3cd3cfae41ae33aafe5325b61f3f4b31cfdadc5ae5ca3df68f0be6484.amsapp",
+        "../libraries/97acba08cc3e973cce416a7f622c73e5fca357617161fa953204bc5969b81f3c.amsapp"
       ]
     }
   ]

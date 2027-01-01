@@ -116,7 +116,21 @@ python scripts/sync_skill.py ../AllMyStuff/skills/allmystuff/SKILL.md
 just build
 ```
 
-## Featured Domain Library
+## Domain Library Online
+
+The public catalog at [`/library/`](https://allmystuff.works/library/) is a
+static directory. Browsing it doesn't start AMS or contact a fleet. The
+separate [`/app/`](https://allmystuff.works/app/) client handles review,
+installation and fleet sync. In a fresh browser, connect to the fleet first.
+On a phone with a connected Home Screen instance, copy an app link into
+**App Library → Add library → Preview** in that instance.
+
+`scripts/library_online.py` follows the signed root and its category links.
+Run `python scripts/sync_navigation.py` to refresh the HTML and icons under
+`assets/library/`. Never build the listing by globbing the packages folder.
+It also contains earlier releases. Keep app IDs and category paths stable so
+copied links keep working. For example, `/library/#app-home.notes` points
+to the Notes card on the website.
 
 Use the desktop handler for library links. Include the same encoded library
 URL, category path and app ID in the optional link for phones. A visitor
@@ -126,7 +140,7 @@ library channel, including in the prompts offered to agents.
 The signed root under `libraries/` is the catalog offered by allmystuff.works.
 Keep the publisher key outside this repository. Never use the AMS binary release key.
 
-1. Check the exact tag’s `Sunwake.amsapp` and `latest.json`. Raise the revision and renew the expiry in `scripts/featured.json` before expiry. Keep the same URL, library ID and key. Run `python scripts/sync_navigation.py` after copying in the updated catalog.
+1. Check the exact tag’s `Sunwake.amsapp` and `latest.json`. For other apps, use reviewed Public builds. The recipe references their content-addressed packages in `libraries/`. To update one, point a staging recipe at the new build, then record its new hashed path in `scripts/featured.json`. Raise the revision and renew the expiry before it lapses. Keep the same URL, library ID and key. If a category would exceed 256 KiB, split it into subcategories.
 2. Run these commands with the AMS CLI and Node.js 22.18+ in a clean staging folder. The recipe resolves its cover relative to the recipe file.
 
 ```sh
@@ -135,4 +149,5 @@ allmystuff apps domain build scripts/featured.json --release ../Sunwake/latest.j
 allmystuff apps domain check ../library-stage/featured.amslib
 ```
 
-3. Copy the public output files into `libraries/`, including each `.blocks.json` transfer map. Keep existing packages and maps. Update the signed root last. Check the website and web app together. After deployment run `allmystuff apps domain check https://allmystuff.works/libraries/featured.amslib` to verify CORS, signatures, child listings and bytes. To share the entire collection, post its web link in AMS Chat.
+3. Copy the public output files into `libraries/`, including each `.blocks.json` transfer map. Keep existing packages and maps. Update the signed root last. Run `python scripts/sync_navigation.py`, `python scripts/check_site.py` and `node --test scripts/check_browser.mjs`. Check a nested link in the web app and the desktop handler.
+4. After deployment run `allmystuff apps domain check https://allmystuff.works/libraries/featured.amslib` to verify CORS, signatures, child listings and bytes. To share the entire collection, post its web link in AMS Chat.

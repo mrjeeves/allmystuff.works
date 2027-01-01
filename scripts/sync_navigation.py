@@ -6,6 +6,7 @@ from html import escape
 from pathlib import Path
 
 import guides
+import library_online
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,7 +31,7 @@ def header(prefix: str, current: str, features: list[Feature]) -> str:
       <a href="{prefix}features/apps/#{category}">{escape(label)}</a>
       <span aria-current="page">{escape(title)}</span>
     </nav>"""
-    elif prefix and current not in ("docs/", "features/apps/"):
+    elif prefix and current not in ("docs/", "features/apps/", "library/"):
         subnav = "\n" + feature_nav(prefix, current, features)
     return f"""  <header class="site-header">
     <nav class="wrap site-nav" aria-label="Main navigation">
@@ -40,6 +41,7 @@ def header(prefix: str, current: str, features: list[Feature]) -> str:
       </a>
       <div class="site-links">
         <a href="{prefix}features/apps/"{' aria-current="page"' if current == 'features/apps/' else ''}>Apps</a>
+        <a href="{prefix}library/"{' aria-current="page"' if current == 'library/' else ''}>Library</a>
         <a href="{prefix}features/agents/"{' aria-current="page"' if current == 'features/agents/' else ''}>Agents</a>
         <a href="{prefix}layers/"{' aria-current="page"' if current == 'layers/' else ''}>How it works</a>
         <a href="{prefix}download/"{' aria-current="page"' if current == 'download/' else ''}>Download</a>
@@ -70,6 +72,7 @@ def footer(prefix: str) -> str:
             <h2>Explore</h2>
             <ul>
               <li><a href="{prefix}features/apps/">Apps and guides</a></li>
+              <li><a href="{prefix}library/">Domain Library Online</a></li>
               <li><a href="{prefix}hardware/">Hardware KVM</a></li>
               <li><a href="{prefix}layers/">How it works</a></li>
               <li><a href="{prefix}self-host/">Self-hosting</a></li>
@@ -136,7 +139,7 @@ def replace_block(html: str, name: str, body: str, page: Path) -> str:
     return f"{html[:first]}{start}\n{body}\n{end}{html[last + len(end):]}"
 
 
-def navigation_updates(ams: Path | None = None) -> dict[Path, str]:
+def navigation_updates(ams: Path | None = None) -> dict[Path, str | bytes]:
     features = [Feature(f"features/{k}/", v["name"])
                 for k, v in guides.ENTRIES.items() if "href" not in v]
     routes = {feature.href for feature in features}
@@ -157,6 +160,12 @@ def navigation_updates(ams: Path | None = None) -> dict[Path, str]:
         route = directory.as_posix() + "/"
         updated = replace_block(html, "site-header", header(prefix, route, features), relative_page)
         updated = replace_block(updated, "site-footer", footer(prefix), relative_page)
+        if route == "library/":
+            content, icons = library_online.catalog(ROOT)
+            updated = replace_block(updated, "online-library", content, relative_page)
+            for path, data in icons.items():
+                if not path.is_file() or path.read_bytes() != data:
+                    updates[path] = data
         if page == ROOT / "index.html":
             for block in ("start-choices", "end-choices"):
                 updated = replace_block(updated, block, guides.device_choices("ams"), relative_page)
@@ -213,7 +222,11 @@ def main() -> int:
             print("Run python scripts/sync_navigation.py" + (" --ams <AMS checkout>" if args.ams else "") + " to update these pages.")
         return int(bool(updates))
     for page, html in updates.items():
-        page.write_text(html, encoding="utf-8", newline="\n")
+        if isinstance(html, bytes):
+            page.parent.mkdir(parents=True, exist_ok=True)
+            page.write_bytes(html)
+        else:
+            page.write_text(html, encoding="utf-8", newline="\n")
     print(f"Updated {len(updates)} navigation and guide files.")
     return 0
 
