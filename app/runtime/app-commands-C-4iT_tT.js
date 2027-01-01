@@ -1,6 +1,6 @@
 import { i as K, C as ge } from "./core-BGGCaPHL.js";
-import { a as S, M as G, s as ye, b as be, c as Ee, r as ke, i as Ce, p as B, d as Ie, e as Se, m as xe, f as V, g as Te, h as Ne, n as T, j as g, k as Ae, l as Re, o as _, q as Q, t as Me, u as Ue, v as De, w as oe, x as ne, y as X, z as re, A as k, B as Oe, C as Pe, D as Y, E as Z, F as Be, G as ze, H as Le, I as _e, J as se, K as Fe, L as Je, N as Ke, O as $, P as je, Q as He, R as A, S as We, T as Ge, U as z, V as Ve, W as j, X as ce, Y as R, Z as q, _ as pe, $ as Qe, a0 as de, a1 as W, a2 as Xe, a3 as Ye, a4 as Ze, a5 as $e, a6 as ee, a7 as qe, a8 as et, a9 as tt, aa as it, ab as at, ac as ot, ad as nt, ae as rt, af as H, ag as st, ah as ct, ai as le, aj as pt, ak as dt, al as lt, am as ft, an as ht, ao as ut, ap as wt } from "./browser-app.svelte-D-2941WK.js";
-import { l as fe } from "./index-B5sy8kLP.js";
+import { a as S, M as G, s as ye, b as be, c as Ee, r as ke, i as Ce, p as B, d as Ie, e as Se, m as xe, f as V, g as Te, h as Ne, n as T, j as g, k as Ae, l as Re, o as _, q as Q, t as Me, u as Ue, v as De, w as oe, x as ne, y as X, z as re, A as k, B as Oe, C as Pe, D as Y, E as Z, F as Be, G as ze, H as Le, I as _e, J as se, K as Fe, L as Je, N as Ke, O as $, P as je, Q as He, R as A, S as We, T as Ge, U as z, V as Ve, W as j, X as ce, Y as R, Z as q, _ as pe, $ as Qe, a0 as de, a1 as W, a2 as Xe, a3 as Ye, a4 as Ze, a5 as $e, a6 as ee, a7 as qe, a8 as et, a9 as tt, aa as it, ab as at, ac as ot, ad as nt, ae as rt, af as H, ag as st, ah as ct, ai as le, aj as pt, ak as dt, al as lt, am as ft, an as ht, ao as ut, ap as wt } from "./browser-app.svelte-BfFyFF84.js";
+import { l as fe } from "./index-BT_H2EIb.js";
 const L = () => ut([]), O = (a) => it(a, (e) => S.isMyDevice(e));
 function he() {
   return { services: at(L()).flatMap((e) => {
@@ -285,7 +285,7 @@ async function vt(a, e) {
   if (o === "catalog") {
     const i = e.action ?? "browse";
     if (e.domain || e.request?.startsWith("domain-")) {
-      const { domainCommand: t } = await import("./domain-commands-BbQP-vB_.js");
+      const { domainCommand: t } = await import("./domain-commands-D8LKyM4d.js");
       return t(a, e, h);
     }
     if (i === "alerts" && e.mode !== void 0) {
@@ -342,7 +342,7 @@ async function vt(a, e) {
         apps: p.apps.filter((w) => i === "browse" || w.availability.state === "update").map(({ item: { icon: w, ...x }, availability: b }) => ({ ...x, availability: b }))
       })).filter((p) => p.apps.length);
       if (i !== "updates" || e.fleet) return n;
-      const { updates: s, pinKey: l } = await import("./browser-app.svelte-D-2941WK.js").then((p) => p.b7), d = await s(a);
+      const { updates: s, pinKey: l } = await import("./browser-app.svelte-BfFyFF84.js").then((p) => p.b7), d = await s(a);
       if (!h()) throw Error("The current fleet changed.");
       return [...n, ...d.offers.map(({ page: p, item: w }) => ({
         library: l(p.pin.url),
@@ -448,31 +448,31 @@ async function vt(a, e) {
   const v = () => h() && u(e.id) === r;
   if (o === "data") {
     if (!r.app.page) throw Error("Select a self-contained app.");
-    const i = a.data(r, f, m), t = await i.status(), n = String(e.action ?? "status");
-    if (n === "status") return t;
+    const i = a.data(r, f, m), t = String(e.action ?? "status"), n = await i.status(t === "status");
+    if (t === "status") return n;
     const s = e.path;
     s !== void 0 && Pe(s);
-    const l = t.files.find((p) => p.path === s);
-    if (["remove", "export"].includes(n) && !l) throw Error("Choose an existing path from apps data ID.");
-    if (n === "import" && (!s || !Number.isSafeInteger(e.bytes) || e.bytes < 0)) throw Error("Supply a file and path.");
-    if (n === "sync" && (!t.available || !["on", "off"].includes(e.mode ?? "") || e.use && (e.mode !== "on" || !t.conflicts.flat().some((p) => p.id === e.use))))
+    const l = n.files.find((p) => p.path === s);
+    if (["remove", "export"].includes(t) && !l) throw Error("Choose an existing path from apps data ID.");
+    if (t === "import" && (!s || !Number.isSafeInteger(e.bytes) || e.bytes < 0)) throw Error("Supply a file and path.");
+    if (t === "sync" && (!n.available || !["on", "off"].includes(e.mode ?? "") || e.use && (e.mode !== "on" || !n.conflicts.flat().some((p) => p.id === e.use))))
       throw Error("Review the fleet and available versions with apps data ID.");
     const d = e["limit-mib"] === "auto" ? null : Number(e["limit-mib"]);
-    if (n === "quota" && d !== null && (!Number.isInteger(d) || d < 1 || d * G < t.used))
+    if (t === "quota" && d !== null && (!Number.isInteger(d) || d < 1 || d * G < n.used))
       throw Error("Choose a positive limit above current usage, or auto.");
-    if (!["quota", "sync", "cache", "import", "export", "remove"].includes(n)) throw Error("Unknown data operation.");
+    if (!["quota", "sync", "cache", "import", "export", "remove"].includes(t)) throw Error("Unknown data operation.");
     if (c) return {
-      ...t,
-      action: n,
+      ...n,
+      action: t,
       path: s,
-      requestedMiB: n === "quota" ? d : void 0,
+      requestedMiB: t === "quota" ? d : void 0,
       mode: e.mode,
       use: e.use,
       incoming: e.bytes,
-      replacing: n === "import" && !!l
+      replacing: t === "import" && !!l
     };
     if (!v() || !e.yes) throw Error("Review with --dry-run and confirm with --yes.");
-    if (n === "quota" && await i.quota(d), n === "sync" && await i.sync(e.mode === "on", e.use), n === "cache" && (await i.sync(), await i.cache(s)), n === "remove" && await i.request({ action: n, path: s, expected: l.revision }), n === "import") {
+    if (t === "quota" && await i.quota(d), t === "sync" && await i.sync(e.mode === "on", e.use), t === "cache" && (await i.sync(), await i.cache(s)), t === "remove" && await i.request({ action: t, path: s, expected: l.revision }), t === "import") {
       if (!e.inputPath) throw Error("Missing input file.");
       await i.request({ action: "write", path: s, expected: l?.revision }, {
         size: e.bytes,
@@ -483,7 +483,7 @@ async function vt(a, e) {
         })])
       });
     }
-    if (n === "export") {
+    if (t === "export") {
       if (!e.withFile) throw Error("Supply --out FILE.");
       const p = await i.request({ action: "read", path: s, expected: l.revision });
       if (!(p instanceof Blob)) throw Error("File unavailable.");
@@ -492,7 +492,7 @@ async function vt(a, e) {
         throw await Z(w), Error("App changed.");
       return { path: s, bytes: p.size, __stage: w };
     }
-    if ((n === "import" || n === "remove") && await i.flush(), !v()) throw Error("App changed.");
+    if ((t === "import" || t === "remove") && await i.flush(), !v()) throw Error("App changed.");
     return i.status();
   }
   if (o === "sync") {
@@ -518,7 +518,7 @@ async function vt(a, e) {
   }
   if (o === "inspect") return {
     ...await ie(r, a),
-    domain: (await import("./browser-app.svelte-D-2941WK.js").then((i) => i.b7)).sourceOf(a, r),
+    domain: (await import("./browser-app.svelte-BfFyFF84.js").then((i) => i.b7)).sourceOf(a, r),
     canMakeMine: _e(r),
     newerOriginal: Le(r, a.installed, g.fleets)
   };

@@ -62,16 +62,16 @@ repeats at the specified minute interval.
 
 ## Refresh the browser runtime
 
-The browser app uses [AMS v0.6.30](https://github.com/mrjeeves/AllMyStuff/tree/v0.6.30)
+The browser app uses [AMS v0.6.31](https://github.com/mrjeeves/AllMyStuff/tree/v0.6.31)
 and [MyOwnMesh v0.4.14](https://github.com/mrjeeves/MyOwnMesh/tree/v0.4.14).
-The tagged build carries the stamp `0.6.30+c3fe37578fe4c1ab`.
+The tagged build carries the stamp `0.6.31+61f2d9a2817d2864`.
 See the [release timeline](https://allmystuff.works/changelog/) and
 [previous deployment notes](https://github.com/mrjeeves/allmystuff.works/blob/4d8c1441af14314a74269b616fc0a03ea5ec6a3e/README.md)
 for older changes.
 
 ### Build and publish
 
-1. Follow the [browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/v0.6.30/gui/BROWSER.md) for the selected release or download its tested `allmystuff-browser` CI artifact.
+1. Follow the [browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/v0.6.31/gui/BROWSER.md) for the selected release or download its tested `allmystuff-browser` CI artifact.
 2. Replace the entire `app/runtime/` directory with `gui/dist-browser/app/runtime/`. Copy the matching shell, notification worker, refresh assets and `assets/releases.json` from the same build. Preserve unrelated site files and newer screenshots. Correct release notes in AMS under `gui/changes/` and regenerate the export there.
 3. Check the build stamp and release links on the home page, in the Chat guide and in `scripts/check_browser.mjs`. Run both checks above, open `/app/` in a disposable profile and confirm the version and device ID survive a reload.
 

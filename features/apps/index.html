@@ -267,6 +267,17 @@
             <li>Pick an example, copy the request and edit it in your agent. Review the plan before it installs anything.</li>
             <li>Try your app from Home. It’s available across your <a href="../devices/">fleet</a>, the devices you’ve connected as your own.</li>
           </ol>
+          <details id="available-on-home">
+            <summary>What does the cloud on an app mean?</summary>
+            <p>The icon is ready on this device. Open it to download the app from another device with a copy. A computer that contributes <a href="../files/">Fleetfiles storage</a> can serve a verified copy even if the phone that added it is asleep.</p>
+            <p>Keep the first device online until another has a copy. For synced files, check the app’s data settings before putting the first device to sleep. A local save can still be waiting to reach another computer.</p>
+          </details>
+          <details id="co-editing">
+            <summary>Can I work on two devices at once?</summary>
+            <p>Open a supported Co-Editing app on both devices. You can edit the same item together. Turn off <strong>Follow</strong> to keep your phone on one item while you browse on your laptop. Edits still sync.</p>
+            <p>Want a friend to help? In apps that offer <strong>Edit together</strong>, select an item and confirm what to share. Your friend works on that item while the rest of your workspace stays private.</p>
+            <a href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.31/docs/APP-REFERENCE.md#co-editing-on-the-same-fleet">Build a Co-Editing app →</a>
+          </details>
           <details id="uses-title">
             <summary>Already have a page or service?</summary>
             <p>Open <strong>App Library → Create app</strong>. Choose <strong>Self-contained app</strong> to package a page and its files together.</p>
@@ -319,7 +330,7 @@
           <details>
             <summary>Publish apps on my website</summary>
             <p>In <strong>Fleet libraries → Yours</strong>, choose <strong>Publish a library</strong> and select your Public originals. Add a category and cover if you like. Back up the private key separately. Upload the public files to your HTTPS site, with the signed library file last.</p>
-            <p>Use the same key and a higher revision to offer updates. For large apps, upload the generated <code>.blocks.json</code> files and enable byte ranges on your server. That lets AMS skip unchanged parts of a download. Your agent can <a href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.30/skills/allmystuff/references/domain-libraries.md">build and check the catalog</a> before you publish.</p>
+            <p>Use the same key and a higher revision to offer updates. For large apps, upload the generated <code>.blocks.json</code> files and enable byte ranges on your server. That lets AMS skip unchanged parts of a download. Your agent can <a href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.31/skills/allmystuff/references/domain-libraries.md">build and check the catalog</a> before you publish.</p>
           </details>
           <h3>From a friend</h3>
           <p>Open <strong>App Library</strong> and choose a fleet under <strong>Fleet libraries</strong>. You’ll see apps from people you’re connected to. Search by name or pick a tag.</p>
@@ -391,7 +402,7 @@
             <summary>Can I keep my multiplayer seat?</summary>
             <p>Use <strong>Take control</strong> while the game is running to keep your seat in a built-in drop-in room. If another player can’t confirm the move, retry from the first device.</p>
             <p>Already closing the game? In supported games, use <strong>Back</strong> to save. Open the same version on another fleet device within an hour and choose <strong>Rejoin room</strong> if a friend kept the room open. You’ll rejoin as a new player.</p>
-            <a href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.30/docs/GAMES.md#moving-a-game">How moving a game works ↗</a>
+            <a href="https://github.com/mrjeeves/AllMyStuff/blob/v0.6.31/docs/GAMES.md#moving-a-game">How moving a game works ↗</a>
           </details>
         </div>
         <figure class="handoff">
