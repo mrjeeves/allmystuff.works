@@ -121,6 +121,22 @@ def device_choices(target: str) -> str:
           </div>"""
 
 
+def agent_route(prefix: str) -> str:
+    return f"""      <aside class="agent-route" aria-label="Example video transfer">
+        <p>“Find the latest video in Exports on my studio PC and copy it to this laptop.”</p>
+        <ol>
+          <li><img src="{prefix}assets/apps/icon-files.webp" width="48" height="48" alt="">Studio PC<small>Exports</small></li>
+          <li><img src="{prefix}assets/apps/icon-agents.webp" width="48" height="48" alt="">Your agent<small>Checks dates</small></li>
+          <li><img src="{prefix}assets/apps/icon-devices.webp" width="48" height="48" alt="">Laptop<small>Downloads</small></li>
+        </ol>
+        <div class="transfer-result">
+          <img src="{prefix}app/runtime/wallpapers/thumbs/beacon.webp" width="96" height="60" alt="A lighthouse at sunset">
+          <div><strong>Lighthouse.mp4</strong><small>Copied to Downloads</small></div>
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="m7 12 3 3 7-7" stroke="#10222e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </aside>"""
+
+
 def sunwake_prompt() -> str:
     return """          <blockquote id="sunwake-request" tabindex="-1">Use the AllMyStuff skill to install Sunwake from the Domain Library below. Keep my saves and follow updates there. Ask before switching sources or downgrading.
 <code>https://allmystuff.works/<wbr>libraries/featured.amslib</code></blockquote>

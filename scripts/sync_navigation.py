@@ -162,8 +162,10 @@ def navigation_updates(ams: Path | None = None) -> dict[Path, str]:
                 updated = replace_block(updated, block, guides.device_choices("ams"), relative_page)
         if page == ROOT / "index.html" or route == "features/apps/sunwake/":
             updated = replace_block(updated, "game-choices", guides.device_choices("sunwake"), relative_page)
-            updated = replace_block(updated, "sunwake-prompt", guides.sunwake_prompt(), relative_page)
+        if page == ROOT / "index.html" or route == "features/agents/":
+            updated = replace_block(updated, "agent-route", guides.agent_route(prefix), relative_page)
         if route == "features/apps/sunwake/":
+            updated = replace_block(updated, "sunwake-prompt", guides.sunwake_prompt(), relative_page)
             updated = replace_block(updated, "sunwake-release", f"              <span>{guides.sunwake_label()}</span>", relative_page)
         if route == "features/agents/":
             home = (ROOT / "index.html").read_text(encoding="utf-8")

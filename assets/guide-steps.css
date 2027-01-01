@@ -2,6 +2,8 @@
 .steps-guide .wrap { align-items: center; }
 .steps-guide .wrap > * { min-width: 0; }
 .steps-guide .feature-hero .lede { max-width: 48ch; text-wrap: pretty; }
+.approval-example { margin-top: 14px; color: var(--dim); max-width: 54ch; line-height: 1.55; }
+.approval-example strong { color: #ffe1ad; white-space: nowrap; }
 .steps-guide .guide-more {
   margin-top: 40px;
   padding-top: 24px;
@@ -141,28 +143,11 @@
 .steps-guide :is(.pick-guide,.guide-more-info) details p { color: var(--dim); max-width: 78ch; margin: 0 0 18px; }
 .guide-tip { margin-block: 8px 20px; font-size: 15px; color: #ffd497; }
 .steps-guide .wrap > .agent-route { grid-column: auto; margin-bottom: 30px; min-width: 0; }
-.agent-route {
-  padding: clamp(18px,2.5vw,30px);
-  background: linear-gradient(125deg,#10132ded,#153238eb);
-  border: 1px solid #75edde59;
-  border-radius: 22px;
-}
-.agent-route p { font-size: clamp(19px,1.6vw,24px); line-height: 1.33; font-weight: 550; text-wrap: pretty; }
-.agent-route > div { display: grid; grid-template-columns: repeat(3,1fr); margin-top: 20px; }
-.agent-route span { position:relative; font-size: 16px; font-weight: 600; text-align: center; }
-.agent-route img { display: block; margin: 0 auto 8px; border-radius: 24%; }
-.agent-route span + span::before {
-  content: ""; position: absolute; top: 19px; right: calc(50% + 30px);
-  width: calc(100% - 60px); border-top: 2px dashed #8decdd99;
-}
-.agent-route small { display: block; font-size: 13px; color: #c3dfde; font-weight: 400; }
 .agents-guide .agent-panel { align-items: center; }
 .agents-guide .agent-panel .agent-steps { width: 100%; }
 .agents-guide .more-ideas { border-top: none; }
 .agents-guide .agent-panel summary { font-size: 17px; }
 .agents-guide .agent-panel .agent-intro p { font-size: 16px; }
-.agents-guide .agent-panel a.codex-install { background: #ff85c8; color: #220c22; font-weight: 700; }
-.agents-guide .agent-panel a.codex-install:hover { background: #ffc0e4; }
 .agents-guide .agent-panel .skill-actions button { color: white; }
 @media(max-width: 960px) {
   .steps-guide .wrap { display: grid; grid-template-columns: minmax(0,1fr); }
@@ -184,13 +169,10 @@
   .guide-option small { margin-top: 3px; }
   .guide-option svg { width: 38px; height: 38px; padding: 7px; }
   .flow { padding-top: 16px; }
-  .agent-route span { font-size: 14px; }
   .steps-list li { padding-left: 38px; }
   .guide-option:has(:checked)::after { display: block; }
   .steps-guide .guide-split p { margin-top: 10px; }
 }
 @media(max-width: 400px) {
-  .agent-route small { display: none; }
   .guide-option:has(:checked)::after { display: none; }
-  .agent-route { padding: 14px; }
 }

@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="../../ds/cec/tokens/base.css">
   <link rel="stylesheet" href="../../assets/site.css?v=0.6.30">
   <link rel="stylesheet" href="../../assets/feature.css">
-  <link rel="stylesheet" href="../../assets/guide-steps.css?v=0.6.30">
+  <link rel="stylesheet" href="../../assets/guide-steps.css?v=0.6.30-3">
   <script src="../../assets/skill.js?v=0.6.30" defer></script>
 </head>
 <body class="feature-page">
@@ -48,7 +48,8 @@
       <header class="feature-hero">
         <a class="app-origin" href="../apps/#yours"><img width="34" height="34" src="../../assets/apps/icon-security.webp" alt="">Home</a>
         <h1 class="display-xl">Security</h1>
-        <p class="lede">Protect what people can see, keep control of who joins and delegate specific changes to managers.</p>
+        <p class="lede">If a manager’s laptop goes missing, should it still be able to add a device to your fleet?</p>
+        <p class="approval-example">Managers can add members by default. To give an owner the final say, set an <strong>Owner PIN</strong>. Then open <strong>Roster approvals</strong> and set <strong>Add members</strong> to <strong>Owner approval</strong>.</p>
       </header>
       <aside class="skill-request" id="ask" aria-labelledby="skill-heading">
         <div>
@@ -100,7 +101,7 @@
           <ol class="steps-list">
             <li><h4>Set up the first owner</h4><p>Update every device. On an owner device, choose <strong>Security → Owner PIN → Set Owner PIN</strong>. Choose 6 to 16 digits different from your Fleet PIN.</p></li>
             <li><h4>Verify a separate backup</h4><p>Save and verify the Owner PIN recovery file. The first owner device becomes an authenticator. Enroll a second owner while the first is online.</p></li>
-            <li><h4>Choose what needs approval</h4><p>Open <strong>Roster approvals</strong>. Choose how to handle adding or removing members and changing managers. Review the action and both devices in <strong>Pending changes</strong>.</p></li>
+            <li><h4>Choose what needs approval</h4><p>Once the Owner PIN is set, removals and manager changes go to owners by default. To review new members too, open <strong>Roster approvals</strong> and set <strong>Add members</strong> to <strong>Owner approval</strong>. Check the request and both devices in <strong>Pending changes</strong>.</p></li>
           </ol>
         <details><summary>When do I need a code or a passkey?</summary>
           <p>For a code request, unlock an enrolled authenticator and choose <strong>Show code</strong>. Each six-digit code works once for up to 30 seconds. Keep both devices online.</p><p>A supported passkey can unlock Fleet Authenticator on that owner device. Enrolling owners, changing the rules or changing the PIN still requires the Owner PIN.</p>

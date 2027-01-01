@@ -252,6 +252,7 @@
 /* Keep the desktop handler and browser route visible together at every width. */
 .device-choices {
   container-type: inline-size;
+  --primary-action: linear-gradient(170deg,#ff9ad2,#ff65b6);
   display: grid;
   grid-template-columns: repeat(2, minmax(0,1fr));
   gap: 10px;
@@ -272,11 +273,21 @@
   text-decoration: none;
   font: 500 16px/1.3 var(--font-body);
 }
-.device-choices a.computer {
-  color: #2e0b21;
-  background: linear-gradient(170deg,#ff9ad2,#ff65b6);
-  border-color: #ffbbde;
-  box-shadow: 0 6px 22px #ff299225;
+@media (width > 1024px), (width > 700px) and (not (pointer: coarse)) {
+  .device-choices a.computer {
+    color: #2e0b21;
+    background: var(--primary-action);
+    border-color: #ffbbde;
+    box-shadow: 0 6px 22px #ff299225;
+  }
+}
+@media (width <= 700px), (width <= 1024px) and (pointer: coarse) {
+  .device-choices a.mobile {
+    color: #2e0b21;
+    background: var(--primary-action);
+    border-color: #ffbbde;
+    box-shadow: 0 6px 22px #ff299225;
+  }
 }
 .device-choices a:hover { filter: brightness(1.14); }
 .device-choices svg {
@@ -290,7 +301,6 @@
 }
 .device-choices strong { display: block; font-weight: 700; }
 .device-choices a small { display: block; font: 500 14px/1.4 var(--font-body); margin: 2px 0 0; color: inherit; }
-.device-choices .mobile small { color: #e0d7f2; }
 @container (max-width: 435px) {
   .device-choices a:is(.computer, .mobile) { flex-direction: column; text-align: center; gap: 6px; padding: 12px 4px; font-size: 15px; }
   .device-choices a small { font-size: 13px; }

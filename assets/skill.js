@@ -1,3 +1,14 @@
+// Trace the example once when it scrolls into view. The full result is static without JS.
+const route = document.querySelector(".agent-route");
+if (route && "IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio < 0.5) return;
+    route.classList.add("show-transfer");
+    observer.disconnect();
+  }, { threshold: 0.5 });
+  observer.observe(route);
+}
+
 // The request stays on this page until a visitor chooses to copy it or open a draft.
 for (const panel of document.querySelectorAll(".skill-request, #agent-skill, .tour[data-skill]")) {
   const status = panel.querySelector('[role="status"]');
@@ -31,6 +42,9 @@ for (const panel of document.querySelectorAll(".skill-request, #agent-skill, .to
         button.textContent = "Copied";
         status.textContent = "Copied to the clipboard.";
       } catch {
+        // A setup shortcut can point into the collapsed installation instructions.
+        const details = source.closest("details");
+        if (details) details.open = true;
         source.focus();
         const selection = window.getSelection();
         const range = document.createRange();

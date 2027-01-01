@@ -20,11 +20,11 @@
   <link rel="stylesheet" href="ds/cec/tokens/typography.css">
   <link rel="stylesheet" href="ds/cec/tokens/spacing.css">
   <link rel="stylesheet" href="ds/cec/tokens/base.css">
-  <link rel="stylesheet" href="assets/site.css?v=0.6.30">
-  <link rel="stylesheet" href="assets/agent-panel.css?v=0.6.30">
-  <link rel="stylesheet" href="assets/home.css?v=0.6.30-2">
-  <script src="assets/home.js?v=0.6.30" defer></script>
-  <script src="assets/skill.js?v=0.6.30" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=0.6.30-3">
+  <link rel="stylesheet" href="assets/agent-panel.css?v=0.6.30-3">
+  <link rel="stylesheet" href="assets/home.css?v=0.6.30-3">
+  <script src="assets/home.js?v=0.6.30-3" defer></script>
+  <script src="assets/skill.js?v=0.6.30-3" defer></script>
 </head>
 <body id="top">
   <!-- site-header:start -->
@@ -209,7 +209,6 @@
             </svg>
             <div class="link-pc"><img src="assets/features/workspaces/apps.webp" width="1620" height="1050" alt="" loading="lazy"></div>
           </div>
-          <figcaption>AllMyStuff v0.6.30 <span>MyOwnMesh v0.4.14</span></figcaption>
         </figure>
         <div class="link-copy">
           <p class="no-login">No account. No login.</p>
@@ -226,25 +225,37 @@
       <section class="reach split" id="reach" aria-labelledby="reach-title">
         <div class="story-copy">
           <h2 id="reach-title">An agent is only as useful as what it can reach.</h2>
-          <p>The render is on your studio PC. You’re on your laptop. Your agent can check the job, find the finished video and copy it over.</p>
+          <p>The render finished while you were out. Ask for the video from your laptop and your agent can bring it over, even if you forgot the filename.</p>
           <p>AllMyStuff connects your <a href="features/files/">files</a>, <a href="features/remote-control/">screens</a>, <a href="features/terminal/">terminals</a> and <a href="features/sites/">services</a> wherever you are. If the tool you need doesn’t exist, your agent can build it.</p>
           <div class="path-links"><a href="features/apps/">Explore what’s connected →</a></div>
         </div>
-        <article class="reach-art">
-          <h3 class="visually-hidden">Files on another computer</h3>
-          <a class="product-shot" href="assets/features/workspaces/files.webp">
-            <img src="assets/features/workspaces/files.webp" alt="Browsing files from another computer in AllMyStuff." width="1620" height="1050" loading="lazy">
-          </a>
-        </article>
+  <!-- agent-route:start -->
+      <aside class="agent-route" aria-label="Example video transfer">
+        <p>“Find the latest video in Exports on my studio PC and copy it to this laptop.”</p>
+        <ol>
+          <li><img src="assets/apps/icon-files.webp" width="48" height="48" alt="">Studio PC<small>Exports</small></li>
+          <li><img src="assets/apps/icon-agents.webp" width="48" height="48" alt="">Your agent<small>Checks dates</small></li>
+          <li><img src="assets/apps/icon-devices.webp" width="48" height="48" alt="">Laptop<small>Downloads</small></li>
+        </ol>
+        <div class="transfer-result">
+          <img src="app/runtime/wallpapers/thumbs/beacon.webp" width="96" height="60" alt="A lighthouse at sunset">
+          <div><strong>Lighthouse.mp4</strong><small>Copied to Downloads</small></div>
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="m7 12 3 3 7-7" stroke="#10222e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </aside>
+  <!-- agent-route:end -->
       </section>
       <div class="directory">
       <section class="agent-panel" id="agent-skill" aria-labelledby="agent-title">
         <div class="agent-intro">
           <h2 class="display-m" id="agent-title">Give your agent the AllMyStuff skill</h2>
-          <p><a href="/download/">Get the desktop app</a> and unlock it. Install the skill, then ask your agent which devices it can reach.</p>
+          <p><a href="/download/">Get the desktop app</a> and unlock it. Copy the setup prompt into your agent or open it directly in Codex.</p>
 
-          <a class="btn btn-primary codex-install" href="codex://new?prompt=Install%20the%20AllMyStuff%20skill%20for%20Codex%20from%20https%3A%2F%2Fallmystuff.works%2FSKILL.md%20with%20its%20linked%20guides%20in%20references%2F.%20Compare%20any%20existing%20copy%20and%20preserve%20my%20edits.%20Tell%20me%20how%20to%20load%20it.">Install skill in Codex <span aria-hidden="true">↗</span></a>
-          <p class="agent-note">Review the request in Codex. After installation, restart Codex to load the skill.</p>
+          <div class="setup-actions">
+            <button class="btn btn-primary" type="button" data-copy="agent-prompt" hidden>Copy setup prompt</button>
+            <a class="btn codex-install" href="codex://new?prompt=Install%20the%20AllMyStuff%20skill%20for%20Codex%20from%20https%3A%2F%2Fallmystuff.works%2FSKILL.md%20with%20its%20linked%20guides%20in%20references%2F.%20Compare%20any%20existing%20copy%20and%20preserve%20my%20edits.%20Tell%20me%20how%20to%20load%20it.">Install skill in Codex <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="agent-note">Review the request before sending. After setup, restart your agent if needed.</p>
 
           <a class="source-link" href="https://allmystuff.works/SKILL.md">Read SKILL.md <span aria-hidden="true">↗</span></a>
         </div>
@@ -326,19 +337,6 @@
           <a class="game-name" href="features/apps/sunwake/"><img src="assets/apps/sunwake/icon.png" alt="">Sunwake <span>AllMyStuff Domain Library</span></a>
           <h2 id="features-title">This started as a conversation.</h2>
           <p>Sunwake is a paper-plane adventure across ten regions, made with an agent. Start on your computer, pick it up on your phone and bring friends along.</p>
-          <div class="skill-request game-prompt">
-            <h3>Ask your agent to install it</h3>
-  <!-- sunwake-prompt:start -->
-          <blockquote id="sunwake-request" tabindex="-1">Use the AllMyStuff skill to install Sunwake from the Domain Library below. Keep my saves and follow updates there. Ask before switching sources or downgrading.
-<code>https://allmystuff.works/<wbr>libraries/featured.amslib</code></blockquote>
-          <div class="skill-actions">
-            <button type="button" data-copy="sunwake-request" hidden>Copy request</button>
-            <a data-draft hidden>Open in Codex ↗</a>
-          </div>
-          <span role="status"></span>
-  <!-- sunwake-prompt:end -->
-          </div>
-          <p class="route-label">Or open Sunwake in our Domain Library</p>
   <!-- game-choices:start -->
           <div class="device-choices" role="group" aria-label="Open Sunwake in the Domain Library">
             <a class="computer" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=games&amp;app=games.sunwake">
@@ -351,6 +349,7 @@
             </a>
           </div>
   <!-- game-choices:end -->
+          <a class="install-help" href="features/apps/sunwake/#sunwake-request">Ask your agent to install Sunwake →</a>
         </div>
       </section>
     </div>
