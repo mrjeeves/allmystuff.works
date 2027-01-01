@@ -253,8 +253,6 @@
   padding-block: clamp(42px, 5vw, 78px);
 }
 .link-figure { margin: 0; min-width: 0; }
-.link-figure figcaption { color: #bdbcd5; font-size: 14px; font-weight: 500; text-align: center; }
-.link-figure figcaption span::before { content: "·"; margin: 0 10px 0 6px; color: #8ff6df; }
 .link-art {
   display: grid;
   grid-template-columns: 20% 31% 49%;
@@ -420,7 +418,7 @@
 .path-links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 22px; }
 .story-copy p a, .link-copy p a { color: #93eadb; text-decoration: underline; text-underline-offset: 4px; display: inline; margin: 0; font: inherit; }
 .path-links a { color: #ff9fd1; font-weight: 600; margin: 0; }
-.path-links a:hover, .story-copy p a:hover, .flight a:not([data-draft]):hover { text-decoration: underline; text-underline-offset: 4px; }
+.path-links a:hover, .story-copy p a:hover, .flight a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .everywhere {
   grid-template-columns: minmax(0,1.27fr) minmax(0,1fr);
   border-top: 1px solid var(--border);
@@ -472,8 +470,6 @@
 .new-app { padding: 1.25cqw; gap: 1.2cqw; border-radius: 1.5cqw; border: 1px solid #90f6db99; background: #131a2cb3; font-size: 2.5cqw; font-weight: 600; }
 .new-app svg { width: 5.6cqw; }
 .new-app::after { content: "✓"; margin-left: auto; color: #8cffde; }
-.reach-art { overflow: hidden; box-shadow: 0 18px 52px #0006; border: 1px solid #4c4565; border-radius: 18px; }
-.reach-art img { width: 100%; height: auto; display: block; }
 .link-copy h2 { font-size: clamp(32px,3.66vw,57px); line-height: 1.04; }
 .link-copy p.quantum { font-size: 16px; }
 .thread { position: relative; display: grid; gap: 16px; padding: clamp(24px,4vw,58px); background: linear-gradient(142deg,#15082966,#00232380),url("../app/runtime/wallpapers/tideline.webp") center/cover; border-radius: 24px; border: 1px solid #2d495c; }
@@ -487,31 +483,34 @@
 .score-card svg { width: 48px; }
 .flight { position: relative; overflow: hidden; isolation: isolate; border: 1px solid #525176; border-radius: 28px; }
 .flight > img, .flight::before { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
-.flight::before { content: ""; z-index: -1; background: linear-gradient(90deg,#0c0e24 32%,#101129fa 43%,#15142acc 50%,transparent 68%); }
+.flight::before { content: ""; z-index: -1; background: linear-gradient(90deg,#0c0e24 39%,#101129f5 46%,#15142acc 53%,transparent 69%); }
 .flight .story-copy { max-width: 56%; padding: clamp(24px,4.4vw,64px); }
 .flight .game-name { display: flex; gap: 12px; font-size: 19px; font-weight: 600; align-items: center; margin-bottom: 20px; }
 .flight .game-name span { font-size: 15px; color: #9df5df; }
 .flight .game-name img { width: 44px; border-radius: 11px; }
 .flight .story-copy p { color: white; }
-.flight .game-prompt { margin: 22px 0 15px; padding: 19px; gap: 12px; background: #11132be8; }
-.flight .game-prompt blockquote { margin: 0; }
-.game-prompt h3 { margin: 0; font-size: 19px; }
-.flight .skill-actions { font-size: 15px; }
-.flight .skill-actions button, .flight .skill-actions a { font-size: 14px; }
 .flight .game-name { flex-wrap: wrap; }
+.flight .device-choices { margin-top: 24px; }
+.flight .install-help { display: inline-block; margin-top: 16px; color: #ffa5d3; font-weight: 600; }
 @media (min-width: 781px) {
-  .flight > img { left: 30%; width: 88%; top: -33%; height: 133%; object-position: 46% 48%; }
+  .flight > img { left: 40%; width: 60%; top: -36%; height: 136%; object-position: 44% 48%; }
   .flight { background: #0c0e24; }
 }
 
 @media(max-width: 940px) {
   .split { gap: 28px; }
   .flight .story-copy { max-width: 67%; }
+  .flight::before { background: linear-gradient(90deg,#0c0e24 44%,#101129f5 55%,#15142ac9 62%,transparent 76%); }
+  .flight > img { object-position: 39% 48%; }
 }
 @media(max-width: 780px) {
   .story { max-width: 610px; }
   .split, .everywhere, .agent-panel { grid-template-columns: minmax(0,1fr); }
   .everywhere .demo { grid-row: 2; }
+  .reach { gap: 18px; }
+  .reach .story-copy { display: contents; }
+  .reach .agent-route { grid-row: 2; }
+  .reach .story-copy :is(p, .path-links) { margin: 0; }
   .flight > img { position: static; height: auto; aspect-ratio: 1.65; display: block; }
   .flight .story-copy { max-width: none; background: #13152b; }
   .flight::before { content: none; }
@@ -521,13 +520,10 @@
   .say a { padding: 13px; gap: 11px; }
   .say :is(img,svg) { width: 34px; }
   .story-copy h2, .start-here h2, .link-copy h2 { font-size: 33px; }
-  .flight .game-prompt { padding: 14px; }
-  .flight .skill-actions > * { width: 100%; justify-content: center; }
 }
 @media(max-width: 360px) {
 }
 .intro .device-choices { margin-top: 25px; }
 .intro > p.home-tip a { font-weight: 600; }
-.flight .story-copy .route-label { margin: 18px 0 10px; font-size: 16px; color: #edf1ff; font-weight: 600; }
 @media (max-width: 820px) { .intro .device-choices { margin: 18px auto 0; } }
 @media (max-width: 480px) { .flight .story-copy { padding: 20px 16px; } }

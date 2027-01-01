@@ -1,3 +1,64 @@
+.agent-route {
+  min-width: 0;
+  padding: clamp(16px, 2.5vw, 32px);
+  border: 1px solid #75edde59;
+  border-radius: 22px;
+  background: radial-gradient(ellipse at 50% 42%, #59338e44, transparent 60%), linear-gradient(125deg,#10132d,#153238);
+}
+.agent-route p { font-size: clamp(19px,1.6vw,24px); line-height: 1.33; font-weight: 550; text-wrap: pretty; }
+.agent-route ol {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  list-style: none;
+  margin: 26px 0;
+  padding: 0;
+}
+.agent-route li { position: relative; font-size: 16px; font-weight: 600; text-align: center; }
+.agent-route li img { display: block; margin: 0 auto 9px; border-radius: 24%; }
+.agent-route li + li::before, .agent-route li + li::after {
+  content: "";
+  position: absolute;
+  top: 23px;
+  right: calc(50% + 32px);
+  width: calc(100% - 64px);
+  height: 2px;
+  background: linear-gradient(90deg,#8decdd88 50%,transparent 50%) 0/8px 2px;
+}
+.agent-route li + li::after {
+  width: 8px;
+  height: 8px;
+  top: 20px;
+  border-top: 2px solid #83f1da;
+  border-right: 2px solid #83f1da;
+  transform: rotate(45deg);
+  background: none;
+}
+.agent-route small { display: block; font-size: 14px; color: #c3dfde; font-weight: 400; }
+.transfer-result {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 12px;
+  background: #090d20cc;
+  border: 1px solid #7ef4d348;
+  border-radius: 14px;
+}
+.transfer-result img { width: 24%; height: auto; max-width: 96px; border-radius: 8px; }
+.transfer-result small, .transfer-result svg { color: #83f1da; }
+.transfer-result svg { margin-left: auto; flex: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .agent-route.show-transfer li + li::before { animation: file-path .8s linear; }
+  .agent-route.show-transfer li:last-child::before { animation-delay: .8s; }
+  .agent-route.show-transfer .transfer-result { animation: file-arrived .8s ease 1.6s; }
+  @keyframes file-path { from { background-position-x: 0; } to { background-position-x: 40px; } }
+  @keyframes file-arrived { 50% { border-color: #83f1da; box-shadow: 0 0 20px #67edd632; } }
+}
+@media (max-width: 480px) {
+  .agent-route li, .transfer-result strong { font-size: 14px; }
+  .agent-route small { font-size: 12px; }
+  .transfer-result { padding: 9px; gap: 9px; }
+  .transfer-result svg { width: 22px; }
+}
 .agent-panel {
   display: grid;
   grid-template-columns: minmax(0,1fr) minmax(0,1.14fr);
@@ -55,14 +116,37 @@
   background: #34132d;
 }
 .agent-example blockquote { font-size: 16px; line-height: 1.5; }
-.codex-install {
-  border-radius: 8px;
-  gap: 8px;
-  padding: 11px 13px;
-  white-space: normal;
-  font-size: 15px;
-  background: oklch(0.53 0.22 350);
+.setup-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 168px), 1fr));
+  gap: 10px;
+  width: 100%;
+  max-width: 440px;
+  margin-top: 6px;
 }
+.setup-actions .btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  border: 1px solid #9583bc;
+  border-radius: 8px;
+  gap: 6px;
+  min-height: 46px;
+  padding: 11px 7px;
+  white-space: normal;
+  font: 650 15px/1.25 var(--font-body);
+  background: #241f40;
+  color: #faf6ff;
+}
+.setup-actions [hidden] { display: none; }
+.setup-actions .btn-primary {
+  color: #260b20;
+  background: #ff85c8;
+  border-color: #ffbbde;
+}
+.setup-actions .btn:hover { filter: brightness(1.15); }
 .agent-panel .agent-note, .install-option p { font-size: 14px; }
 .agent-panel .agent-steps { gap: 0; margin-block: auto; }
 .agent-steps summary { padding: 14px 0; cursor: pointer; color: #ebdff8; font-weight: 600; }
@@ -108,7 +192,6 @@
 }
 
 .agent-panel { padding: clamp(22px,3vw,42px); border: 1px solid #45375d; border-radius: 22px; background: linear-gradient(115deg,#251835,#111426 78%); }
-.agent-intro .codex-install { margin-block: 6px 0; }
 .agent-panel { scroll-margin: 20px; }
 .agent-panel pre { color: var(--text); }
 @media(max-width: 780px) { .agent-panel { grid-template-columns: minmax(0,1fr); gap: 18px; } }

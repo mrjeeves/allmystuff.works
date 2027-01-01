@@ -85,7 +85,7 @@ test("browser UI, peer profile and website agree on the AMS release", async () =
     assert.ok(source.includes(`${asset}?build=${build}"`), `${asset} must load the advertised build`);
   }
   const mesh = "v0.4.14";
-  assert.ok(homepage.includes(`AllMyStuff v${profile.version} <span>MyOwnMesh ${mesh}</span>`));
+  assert.ok(homepage.includes(`New in v${profile.version} `));
   const layers = await readFile(new URL("../layers/index.html", import.meta.url), "utf8");
   assert.ok(layers.includes(`/blob/${mesh}/crates/myownmesh-protocol/src/hybrid.rs`));
   const chat = await readFile(new URL("../features/chat/index.html", import.meta.url), "utf8");
@@ -716,6 +716,16 @@ test("The Agents guide uses the same requests as Home and Apps has a return link
   const examples = html => [...panel(html).matchAll(/data-request="([^"]+)"/g)].map(m => m[1]);
   assert.ok(examples(agents).length > 0);
   assert.deepEqual(examples(agents), examples(home));
+  for (const page of [home, agents]) {
+    const route = page.split("<!-- agent-route:start -->")[1].split("<!-- agent-route:end -->")[0];
+    assert.match(route, /latest video[\s\S]*Studio PC[\s\S]*Your agent[\s\S]*Laptop[\s\S]*\.mp4[\s\S]*Copied to Downloads/);
+    const setup = panel(page).split("<details")[0];
+    assert.match(setup, /data-copy="agent-prompt"[^>]*>Copy setup prompt/);
+    assert.match(setup, /href="codex:\/\/new\?prompt=/);
+    const generic = panel(page).match(/<pre id="agent-prompt"[^>]*>([^<]+)<\/pre>/)[1];
+    assert.match(generic, /https:\/\/allmystuff\.works\/SKILL\.md/);
+    assert.doesNotMatch(generic, /Codex/i);
+  }
   assert.equal((agents.match(/id="feature-request"/g) || []).length, 1);
   assert.ok(panel(agents).includes('data-copy="feature-request"'));
   assert.match(await sitePage("features/apps/"), /class="all-apps" href="#browse"[^>]*>← All Apps<\/a>/);
@@ -742,9 +752,10 @@ test("Sunwake uses the Domain Library, with browser access by explicit choice on
     assert.doesNotMatch(choices,/<details/);
   }
   const prompt = html => html.match(/<blockquote id="sunwake-request"[^>]*>([\s\S]*?)<\/blockquote>/)[1];
-  assert.equal(prompt(home),prompt(pages[2]));
-  assert.ok(prompt(home).replace("<wbr>", "").includes(root));
-  assert.match(prompt(home),/Keep my saves/);
+  assert.doesNotMatch(home, /id="sunwake-request"/);
+  assert.match(home, /href="features\/apps\/sunwake\/#sunwake-request"/);
+  assert.ok(prompt(pages[2]).replace("<wbr>", "").includes(root));
+  assert.match(prompt(pages[2]),/Keep my saves/);
 });
 
 test("Codex opens the same editable request shown below each choice", async () => {
@@ -763,7 +774,7 @@ test("Codex opens the same editable request shown below each choice", async () =
     },
     querySelectorAll: selector => selector.includes("[data-source]") ? [setup] : [],
   };
-  runInNewContext(script,{clearTimeout,document:{querySelectorAll:()=>[panel],getElementById:id=>({textContent:id+" text"})}});
+  runInNewContext(script,{clearTimeout,document:{querySelector:()=>null,querySelectorAll:()=>[panel],getElementById:id=>({textContent:id+" text"})}});
   assert.equal(draft.href,"codex://new?prompt=First%20task");
   assert.equal(setup.href,"codex://new?prompt=install-prompt%20text");
   choice.dispatchEvent(new Event("click"));

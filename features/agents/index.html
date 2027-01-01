@@ -13,10 +13,10 @@
   <link rel="stylesheet" href="../../ds/cec/tokens/spacing.css">
   <link rel="stylesheet" href="../../ds/cec/tokens/base.css">
   <link rel="stylesheet" href="../../assets/site.css?v=0.6.30">
-  <link rel="stylesheet" href="../../assets/agent-panel.css?v=0.6.30">
+  <link rel="stylesheet" href="../../assets/agent-panel.css?v=0.6.30-3">
   <link rel="stylesheet" href="../../assets/feature.css">
-  <link rel="stylesheet" href="../../assets/guide-steps.css?v=0.6.30">
-  <script src="../../assets/skill.js?v=0.6.30" defer></script>
+  <link rel="stylesheet" href="../../assets/guide-steps.css?v=0.6.30-3">
+  <script src="../../assets/skill.js?v=0.6.30-3" defer></script>
 </head>
 <body class="feature-page">
   <!-- site-header:start -->
@@ -52,22 +52,32 @@
         <p class="lede">Give your agent one skill to work across your computers. It can check a server, move a file or build an app for your whole fleet.</p>
         <a class="step-link" href="#agent-skill">Set up your agent ↓</a>
       </header>
-      <aside class="agent-route" aria-label="Example request and devices">
-        <p>“Find the latest video on my studio PC and copy it to this laptop.”</p>
-        <div>
-          <span><img src="../../assets/apps/icon-files.webp" width="40" height="40" alt="">Studio PC<small>Find the export</small></span>
-          <span><img src="../../assets/apps/icon-agents.webp" width="40" height="40" alt="">Your agent<small>Check with you</small></span>
-          <span><img src="../../assets/apps/icon-devices.webp" width="40" height="40" alt="">Laptop<small>Copy the file</small></span>
+  <!-- agent-route:start -->
+      <aside class="agent-route" aria-label="Example video transfer">
+        <p>“Find the latest video in Exports on my studio PC and copy it to this laptop.”</p>
+        <ol>
+          <li><img src="../../assets/apps/icon-files.webp" width="48" height="48" alt="">Studio PC<small>Exports</small></li>
+          <li><img src="../../assets/apps/icon-agents.webp" width="48" height="48" alt="">Your agent<small>Checks dates</small></li>
+          <li><img src="../../assets/apps/icon-devices.webp" width="48" height="48" alt="">Laptop<small>Downloads</small></li>
+        </ol>
+        <div class="transfer-result">
+          <img src="../../app/runtime/wallpapers/thumbs/beacon.webp" width="96" height="60" alt="A lighthouse at sunset">
+          <div><strong>Lighthouse.mp4</strong><small>Copied to Downloads</small></div>
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="m7 12 3 3 7-7" stroke="#10222e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
       </aside>
+  <!-- agent-route:end -->
   <!-- skill-panel:start -->
       <section class="agent-panel" id="agent-skill" aria-labelledby="agent-title">
         <div class="agent-intro">
           <h2 class="display-m" id="agent-title">Give your agent the AllMyStuff skill</h2>
-          <p><a href="/download/">Get the desktop app</a> and unlock it. Install the skill, then ask your agent which devices it can reach.</p>
+          <p><a href="/download/">Get the desktop app</a> and unlock it. Copy the setup prompt into your agent or open it directly in Codex.</p>
 
-          <a class="btn btn-primary codex-install" href="codex://new?prompt=Install%20the%20AllMyStuff%20skill%20for%20Codex%20from%20https%3A%2F%2Fallmystuff.works%2FSKILL.md%20with%20its%20linked%20guides%20in%20references%2F.%20Compare%20any%20existing%20copy%20and%20preserve%20my%20edits.%20Tell%20me%20how%20to%20load%20it.">Install skill in Codex <span aria-hidden="true">↗</span></a>
-          <p class="agent-note">Review the request in Codex. After installation, restart Codex to load the skill.</p>
+          <div class="setup-actions">
+            <button class="btn btn-primary" type="button" data-copy="agent-prompt" hidden>Copy setup prompt</button>
+            <a class="btn codex-install" href="codex://new?prompt=Install%20the%20AllMyStuff%20skill%20for%20Codex%20from%20https%3A%2F%2Fallmystuff.works%2FSKILL.md%20with%20its%20linked%20guides%20in%20references%2F.%20Compare%20any%20existing%20copy%20and%20preserve%20my%20edits.%20Tell%20me%20how%20to%20load%20it.">Install skill in Codex <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="agent-note">Review the request before sending. After setup, restart your agent if needed.</p>
 
           <a class="source-link" href="https://allmystuff.works/SKILL.md">Read SKILL.md <span aria-hidden="true">↗</span></a>
         </div>

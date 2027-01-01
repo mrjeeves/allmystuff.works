@@ -2,7 +2,7 @@
 // when a name is shared (notably #features and #agent-skill).
 function followAppBookmark() {
   const id = location.hash === "#rooms" ? "chat" : location.hash.slice(1);
-  if (id === "tour-request") {
+  if (id === "tour-request" || id === "sunwake-request") {
     location.replace("features/apps/sunwake/#sunwake-request");
     return;
   }
