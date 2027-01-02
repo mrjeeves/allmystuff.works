@@ -28,6 +28,19 @@ Give the app up to 12 short tags such as `"tags":["Games","Flying","Multiplayer"
 
 ## Build a self-contained app
 
+For camera or microphone input, check for `window.ams?.media`. Offer file
+import on older hosts. From a user click use `await ams.media.capture("camera")`
+or `await ams.media.capture("microphone")` for one reviewed photo or recording.
+Use `ams.media.open(input, {onFrame, onStop})` only for live input. Stop the
+returned session when done and handle AMS stopping it on exit. Keep raw input
+out of shared state. The four permissions are separate in **Settings → Apps →
+the app → App permissions**. Each device remembers its own choices. Never
+pre-grant access during installation. Test with synthetic input, including
+Block, revoke, cancel, leaving the app and reopening it.
+AMS pauses Home widget snapshots for the page when it requests media.
+For other sensitive content, wait for `ams.privacy.hideFromWidgets()`
+before displaying it. Mask sensitive values on older hosts.
+
 For public data, check for `window.ams?.feeds`. The built-in Weather feed
 accepts numeric city coordinates with
 `ams.feeds.read("weather", {latitude, longitude}, {prompt: true})`.
@@ -39,6 +52,14 @@ on explicit refresh. Convert locally from the returned ECB rates per EUR,
 display the reference date, and keep amounts and pairs out of feed requests.
 Keep direct network access disabled. Verify an offline launch, the
 one-time approval and the off switch in App settings on desktop and web.
+
+If AMS controls would cover your toolbar, call
+`window.ams?.controls?.suggestOffsets({left: 96, right: 136})` in the page
+before packing. Pass CSS pixels below the safe top for Back and Refresh
+on the left and room controls on the right. Repeat after layout changes.
+Each call replaces both defaults. A drag overrides just that side on that
+device until reset in App Settings. Test with a narrow screen and a fresh
+device preference.
 
 Keep the source and editable manifest outside the bundle. Start with an unused output path.
 
@@ -66,6 +87,28 @@ allmystuff apps create game.amsapp --dry-run --json
 Review the preview's `installing` list, version and visibility. For an authorized original, run `apps create game.amsapp`, then `apps inspect ID` and `apps launch ID`. Verify the game renders and progress survives reopening. A page runs in isolation without direct network, filesystem or native program access.
 
 For multiplayer, turn cards or private saves see the multiplayer and game storage guide. Public availability, distributed saves and who can join a game are independent choices.
+
+## Drive a running app
+
+Use `apps live ID --json` to discover the running app’s actions. For a live
+scoreboard on this computer, open the board, run `apps live ID --action connect --json`
+and wait for the user to choose **Allow this session** in AMS. Keep the returned
+session value private. A pending request grants no access. Check status again.
+
+```sh
+allmystuff apps live home.scoreboard --action view --session SESSION --json
+allmystuff apps live home.scoreboard --action score --session SESSION --data '{"game":"base","side":"Home","by":2,"expected":8}' --json
+allmystuff apps live home.scoreboard --action stop --session SESSION --json
+```
+
+Read the board first. If the user sends a photo or narrates the score, confirm
+which side is which and apply only the change you can identify. Check the
+returned score before continuing. After a timeout, read again before acting.
+The user can press **Stop** at any time. Never ask for, record or enter a PIN.
+
+App authors can register a small set of actions with `ams.agent.register`
+and gate a view with `await ams.unlock({require:"any"})`. Only open the
+view on an explicit `true`. Use `owner` or `manager` for an exclusive check.
 
 ## Connect an existing service or program
 
