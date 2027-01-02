@@ -1,5 +1,5 @@
-import { b8 as p } from "./browser-app.svelte-1QY2wIvb.js";
-import { f1 as s } from "./index-DyqM2DTp.js";
+import { bd as p } from "./browser-app.svelte-CGqSr-_J.js";
+import { f2 as s } from "./index-kvNnvT6W.js";
 export {
   p as mountBrowserApp,
   s as reloadBrowserApp

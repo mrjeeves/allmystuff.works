@@ -3,10 +3,10 @@
   "skills": [
     {
       "name": "allmystuff",
-      "description": "Use AllMyStuff (AMS) for pairing and managing devices, sharing access across fleets, working remotely with amst, troubleshooting meshes, using Fleetfiles and services, Chat and Support, or building, updating and sharing AMS apps, widgets and multiplayer games through the CLI.",
+      "description": "Use AllMyStuff (AMS) when the user wants to get work done inside an AMS app, even if they never mention a command. Discover live actions to keep score, edit a document or manage a calendar. Open and control windows, run multiplayer games, create, install, update and share apps, manage Home widgets and Domain Libraries, or use amst, devices, fleets, files, services, Chat, Support and meshes.",
       "type": "skill-md",
       "url": "/SKILL.md",
-      "digest": "sha256:3cd1cb896f0a7744c670edf41df9d312aa95cca7a6e8715017d466c7564fc665"
+      "digest": "sha256:ef6e1bda8dd52002837db590ae48057bf6557b52d29be5fe7f1e6858ecb37ed4"
     }
   ]
 }

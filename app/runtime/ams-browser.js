@@ -1,4 +1,4 @@
-import { b as s, f as o, f3 as a, f5 as t, f9 as w, g as B, j as f, fe as d, e_ as i, h as n, m as h, r as m, fd as y, fa as M } from "./index-DyqM2DTp.js";
+import { b as s, g as o, f4 as a, f6 as t, fa as w, h as B, j as f, ff as i, e$ as d, k as n, m as h, r as b, fe as m, fb as y } from "./index-kvNnvT6W.js";
 export {
   s as browserMeshConfig,
   o as browserMeshKey,
@@ -7,11 +7,11 @@ export {
   w as forgetBrowserMesh,
   B as forgetBrowserPeer,
   f as joinBrowserMesh,
-  d as loadBrowserIdentity,
-  i as loadBrowserMeshHistory,
+  i as loadBrowserIdentity,
+  d as loadBrowserMeshHistory,
   n as loadBrowserRoster,
   h as mergeBrowserRoster,
-  m as rememberBrowserPeers,
-  y as renameBrowserIdentity,
-  M as saveBrowserMeshSelection
+  b as rememberBrowserPeers,
+  m as renameBrowserIdentity,
+  y as saveBrowserMeshSelection
 };
