@@ -862,6 +862,10 @@ test("Domain Library Online matches the signed pages, packages, icons and both A
     const detail=await sitePage("library/"+item.id+"/");
     assert.ok(detail.includes('href="https://allmystuff.works/library/'+item.id+'/"'));
     assert.ok(detail.includes("ams://library/add?"+query+'"') && detail.includes("/app/#library?"+query+'"'));
+    for (const page of [card,detail]) {
+      const native=page.split('href="ams://library/add?'+query+'"')[1].split('</a>')[0];
+      assert.ok(native.endsWith('Open in AMS'),item.id);
+    }
     const gallery=galleries[item.package.sha256];
     assert.ok(gallery?.length>=2,item.name);
     for(const ref of gallery){

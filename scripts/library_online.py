@@ -21,7 +21,7 @@ def actions(name: str, path=(), app_id=None) -> str:
         params["app"] = app_id
     query = escape(urlencode(params))
     kind = "app" if app_id else "library"
-    desktop = "Get in AMS" if app_id else "Add library"
+    desktop = "Open in AMS" if app_id else "Add library"
     return f'''<div class="install" role="group" aria-label="{escape(name)}" data-name="{escape(name)}">
           <a class="native" href="ams://library/add?{query}">{DESKTOP}{desktop}</a>
           <button type="button" hidden data-copy-link>{COPY}Copy {kind} link</button>

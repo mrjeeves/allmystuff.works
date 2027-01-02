@@ -123,14 +123,21 @@ static directory. Browsing it doesn't start AMS or contact a fleet. The
 separate [`/app/`](https://allmystuff.works/app/) client handles review,
 installation and fleet sync. In a fresh browser, connect to the fleet first.
 On a phone with a connected Home Screen instance, copy an app link into
-**App Library → Add library → Preview** in that instance.
+**App Library → Add library → View app** in that instance.
+
+**Open in AMS** links to the app's detail page. AMS checks its installed
+apps locally. If the ID is installed, it shows that copy with **Open** and
+**App settings**. **View online listing** shows the signed catalog version.
+For a new app, AMS opens the signed listing directly. Following the link
+never launches, installs or updates the app on its own.
 
 `scripts/library_online.py` follows the signed root and its category links.
 Run `python scripts/sync_navigation.py` to refresh the HTML and icons under
 `assets/library/`. Never build the listing by globbing the packages folder.
 It also contains earlier releases. Keep app IDs and category paths stable so
-copied links keep working. For example, `/library/#app-home.notes` points
-to the Notes card on the website.
+copied links keep working. The Notes detail page lives at
+`/library/home.notes/`. The earlier `/library/#app-home.notes` link still
+points to its card.
 
 Use the desktop handler for library links. Include the same encoded library
 URL, category path and app ID in the optional link for phones. A visitor
