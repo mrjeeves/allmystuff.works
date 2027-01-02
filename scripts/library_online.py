@@ -120,6 +120,8 @@ def detail(root, entry, siblings, header, footer, template, files, screen_index)
     more = f'<section class="related"><h2>More in {escape(entry["names"][0])}</h2><div>{related}</div></section>' if related else ""
     help_link = '<a class="story" href="../../features/apps/sunwake/#sunwake-request">Ask your agent to install Sunwake →</a>' if ident == SUNWAKE else ""
     coedit = '\n        <div><dt>Co-Editing</dt><dd>AMS 0.6.31+</dd></div>' if 'Co-Editing' in entry["tags"] else ""
+    if ident.startswith("home."):
+        coedit += '\n        <div><dt>Full feature set</dt><dd>AMS 0.6.34+</dd></div>'
     styles = template[template.index('  <link rel="icon"'):template.index('</head>')].replace('"../', '"../../')
     transfer = template[template.index('    <dialog aria-labelledby="transfer-title"'):template.index('  </main>')]
     html = f'''<!doctype html>

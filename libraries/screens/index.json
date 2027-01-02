@@ -1,113 +1,5 @@
 {
-  "011e853a4971b2ae6e664f8b14e2d2cae9e3c6e65be394cdd65f0d7232060a01": [
-    {
-      "bytes": 194904,
-      "href": "/libraries/screens/home.scanner-desktop.png",
-      "sha256": "ab491287ac666db9097f5ac138f6bd3bc764981ab001a892864720b8807fe68f"
-    },
-    {
-      "bytes": 111516,
-      "href": "/libraries/screens/home.scanner-phone.png",
-      "sha256": "17c61a6d4f36d4f744138a5df2e3987744c06a01b5861f214103262627d116bd"
-    }
-  ],
-  "02103582ec7bb060d4fb363acfd47caf12f473475d85a2db902ba35de10f1d20": [
-    {
-      "bytes": 376068,
-      "href": "/libraries/screens/home.weather-desktop.png",
-      "sha256": "f325b92bbaed03bccd9a4662143f15d7f090aebee5564a457f3df22c9482c76a"
-    },
-    {
-      "bytes": 218611,
-      "href": "/libraries/screens/home.weather-phone.png",
-      "sha256": "9ac710100f3f8c999f2efaaf03cd389cd97f3a0448adbf2f4cfad61bd366293a"
-    }
-  ],
-  "0c66f9c8801f3b2c7ff63774bbc417b8b41fa8ec495a61b7f9483802addad62d": [
-    {
-      "bytes": 70440,
-      "href": "/libraries/screens/home.passwords-desktop.png",
-      "sha256": "8b572debc6b0708038ec2e9b2500654fc091038ce48d33c35299bd150d567e9f"
-    },
-    {
-      "bytes": 46191,
-      "href": "/libraries/screens/home.passwords-phone.png",
-      "sha256": "be5147831af7f16bf65e12309bdf9b30eb37ea75cd78452decfc143de98b6840"
-    }
-  ],
-  "2ba6998dbe235d116d08c7a0c33eca8618264c95daeb719ba6a16d69d9673757": [
-    {
-      "bytes": 93323,
-      "href": "/libraries/screens/home.contacts-desktop.png",
-      "sha256": "9cebb29885b6458d74a31ed7b1010a3769acbdf545c64507f4d2b045fe5cf54a"
-    },
-    {
-      "bytes": 46996,
-      "href": "/libraries/screens/home.contacts-phone.png",
-      "sha256": "835ef409c8bc1fb7bc302d7464b8f0adeba98c7bdca99acad8fdf392db8b6e9b"
-    }
-  ],
-  "2be00cd77e3f80916b076baba66257eac5a9d3dbe3f27f53ff08939686ad97f1": [
-    {
-      "bytes": 39682,
-      "href": "/libraries/screens/home.tasks-desktop.png",
-      "sha256": "2436686962f1d092e542167fae46aa2d4da33b75f275070655125267a71a1cbf"
-    },
-    {
-      "bytes": 31156,
-      "href": "/libraries/screens/home.tasks-phone.png",
-      "sha256": "5927bf42b1b2eede5422992201e8473e2e792a68046afcae5f71cb002c080a59"
-    }
-  ],
-  "2f78259e44b3b9423e32bdabb377703b40520261c86a5619e0f69505dd98e69a": [
-    {
-      "bytes": 118485,
-      "href": "/libraries/screens/home.image-tools-desktop.png",
-      "sha256": "3017520b1232e83fef0ff6cccb52e4a5f1284a3a7f1c7dd1d11f15553a5a5966"
-    },
-    {
-      "bytes": 71221,
-      "href": "/libraries/screens/home.image-tools-phone.png",
-      "sha256": "5c777b0427681c9c1873ff74ae271cc9950e42705ed4e6b7a43aaa87dca2bb89"
-    }
-  ],
-  "3998bcc5c0414a56661829dad244e21f5b69eeb1bd714caef9c0d602ba13296c": [
-    {
-      "bytes": 95781,
-      "href": "/libraries/screens/home.chess-desktop.png",
-      "sha256": "3a2719de31e869f4812c945dccbc748d7560cd0d81d7443f21edb95a3e8709e2"
-    },
-    {
-      "bytes": 57282,
-      "href": "/libraries/screens/home.chess-phone.png",
-      "sha256": "b3ff7848ee91f87791772552e9ba4b53f7bd6ffad72483766d0b5f9f03925c34"
-    }
-  ],
-  "3bf91986daba4d4fd63c12f797bd62e55d51df9ede2cb208f153714c5b207f8d": [
-    {
-      "bytes": 116979,
-      "href": "/libraries/screens/home.sketchbook-desktop.png",
-      "sha256": "557c987099702d79f83c3a7917e85cf834cd23b5192169f9a0d43b03601c26c5"
-    },
-    {
-      "bytes": 48797,
-      "href": "/libraries/screens/home.sketchbook-phone.png",
-      "sha256": "a80ef801cb16e0f35da300e0c87782ad4e3b399b693081c4589150944b14833d"
-    }
-  ],
-  "3d4156dec5512c9f30eb15fbe4776c8de1d30970aa5adf5f105270d95821f42d": [
-    {
-      "bytes": 112862,
-      "href": "/libraries/screens/home.family-desktop.png",
-      "sha256": "40bb2848519a4e0a2fdd6820110cd7d4aec19aca0338a376f61f39fc03e738e3"
-    },
-    {
-      "bytes": 74326,
-      "href": "/libraries/screens/home.family-phone.png",
-      "sha256": "cd025de75dadd8a10f032dfcf410f9f73d0ab19026e698bcf7391c7cef83f350"
-    }
-  ],
-  "4dbfc15e58c6a57f7e5e9569ffae8be1f19feb006c1ac11d4b6659ddc8237ad8": [
+  "0242cb69d2ed5f32092c95736732f7e3003a74f453fe1bc5ecd3c383febbf09f": [
     {
       "bytes": 44191,
       "href": "/libraries/screens/home.calculator-desktop.png",
@@ -119,16 +11,136 @@
       "sha256": "d3c4c0691606da9c2a15fdc7c47f52d58aadf95ca2cae2cc8f91373f5095171b"
     }
   ],
-  "541de197d31e3e119f5f289886dd4326d5dcb3ca14b0d191ea079e0ef55264f6": [
+  "087d298a395e5b5dac7c7409b5fdcab35d45237ec8e3c6a0d726629a0aa6e864": [
     {
-      "bytes": 38297,
-      "href": "/libraries/screens/home.photos-desktop.png",
-      "sha256": "f9e1aab02da25c7325b10e96c50f69cc7dfe16040f7acee88edf8a2e59ef5ce7"
+      "bytes": 194904,
+      "href": "/libraries/screens/home.scanner-desktop.png",
+      "sha256": "ab491287ac666db9097f5ac138f6bd3bc764981ab001a892864720b8807fe68f"
     },
     {
-      "bytes": 37681,
-      "href": "/libraries/screens/home.photos-phone.png",
-      "sha256": "9deab1090cae8ff27c8d9c9dec9642e8e58823dd89ecd9d78a1523e40db69ad7"
+      "bytes": 111516,
+      "href": "/libraries/screens/home.scanner-phone.png",
+      "sha256": "17c61a6d4f36d4f744138a5df2e3987744c06a01b5861f214103262627d116bd"
+    }
+  ],
+  "11d4e8d57126786bc7a0e11900a8692612df3ad3a06a4c916188d856272ae194": [
+    {
+      "bytes": 50475,
+      "href": "/libraries/screens/home.clipboard-desktop.png",
+      "sha256": "fbf6c6c62d712b6ae07a737fee6845cc30ee233e14d49cebed6d805482469785"
+    },
+    {
+      "bytes": 20785,
+      "href": "/libraries/screens/home.clipboard-phone.png",
+      "sha256": "03eb761529c4cbb803d5373119e976b41bb3c9b9db0c7c08f2b13b4d6ffc8c4b"
+    }
+  ],
+  "30b7ac980b7961840da6ce1729ac3e724bbfe925b2f2b0173e229f7138c66049": [
+    {
+      "bytes": 54922,
+      "href": "/libraries/screens/home.whiteboard-desktop.png",
+      "sha256": "aab2641e5dfa745e472fd680c1cd4167672801b3b599a83717c3ca23a28dd5b7"
+    },
+    {
+      "bytes": 39084,
+      "href": "/libraries/screens/home.whiteboard-phone.png",
+      "sha256": "06b1972fd34fcaa8c276c4ed79d3a049e020c6f2b06cd9709683102475d56f99"
+    }
+  ],
+  "353e5fc84abbd953bb03a78d3604fd56e1943b99f18b16cb8b4acd9e9b085cfa": [
+    {
+      "bytes": 29593,
+      "href": "/libraries/screens/home.sheets-desktop.png",
+      "sha256": "195c14f14b6a13ba042d9fd97e7608b23f3070b4b4a3443372ca249a388feb3e"
+    },
+    {
+      "bytes": 26175,
+      "href": "/libraries/screens/home.sheets-phone.png",
+      "sha256": "6d192de0462a21fd9ff483e34a017af10d4b596cb07d2ce5938c704cc86a6533"
+    }
+  ],
+  "36b1ec616cc97845232c340c3b82d36819182f037d9201d883ac5ae5f5b98078": [
+    {
+      "bytes": 72489,
+      "href": "/libraries/screens/home.paint-desktop.png",
+      "sha256": "b75d979fcedb5c9610c1e5f5b8d97cb742c76e090c1325fa98258d4b943c59bf"
+    },
+    {
+      "bytes": 52981,
+      "href": "/libraries/screens/home.paint-phone.png",
+      "sha256": "52723367d8b9f1d9afcabe35d199be139e0a0267800ef492a561b30b42fb5799"
+    }
+  ],
+  "39ccdf42d79673d1e7b0a6984ee124e35039217c0acf1d2a9eb40bd68da9faa2": [
+    {
+      "bytes": 53158,
+      "href": "/libraries/screens/home.archive-desktop.png",
+      "sha256": "5094687de8dc3e85f1ae461cd459be657b73ba9a49c957ce91d0f754489c4b50"
+    },
+    {
+      "bytes": 42105,
+      "href": "/libraries/screens/home.archive-phone.png",
+      "sha256": "15f3072406432bd86c08169048c873172e9212a8dbd20b052291ed3ff3742f4b"
+    }
+  ],
+  "434992478560d5bcb7f432db158d6bb61bd7ccb08e84a10cf86a2dd55e0354d5": [
+    {
+      "bytes": 56782,
+      "href": "/libraries/screens/home.calendar-desktop.png",
+      "sha256": "149f93346c706cb301645a9c5333c4ceaf3f31ac8c3a4fbb9e63e2f4e00be6fc"
+    },
+    {
+      "bytes": 35277,
+      "href": "/libraries/screens/home.calendar-phone.png",
+      "sha256": "c6cda20f8c82057ce45b37750bef2200fc4596245548935aeac6e5dba2b74b5c"
+    }
+  ],
+  "47260acb2f46699f5a476aee27bf7fee872924d2ea9cae343efeea2447ae7dda": [
+    {
+      "bytes": 123454,
+      "href": "/libraries/screens/home.scoreboard-desktop.png",
+      "sha256": "a42f9d18f2716953309159ab5ee1802a47b740fc1fa1ee3d3c1095dfaa6695b0"
+    },
+    {
+      "bytes": 63996,
+      "href": "/libraries/screens/home.scoreboard-phone.png",
+      "sha256": "a5f1b12d1da3404f1b5129046a928b4be84915d42908969f9b2dda775e8310a2"
+    }
+  ],
+  "4a458e55170dc5c95da2410001a5d5b0abf2927273897fa228bd31ee0736225c": [
+    {
+      "bytes": 105617,
+      "href": "/libraries/screens/home.slides-desktop.png",
+      "sha256": "5a51f47f090bc5d304078a0319f9ba7f7c00d52d34558da1af2a2506f269ee21"
+    },
+    {
+      "bytes": 63268,
+      "href": "/libraries/screens/home.slides-phone.png",
+      "sha256": "b2783b84330a3309fa11259d296302787ae081a3d7da3056155834e1f973db4a"
+    }
+  ],
+  "4e0acc6df83dda5ecac2ddec90293b0d932dc9e5327f663aa458bf59d2cd079c": [
+    {
+      "bytes": 43627,
+      "href": "/libraries/screens/home.teleprompter-desktop.png",
+      "sha256": "7c3dcd8fd3f4a2261af14cdcc28174bd211fc40b88e3d897c0d2e50a239edd9a"
+    },
+    {
+      "bytes": 32289,
+      "href": "/libraries/screens/home.teleprompter-phone.png",
+      "sha256": "f72d5479ad174effd6a408228e0484f7ef35212081df0d4cc533b4134b37e1c3"
+    }
+  ],
+  "5131815d5305cf326cf5e82b6d85fd53aa65f39af512ee03cbb73f11f4d56fba": [
+    {
+      "bytes": 85315,
+      "href": "/libraries/screens/home.checkers-desktop.png",
+      "sha256": "fbfbb633f507c803a4cfd0f2cee9413c1243dadb3b117eeb3b5d3d6f5cda13e3"
+    },
+    {
+      "bytes": 51069,
+      "href": "/libraries/screens/home.checkers-phone.png",
+      "sha256": "3e75dac0b0f9d79dde37cff5625615acf68a3d284acee2cd79b32b109d862909"
     }
   ],
   "57444886aeed3c7883816e4ed736664bbce267cbe1bfabcd3b08bca53ba88b8c": [
@@ -158,115 +170,55 @@
       "sha256": "57f00a475ebd6753d5dfc764764874bfd3a9eb4a3cdd7c28d7520fd36aef76ca"
     }
   ],
-  "57bc195134959b316d27104297a628005448c2d6c1bcd1bac814c110cf9b34eb": [
+  "69e8fcfdc65cb44715933a50a3c300ac05e531020b9e98d71a868159a6b8442f": [
     {
-      "bytes": 294868,
-      "href": "/libraries/screens/home.mines-desktop.png",
-      "sha256": "7fa5e9c8a6ac094c576071086fdb7ebc0db04a488a8b7de26c4b93a53930df06"
+      "bytes": 118485,
+      "href": "/libraries/screens/home.image-tools-desktop.png",
+      "sha256": "3017520b1232e83fef0ff6cccb52e4a5f1284a3a7f1c7dd1d11f15553a5a5966"
     },
     {
-      "bytes": 117706,
-      "href": "/libraries/screens/home.mines-phone.png",
-      "sha256": "8e8809d89d745d7edcf9e5cde9b809f42635c1bab8e03fe951fcfd24eb677eed"
+      "bytes": 71221,
+      "href": "/libraries/screens/home.image-tools-phone.png",
+      "sha256": "5c777b0427681c9c1873ff74ae271cc9950e42705ed4e6b7a43aaa87dca2bb89"
     }
   ],
-  "64c3cdc6c233d4a28dbb6a5cc104957f7177a2c561c9b92b60a1b552a812b8ee": [
+  "6bff419c9e9f6b4a8c8f1465fe84851ebe0af78bbbcb464d2623b1e1f59d9577": [
     {
-      "bytes": 105617,
-      "href": "/libraries/screens/home.slides-desktop.png",
-      "sha256": "5a51f47f090bc5d304078a0319f9ba7f7c00d52d34558da1af2a2506f269ee21"
+      "bytes": 38297,
+      "href": "/libraries/screens/home.photos-desktop.png",
+      "sha256": "f9e1aab02da25c7325b10e96c50f69cc7dfe16040f7acee88edf8a2e59ef5ce7"
     },
     {
-      "bytes": 63268,
-      "href": "/libraries/screens/home.slides-phone.png",
-      "sha256": "b2783b84330a3309fa11259d296302787ae081a3d7da3056155834e1f973db4a"
+      "bytes": 37681,
+      "href": "/libraries/screens/home.photos-phone.png",
+      "sha256": "9deab1090cae8ff27c8d9c9dec9642e8e58823dd89ecd9d78a1523e40db69ad7"
     }
   ],
-  "7359c0b438cc811c256b54891cbd9fe3cc6335ca3e14e53f2110f9f302cffb78": [
+  "701a93a831a758c217740da1436acceb4e84f3bf3b917c37be2c6d1570877aac": [
     {
-      "bytes": 54922,
-      "href": "/libraries/screens/home.whiteboard-desktop.png",
-      "sha256": "aab2641e5dfa745e472fd680c1cd4167672801b3b599a83717c3ca23a28dd5b7"
+      "bytes": 112862,
+      "href": "/libraries/screens/home.family-desktop.png",
+      "sha256": "40bb2848519a4e0a2fdd6820110cd7d4aec19aca0338a376f61f39fc03e738e3"
     },
     {
-      "bytes": 39084,
-      "href": "/libraries/screens/home.whiteboard-phone.png",
-      "sha256": "06b1972fd34fcaa8c276c4ed79d3a049e020c6f2b06cd9709683102475d56f99"
+      "bytes": 74326,
+      "href": "/libraries/screens/home.family-phone.png",
+      "sha256": "cd025de75dadd8a10f032dfcf410f9f73d0ab19026e698bcf7391c7cef83f350"
     }
   ],
-  "78c5c3485f3c41fd07086a74a30720aab231b959f5ff7894dedefc9de5ea7b4b": [
+  "725fbbff3b6a8a2c8efbb81879067510bfd95ae2a49e479221f14d4e7995fd1b": [
     {
-      "bytes": 29593,
-      "href": "/libraries/screens/home.sheets-desktop.png",
-      "sha256": "195c14f14b6a13ba042d9fd97e7608b23f3070b4b4a3443372ca249a388feb3e"
+      "bytes": 39682,
+      "href": "/libraries/screens/home.tasks-desktop.png",
+      "sha256": "2436686962f1d092e542167fae46aa2d4da33b75f275070655125267a71a1cbf"
     },
     {
-      "bytes": 26175,
-      "href": "/libraries/screens/home.sheets-phone.png",
-      "sha256": "6d192de0462a21fd9ff483e34a017af10d4b596cb07d2ce5938c704cc86a6533"
+      "bytes": 31156,
+      "href": "/libraries/screens/home.tasks-phone.png",
+      "sha256": "5927bf42b1b2eede5422992201e8473e2e792a68046afcae5f71cb002c080a59"
     }
   ],
-  "7b3cb8dca51d88f3f05ef72443f9701f45b0398132af8086d92793ce2896a69a": [
-    {
-      "bytes": 38632,
-      "href": "/libraries/screens/home.recorder-desktop.png",
-      "sha256": "494d24f7f0e400db356b4b7040d9527fb76552c6c0c8a9b3a2c167392891b2dc"
-    },
-    {
-      "bytes": 31167,
-      "href": "/libraries/screens/home.recorder-phone.png",
-      "sha256": "44d1b8dce471fb52a2ed326958f20b65cc85d212c7bc78da9687c459da747a9e"
-    }
-  ],
-  "7e2bc9c96a2d83e12c02d8307b146e04c7d454cdb4d6e7acb8e117b4c8284b62": [
-    {
-      "bytes": 40649,
-      "href": "/libraries/screens/home.pdf-desktop.png",
-      "sha256": "3b2edee47fa90c149e49673d440fb34bb24f295977516597f3dbbc656706d012"
-    },
-    {
-      "bytes": 25428,
-      "href": "/libraries/screens/home.pdf-phone.png",
-      "sha256": "fbd9ea6104e822ddf35187da14de03a38967d2788eaec0fe8613650d0e01c0cb"
-    }
-  ],
-  "87412b7199b3f50a6f27ed19070dfb5caa0c21cdddea3ee3baa91b880b06884e": [
-    {
-      "bytes": 85315,
-      "href": "/libraries/screens/home.checkers-desktop.png",
-      "sha256": "fbfbb633f507c803a4cfd0f2cee9413c1243dadb3b117eeb3b5d3d6f5cda13e3"
-    },
-    {
-      "bytes": 51069,
-      "href": "/libraries/screens/home.checkers-phone.png",
-      "sha256": "3e75dac0b0f9d79dde37cff5625615acf68a3d284acee2cd79b32b109d862909"
-    }
-  ],
-  "97acba08cc3e973cce416a7f622c73e5fca357617161fa953204bc5969b81f3c": [
-    {
-      "bytes": 135035,
-      "href": "/libraries/screens/home.vote-desktop.png",
-      "sha256": "b51f54ea505c8154fa9a0e4915378186c3fc18aea9c068fda42bbe55bb3f51c1"
-    },
-    {
-      "bytes": 88691,
-      "href": "/libraries/screens/home.vote-phone.png",
-      "sha256": "61444bb229e996c2f48f755bf2497d661ed295c1271c8c32304d9dc834109782"
-    }
-  ],
-  "a7bdf567d090081b96f4988262ab8446480d38cd03730ed55fc751ad16972869": [
-    {
-      "bytes": 56782,
-      "href": "/libraries/screens/home.calendar-desktop.png",
-      "sha256": "149f93346c706cb301645a9c5333c4ceaf3f31ac8c3a4fbb9e63e2f4e00be6fc"
-    },
-    {
-      "bytes": 35277,
-      "href": "/libraries/screens/home.calendar-phone.png",
-      "sha256": "c6cda20f8c82057ce45b37750bef2200fc4596245548935aeac6e5dba2b74b5c"
-    }
-  ],
-  "ab479e23fa530c49978bfb998cbc152a6cfd61e86a03d131b99801b5a87236f0": [
+  "72fe2bb72dc919bb3ca53d3182494e9e69be11d2f8913e2d300d9114849b9a25": [
     {
       "bytes": 99212,
       "href": "/libraries/screens/home.qr-desktop.png",
@@ -278,16 +230,136 @@
       "sha256": "2992f650908a3c35f3d9f1ccc1cbbba84aa0b86f56b93b21c91a84c968c49044"
     }
   ],
-  "b4cb14aa194592bc7ffb52374b683b82f15755ee44cba73349cdb61b4ae71cc8": [
+  "762ed8313230da19929a5f9317f8f84a231fee4c0b3c287d0699e6e77df5be8a": [
     {
-      "bytes": 277016,
-      "href": "/libraries/screens/home.clock-desktop.png",
-      "sha256": "20d037f903723f86cc03f27d6c372c398d80f7f36d7df567d7924a7e8b2a12e7"
+      "bytes": 93323,
+      "href": "/libraries/screens/home.contacts-desktop.png",
+      "sha256": "9cebb29885b6458d74a31ed7b1010a3769acbdf545c64507f4d2b045fe5cf54a"
     },
     {
-      "bytes": 144398,
-      "href": "/libraries/screens/home.clock-phone.png",
-      "sha256": "dea52086471db9e97d6016d809b1b973b202480e5fd5de8f45a2e568131b9895"
+      "bytes": 46996,
+      "href": "/libraries/screens/home.contacts-phone.png",
+      "sha256": "835ef409c8bc1fb7bc302d7464b8f0adeba98c7bdca99acad8fdf392db8b6e9b"
+    }
+  ],
+  "7b5b833713f3b4bf60cf1125356b76f2d1527593c3cf9a95c46264ca81400e23": [
+    {
+      "bytes": 70440,
+      "href": "/libraries/screens/home.passwords-desktop.png",
+      "sha256": "8b572debc6b0708038ec2e9b2500654fc091038ce48d33c35299bd150d567e9f"
+    },
+    {
+      "bytes": 46191,
+      "href": "/libraries/screens/home.passwords-phone.png",
+      "sha256": "be5147831af7f16bf65e12309bdf9b30eb37ea75cd78452decfc143de98b6840"
+    }
+  ],
+  "84b76dff0294c4dd4466469b7729fbc73dddd4f10edeb6f2f70df227b851973a": [
+    {
+      "bytes": 47444,
+      "href": "/libraries/screens/home.colors-desktop.png",
+      "sha256": "fbf714426b7b294a10ddfccf01e1038b8a4ff0d5fe888aa0835500275b5cc47e"
+    },
+    {
+      "bytes": 39517,
+      "href": "/libraries/screens/home.colors-phone.png",
+      "sha256": "62cab2f8e88bce372ebecd9ed3aa91b1625321ef05af49aeff41e7af7e1bb5e9"
+    }
+  ],
+  "9f556bd1fb1df062e6c49fe3f347dc7a1ee9f63e303f6a51b495b09c65fb782a": [
+    {
+      "bytes": 38632,
+      "href": "/libraries/screens/home.recorder-desktop.png",
+      "sha256": "494d24f7f0e400db356b4b7040d9527fb76552c6c0c8a9b3a2c167392891b2dc"
+    },
+    {
+      "bytes": 31167,
+      "href": "/libraries/screens/home.recorder-phone.png",
+      "sha256": "44d1b8dce471fb52a2ed326958f20b65cc85d212c7bc78da9687c459da747a9e"
+    }
+  ],
+  "a080d593f49787e830c609f6d0b484449f3e16097c1d8525e07102c14ce96d1c": [
+    {
+      "bytes": 116979,
+      "href": "/libraries/screens/home.sketchbook-desktop.png",
+      "sha256": "557c987099702d79f83c3a7917e85cf834cd23b5192169f9a0d43b03601c26c5"
+    },
+    {
+      "bytes": 48797,
+      "href": "/libraries/screens/home.sketchbook-phone.png",
+      "sha256": "a80ef801cb16e0f35da300e0c87782ad4e3b399b693081c4589150944b14833d"
+    }
+  ],
+  "a3b938d1fc6f775989ec90a4109387cc7dc76efa921b53a604e38a12a7d11ee1": [
+    {
+      "bytes": 33033,
+      "href": "/libraries/screens/home.devtools-desktop.png",
+      "sha256": "46cfd7831a786883bf2502647af08ac119e04f05f82300b740f96dbf274c700f"
+    },
+    {
+      "bytes": 29590,
+      "href": "/libraries/screens/home.devtools-phone.png",
+      "sha256": "edf96ebc6c15fd2b7dccdb33aa836e824287a2dca83651893069c41e0a1d6cb1"
+    }
+  ],
+  "a58d9f3d3345feb8cd2179465337e3ba0f371c75a19773420dab470f64efd92a": [
+    {
+      "bytes": 40649,
+      "href": "/libraries/screens/home.pdf-desktop.png",
+      "sha256": "3b2edee47fa90c149e49673d440fb34bb24f295977516597f3dbbc656706d012"
+    },
+    {
+      "bytes": 25428,
+      "href": "/libraries/screens/home.pdf-phone.png",
+      "sha256": "fbd9ea6104e822ddf35187da14de03a38967d2788eaec0fe8613650d0e01c0cb"
+    }
+  ],
+  "a717a12032a4598de64f29d215d8ab678319ab285434f83ddce0e84ccecc3aa1": [
+    {
+      "bytes": 43600,
+      "href": "/libraries/screens/home.sudoku-desktop.png",
+      "sha256": "efa2d7501991a89eb795e49478d5487309c5d9a745bd9025a59bb0a7cc26dc3e"
+    },
+    {
+      "bytes": 32988,
+      "href": "/libraries/screens/home.sudoku-phone.png",
+      "sha256": "37a2143f90846e354b866225919ba62ff9e597ccb6d19f1cde1fdd1973401504"
+    }
+  ],
+  "a746fc8f89b0bcd80664dcd2c94a40989510d2e08ae988f7cc00a3e697b15238": [
+    {
+      "bytes": 498226,
+      "href": "/libraries/screens/home.mahjong-desktop.png",
+      "sha256": "1fe7e111c31ef82f5986e0efdabbac14fba708fcc649329a8d4607ef93c3b089"
+    },
+    {
+      "bytes": 224126,
+      "href": "/libraries/screens/home.mahjong-phone.png",
+      "sha256": "72116e0058959eed2f880b1278c2a634b79af4f58efbf938e74df8bf14a06707"
+    }
+  ],
+  "ad97d6f8c454aa11ce0ab7ad0fcc3f1f149bb41f79003414703edd951da60841": [
+    {
+      "bytes": 95781,
+      "href": "/libraries/screens/home.chess-desktop.png",
+      "sha256": "3a2719de31e869f4812c945dccbc748d7560cd0d81d7443f21edb95a3e8709e2"
+    },
+    {
+      "bytes": 57282,
+      "href": "/libraries/screens/home.chess-phone.png",
+      "sha256": "b3ff7848ee91f87791772552e9ba4b53f7bd6ffad72483766d0b5f9f03925c34"
+    }
+  ],
+  "be7d47bb62b9b274b69806791913ee575e3d146f99fa01ec7c67e6d21729e6fe": [
+    {
+      "bytes": 47748,
+      "href": "/libraries/screens/home.text-desktop.png",
+      "sha256": "fd2ae69f008961124708e9c72ae99d95c5a730f85811183e0ac94235e4c0b8a8"
+    },
+    {
+      "bytes": 26665,
+      "href": "/libraries/screens/home.text-phone.png",
+      "sha256": "caa840fce3ee38edb6977d9fa1c29ece2e4c1b6dd636aeb6012e33072b98a9c9"
     }
   ],
   "c007cc03ed33db7716f60951592eff208928ba85e9042aed5363ed6ec1c32371": [
@@ -307,18 +379,6 @@
       "sha256": "9bdb8d58116b1fa2c672b23638dd5b66441f41950e1159ac9a4e6e13b0b63b50"
     }
   ],
-  "c24113a3cd3cfae41ae33aafe5325b61f3f4b31cfdadc5ae5ca3df68f0be6484": [
-    {
-      "bytes": 43627,
-      "href": "/libraries/screens/home.teleprompter-desktop.png",
-      "sha256": "7c3dcd8fd3f4a2261af14cdcc28174bd211fc40b88e3d897c0d2e50a239edd9a"
-    },
-    {
-      "bytes": 32289,
-      "href": "/libraries/screens/home.teleprompter-phone.png",
-      "sha256": "f72d5479ad174effd6a408228e0484f7ef35212081df0d4cc533b4134b37e1c3"
-    }
-  ],
   "c31f33e7de3e4dab91a195244218890899465857fa37af87daaf787b92966985": [
     {
       "bytes": 1285604,
@@ -336,103 +396,43 @@
       "sha256": "6d50e59b33cfa047152778f29b0e870c7a3a40ce34ef5ddca431ac2ac76c44bd"
     }
   ],
-  "c457016d531d32f3a9fdc93c3b7edbf02b95591397c9514cb1733f3299d34f77": [
+  "cca0967e529ccce47f73a1c63a8ca971127c7f8b7af28437be1589df59ead736": [
     {
-      "bytes": 36840,
-      "href": "/libraries/screens/home.docs-desktop.png",
-      "sha256": "cc30c986fe081a6192688327dcf8d018b075a35ab3d42606d03ae279ae759a4d"
+      "bytes": 135035,
+      "href": "/libraries/screens/home.vote-desktop.png",
+      "sha256": "b51f54ea505c8154fa9a0e4915378186c3fc18aea9c068fda42bbe55bb3f51c1"
     },
     {
-      "bytes": 28747,
-      "href": "/libraries/screens/home.docs-phone.png",
-      "sha256": "03a7b459aa2ae0b51df0cb682c966b15ca298bfe7fdf407d1de3f3221e1050c1"
+      "bytes": 88691,
+      "href": "/libraries/screens/home.vote-phone.png",
+      "sha256": "61444bb229e996c2f48f755bf2497d661ed295c1271c8c32304d9dc834109782"
     }
   ],
-  "c5afb8fdbab7008de12604212d160595226718bb410804905de2d6cb907fccca": [
+  "ccc95670c9c349d7b0b143005eeebf27b9bb5532a04b6c5066336035e93e5629": [
     {
-      "bytes": 33033,
-      "href": "/libraries/screens/home.devtools-desktop.png",
-      "sha256": "46cfd7831a786883bf2502647af08ac119e04f05f82300b740f96dbf274c700f"
+      "bytes": 376068,
+      "href": "/libraries/screens/home.weather-desktop.png",
+      "sha256": "f325b92bbaed03bccd9a4662143f15d7f090aebee5564a457f3df22c9482c76a"
     },
     {
-      "bytes": 29590,
-      "href": "/libraries/screens/home.devtools-phone.png",
-      "sha256": "edf96ebc6c15fd2b7dccdb33aa836e824287a2dca83651893069c41e0a1d6cb1"
+      "bytes": 218611,
+      "href": "/libraries/screens/home.weather-phone.png",
+      "sha256": "9ac710100f3f8c999f2efaaf03cd389cd97f3a0448adbf2f4cfad61bd366293a"
     }
   ],
-  "d683642ab95449a41110ae689cfc0c92533619be3ee58087ff39d30f133e1f31": [
+  "d1609ba0a2042556c80d9bc96a6fafe8b61674c6cbfba4d212f58a7b5ab03926": [
     {
-      "bytes": 51670,
-      "href": "/libraries/screens/home.bookmarks-desktop.png",
-      "sha256": "f9b45c95ea1c9516bce58c74c252f542a7094db29ecc62a759434bce459c3ab2"
+      "bytes": 277016,
+      "href": "/libraries/screens/home.clock-desktop.png",
+      "sha256": "20d037f903723f86cc03f27d6c372c398d80f7f36d7df567d7924a7e8b2a12e7"
     },
     {
-      "bytes": 26953,
-      "href": "/libraries/screens/home.bookmarks-phone.png",
-      "sha256": "89c6ec15820ef2e64b245dd910fe72f83bc218f560a1ab5e255233eeda6c0975"
+      "bytes": 144398,
+      "href": "/libraries/screens/home.clock-phone.png",
+      "sha256": "dea52086471db9e97d6016d809b1b973b202480e5fd5de8f45a2e568131b9895"
     }
   ],
-  "da438ede8dd779bf3561a01a0eaaaad4892a81e816073ce25c7ffcfb540c341f": [
-    {
-      "bytes": 72489,
-      "href": "/libraries/screens/home.paint-desktop.png",
-      "sha256": "b75d979fcedb5c9610c1e5f5b8d97cb742c76e090c1325fa98258d4b943c59bf"
-    },
-    {
-      "bytes": 52981,
-      "href": "/libraries/screens/home.paint-phone.png",
-      "sha256": "52723367d8b9f1d9afcabe35d199be139e0a0267800ef492a561b30b42fb5799"
-    }
-  ],
-  "dba67a5ce3d84b8ee70f99c368d3785a1b78a90401e5bf2acdd4d97fd1c6e05a": [
-    {
-      "bytes": 47444,
-      "href": "/libraries/screens/home.colors-desktop.png",
-      "sha256": "fbf714426b7b294a10ddfccf01e1038b8a4ff0d5fe888aa0835500275b5cc47e"
-    },
-    {
-      "bytes": 39517,
-      "href": "/libraries/screens/home.colors-phone.png",
-      "sha256": "62cab2f8e88bce372ebecd9ed3aa91b1625321ef05af49aeff41e7af7e1bb5e9"
-    }
-  ],
-  "dcf2b085c83d074557b48aa266ae3be47b1e33eb77ab15ec7335fec1fa030714": [
-    {
-      "bytes": 43600,
-      "href": "/libraries/screens/home.sudoku-desktop.png",
-      "sha256": "efa2d7501991a89eb795e49478d5487309c5d9a745bd9025a59bb0a7cc26dc3e"
-    },
-    {
-      "bytes": 32988,
-      "href": "/libraries/screens/home.sudoku-phone.png",
-      "sha256": "37a2143f90846e354b866225919ba62ff9e597ccb6d19f1cde1fdd1973401504"
-    }
-  ],
-  "dd8752e40b76a0e64daea3517274def1ea19d3a0aeb1a5050b90100025eddabc": [
-    {
-      "bytes": 498226,
-      "href": "/libraries/screens/home.mahjong-desktop.png",
-      "sha256": "1fe7e111c31ef82f5986e0efdabbac14fba708fcc649329a8d4607ef93c3b089"
-    },
-    {
-      "bytes": 224126,
-      "href": "/libraries/screens/home.mahjong-phone.png",
-      "sha256": "72116e0058959eed2f880b1278c2a634b79af4f58efbf938e74df8bf14a06707"
-    }
-  ],
-  "e1f98b8ddc9f1e1dee74698b0e930d6ac7cba08917150d69cabb6ec018c00b87": [
-    {
-      "bytes": 50475,
-      "href": "/libraries/screens/home.clipboard-desktop.png",
-      "sha256": "fbf6c6c62d712b6ae07a737fee6845cc30ee233e14d49cebed6d805482469785"
-    },
-    {
-      "bytes": 20785,
-      "href": "/libraries/screens/home.clipboard-phone.png",
-      "sha256": "03eb761529c4cbb803d5373119e976b41bb3c9b9db0c7c08f2b13b4d6ffc8c4b"
-    }
-  ],
-  "e6d9cc368aba4e3560716374011773e12df77e2677690b3fe140133dbe9a689b": [
+  "eb5a1f6e8c77f8f80486ce09c541599e0b2635f3b2c145b50868fb9a5b4a1177": [
     {
       "bytes": 174805,
       "href": "/libraries/screens/home.player-desktop.png",
@@ -444,7 +444,43 @@
       "sha256": "94bdc8cd7813014dfc9a8ebad9c246b8eca3ef32902ab884c743a337902b7e29"
     }
   ],
-  "f32985abd95e07bbfd6886d1ef85ba9362bc8c4872486fd90affb1091070d521": [
+  "f2384602432ff10138ceebc1db42c55ecc6703acc739a39d06c6023c76f4aa1b": [
+    {
+      "bytes": 36840,
+      "href": "/libraries/screens/home.docs-desktop.png",
+      "sha256": "cc30c986fe081a6192688327dcf8d018b075a35ab3d42606d03ae279ae759a4d"
+    },
+    {
+      "bytes": 28747,
+      "href": "/libraries/screens/home.docs-phone.png",
+      "sha256": "03a7b459aa2ae0b51df0cb682c966b15ca298bfe7fdf407d1de3f3221e1050c1"
+    }
+  ],
+  "f3fe46168a33a97c78f3771418f4d4549e9c7eb94204337d24453674767f318a": [
+    {
+      "bytes": 294868,
+      "href": "/libraries/screens/home.mines-desktop.png",
+      "sha256": "7fa5e9c8a6ac094c576071086fdb7ebc0db04a488a8b7de26c4b93a53930df06"
+    },
+    {
+      "bytes": 117706,
+      "href": "/libraries/screens/home.mines-phone.png",
+      "sha256": "8e8809d89d745d7edcf9e5cde9b809f42635c1bab8e03fe951fcfd24eb677eed"
+    }
+  ],
+  "fcd0ea7aeeca18731939134cee946bd7ecaaf5db6fe33987ffce8751b64756ff": [
+    {
+      "bytes": 51670,
+      "href": "/libraries/screens/home.bookmarks-desktop.png",
+      "sha256": "f9b45c95ea1c9516bce58c74c252f542a7094db29ecc62a759434bce459c3ab2"
+    },
+    {
+      "bytes": 26953,
+      "href": "/libraries/screens/home.bookmarks-phone.png",
+      "sha256": "89c6ec15820ef2e64b245dd910fe72f83bc218f560a1ab5e255233eeda6c0975"
+    }
+  ],
+  "fcfc7898434eb785580c1376f195dc51eb9a8456da7de6ddedd1cd0072cf7385": [
     {
       "bytes": 34333,
       "href": "/libraries/screens/home.notes-desktop.png",
@@ -454,42 +490,6 @@
       "bytes": 18913,
       "href": "/libraries/screens/home.notes-phone.png",
       "sha256": "b6db0b186821ff7659c0e425d1d416c3b99c841f39b7a1ac1783548906584c87"
-    }
-  ],
-  "f705f0cdf22967582196ea206d21de89bf199eb62d77c445c8678d0335689da3": [
-    {
-      "bytes": 123454,
-      "href": "/libraries/screens/home.scoreboard-desktop.png",
-      "sha256": "a42f9d18f2716953309159ab5ee1802a47b740fc1fa1ee3d3c1095dfaa6695b0"
-    },
-    {
-      "bytes": 63996,
-      "href": "/libraries/screens/home.scoreboard-phone.png",
-      "sha256": "a5f1b12d1da3404f1b5129046a928b4be84915d42908969f9b2dda775e8310a2"
-    }
-  ],
-  "fba6e0917e78851370ad0c0bdb9667489c27414173b15c66f346f9c116fe9e8a": [
-    {
-      "bytes": 47748,
-      "href": "/libraries/screens/home.text-desktop.png",
-      "sha256": "fd2ae69f008961124708e9c72ae99d95c5a730f85811183e0ac94235e4c0b8a8"
-    },
-    {
-      "bytes": 26665,
-      "href": "/libraries/screens/home.text-phone.png",
-      "sha256": "caa840fce3ee38edb6977d9fa1c29ece2e4c1b6dd636aeb6012e33072b98a9c9"
-    }
-  ],
-  "fc4acca88b121c8401408cfb2d3ad3428cbae6a7f6d21c291e5b92bd0bec72e0": [
-    {
-      "bytes": 53158,
-      "href": "/libraries/screens/home.archive-desktop.png",
-      "sha256": "5094687de8dc3e85f1ae461cd459be657b73ba9a49c957ce91d0f754489c4b50"
-    },
-    {
-      "bytes": 42105,
-      "href": "/libraries/screens/home.archive-phone.png",
-      "sha256": "15f3072406432bd86c08169048c873172e9212a8dbd20b052291ed3ff3742f4b"
     }
   ]
 }
