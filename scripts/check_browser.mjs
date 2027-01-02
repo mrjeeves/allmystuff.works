@@ -860,6 +860,19 @@ test("Domain Library Online matches the signed pages, packages, icons and both A
     assert.ok(card.includes("data-copy-link"));
     assert.ok(card.includes('href="./'+item.id+'/"'));
     const detail=await sitePage("library/"+item.id+"/");
+    const modes=html=>html.match(/<ul class="play-modes" aria-label="Multiplayer">(.*?)<\/ul>/)?.[1]??"";
+    const options=modes(card);
+    assert.equal(modes(detail),options,item.name);
+    assert.equal(card.includes('class="coedit"'),item.tags.includes("Co-Editing"),item.name);
+    if (path[0]==="games" && manifest.page?.multiplayer) {
+      const limit=manifest.page.players??8;
+      assert.ok(options.includes("Live · "+(limit===2?"2":"2–"+limit)+" players"),item.name);
+    } else if (!item.tags.includes("Games")) {
+      assert.equal(options,"",item.name+" should not label co-editors as players");
+    }
+    const boardGame=["lettergrove","home.chess","home.checkers"].includes(item.id);
+    assert.equal(options.includes("Chat turns"),boardGame,item.name);
+    assert.equal(options.includes("Pass & play"),boardGame,item.name);
     assert.ok(detail.includes('href="https://allmystuff.works/library/'+item.id+'/"'));
     assert.ok(detail.includes("ams://library/add?"+query+'"') && detail.includes("/app/#library?"+query+'"'));
     for (const page of [card,detail]) {

@@ -119,6 +119,22 @@
 .online .product p, .online .collection p { color: #e5e2ef; max-width: 48ch; line-height: 1.5; font-size: 17px; }
 .online .facts { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: #c4c0d1; }
 .online .coedit { color: var(--mint); }
+.online .play-modes {
+  flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: 6px 14px;
+  margin: 0 0 3px; padding: 0; list-style: none; color: var(--mint);
+  font-size: 14px; font-weight: 600; line-height: 1.45;
+}
+.online .play-modes li { display: inline-flex; align-items: center; gap: 4px; }
+.online .play-modes svg { width: 16px; height: 16px; }
+.online .play-modes .chat { color: #cfbaff; }
+.online .play-modes .pass { color: #ffb3d9; }
+.online.detail .play-modes { margin-top: 16px; gap: 8px 22px; font-size: 16px; }
+@media (max-width: 430px), (min-width: 741px) and (max-width: 1300px) {
+  .online .product .play-modes, .online.detail .play-modes {
+    font-size: 14px; column-gap: 9px; letter-spacing: -.01em;
+  }
+  .online .play-modes svg { width: 15px; height: 15px; }
+}
 .online .product:not(.spotlight) .facts { margin-top: auto; }
 .online .product:not(.spotlight) .install { margin-top: 0; }
 .online .story, .online .install-info a { color: var(--pink); font-weight: 600; }

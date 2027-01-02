@@ -10,7 +10,10 @@
       card,
       groups: card.dataset.groups.split(" "),
       words: [card.dataset.tags, card.dataset.id, card.querySelector(".identity").textContent,
-        card.querySelector("p").textContent].join(" ").toLowerCase()
+        card.querySelector("p").textContent,
+        card.querySelector(".play-modes") ? "multiplayer" : "",
+        ...Array.from(card.querySelectorAll(".play-modes li"), item => item.textContent)
+      ].join(" ").toLowerCase()
     }));
     let category = "all";
 

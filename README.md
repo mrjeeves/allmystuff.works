@@ -139,6 +139,12 @@ copied links keep working. The Notes detail page lives at
 `/library/home.notes/`. The earlier `/library/#app-home.notes` link still
 points to its card.
 
+Game cards and detail pages share one list of ways to play. Live player
+counts come from the listed package's room limit. When a game adds or
+removes Chat turns or pass-and-play, verify the game and update
+`CHAT_TURNS` or `PASS_AND_PLAY` in `scripts/library_online.py` along with
+the catalog tests. The package format does not declare those two modes.
+
 Use the desktop handler for library links. Include the same encoded library
 URL, category path and app ID in the optional link for phones. A visitor
 must explicitly choose the web app. Keep installs and updates on the signed

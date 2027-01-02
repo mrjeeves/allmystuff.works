@@ -9,6 +9,55 @@ from urllib.parse import urlencode
 
 URL = "https://allmystuff.works/libraries/featured.amslib"
 SUNWAKE = "games.sunwake"
+# Live room limits come from the package. These additional ways to play
+# are implemented inside the games and have no AMSAPP2 manifest fields.
+CHAT_TURNS = {"lettergrove", "home.chess", "home.checkers"}
+PASS_AND_PLAY = {"lettergrove", "home.chess", "home.checkers"}
+PLAY_ICONS = {
+    "live": '<circle cx="9" cy="7" r="3.5"/><path d="M2 20v-2a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v2M16 4a3.5 3.5 0 0 1 0 7m2 3c2.4.5 4 2 4 4.5V20"/>',
+    "chat": '<path d="M7 18H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-6l-6 4zM7 9h10M7 13h6"/>',
+    "pass": '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2M3 7v10m-2-2 2 2 2-2M21 17V7m-2 2 2-2 2 2"/>',
+}
+
+
+def play_modes(directory: Path, item: dict) -> str:
+    # Editors also use live rooms for collaboration. Keep their Co-Editing
+    # label without describing ordinary collaborators as players.
+    if "games" not in item["categories"] and "Games" not in item["tags"]:
+        return ""
+    package = item["package"]
+    ident = item["id"]
+    if not re.fullmatch(r"\./[a-f0-9]{64}(?:\.[a-f0-9]{64})?\.amsapp", package["href"]):
+        raise ValueError("Unexpected package path for " + ident)
+    # Only inspect the bounded manifest of this release. CI checks the
+    # signed package hash. Never unpack an app to render its listing.
+    with (directory / package["href"]).open("rb") as stream:
+        if stream.read(8) != b"AMSAPP2\n":
+            raise ValueError("Missing package header for " + ident)
+        header = stream.readline(1024 * 1024)
+        if not header.endswith(b"\n"):
+            raise ValueError("Invalid package manifest for " + ident)
+        manifest = json.loads(header)
+    if manifest["id"] != ident or manifest["version"] != item["version"]:
+        raise ValueError("Package does not match the listing for " + ident)
+    page = manifest.get("page", {})
+    modes = []
+    if page.get("multiplayer") is True:
+        count = page.get("players", 8)
+        if type(count) is not int or not 2 <= count <= 8:
+            raise ValueError("Invalid room size for " + ident)
+        players = "2" if count == 2 else f"2–{count}"
+        modes.append(("live", f"Live · {players} players"))
+    if ident in CHAT_TURNS:
+        modes.append(("chat", "Chat turns"))
+    if ident in PASS_AND_PLAY:
+        modes.append(("pass", "Pass & play"))
+    if not modes:
+        return ""
+    items = "".join(
+        f'<li class="{kind}"><svg viewBox="0 0 24 24" aria-hidden="true">{PLAY_ICONS[kind]}</svg>{escape(label)}</li>'
+        for kind, label in modes)
+    return f'<ul class="play-modes" aria-label="Multiplayer">{items}</ul>'
 COPY = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>'
 DESKTOP = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>'
 
@@ -100,7 +149,7 @@ def detail(root, entry, siblings, header, footer, template, files, screen_index)
         <div><span>{section}</span><h1 id="app-title">{title}</h1></div>
         {actions(entry["name"], entry["path"], ident)}
       </section>
-      <p class="summary">{description}</p>
+      <p class="summary">{description}</p>{entry["modes"]}
       <dl class="facts">
         <div><dt>Publisher</dt><dd>AllMyStuff</dd></div>
         <div><dt>Version</dt><dd>{escape(entry["version"])}</dd></div>
@@ -205,7 +254,8 @@ def catalog(root: Path, header, footer, template) -> tuple[str, dict[Path, bytes
             description = description.replace(*requirements[ident])
         if feature and not description:
             description = "Fold into a paper plane and explore ten regions, solo or with up to five friends."
-        item.update(summary=description or f"Get {item['name']} for your AllMyStuff fleet.", amount=amount)
+        item.update(summary=description or f"Get {item['name']} for your AllMyStuff fleet.", amount=amount,
+                    modes=play_modes(directory, item))
         more = ""
         if feature:
             more = '<a class="story" href="./games.sunwake/">Explore Sunwake →</a>'
@@ -217,7 +267,7 @@ def catalog(root: Path, header, footer, template) -> tuple[str, dict[Path, bytes
           <div><span>{section}</span><h2><a class="listing" href="./{ident}/">{name}</a></h2></div>
         </div>
         <p>{escape(description)}</p>
-        <div class="facts"><span>v{escape(item['version'])} · {amount}</span>{more}</div>
+        <div class="facts">{item["modes"]}<span>v{escape(item['version'])} · {amount}</span>{more}</div>
         {actions(item['name'], item['path'], ident)}
       </article>''')
     screen_index = {}
