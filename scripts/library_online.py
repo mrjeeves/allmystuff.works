@@ -90,6 +90,20 @@ def catalog(root: Path) -> tuple[str, dict[Path, bytes]]:
         size = item["package"]["bytes"]
         amount = f"{size / 1_000_000:.1f} MB" if size >= 1_000_000 else f"{max(1, round(size / 1000))} KB"
         description = item.get("description", "")
+        # These signed 0.3.0 descriptions predate the host APIs. Show the
+        # first compatible AMS version until the publisher updates the copy.
+        requirements = {
+            "home.qr": ("Live scanning needs AMS camera support. Use import on 0.6.31.",
+                        "Scan with your camera in AMS 0.6.32 or later."),
+            "home.recorder": ("Live recording needs AMS microphone support. Use import on 0.6.31.",
+                              "Record with your microphone in AMS 0.6.32 or later."),
+            "home.scanner": ("Taking photos needs AMS camera support. Use import on 0.6.31.",
+                             "Photograph pages in AMS 0.6.32 or later."),
+            "home.weather": ("Live forecasts need the AMS Weather feed, unavailable in AMS 0.6.31.",
+                             "Live forecasts need AMS 0.6.32 or later."),
+        }
+        if ident in requirements and item["version"] == "0.3.0":
+            description = description.replace(*requirements[ident])
         if feature and not description:
             description = "Fold into a paper plane and explore ten regions, solo or with up to five friends."
         more = ""
