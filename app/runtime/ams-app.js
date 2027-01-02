@@ -1,6 +1,6 @@
-import { bd as p } from "./browser-app.svelte-CGqSr-_J.js";
-import { f2 as s } from "./index-kvNnvT6W.js";
+import { be as e } from "./browser-app.svelte-D00U020F.js";
+import { f2 as s } from "./index--Y1QiNcF.js";
 export {
-  p as mountBrowserApp,
+  e as mountBrowserApp,
   s as reloadBrowserApp
 };
