@@ -254,6 +254,18 @@
       "sha256": "be5147831af7f16bf65e12309bdf9b30eb37ea75cd78452decfc143de98b6840"
     }
   ],
+  "7b9d4ff3b94c8a1666459810a5ce37401794bd43cb465aada25eaa717953d590": [
+    {
+      "bytes": 521091,
+      "href": "/libraries/screens/home.stage-desktop.png",
+      "sha256": "7d513b9c7ca6f138614a9d5e2e452b979829a1ba1c3a06b931bd981e1058c6a0"
+    },
+    {
+      "bytes": 270502,
+      "href": "/libraries/screens/home.stage-phone.png",
+      "sha256": "336b680a6f83506a697e42e6a53ab1e837a79689d741e5c7d35dccd14c3a98bb"
+    }
+  ],
   "84b76dff0294c4dd4466469b7729fbc73dddd4f10edeb6f2f70df227b851973a": [
     {
       "bytes": 47444,
