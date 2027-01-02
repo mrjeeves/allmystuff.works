@@ -57,17 +57,17 @@
   .site-nav { grid-template-columns: auto 1fr auto; }
   .site-links { justify-content: center; gap: 6px 16px; }
 }
-@media (max-width: 795px) {
+@media (max-width: 855px) {
   .site-nav { grid-template-columns: 1fr auto; padding-block: 12px; min-height: auto; gap: 9px; }
   .site-links { grid-column: 1/-1; grid-row: 2; justify-content: space-between; gap: 6px 12px; }
 }
-@media (max-width: 415px) {
+@media (max-width: 490px) {
   .site-nav .nav-install { padding: 7px 8px; gap: 5px; }
   .site-links { gap: 6px 8px; font-size: 12px; }
   .site-brand { font-size: 20px; }
 }
-@media (max-width: 355px) {
-  .site-links { display: grid; grid-template-columns: repeat(3, auto); text-align: center; }
+@media (max-width: 374px) {
+  .site-links { display: grid; grid-template-columns: repeat(4, auto); text-align: center; }
 }
 :focus-visible {
   outline: 2px solid oklch(0.76 0.16 320);
