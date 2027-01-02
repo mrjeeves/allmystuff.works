@@ -791,6 +791,25 @@ test("Apps and Docs agree on guide search terms and all screenshot targets", asy
   assert.ok((apps.match(/data-preview="/g) || []).length >= 12);
 });
 
+test("App Library is the single destination for included tools and installable apps", async () => {
+  const library = await sitePage("library/");
+  for (const path of ["", "features/apps/", "features/files/", "docs/", "library/", "library/home.docs/"]) {
+    const page = await sitePage(path);
+    const nav = page.split('<div class="site-links">')[1].split("</div>")[0];
+    assert.equal((nav.match(/>App Library<\/a>/g) ?? []).length, 1, path);
+    assert.match(nav, /href="(?:\.\.\/)*library\/"[^>]*>App Library<\/a>/);
+    assert.doesNotMatch(nav, />(Apps|Library)<\/a>/);
+  }
+  const map = JSON.parse(await readFile(new URL("./feature_map.json", import.meta.url)));
+  const tools = map.flatMap(group => Object.entries(group.entries))
+    .filter(([, entry]) => !entry.href).map(([id]) => id);
+  assert.deepEqual([...library.matchAll(/class="builtin" href="\.\.\/features\/([\w-]+)\/"/g)]
+    .map(m => m[1]).sort(), tools.sort());
+  assert.match(library, /data-filter="built-in"/);
+  assert.match(library, /href="\.\.\/features\/apps\/#create"/);
+  assert.ok((await sitePage("library/home.docs/")).includes("‹ App Library"));
+});
+
 test("Domain Library Online matches the signed pages, packages, icons and both AMS links",async()=>{
   const {createPublicKey,verify,createHash}=await import("node:crypto");
   const dir=new URL("../libraries/",import.meta.url);

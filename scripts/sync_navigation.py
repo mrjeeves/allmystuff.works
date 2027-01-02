@@ -27,7 +27,7 @@ def header(prefix: str, current: str, features: list[Feature]) -> str:
         title = guides.ENTRIES[key]["name"]
         subnav = f"""
     <nav class="wrap app-path" aria-label="Breadcrumb">
-      <a href="{prefix}features/apps/">Apps</a>
+      <a href="{prefix}library/">App Library</a>
       <a href="{prefix}features/apps/#{category}">{escape(label)}</a>
       <span aria-current="page">{escape(title)}</span>
     </nav>"""
@@ -40,8 +40,7 @@ def header(prefix: str, current: str, features: list[Feature]) -> str:
         <span>allmystuff<span>.works</span></span>
       </a>
       <div class="site-links">
-        <a href="{prefix}features/apps/"{' aria-current="page"' if current == 'features/apps/' else ''}>Apps</a>
-        <a href="{prefix}library/"{' aria-current="page"' if current == 'library/' else ''}>Library</a>
+        <a href="{prefix}library/"{' aria-current="page"' if current in ('library/', 'features/apps/') else ''}>App Library</a>
         <a href="{prefix}features/agents/"{' aria-current="page"' if current == 'features/agents/' else ''}>Agents</a>
         <a href="{prefix}layers/"{' aria-current="page"' if current == 'layers/' else ''}>How it works</a>
         <a href="{prefix}download/"{' aria-current="page"' if current == 'download/' else ''}>Download</a>
@@ -71,8 +70,7 @@ def footer(prefix: str) -> str:
           <div>
             <h2>Explore</h2>
             <ul>
-              <li><a href="{prefix}features/apps/">Apps and guides</a></li>
-              <li><a href="{prefix}library/">Domain Library Online</a></li>
+              <li><a href="{prefix}library/">App Library</a></li>
               <li><a href="{prefix}hardware/">Hardware KVM</a></li>
               <li><a href="{prefix}layers/">How it works</a></li>
               <li><a href="{prefix}self-host/">Self-hosting</a></li>
@@ -163,7 +161,9 @@ def navigation_updates(ams: Path | None = None) -> dict[Path, str | bytes | None
         updated = replace_block(html, "site-header", header(prefix, route, features), relative_page)
         updated = replace_block(updated, "site-footer", footer(prefix), relative_page)
         if route == "library/":
-            content, icons = library_online.catalog(ROOT, header("../../", "library/", features), footer("../../"), html)
+            tools = [item for group in guides.GROUPS for item in guides.listings(group, links)
+                     if "href" not in guides.ENTRIES[item[0]]]
+            content, icons = library_online.catalog(ROOT, header("../../", "library/", features), footer("../../"), html, tools)
             updated = replace_block(updated, "online-library", content, relative_page)
             for path, data in icons.items():
                 if not path.is_file() or (path.read_bytes() if isinstance(data, bytes) else path.read_text(encoding="utf-8")) != data:
