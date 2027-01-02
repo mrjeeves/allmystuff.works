@@ -62,16 +62,16 @@ repeats at the specified minute interval.
 
 ## Refresh the browser runtime
 
-The browser app uses [AMS v0.6.33](https://github.com/mrjeeves/AllMyStuff/tree/v0.6.33)
+The browser app uses [AMS v0.6.34](https://github.com/mrjeeves/AllMyStuff/tree/v0.6.34)
 and [MyOwnMesh v0.4.15](https://github.com/mrjeeves/MyOwnMesh/tree/v0.4.15).
-The tagged build carries the stamp `0.6.33+8386e6319478a9c4`.
+The tagged build carries the stamp `0.6.34+b4f1217c803b0420`.
 See the [release timeline](https://allmystuff.works/changelog/) and
 [previous deployment notes](https://github.com/mrjeeves/allmystuff.works/blob/4d8c1441af14314a74269b616fc0a03ea5ec6a3e/README.md)
 for older changes.
 
 ### Build and publish
 
-1. Follow the [browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/v0.6.33/gui/BROWSER.md) for the selected release or download its tested `allmystuff-browser` CI artifact.
+1. Follow the [browser build guide](https://github.com/mrjeeves/AllMyStuff/blob/v0.6.34/gui/BROWSER.md) for the selected release or download its tested `allmystuff-browser` CI artifact.
 2. Replace the entire `app/runtime/` directory with `gui/dist-browser/app/runtime/`. Copy the matching shell, notification worker, refresh assets and `assets/releases.json` from the same build. Preserve unrelated site files and newer screenshots. Correct release notes in AMS under `gui/changes/` and regenerate the export there.
 3. Check the build stamp and release links on the home page, in the Chat guide and in `scripts/check_browser.mjs`. Run both checks above, open `/app/` in a disposable profile and confirm the version and device ID survive a reload.
 
@@ -123,14 +123,27 @@ static directory. Browsing it doesn't start AMS or contact a fleet. The
 separate [`/app/`](https://allmystuff.works/app/) client handles review,
 installation and fleet sync. In a fresh browser, connect to the fleet first.
 On a phone with a connected Home Screen instance, copy an app link into
-**App Library → Add library → Preview** in that instance.
+**App Library → Add library → View app** in that instance.
+
+**Open in AMS** links to the app's detail page. AMS checks its installed
+apps locally. If the ID is installed, it shows that copy with **Open** and
+**App settings**. **View online listing** shows the signed catalog version.
+For a new app, AMS opens the signed listing directly. Following the link
+never launches, installs or updates the app on its own.
 
 `scripts/library_online.py` follows the signed root and its category links.
 Run `python scripts/sync_navigation.py` to refresh the HTML and icons under
 `assets/library/`. Never build the listing by globbing the packages folder.
 It also contains earlier releases. Keep app IDs and category paths stable so
-copied links keep working. For example, `/library/#app-home.notes` points
-to the Notes card on the website.
+copied links keep working. The Notes detail page lives at
+`/library/home.notes/`. The earlier `/library/#app-home.notes` link still
+points to its card.
+
+Game cards and detail pages share one list of ways to play. Live player
+counts come from the listed package's room limit. When a game adds or
+removes Chat turns or pass-and-play, verify the game and update
+`CHAT_TURNS` or `PASS_AND_PLAY` in `scripts/library_online.py` along with
+the catalog tests. The package format does not declare those two modes.
 
 Use the desktop handler for library links. Include the same encoded library
 URL, category path and app ID in the optional link for phones. A visitor

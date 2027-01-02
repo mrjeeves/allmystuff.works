@@ -1,71 +1,105 @@
-// The catalog and both AMS destinations are static. Only filtering and
-// transferring an install link to another copy of AMS need JavaScript.
+// Listings and AMS destinations work without script. Enhance the catalog
+// with search, legacy bookmark routing, screenshot viewing and link transfer.
 (() => {
   const main = document.querySelector(".online");
-  const search = main.querySelector('input[type="search"]');
-  const filters = main.querySelectorAll("[data-filter]");
-  const picker = main.querySelector(".toolbar select");
-  const products = Array.from(main.querySelectorAll(".product"), card => ({
-    card,
-    groups: card.dataset.groups.split(" "),
-    words: [card.dataset.tags, card.dataset.id, card.querySelector(".identity").textContent,
-      card.querySelector("p").textContent].join(" ").toLowerCase()
-  }));
-  let category = "all";
+  function browse() {
+    const search = main.querySelector('input[type="search"]');
+    const filters = main.querySelectorAll("[data-filter]");
+    const picker = main.querySelector(".toolbar select");
+    const products = Array.from(main.querySelectorAll(".product"), card => ({
+      card,
+      groups: card.dataset.groups.split(" "),
+      words: [card.dataset.tags, card.dataset.id, card.querySelector(".identity").textContent,
+        card.querySelector("p").textContent,
+        card.querySelector(".play-modes") ? "multiplayer" : "",
+        ...Array.from(card.querySelectorAll(".play-modes li"), item => item.textContent)
+      ].join(" ").toLowerCase()
+    }));
+    let category = "all";
 
-  function filter() {
-    const terms = search.value.trim().toLowerCase().split(/\s+/);
-    let count = 0;
-    for (const { card, groups, words } of products) {
-      card.hidden = !(category === "all" || groups.includes(category)) ||
-        !terms.every(term => words.includes(term));
-      if (!card.hidden) count++;
+    function filter() {
+      const terms = search.value.trim().toLowerCase().split(/\s+/);
+      let count = 0;
+      for (const { card, groups, words } of products) {
+        card.hidden = !(category === "all" || groups.includes(category)) ||
+          !terms.every(term => words.includes(term));
+        if (!card.hidden) count++;
+      }
+      for (const button of filters) {
+        button.setAttribute("aria-pressed", String(button.dataset.filter === category));
+      }
+      picker.value = category;
+      main.querySelector(".collection").hidden = category !== "all" || !!search.value.trim();
+      main.querySelector(".results").textContent = count === 1 ? "1 app" : count + " apps";
+      main.querySelector(".empty").hidden = count !== 0;
     }
+
+    function reset() {
+      category = "all";
+      search.value = "";
+      filter();
+    }
+
+    search.addEventListener("input", filter);
     for (const button of filters) {
-      button.setAttribute("aria-pressed", String(button.dataset.filter === category));
+      const value = button.dataset.filter;
+      picker.add(new Option(value === "all" ? "All apps" : button.textContent, value));
+      button.addEventListener("click", () => {
+        category = value;
+        filter();
+      });
     }
-    picker.value = category;
-    main.querySelector(".collection").hidden = category !== "all" || !!search.value.trim();
-    main.querySelector(".results").textContent = count === 1 ? "1 app" : count + " apps";
-    main.querySelector(".empty").hidden = count !== 0;
-  }
-
-  function reset() {
-    category = "all";
-    search.value = "";
-    filter();
-  }
-
-  search.addEventListener("input", filter);
-  for (const button of filters) {
-    const value = button.dataset.filter;
-    picker.add(new Option(value === "all" ? "All apps" : button.textContent, value));
-    button.addEventListener("click", () => {
-      category = value;
+    picker.addEventListener("change", () => {
+      category = picker.value;
       filter();
     });
-  }
-  picker.addEventListener("change", () => {
-    category = picker.value;
-    filter();
-  });
-  main.querySelector(".empty button").addEventListener("click", () => {
-    reset();
-    search.focus();
-  });
-  // Don't offer identical All and Games views for a single-category catalog.
-  picker.hidden = main.querySelector(".filters").hidden = filters.length <= 2;
-  main.querySelector(".toolbar").hidden = false;
-  filter();
-  window.addEventListener("hashchange", () => {
-    const target = document.getElementById(location.hash.slice(1));
-    if (target?.matches(".product[hidden]")) {
+    main.querySelector(".empty button").addEventListener("click", () => {
       reset();
-      target.scrollIntoView();
+      search.focus();
+    });
+    // Don't offer identical All and Games views for a single-category catalog.
+    picker.hidden = main.querySelector(".filters").hidden = filters.length <= 2;
+    main.querySelector(".toolbar").hidden = false;
+    filter();
+    // Old bookmarks used a fragment to scroll to a card.
+    function followListing() {
+      const target = document.getElementById(location.hash.slice(1));
+      const link = target?.matches(".product") && target.querySelector("a.listing");
+      if (link) location.replace(link.href);
     }
-  });
+    followListing();
+    window.addEventListener("hashchange", followListing);
+  }
+  if (main.querySelector(".catalogue")) browse();
 
-  const dialog = main.querySelector("dialog");
+  const viewer = main.querySelector(".viewer");
+  if (viewer?.showModal) {
+    const shots = Array.from(main.querySelectorAll(".capture"));
+    let current = 0;
+    const show = i => {
+      current = (i + shots.length) % shots.length;
+      const img = viewer.querySelector("img");
+      img.src = shots[current].href;
+      img.alt = shots[current].querySelector("img").alt;
+      viewer.querySelector("span").textContent = (current + 1) + " / " + shots.length;
+    };
+    shots.forEach((shot, i) => shot.addEventListener("click", e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      show(i);
+      if (!viewer.open) viewer.showModal();
+    }));
+    const [prev, next] = viewer.querySelectorAll("div button");
+    prev.onclick = () => show(current - 1);
+    next.onclick = () => show(current + 1);
+    viewer.onkeydown = e => {
+      if (e.key === "ArrowLeft") prev.click();
+      if (e.key === "ArrowRight") next.click();
+    };
+    viewer.onclick = e => { if (e.target === viewer) viewer.close(); };
+  }
+
+  const dialog = main.querySelector('dialog[aria-labelledby="transfer-title"]');
   if (!dialog.showModal) return;
   const field = dialog.querySelector("input");
   const status = dialog.querySelector('[role="status"]');

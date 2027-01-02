@@ -54,7 +54,7 @@ function pair(t, server = bob) {
 test("browser UI, peer profile and website agree on the AMS release", async () => {
   const encoded = browser_profile(alice.id, "Browser", 1, Date.now(), JSON.stringify({capabilities: [], claimable: false}));
   const profile = JSON.parse(encoded);
-  assert.equal(profile.version, "0.6.33");
+  assert.equal(profile.version, "0.6.34");
   const history = JSON.parse(await readFile(new URL("../assets/releases.json", import.meta.url), "utf8"));
   assert.equal(history[0].version, profile.version, "publish the matching AMS release history");
   assert.equal(history.at(-1).version, "0.1.0");
@@ -819,9 +819,10 @@ test("Domain Library Online matches the signed pages, packages, icons and both A
   assert.equal(root.expires,recipe.expires);
   assert.equal(root.title,recipe.title);
   const online=await sitePage("library/");
+  const galleries=JSON.parse(await readFile(new URL("screens/index.json",dir),"utf8"));
   assert.doesNotMatch(online,/href="[^"]*\.(amsapp|amslib)" download|browser-app\.js|ams-app\.js/);
   assert.match(online,/App Library → Add library/);
-  assert.ok((await sitePage("")).includes('href="library/#app-games.sunwake"'));
+  assert.ok((await sitePage("")).includes('href="library/games.sunwake/"'));
   assert.ok((await sitePage("features/apps/")).includes('href="../../library/"'));
   const expected=new Map();
   const queries=[new URLSearchParams({url:rootURL}).toString()];
@@ -857,6 +858,36 @@ test("Domain Library Online matches the signed pages, packages, icons and both A
     assert.ok(card?.includes('v'+item.version+" · "),item.name);
     assert.ok(card.includes("ams://library/add?"+query+'"') && card.includes("/app/#library?"+query+'"'));
     assert.ok(card.includes("data-copy-link"));
+    assert.ok(card.includes('href="./'+item.id+'/"'));
+    const detail=await sitePage("library/"+item.id+"/");
+    const modes=html=>html.match(/<ul class="play-modes" aria-label="Multiplayer">(.*?)<\/ul>/)?.[1]??"";
+    const options=modes(card);
+    assert.equal(modes(detail),options,item.name);
+    assert.equal(card.includes('class="coedit"'),item.tags.includes("Co-Editing"),item.name);
+    if (path[0]==="games" && manifest.page?.multiplayer) {
+      const limit=manifest.page.players??8;
+      assert.ok(options.includes("Live · "+(limit===2?"2":"2–"+limit)+" players"),item.name);
+    } else if (!item.tags.includes("Games")) {
+      assert.equal(options,"",item.name+" should not label co-editors as players");
+    }
+    const boardGame=["lettergrove","home.chess","home.checkers"].includes(item.id);
+    assert.equal(options.includes("Chat turns"),boardGame,item.name);
+    assert.equal(options.includes("Pass & play"),boardGame,item.name);
+    assert.ok(detail.includes('href="https://allmystuff.works/library/'+item.id+'/"'));
+    assert.ok(detail.includes("ams://library/add?"+query+'"') && detail.includes("/app/#library?"+query+'"'));
+    for (const page of [card,detail]) {
+      const native=page.split('href="ams://library/add?'+query+'"')[1].split('</a>')[0];
+      assert.ok(native.endsWith('Open in AMS'),item.id);
+    }
+    const gallery=galleries[item.package.sha256];
+    assert.ok(gallery?.length>=2,item.name);
+    for(const ref of gallery){
+      assert.match(ref.href,/^\/(libraries\/screens|assets\/apps\/sunwake)\/[a-z0-9_.-]+\.(png|jpg|webp)$/);
+      const shot=await readFile(new URL(".."+ref.href,import.meta.url));
+      assert.equal(shot.length,ref.bytes);
+      assert.equal(createHash("sha256").update(shot).digest("hex"),ref.sha256);
+      assert.ok(detail.includes('src="../..'+ref.href+'"'));
+    }
     if(item.icon?.startsWith("data:image/png;base64,")){
       assert.match(item.id,/^[a-z][a-z0-9_.-]{0,79}$/);
       const icon=await readFile(new URL("../assets/library/"+item.id+".png",import.meta.url));

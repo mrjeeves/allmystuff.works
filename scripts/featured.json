@@ -2,7 +2,7 @@
   "url": "https://allmystuff.works/libraries/featured.amslib",
   "id": "featured",
   "title": "AllMyStuff",
-  "revision": 6,
+  "revision": 7,
   "expires": "2028-01-01T00:00:00Z",
   "categories": [
     {
@@ -10,10 +10,10 @@
       "title": "Essentials",
       "accent": "lagoon",
       "apps": [
-        "../libraries/4dbfc15e58c6a57f7e5e9569ffae8be1f19feb006c1ac11d4b6659ddc8237ad8.amsapp",
-        "../libraries/e1f98b8ddc9f1e1dee74698b0e930d6ac7cba08917150d69cabb6ec018c00b87.amsapp",
-        "../libraries/2ba6998dbe235d116d08c7a0c33eca8618264c95daeb719ba6a16d69d9673757.amsapp",
-        "../libraries/f32985abd95e07bbfd6886d1ef85ba9362bc8c4872486fd90affb1091070d521.amsapp"
+        "../libraries/0242cb69d2ed5f32092c95736732f7e3003a74f453fe1bc5ecd3c383febbf09f.amsapp",
+        "../libraries/11d4e8d57126786bc7a0e11900a8692612df3ad3a06a4c916188d856272ae194.amsapp",
+        "../libraries/762ed8313230da19929a5f9317f8f84a231fee4c0b3c287d0699e6e77df5be8a.amsapp",
+        "../libraries/fcfc7898434eb785580c1376f195dc51eb9a8456da7de6ddedd1cd0072cf7385.amsapp"
       ],
       "categories": [
         {
@@ -21,10 +21,10 @@
           "title": "Time and planning",
           "accent": "lagoon",
           "apps": [
-            "../libraries/a7bdf567d090081b96f4988262ab8446480d38cd03730ed55fc751ad16972869.amsapp",
-            "../libraries/b4cb14aa194592bc7ffb52374b683b82f15755ee44cba73349cdb61b4ae71cc8.amsapp",
-            "../libraries/2be00cd77e3f80916b076baba66257eac5a9d3dbe3f27f53ff08939686ad97f1.amsapp",
-            "../libraries/02103582ec7bb060d4fb363acfd47caf12f473475d85a2db902ba35de10f1d20.amsapp"
+            "../libraries/434992478560d5bcb7f432db158d6bb61bd7ccb08e84a10cf86a2dd55e0354d5.amsapp",
+            "../libraries/d1609ba0a2042556c80d9bc96a6fafe8b61674c6cbfba4d212f58a7b5ab03926.amsapp",
+            "../libraries/725fbbff3b6a8a2c8efbb81879067510bfd95ae2a49e479221f14d4e7995fd1b.amsapp",
+            "../libraries/ccc95670c9c349d7b0b143005eeebf27b9bb5532a04b6c5066336035e93e5629.amsapp"
           ]
         }
       ]
@@ -34,13 +34,13 @@
       "title": "Productivity",
       "accent": "violet",
       "apps": [
-        "../libraries/c457016d531d32f3a9fdc93c3b7edbf02b95591397c9514cb1733f3299d34f77.amsapp",
-        "../libraries/7e2bc9c96a2d83e12c02d8307b146e04c7d454cdb4d6e7acb8e117b4c8284b62.amsapp",
-        "../libraries/011e853a4971b2ae6e664f8b14e2d2cae9e3c6e65be394cdd65f0d7232060a01.amsapp",
-        "../libraries/78c5c3485f3c41fd07086a74a30720aab231b959f5ff7894dedefc9de5ea7b4b.amsapp",
-        "../libraries/64c3cdc6c233d4a28dbb6a5cc104957f7177a2c561c9b92b60a1b552a812b8ee.amsapp",
-        "../libraries/fba6e0917e78851370ad0c0bdb9667489c27414173b15c66f346f9c116fe9e8a.amsapp",
-        "../libraries/7359c0b438cc811c256b54891cbd9fe3cc6335ca3e14e53f2110f9f302cffb78.amsapp"
+        "../libraries/f2384602432ff10138ceebc1db42c55ecc6703acc739a39d06c6023c76f4aa1b.amsapp",
+        "../libraries/a58d9f3d3345feb8cd2179465337e3ba0f371c75a19773420dab470f64efd92a.amsapp",
+        "../libraries/087d298a395e5b5dac7c7409b5fdcab35d45237ec8e3c6a0d726629a0aa6e864.amsapp",
+        "../libraries/353e5fc84abbd953bb03a78d3604fd56e1943b99f18b16cb8b4acd9e9b085cfa.amsapp",
+        "../libraries/4a458e55170dc5c95da2410001a5d5b0abf2927273897fa228bd31ee0736225c.amsapp",
+        "../libraries/be7d47bb62b9b274b69806791913ee575e3d146f99fa01ec7c67e6d21729e6fe.amsapp",
+        "../libraries/30b7ac980b7961840da6ce1729ac3e724bbfe925b2f2b0173e229f7138c66049.amsapp"
       ]
     },
     {
@@ -48,11 +48,11 @@
       "title": "Creativity",
       "accent": "rose",
       "apps": [
-        "../libraries/da438ede8dd779bf3561a01a0eaaaad4892a81e816073ce25c7ffcfb540c341f.amsapp",
-        "../libraries/541de197d31e3e119f5f289886dd4326d5dcb3ca14b0d191ea079e0ef55264f6.amsapp",
-        "../libraries/e6d9cc368aba4e3560716374011773e12df77e2677690b3fe140133dbe9a689b.amsapp",
-        "../libraries/7b3cb8dca51d88f3f05ef72443f9701f45b0398132af8086d92793ce2896a69a.amsapp",
-        "../libraries/3bf91986daba4d4fd63c12f797bd62e55d51df9ede2cb208f153714c5b207f8d.amsapp"
+        "../libraries/36b1ec616cc97845232c340c3b82d36819182f037d9201d883ac5ae5f5b98078.amsapp",
+        "../libraries/6bff419c9e9f6b4a8c8f1465fe84851ebe0af78bbbcb464d2623b1e1f59d9577.amsapp",
+        "../libraries/eb5a1f6e8c77f8f80486ce09c541599e0b2635f3b2c145b50868fb9a5b4a1177.amsapp",
+        "../libraries/9f556bd1fb1df062e6c49fe3f347dc7a1ee9f63e303f6a51b495b09c65fb782a.amsapp",
+        "../libraries/a080d593f49787e830c609f6d0b484449f3e16097c1d8525e07102c14ce96d1c.amsapp"
       ]
     },
     {
@@ -71,11 +71,11 @@
           "title": "Classics",
           "accent": "violet",
           "apps": [
-            "../libraries/87412b7199b3f50a6f27ed19070dfb5caa0c21cdddea3ee3baa91b880b06884e.amsapp",
-            "../libraries/3998bcc5c0414a56661829dad244e21f5b69eeb1bd714caef9c0d602ba13296c.amsapp",
-            "../libraries/dd8752e40b76a0e64daea3517274def1ea19d3a0aeb1a5050b90100025eddabc.amsapp",
-            "../libraries/57bc195134959b316d27104297a628005448c2d6c1bcd1bac814c110cf9b34eb.amsapp",
-            "../libraries/dcf2b085c83d074557b48aa266ae3be47b1e33eb77ab15ec7335fec1fa030714.amsapp"
+            "../libraries/5131815d5305cf326cf5e82b6d85fd53aa65f39af512ee03cbb73f11f4d56fba.amsapp",
+            "../libraries/ad97d6f8c454aa11ce0ab7ad0fcc3f1f149bb41f79003414703edd951da60841.amsapp",
+            "../libraries/a746fc8f89b0bcd80664dcd2c94a40989510d2e08ae988f7cc00a3e697b15238.amsapp",
+            "../libraries/f3fe46168a33a97c78f3771418f4d4549e9c7eb94204337d24453674767f318a.amsapp",
+            "../libraries/a717a12032a4598de64f29d215d8ab678319ab285434f83ddce0e84ccecc3aa1.amsapp"
           ]
         }
       ]
@@ -85,13 +85,13 @@
       "title": "Utilities",
       "accent": "lagoon",
       "apps": [
-        "../libraries/fc4acca88b121c8401408cfb2d3ad3428cbae6a7f6d21c291e5b92bd0bec72e0.amsapp",
-        "../libraries/d683642ab95449a41110ae689cfc0c92533619be3ee58087ff39d30f133e1f31.amsapp",
-        "../libraries/dba67a5ce3d84b8ee70f99c368d3785a1b78a90401e5bf2acdd4d97fd1c6e05a.amsapp",
-        "../libraries/c5afb8fdbab7008de12604212d160595226718bb410804905de2d6cb907fccca.amsapp",
-        "../libraries/2f78259e44b3b9423e32bdabb377703b40520261c86a5619e0f69505dd98e69a.amsapp",
-        "../libraries/0c66f9c8801f3b2c7ff63774bbc417b8b41fa8ec495a61b7f9483802addad62d.amsapp",
-        "../libraries/ab479e23fa530c49978bfb998cbc152a6cfd61e86a03d131b99801b5a87236f0.amsapp"
+        "../libraries/39ccdf42d79673d1e7b0a6984ee124e35039217c0acf1d2a9eb40bd68da9faa2.amsapp",
+        "../libraries/fcd0ea7aeeca18731939134cee946bd7ecaaf5db6fe33987ffce8751b64756ff.amsapp",
+        "../libraries/84b76dff0294c4dd4466469b7729fbc73dddd4f10edeb6f2f70df227b851973a.amsapp",
+        "../libraries/a3b938d1fc6f775989ec90a4109387cc7dc76efa921b53a604e38a12a7d11ee1.amsapp",
+        "../libraries/69e8fcfdc65cb44715933a50a3c300ac05e531020b9e98d71a868159a6b8442f.amsapp",
+        "../libraries/7b5b833713f3b4bf60cf1125356b76f2d1527593c3cf9a95c46264ca81400e23.amsapp",
+        "../libraries/72fe2bb72dc919bb3ca53d3182494e9e69be11d2f8913e2d300d9114849b9a25.amsapp"
       ]
     },
     {
@@ -99,10 +99,10 @@
       "title": "Made for AllMyStuff",
       "accent": "violet",
       "apps": [
-        "../libraries/3d4156dec5512c9f30eb15fbe4776c8de1d30970aa5adf5f105270d95821f42d.amsapp",
-        "../libraries/f705f0cdf22967582196ea206d21de89bf199eb62d77c445c8678d0335689da3.amsapp",
-        "../libraries/c24113a3cd3cfae41ae33aafe5325b61f3f4b31cfdadc5ae5ca3df68f0be6484.amsapp",
-        "../libraries/97acba08cc3e973cce416a7f622c73e5fca357617161fa953204bc5969b81f3c.amsapp"
+        "../libraries/701a93a831a758c217740da1436acceb4e84f3bf3b917c37be2c6d1570877aac.amsapp",
+        "../libraries/47260acb2f46699f5a476aee27bf7fee872924d2ea9cae343efeea2447ae7dda.amsapp",
+        "../libraries/4e0acc6df83dda5ecac2ddec90293b0d932dc9e5327f663aa458bf59d2cd079c.amsapp",
+        "../libraries/cca0967e529ccce47f73a1c63a8ca971127c7f8b7af28437be1589df59ead736.amsapp"
       ]
     }
   ]

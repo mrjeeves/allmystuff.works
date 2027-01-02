@@ -139,7 +139,7 @@ def replace_block(html: str, name: str, body: str, page: Path) -> str:
     return f"{html[:first]}{start}\n{body}\n{end}{html[last + len(end):]}"
 
 
-def navigation_updates(ams: Path | None = None) -> dict[Path, str | bytes]:
+def navigation_updates(ams: Path | None = None) -> dict[Path, str | bytes | None]:
     features = [Feature(f"features/{k}/", v["name"])
                 for k, v in guides.ENTRIES.items() if "href" not in v]
     routes = {feature.href for feature in features}
@@ -152,6 +152,8 @@ def navigation_updates(ams: Path | None = None) -> dict[Path, str | bytes]:
         if ".ams-source" in page.relative_to(ROOT).parts:
             continue
         html = page.read_text(encoding="utf-8")
+        if "<!-- generated-library-detail -->" in html:
+            continue
         if page == ROOT / "app/index.html" or '<meta http-equiv="refresh"' in html:
             continue
         directory = page.parent.relative_to(ROOT)
@@ -161,11 +163,14 @@ def navigation_updates(ams: Path | None = None) -> dict[Path, str | bytes]:
         updated = replace_block(html, "site-header", header(prefix, route, features), relative_page)
         updated = replace_block(updated, "site-footer", footer(prefix), relative_page)
         if route == "library/":
-            content, icons = library_online.catalog(ROOT)
+            content, icons = library_online.catalog(ROOT, header("../../", "library/", features), footer("../../"), html)
             updated = replace_block(updated, "online-library", content, relative_page)
             for path, data in icons.items():
-                if not path.is_file() or path.read_bytes() != data:
+                if not path.is_file() or (path.read_bytes() if isinstance(data, bytes) else path.read_text(encoding="utf-8")) != data:
                     updates[path] = data
+            for path in (ROOT / "library").glob("*/index.html"):
+                if path not in icons and "<!-- generated-library-detail -->" in path.read_text(encoding="utf-8"):
+                    updates[path] = None
         if page == ROOT / "index.html":
             for block in ("start-choices", "end-choices"):
                 updated = replace_block(updated, block, guides.device_choices("ams"), relative_page)
@@ -222,8 +227,11 @@ def main() -> int:
             print("Run python scripts/sync_navigation.py" + (" --ams <AMS checkout>" if args.ams else "") + " to update these pages.")
         return int(bool(updates))
     for page, html in updates.items():
+        if html is None:
+            page.unlink()
+            continue
+        page.parent.mkdir(parents=True, exist_ok=True)
         if isinstance(html, bytes):
-            page.parent.mkdir(parents=True, exist_ok=True)
             page.write_bytes(html)
         else:
             page.write_text(html, encoding="utf-8", newline="\n")
