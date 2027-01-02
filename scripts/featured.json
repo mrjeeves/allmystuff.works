@@ -2,7 +2,7 @@
   "url": "https://allmystuff.works/libraries/featured.amslib",
   "id": "featured",
   "title": "AllMyStuff",
-  "revision": 7,
+  "revision": 8,
   "expires": "2028-01-01T00:00:00Z",
   "categories": [
     {
@@ -101,6 +101,7 @@
       "apps": [
         "../libraries/701a93a831a758c217740da1436acceb4e84f3bf3b917c37be2c6d1570877aac.amsapp",
         "../libraries/47260acb2f46699f5a476aee27bf7fee872924d2ea9cae343efeea2447ae7dda.amsapp",
+        "../libraries/7b9d4ff3b94c8a1666459810a5ce37401794bd43cb465aada25eaa717953d590.amsapp",
         "../libraries/4e0acc6df83dda5ecac2ddec90293b0d932dc9e5327f663aa458bf59d2cd079c.amsapp",
         "../libraries/cca0967e529ccce47f73a1c63a8ca971127c7f8b7af28437be1589df59ead736.amsapp"
       ]
