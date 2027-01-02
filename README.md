@@ -64,7 +64,7 @@ repeats at the specified minute interval.
 
 The browser app uses [AMS v0.6.35](https://github.com/mrjeeves/AllMyStuff/tree/v0.6.35)
 and [MyOwnMesh v0.4.15](https://github.com/mrjeeves/MyOwnMesh/tree/v0.4.15).
-The tagged build carries the stamp `0.6.35+dc2ac34d1e113a09`.
+The tagged build carries the stamp `0.6.35+a4fdb1a61fbf5509`.
 See the [release timeline](https://allmystuff.works/changelog/) and
 [previous deployment notes](https://github.com/mrjeeves/allmystuff.works/blob/4d8c1441af14314a74269b616fc0a03ea5ec6a3e/README.md)
 for older changes.

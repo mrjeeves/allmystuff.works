@@ -1,4 +1,4 @@
-import { s as A, p as f, a as W, t as B, b as H, r as R, i as J, v as Q, e as V, f as X, c as Y, l as Z, d as _, g as K, h as $, j as ee } from "./browser-app.svelte-CeA56s_3.js";
+import { s as A, p as f, a as W, t as B, b as H, r as R, i as J, v as Q, e as V, f as X, c as Y, l as Z, d as _, g as K, h as $, j as ee } from "./browser-app.svelte-D00U020F.js";
 const k = /* @__PURE__ */ new Map(), u = /* @__PURE__ */ new Map(), P = () => Date.now() + 6e5;
 async function re(t, c, I) {
   const S = t.securityScope, y = () => {
