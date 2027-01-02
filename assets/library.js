@@ -15,6 +15,11 @@
         ...Array.from(card.querySelectorAll(".play-modes li"), item => item.textContent)
       ].join(" ").toLowerCase()
     }));
+    const builtins = Array.from(main.querySelectorAll(".builtin"), card => ({
+      card,
+      words: ("built in built-in " + card.dataset.tags + " " + card.textContent).toLowerCase()
+    }));
+    const shelves = main.querySelectorAll(".shelf");
     let category = "all";
 
     function filter() {
@@ -25,6 +30,15 @@
           !terms.every(term => words.includes(term));
         if (!card.hidden) count++;
       }
+      for (const { card, words } of builtins) {
+        card.hidden = (category !== "all" && category !== "built-in") ||
+          !terms.every(term => words.includes(term));
+        if (!card.hidden) count++;
+      }
+      main.querySelector(".included").hidden = !builtins.some(({card}) => !card.hidden);
+      for (const shelf of shelves) {
+        shelf.hidden = !shelf.querySelector(".product:not([hidden])");
+      }
       for (const button of filters) {
         button.setAttribute("aria-pressed", String(button.dataset.filter === category));
       }
@@ -34,38 +48,39 @@
       main.querySelector(".empty").hidden = count !== 0;
     }
 
-    function reset() {
-      category = "all";
-      search.value = "";
+    function select(value) {
+      category = value;
+      const url = new URL(location.href);
+      url.hash = category === "all" ? "" : category;
+      history.replaceState(history.state, "", url);
       filter();
+    }
+    function reset() {
+      search.value = "";
+      select("all");
     }
 
     search.addEventListener("input", filter);
     for (const button of filters) {
       const value = button.dataset.filter;
       picker.add(new Option(value === "all" ? "All apps" : button.textContent, value));
-      button.addEventListener("click", () => {
-        category = value;
-        filter();
-      });
+      button.addEventListener("click", () => select(value));
     }
     picker.addEventListener("change", () => {
-      category = picker.value;
-      filter();
+      select(picker.value);
     });
     main.querySelector(".empty button").addEventListener("click", () => {
       reset();
       search.focus();
     });
-    // Don't offer identical All and Games views for a single-category catalog.
-    picker.hidden = main.querySelector(".filters").hidden = filters.length <= 2;
     main.querySelector(".toolbar").hidden = false;
-    filter();
     // Old bookmarks used a fragment to scroll to a card.
     function followListing() {
       const target = document.getElementById(location.hash.slice(1));
       const link = target?.matches(".product") && target.querySelector("a.listing");
-      if (link) location.replace(link.href);
+      if (link) return location.replace(link.href);
+      category = Array.from(filters).find(button => button.dataset.filter === location.hash.slice(1))?.dataset.filter || "all";
+      filter();
     }
     followListing();
     window.addEventListener("hashchange", followListing);

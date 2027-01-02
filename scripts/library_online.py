@@ -129,7 +129,7 @@ def detail(root, entry, siblings, header, footer, template, files, screen_index)
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{title} · AllMyStuff Domain Library</title>
+  <title>{title} · App Library · AllMyStuff</title>
   <meta name="description" content="{description}">
   <link rel="canonical" href="{canonical}">
   <meta property="og:type" content="website">
@@ -145,7 +145,7 @@ def detail(root, entry, siblings, header, footer, template, files, screen_index)
   <!-- site-header:end -->
   <main class="online detail">
     <div class="wrap">
-      <a class="library-back" href="../">‹ All apps</a>
+      <a class="library-back" href="../">‹ App Library</a>
       <section class="mast" aria-labelledby="app-title">
         <img width="108" height="108" src="{icon}" alt="">
         <div><span>{section}</span><h1 id="app-title">{title}</h1></div>
@@ -179,7 +179,7 @@ def detail(root, entry, siblings, header, footer, template, files, screen_index)
     files[root / "library" / ident / "index.html"] = html
 
 
-def catalog(root: Path, header, footer, template) -> tuple[str, dict[Path, bytes | str]]:
+def catalog(root: Path, header, footer, template, tools) -> tuple[str, dict[Path, bytes | str]]:
     directory = root / "libraries"
     icons = {}
     entries = {}
@@ -230,6 +230,7 @@ def catalog(root: Path, header, footer, template) -> tuple[str, dict[Path, bytes
     filters = "".join(f'<button type="button" data-filter="{key}" aria-pressed="false">{escape(title)}</button>'
                       for key, title in categories.items())
     rows = []
+    shelves = {code: [] for code in categories}
     for item in sorted(entries.values(), key=lambda a: (a["id"] != SUNWAKE, a["name"].casefold())):
         ident = item["id"]
         feature = ident == SUNWAKE
@@ -263,7 +264,8 @@ def catalog(root: Path, header, footer, template) -> tuple[str, dict[Path, bytes
             more = '<a class="story" href="./games.sunwake/">Explore Sunwake →</a>'
         elif "Co-Editing" in item["tags"]:
             more = '<span class="coedit">Co-Editing · AMS 0.6.31+</span>'
-        rows.append(f'''      <article class="product{' spotlight' if feature else ''}" id="app-{ident}" data-id="{ident}" data-groups="{categories_text}" data-tags="{tags}">
+        target = rows if feature else shelves[item["categories"][0]]
+        target.append(f'''      <article class="product{' spotlight' if feature else ''}" id="app-{ident}" data-id="{ident}" data-groups="{categories_text}" data-tags="{tags}">
         <div class="identity">
           <img src="{item['src']}" alt="" width="64" height="64" {'fetchpriority="high"' if feature else 'loading="lazy"'}>
           <div><span>{section}</span><h2><a class="listing" href="./{ident}/">{name}</a></h2></div>
@@ -283,17 +285,37 @@ def catalog(root: Path, header, footer, template) -> tuple[str, dict[Path, bytes
     count = f"{total} app" + ("s" if total != 1 else "")
     collection = f'''      <aside class="collection" aria-label="Add the whole library">
         <img src="../assets/apps/icon-library.svg" alt="" width="56" height="56">
-        <h2>Keep the library in AMS</h2>
-        <p>Browse all {count} in App Library. You choose which ones to install on your fleet.</p>
+        <h2>Add this collection</h2>
+        <p>Keep all {count} in your AMS App Library. Choose which ones to install whenever you’re ready.</p>
         {actions("AllMyStuff Domain Library")}
       </aside>'''
-    rows.insert(1 if SUNWAKE in entries else 0, collection)
+    rows.append(collection)
+    shortcuts = []
+    for key, title, href, icon, keywords in sorted(tools, key=lambda t: t[1].casefold()):
+        shortcuts.append(f'''          <a class="builtin" href="../{href}" data-tags="{keywords}">
+            <img src="../assets/{icon}" alt="" width="48" height="48">{title}</a>''')
+    rows.append(f'''      <section class="included" id="built-in" aria-labelledby="included-title">
+        <div class="shelf-title"><h2 id="included-title">Built into AMS</h2>
+          <a href="../features/apps/#browse">Guides by task →</a></div>
+        <div class="shortcuts">
+{chr(10).join(shortcuts)}
+        </div>
+      </section>''')
+    for code, cards in shelves.items():
+        if cards:
+            rows.append(f'''      <section class="shelf" aria-label="{escape(categories[code])}">
+        <h2>{escape(categories[code])}</h2>
+        <div class="catalogue">
+{chr(10).join(cards)}
+        </div>
+      </section>''')
     return f'''    <div class="toolbar" hidden>
       <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
         <input type="search" placeholder="Search apps" aria-label="Search apps and tags" autocomplete="off">
       </label>
       <div class="filters" role="group" aria-label="Categories">
-        <button type="button" data-filter="all" aria-pressed="true">All</button>{filters}
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="built-in" aria-pressed="false">Built in</button>{filters}
       </div>
       <select aria-label="Filter by category"></select>
     </div>

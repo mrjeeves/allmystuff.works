@@ -116,10 +116,17 @@ python scripts/sync_skill.py ../AllMyStuff/skills/allmystuff/SKILL.md
 just build
 ```
 
-## Domain Library Online
+## App Library
 
 The public catalog at [`/library/`](https://allmystuff.works/library/) is a
-static directory. Browsing it doesn't start AMS or contact a fleet. The
+static directory. One search covers built-in tools from the guide map and
+installable apps from the signed Domain Library. Built-ins link to their
+guides. The [built-in filter](https://allmystuff.works/library/#built-in)
+and individual categories can be bookmarked. The existing
+[App guides](https://allmystuff.works/features/apps/) page keeps its task
+index, previews and links to setup instructions.
+
+Browsing the directory doesn't start AMS or contact a fleet. The
 separate [`/app/`](https://allmystuff.works/app/) client handles review,
 installation and fleet sync. In a fresh browser, connect to the fleet first.
 On a phone with a connected Home Screen instance, copy an app link into

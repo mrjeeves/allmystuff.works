@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AllMyStuff Domain Library Online</title>
-  <meta name="description" content="Browse the AllMyStuff Domain Library. Choose an app or game and add it to Home on your fleet.">
+  <title>App Library · AllMyStuff</title>
+  <meta name="description" content="Explore the tools built into AllMyStuff and find apps and games to add to your fleet.">
   <link rel="canonical" href="https://allmystuff.works/library/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="AllMyStuff Domain Library Online">
+  <meta property="og:title" content="App Library · AllMyStuff">
   <meta property="og:description" content="Find an app for all your devices. Review it in AllMyStuff and add it to your fleet.">
   <meta property="og:url" content="https://allmystuff.works/library/">
   <meta property="og:image" content="https://allmystuff.works/assets/apps/sunwake/bay-crossing.jpg">
@@ -31,8 +31,7 @@
         <span>allmystuff<span>.works</span></span>
       </a>
       <div class="site-links">
-        <a href="../features/apps/">Apps</a>
-        <a href="../library/" aria-current="page">Library</a>
+        <a href="../library/" aria-current="page">App Library</a>
         <a href="../features/agents/">Agents</a>
         <a href="../layers/">How it works</a>
         <a href="../download/">Download</a>
@@ -46,9 +45,13 @@
   <main class="online">
     <div class="wrap">
       <div class="intro">
-        <h1>Domain Library <span>Online</span></h1>
-        <p>Choose Open in AMS to see an app in your App Library. From there, open your copy or get it for your fleet.</p>
-        <p class="tip">Using AMS from your Home Screen? Copy an app link and paste it in <strong>App Library → Add library</strong>.</p>
+        <h1><img src="../assets/apps/icon-library.svg" alt="" width="54" height="54">App Library</h1>
+        <p>Explore what’s built into AMS and find apps to add to your fleet.</p>
+        <nav aria-label="App guides">
+          <a href="../features/apps/#create">Create an app</a>
+          <a href="../features/apps/#share">Share</a>
+          <a href="../features/apps/#library">Manage updates</a>
+        </nav>
       </div>
   <!-- online-library:start -->
     <div class="toolbar" hidden>
@@ -56,7 +59,8 @@
         <input type="search" placeholder="Search apps" aria-label="Search apps and tags" autocomplete="off">
       </label>
       <div class="filters" role="group" aria-label="Categories">
-        <button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="essentials" aria-pressed="false">Essentials</button><button type="button" data-filter="productivity" aria-pressed="false">Productivity</button><button type="button" data-filter="creativity" aria-pressed="false">Creativity</button><button type="button" data-filter="games" aria-pressed="false">Games</button><button type="button" data-filter="utilities" aria-pressed="false">Utilities</button><button type="button" data-filter="made-for-ams" aria-pressed="false">Made for AllMyStuff</button>
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="built-in" aria-pressed="false">Built in</button><button type="button" data-filter="essentials" aria-pressed="false">Essentials</button><button type="button" data-filter="productivity" aria-pressed="false">Productivity</button><button type="button" data-filter="creativity" aria-pressed="false">Creativity</button><button type="button" data-filter="games" aria-pressed="false">Games</button><button type="button" data-filter="utilities" aria-pressed="false">Utilities</button><button type="button" data-filter="made-for-ams" aria-pressed="false">Made for AllMyStuff</button>
       </div>
       <select aria-label="Filter by category"></select>
     </div>
@@ -76,40 +80,55 @@
       </article>
       <aside class="collection" aria-label="Add the whole library">
         <img src="../assets/apps/icon-library.svg" alt="" width="56" height="56">
-        <h2>Keep the library in AMS</h2>
-        <p>Browse all 39 apps in App Library. You choose which ones to install on your fleet.</p>
+        <h2>Add this collection</h2>
+        <p>Keep all 39 apps in your AMS App Library. Choose which ones to install whenever you’re ready.</p>
         <div class="install" role="group" aria-label="AllMyStuff Domain Library" data-name="AllMyStuff Domain Library">
           <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Add library</a>
           <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy library link</button>
           <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib">Open web app <span aria-hidden="true">↗</span></a>
         </div>
       </aside>
-      <article class="product" id="app-home.archive" data-id="home.archive" data-groups="utilities" data-tags="Utilities Files Co-Editing">
-        <div class="identity">
-          <img src="../assets/library/home.archive.png" alt="" width="64" height="64" loading="lazy">
-          <div><span>Utilities</span><h2><a class="listing" href="./home.archive/">Archive</a></h2></div>
+      <section class="included" id="built-in" aria-labelledby="included-title">
+        <div class="shelf-title"><h2 id="included-title">Built into AMS</h2>
+          <a href="../features/apps/#browse">Guides by task →</a></div>
+        <div class="shortcuts">
+          <a class="builtin" href="../features/agents/" data-tags="Agents agents Just ask Codex Claude skill install automation Set up the AllMyStuff skill Give your agent one request and let it find the right computer for each step.">
+            <img src="../assets/apps/icon-agents.webp" alt="" width="48" height="48">Agents</a>
+          <a class="builtin" href="../features/always-on/" data-tags="Always On always-on Reach anything service background unattended reboot headless Keep a computer reachable after you quit Keep a computer reachable after you close its AllMyStuff window.">
+            <img src="../assets/apps/icon-settings.webp" alt="" width="48" height="48">Always On</a>
+          <a class="builtin" href="../features/apps/" data-tags="App Library apps One Home app library create install make my own share updates games multiplayer voice Browse, create and share apps Install an app once and its icon follows your fleet, including the next device you add.">
+            <img src="../assets/apps/icon-library.svg" alt="" width="48" height="48">App Library</a>
+          <a class="builtin" href="../features/chat/" data-tags="Chat chat Bring a friend calls alerts messages attachments notifications video Send a message, file or call invitation Send a friend a file, a copy of your app or an invitation to play together.">
+            <img src="../assets/apps/icon-rooms.webp" alt="" width="48" height="48">Chat</a>
+          <a class="builtin" href="../features/devices/" data-tags="Devices devices One Home pair phone computer QR connect number invite claim laptop Add a computer to your fleet Joining your fleet brings this device your Home and puts your other computers in reach.">
+            <img src="../assets/apps/icon-devices.webp" alt="" width="48" height="48">Devices</a>
+          <a class="builtin" href="../features/files/" data-tags="Files files Reach anything Fleetfiles storage history transfer download offline Find, keep or recover a file Find the latest export where it was saved and bring a copy to the screen in front of you.">
+            <img src="../assets/apps/icon-files.webp" alt="" width="48" height="48">Files</a>
+          <a class="builtin" href="../features/mapped-drives/" data-tags="Mapped drives mapped-drives Reach anything drives mapping folders SMB share Mount a remote drive or shared folder Open a folder on your other computer in the desktop apps you already use.">
+            <img src="../assets/apps/icon-files.webp" alt="" width="48" height="48">Mapped drives</a>
+          <a class="builtin" href="../features/private-networking/" data-tags="Networking private-networking Yours, not ours mesh networks venue discovery LAN Wi-Fi wifi pairing add phone connect device QR Choose which meshes a device joins Choose where your devices find each other, at home or away.">
+            <img src="../assets/apps/icon-network.svg" alt="" width="48" height="48">Networking</a>
+          <a class="builtin" href="../features/performance/" data-tags="Performance performance Reach anything CPU GPU RAM memory traffic usage speed Check load and network activity See which machine has room for the next job before you send it there.">
+            <img src="../assets/apps/icon-performance.webp" alt="" width="48" height="48">Performance</a>
+          <a class="builtin" href="../features/remote-control/" data-tags="Remote control remote-control Reach anything screen view control desktop KVM keyboard mouse Control a screen or view a monitor Check a render on your studio PC and take control from your phone if it needs attention.">
+            <img src="../assets/apps/icon-remote.webp" alt="" width="48" height="48">Remote control</a>
+          <a class="builtin" href="../features/security/" data-tags="Security security Yours, not ours lock Fleet PIN Owner PIN Manager PIN authenticator approvals recovery password Set a fleet PIN and save a recovery file Choose who can open Security and how your fleet approves changes.">
+            <img src="../assets/apps/icon-security.webp" alt="" width="48" height="48">Security</a>
+          <a class="builtin" href="../features/sites/" data-tags="Services sites Reach anything services website server ports map TCP Open a private site or database Reach the dashboard running on your server without moving it to a public website.">
+            <img src="../assets/apps/icon-sites.webp" alt="" width="48" height="48">Services</a>
+          <a class="builtin" href="../features/settings/" data-tags="Settings settings One Home customize widgets Home layouts icons shortcuts Arrange Home, widgets and Quick launch Use the same layout everywhere or give your phone a Home of its own.">
+            <img src="../assets/apps/icon-settings.webp" alt="" width="48" height="48">Settings</a>
+          <a class="builtin" href="../features/sharing/" data-tags="Sharing sharing Bring a friend permissions grants share external managers revoke Review who can access what Give a friend access to one folder and see exactly what they can use.">
+            <img src="../assets/apps/icon-sharing.webp" alt="" width="48" height="48">Sharing</a>
+          <a class="builtin" href="../features/support/" data-tags="Support support Bring a friend temporary access help Toolbox technician Give or get temporary help Let someone help for a session without adding their device to your fleet.">
+            <img src="../assets/apps/icon-support.webp" alt="" width="48" height="48">Support</a>
+          <a class="builtin" href="../features/terminal/" data-tags="Terminal terminal Reach anything shell SSH amst CLI console Run a command on another computer Pick up a shell on the machine running the job and check its logs from here.">
+            <img src="../assets/apps/icon-terminal.webp" alt="" width="48" height="48">Terminal</a>
         </div>
-        <p>Create ZIPs, review a packing list together, extract selected files or save a smaller archive.</p>
-        <div class="facts"><span>v0.3.5 · 127 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
-        <div class="install" role="group" aria-label="Archive" data-name="Archive">
-          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=utilities&amp;app=home.archive"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
-          <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
-          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=utilities&amp;app=home.archive">Open web app <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-      <article class="product" id="app-home.bookmarks" data-id="home.bookmarks" data-groups="utilities" data-tags="Utilities Reading Co-Editing">
-        <div class="identity">
-          <img src="../assets/library/home.bookmarks.png" alt="" width="64" height="64" loading="lazy">
-          <div><span>Utilities</span><h2><a class="listing" href="./home.bookmarks/">Bookmarks</a></h2></div>
-        </div>
-        <p>Keep a searchable shelf of links with tags, notes, favorites and a reading list. Edit a bookmark together or pass it to a phone with a QR code.</p>
-        <div class="facts"><span>v0.3.2 · 90 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
-        <div class="install" role="group" aria-label="Bookmarks" data-name="Bookmarks">
-          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=utilities&amp;app=home.bookmarks"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
-          <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
-          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=utilities&amp;app=home.bookmarks">Open web app <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
+      </section>
+      <section class="shelf" aria-label="Essentials">
+        <h2>Essentials</h2>
+        <div class="catalogue">
       <article class="product" id="app-home.calculator" data-id="home.calculator" data-groups="essentials" data-tags="Essentials Math Co-Editing">
         <div class="identity">
           <img src="../assets/library/home.calculator.png" alt="" width="64" height="64" loading="lazy">
@@ -134,32 +153,6 @@
           <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=essentials%2Fplanning&amp;app=home.calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
           <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
           <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=essentials%2Fplanning&amp;app=home.calendar">Open web app <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-      <article class="product" id="app-home.checkers" data-id="home.checkers" data-groups="games" data-tags="Games Strategy Co-Editing">
-        <div class="identity">
-          <img src="../assets/library/home.checkers.png" alt="" width="64" height="64" loading="lazy">
-          <div><span>Games · Classics</span><h2><a class="listing" href="./home.checkers/">Checkers</a></h2></div>
-        </div>
-        <p>Jump and crown pieces in English draughts. Play both sides on the shared board, add a clock or send one full move at a time in Chat.</p>
-        <div class="facts"><ul class="play-modes" aria-label="Multiplayer"><li class="live"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3.5"/><path d="M2 20v-2a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v2M16 4a3.5 3.5 0 0 1 0 7m2 3c2.4.5 4 2 4 4.5V20"/></svg>Live · 2 players</li><li class="chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-6l-6 4zM7 9h10M7 13h6"/></svg>Chat turns</li><li class="pass"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2M3 7v10m-2-2 2 2 2-2M21 17V7m-2 2 2-2 2 2"/></svg>Pass &amp; play</li></ul><span>v0.3.2 · 80 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
-        <div class="install" role="group" aria-label="Checkers" data-name="Checkers">
-          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=games%2Fclassics&amp;app=home.checkers"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
-          <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
-          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=games%2Fclassics&amp;app=home.checkers">Open web app <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-      <article class="product" id="app-home.chess" data-id="home.chess" data-groups="games" data-tags="Games Strategy Co-Editing">
-        <div class="identity">
-          <img src="../assets/library/home.chess.png" alt="" width="64" height="64" loading="lazy">
-          <div><span>Games · Classics</span><h2><a class="listing" href="./home.chess/">Chess</a></h2></div>
-        </div>
-        <p>Play on one board, take turns in AMS Chat or analyze a live game together. Includes legal moves, castling, promotion, clocks and a replay timeline.</p>
-        <div class="facts"><ul class="play-modes" aria-label="Multiplayer"><li class="live"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3.5"/><path d="M2 20v-2a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v2M16 4a3.5 3.5 0 0 1 0 7m2 3c2.4.5 4 2 4 4.5V20"/></svg>Live · 2 players</li><li class="chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-6l-6 4zM7 9h10M7 13h6"/></svg>Chat turns</li><li class="pass"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2M3 7v10m-2-2 2 2 2-2M21 17V7m-2 2 2-2 2 2"/></svg>Pass &amp; play</li></ul><span>v0.3.2 · 109 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
-        <div class="install" role="group" aria-label="Chess" data-name="Chess">
-          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=games%2Fclassics&amp;app=home.chess"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
-          <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
-          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=games%2Fclassics&amp;app=home.chess">Open web app <span aria-hidden="true">↗</span></a>
         </div>
       </article>
       <article class="product" id="app-home.clipboard" data-id="home.clipboard" data-groups="essentials" data-tags="Essentials Utilities Co-Editing">
@@ -188,19 +181,6 @@
           <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=essentials%2Fplanning&amp;app=home.clock">Open web app <span aria-hidden="true">↗</span></a>
         </div>
       </article>
-      <article class="product" id="app-home.colors" data-id="home.colors" data-groups="utilities" data-tags="Utilities Design Co-Editing">
-        <div class="identity">
-          <img src="../assets/library/home.colors.png" alt="" width="64" height="64" loading="lazy">
-          <div><span>Utilities</span><h2><a class="listing" href="./home.colors/">Color Picker</a></h2></div>
-        </div>
-        <p>Create palettes together, sample local photos, inspect contrast and export CSS colors.</p>
-        <div class="facts"><span>v0.3.5 · 78 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
-        <div class="install" role="group" aria-label="Color Picker" data-name="Color Picker">
-          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=utilities&amp;app=home.colors"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
-          <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
-          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=utilities&amp;app=home.colors">Open web app <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
       <article class="product" id="app-home.contacts" data-id="home.contacts" data-groups="essentials" data-tags="Essentials People Co-Editing">
         <div class="identity">
           <img src="../assets/library/home.contacts.png" alt="" width="64" height="64" loading="lazy">
@@ -214,19 +194,50 @@
           <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=essentials&amp;app=home.contacts">Open web app <span aria-hidden="true">↗</span></a>
         </div>
       </article>
-      <article class="product" id="app-home.devtools" data-id="home.devtools" data-groups="utilities" data-tags="Utilities Developer Co-Editing">
+      <article class="product" id="app-home.notes" data-id="home.notes" data-groups="essentials" data-tags="Essentials Writing Co-Editing">
         <div class="identity">
-          <img src="../assets/library/home.devtools.png" alt="" width="64" height="64" loading="lazy">
-          <div><span>Utilities</span><h2><a class="listing" href="./home.devtools/">Developer Tools</a></h2></div>
+          <img src="../assets/library/home.notes.png" alt="" width="64" height="64" loading="lazy">
+          <div><span>Essentials</span><h2><a class="listing" href="./home.notes/">Notes</a></h2></div>
         </div>
-        <p>Co-edit a scratchpad for each tool. Format JSON, transform text, convert timestamps and generate UUIDs offline.</p>
-        <div class="facts"><span>v0.3.2 · 88 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
-        <div class="install" role="group" aria-label="Developer Tools" data-name="Developer Tools">
-          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=utilities&amp;app=home.devtools"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
+        <p>Write together with rich text, checklists, photos and folders. Pin the important things and pick up on another device.</p>
+        <div class="facts"><span>v0.3.4 · 157 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
+        <div class="install" role="group" aria-label="Notes" data-name="Notes">
+          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=essentials&amp;app=home.notes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
           <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
-          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=utilities&amp;app=home.devtools">Open web app <span aria-hidden="true">↗</span></a>
+          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=essentials&amp;app=home.notes">Open web app <span aria-hidden="true">↗</span></a>
         </div>
       </article>
+      <article class="product" id="app-home.tasks" data-id="home.tasks" data-groups="essentials" data-tags="Essentials Planning Co-Editing">
+        <div class="identity">
+          <img src="../assets/library/home.tasks.png" alt="" width="64" height="64" loading="lazy">
+          <div><span>Essentials · Time and planning</span><h2><a class="listing" href="./home.tasks/">Tasks</a></h2></div>
+        </div>
+        <p>A shared to-do list for today and later. Organize by list, set a priority, repeat on a schedule and check things off together.</p>
+        <div class="facts"><span>v0.3.2 · 86 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
+        <div class="install" role="group" aria-label="Tasks" data-name="Tasks">
+          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=essentials%2Fplanning&amp;app=home.tasks"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
+          <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
+          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=essentials%2Fplanning&amp;app=home.tasks">Open web app <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="product" id="app-home.weather" data-id="home.weather" data-groups="essentials" data-tags="Essentials Travel Co-Editing">
+        <div class="identity">
+          <img src="../assets/library/home.weather.png" alt="" width="64" height="64" loading="lazy">
+          <div><span>Essentials · Time and planning</span><h2><a class="listing" href="./home.weather/">Weather</a></h2></div>
+        </div>
+        <p>Plan the week together. Keep saved places, local forecasts and a shared plan for each place, with offline copies and clear update times.</p>
+        <div class="facts"><span>v0.3.3 · 89 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
+        <div class="install" role="group" aria-label="Weather" data-name="Weather">
+          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=essentials%2Fplanning&amp;app=home.weather"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
+          <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
+          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=essentials%2Fplanning&amp;app=home.weather">Open web app <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+        </div>
+      </section>
+      <section class="shelf" aria-label="Productivity">
+        <h2>Productivity</h2>
+        <div class="catalogue">
       <article class="product" id="app-home.docs" data-id="home.docs" data-groups="productivity" data-tags="Productivity Writing Co-Editing">
         <div class="identity">
           <img src="../assets/library/home.docs.png" alt="" width="64" height="64" loading="lazy">
@@ -240,30 +251,183 @@
           <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=productivity&amp;app=home.docs">Open web app <span aria-hidden="true">↗</span></a>
         </div>
       </article>
-      <article class="product" id="app-home.family" data-id="home.family" data-groups="made-for-ams" data-tags="Made for AllMyStuff Planning Co-Editing">
+      <article class="product" id="app-home.pdf" data-id="home.pdf" data-groups="productivity" data-tags="Productivity Documents Co-Editing">
         <div class="identity">
-          <img src="../assets/library/home.family.png" alt="" width="64" height="64" loading="lazy">
-          <div><span>Made for AllMyStuff</span><h2><a class="listing" href="./home.family/">Family Board</a></h2></div>
+          <img src="../assets/library/home.pdf.png" alt="" width="64" height="64" loading="lazy">
+          <div><span>Productivity</span><h2><a class="listing" href="./home.pdf/">PDF</a></h2></div>
         </div>
-        <p>Coordinate household events, chores, shopping and notes. Give each list a name and check items off together.</p>
-        <div class="facts"><span>v0.3.2 · 74 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
-        <div class="install" role="group" aria-label="Family Board" data-name="Family Board">
-          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=made-for-ams&amp;app=home.family"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
+        <p>Read, search and arrange PDFs, then draw, highlight or sign by hand. Invite a guest to mark up just the page you choose.</p>
+        <div class="facts"><span>v0.3.5 · 823 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
+        <div class="install" role="group" aria-label="PDF" data-name="PDF">
+          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=productivity&amp;app=home.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
           <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
-          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=made-for-ams&amp;app=home.family">Open web app <span aria-hidden="true">↗</span></a>
+          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=productivity&amp;app=home.pdf">Open web app <span aria-hidden="true">↗</span></a>
         </div>
       </article>
-      <article class="product" id="app-home.image-tools" data-id="home.image-tools" data-groups="utilities" data-tags="Utilities Images Co-Editing">
+      <article class="product" id="app-home.scanner" data-id="home.scanner" data-groups="productivity" data-tags="Productivity Documents Co-Editing">
         <div class="identity">
-          <img src="../assets/library/home.image-tools.png" alt="" width="64" height="64" loading="lazy">
-          <div><span>Utilities</span><h2><a class="listing" href="./home.image-tools/">Image Tools</a></h2></div>
+          <img src="../assets/library/home.scanner.png" alt="" width="64" height="64" loading="lazy">
+          <div><span>Productivity</span><h2><a class="listing" href="./home.scanner/">Scanner</a></h2></div>
         </div>
-        <p>Resize, compress and convert a batch of images. Tune settings on any device or work with someone on one preview.</p>
-        <div class="facts"><span>v0.3.5 · 90 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
-        <div class="install" role="group" aria-label="Image Tools" data-name="Image Tools">
-          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=utilities&amp;app=home.image-tools"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
+        <p>Photograph or import pages, straighten perspective together and export a PDF. Invite a guest to help adjust one image at a time.</p>
+        <div class="facts"><span>v0.3.5 · 266 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
+        <div class="install" role="group" aria-label="Scanner" data-name="Scanner">
+          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=productivity&amp;app=home.scanner"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
           <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
-          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=utilities&amp;app=home.image-tools">Open web app <span aria-hidden="true">↗</span></a>
+          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=productivity&amp;app=home.scanner">Open web app <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="product" id="app-home.sheets" data-id="home.sheets" data-groups="productivity" data-tags="Productivity Spreadsheets Co-Editing">
+        <div class="identity">
+          <img src="../assets/library/home.sheets.png" alt="" width="64" height="64" loading="lazy">
+          <div><span>Productivity</span><h2><a class="listing" href="./home.sheets/">Sheets</a></h2></div>
+        </div>
+        <p>Work on a budget or a list together. Calculate totals, compare columns in a chart and bring in CSV data. Invite someone to a single sheet.</p>
+        <div class="facts"><span>v0.3.5 · 105 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
+        <div class="install" role="group" aria-label="Sheets" data-name="Sheets">
+          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=productivity&amp;app=home.sheets"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
+          <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
+          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=productivity&amp;app=home.sheets">Open web app <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="product" id="app-home.slides" data-id="home.slides" data-groups="productivity" data-tags="Productivity Presentations Co-Editing">
+        <div class="identity">
+          <img src="../assets/library/home.slides.png" alt="" width="64" height="64" loading="lazy">
+          <div><span>Productivity</span><h2><a class="listing" href="./home.slides/">Slides</a></h2></div>
+        </div>
+        <p>Build a deck together, present it on a computer and advance slides from your phone. Keep speaking notes and private drafts out of guest rooms.</p>
+        <div class="facts"><span>v0.3.4 · 131 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
+        <div class="install" role="group" aria-label="Slides" data-name="Slides">
+          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=productivity&amp;app=home.slides"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
+          <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
+          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=productivity&amp;app=home.slides">Open web app <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="product" id="app-home.text" data-id="home.text" data-groups="productivity" data-tags="Productivity Developer tools Co-Editing">
+        <div class="identity">
+          <img src="../assets/library/home.text.png" alt="" width="64" height="64" loading="lazy">
+          <div><span>Productivity</span><h2><a class="listing" href="./home.text/">Text Editor</a></h2></div>
+        </div>
+        <p>Edit text, Markdown and code together with syntax colors, search, replace and a safe reading view. Keep a private cursor on each screen.</p>
+        <div class="facts"><span>v0.3.5 · 333 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
+        <div class="install" role="group" aria-label="Text Editor" data-name="Text Editor">
+          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=productivity&amp;app=home.text"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
+          <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
+          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=productivity&amp;app=home.text">Open web app <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="product" id="app-home.whiteboard" data-id="home.whiteboard" data-groups="productivity" data-tags="Productivity Drawing Co-Editing">
+        <div class="identity">
+          <img src="../assets/library/home.whiteboard.png" alt="" width="64" height="64" loading="lazy">
+          <div><span>Productivity</span><h2><a class="listing" href="./home.whiteboard/">Whiteboard</a></h2></div>
+        </div>
+        <p>Sketch a map, collect notes and plan a project on a shared canvas. Follow a presenter or work in your own corner.</p>
+        <div class="facts"><span>v0.3.5 · 79 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
+        <div class="install" role="group" aria-label="Whiteboard" data-name="Whiteboard">
+          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=productivity&amp;app=home.whiteboard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
+          <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
+          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=productivity&amp;app=home.whiteboard">Open web app <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+        </div>
+      </section>
+      <section class="shelf" aria-label="Creativity">
+        <h2>Creativity</h2>
+        <div class="catalogue">
+      <article class="product" id="app-home.player" data-id="home.player" data-groups="creativity" data-tags="Creativity Video Co-Editing">
+        <div class="identity">
+          <img src="../assets/library/home.player.png" alt="" width="64" height="64" loading="lazy">
+          <div><span>Creativity</span><h2><a class="listing" href="./home.player/">Media Player</a></h2></div>
+        </div>
+        <p>Play local video and audio, organize playlists and resume across devices. Work on time-coded notes together.</p>
+        <div class="facts"><span>v0.3.4 · 82 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
+        <div class="install" role="group" aria-label="Media Player" data-name="Media Player">
+          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=creativity&amp;app=home.player"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
+          <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
+          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=creativity&amp;app=home.player">Open web app <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="product" id="app-home.paint" data-id="home.paint" data-groups="creativity" data-tags="Creativity Drawing Co-Editing">
+        <div class="identity">
+          <img src="../assets/library/home.paint.png" alt="" width="64" height="64" loading="lazy">
+          <div><span>Creativity</span><h2><a class="listing" href="./home.paint/">Paint</a></h2></div>
+        </div>
+        <p>Draw together with brushes and shapes, move individual marks, work on separate layers and export a PNG.</p>
+        <div class="facts"><span>v0.3.5 · 81 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
+        <div class="install" role="group" aria-label="Paint" data-name="Paint">
+          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=creativity&amp;app=home.paint"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
+          <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
+          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=creativity&amp;app=home.paint">Open web app <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="product" id="app-home.photos" data-id="home.photos" data-groups="creativity" data-tags="Creativity Photography Co-Editing">
+        <div class="identity">
+          <img src="../assets/library/home.photos.png" alt="" width="64" height="64" loading="lazy">
+          <div><span>Creativity</span><h2><a class="listing" href="./home.photos/">Photos</a></h2></div>
+        </div>
+        <p>Collect photos into albums, add captions, make reversible edits and run a slideshow. Work on one shared photo with a guest.</p>
+        <div class="facts"><span>v0.3.5 · 83 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
+        <div class="install" role="group" aria-label="Photos" data-name="Photos">
+          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=creativity&amp;app=home.photos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
+          <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
+          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=creativity&amp;app=home.photos">Open web app <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="product" id="app-home.recorder" data-id="home.recorder" data-groups="creativity" data-tags="Creativity Audio Co-Editing">
+        <div class="identity">
+          <img src="../assets/library/home.recorder.png" alt="" width="64" height="64" loading="lazy">
+          <div><span>Creativity</span><h2><a class="listing" href="./home.recorder/">Recorder</a></h2></div>
+        </div>
+        <p>Trim voice memos, replay a section, co-edit notes and export WAV. Record with a live meter, review in AMS or import audio.</p>
+        <div class="facts"><span>v0.3.5 · 78 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
+        <div class="install" role="group" aria-label="Recorder" data-name="Recorder">
+          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=creativity&amp;app=home.recorder"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
+          <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
+          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=creativity&amp;app=home.recorder">Open web app <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="product" id="app-home.sketchbook" data-id="home.sketchbook" data-groups="creativity" data-tags="Creativity Drawing Co-Editing">
+        <div class="identity">
+          <img src="../assets/library/home.sketchbook.png" alt="" width="64" height="64" loading="lazy">
+          <div><span>Creativity</span><h2><a class="listing" href="./home.sketchbook/">Sketchbook</a></h2></div>
+        </div>
+        <p>Sketch in pencil or ink, trace the previous page, flip through a sequence and draw on one page together.</p>
+        <div class="facts"><span>v0.3.5 · 71 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
+        <div class="install" role="group" aria-label="Sketchbook" data-name="Sketchbook">
+          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=creativity&amp;app=home.sketchbook"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
+          <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
+          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=creativity&amp;app=home.sketchbook">Open web app <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+        </div>
+      </section>
+      <section class="shelf" aria-label="Games">
+        <h2>Games</h2>
+        <div class="catalogue">
+      <article class="product" id="app-home.checkers" data-id="home.checkers" data-groups="games" data-tags="Games Strategy Co-Editing">
+        <div class="identity">
+          <img src="../assets/library/home.checkers.png" alt="" width="64" height="64" loading="lazy">
+          <div><span>Games · Classics</span><h2><a class="listing" href="./home.checkers/">Checkers</a></h2></div>
+        </div>
+        <p>Jump and crown pieces in English draughts. Play both sides on the shared board, add a clock or send one full move at a time in Chat.</p>
+        <div class="facts"><ul class="play-modes" aria-label="Multiplayer"><li class="live"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3.5"/><path d="M2 20v-2a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v2M16 4a3.5 3.5 0 0 1 0 7m2 3c2.4.5 4 2 4 4.5V20"/></svg>Live · 2 players</li><li class="chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-6l-6 4zM7 9h10M7 13h6"/></svg>Chat turns</li><li class="pass"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2M3 7v10m-2-2 2 2 2-2M21 17V7m-2 2 2-2 2 2"/></svg>Pass &amp; play</li></ul><span>v0.3.2 · 80 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
+        <div class="install" role="group" aria-label="Checkers" data-name="Checkers">
+          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=games%2Fclassics&amp;app=home.checkers"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
+          <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
+          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=games%2Fclassics&amp;app=home.checkers">Open web app <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="product" id="app-home.chess" data-id="home.chess" data-groups="games" data-tags="Games Strategy Co-Editing">
+        <div class="identity">
+          <img src="../assets/library/home.chess.png" alt="" width="64" height="64" loading="lazy">
+          <div><span>Games · Classics</span><h2><a class="listing" href="./home.chess/">Chess</a></h2></div>
+        </div>
+        <p>Play on one board, take turns in AMS Chat or analyze a live game together. Includes legal moves, castling, promotion, clocks and a replay timeline.</p>
+        <div class="facts"><ul class="play-modes" aria-label="Multiplayer"><li class="live"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3.5"/><path d="M2 20v-2a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v2M16 4a3.5 3.5 0 0 1 0 7m2 3c2.4.5 4 2 4 4.5V20"/></svg>Live · 2 players</li><li class="chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-6l-6 4zM7 9h10M7 13h6"/></svg>Chat turns</li><li class="pass"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2M3 7v10m-2-2 2 2 2-2M21 17V7m-2 2 2-2 2 2"/></svg>Pass &amp; play</li></ul><span>v0.3.2 · 109 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
+        <div class="install" role="group" aria-label="Chess" data-name="Chess">
+          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=games%2Fclassics&amp;app=home.chess"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
+          <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
+          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=games%2Fclassics&amp;app=home.chess">Open web app <span aria-hidden="true">↗</span></a>
         </div>
       </article>
       <article class="product" id="app-lettergrove" data-id="lettergrove" data-groups="games" data-tags="">
@@ -292,19 +456,6 @@
           <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=games%2Fclassics&amp;app=home.mahjong">Open web app <span aria-hidden="true">↗</span></a>
         </div>
       </article>
-      <article class="product" id="app-home.player" data-id="home.player" data-groups="creativity" data-tags="Creativity Video Co-Editing">
-        <div class="identity">
-          <img src="../assets/library/home.player.png" alt="" width="64" height="64" loading="lazy">
-          <div><span>Creativity</span><h2><a class="listing" href="./home.player/">Media Player</a></h2></div>
-        </div>
-        <p>Play local video and audio, organize playlists and resume across devices. Work on time-coded notes together.</p>
-        <div class="facts"><span>v0.3.4 · 82 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
-        <div class="install" role="group" aria-label="Media Player" data-name="Media Player">
-          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=creativity&amp;app=home.player"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
-          <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
-          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=creativity&amp;app=home.player">Open web app <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
       <article class="product" id="app-home.mines" data-id="home.mines" data-groups="games" data-tags="Games Puzzle Co-Editing">
         <div class="identity">
           <img src="../assets/library/home.mines.png" alt="" width="64" height="64" loading="lazy">
@@ -316,84 +467,6 @@
           <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=games%2Fclassics&amp;app=home.mines"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
           <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
           <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=games%2Fclassics&amp;app=home.mines">Open web app <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-      <article class="product" id="app-home.notes" data-id="home.notes" data-groups="essentials" data-tags="Essentials Writing Co-Editing">
-        <div class="identity">
-          <img src="../assets/library/home.notes.png" alt="" width="64" height="64" loading="lazy">
-          <div><span>Essentials</span><h2><a class="listing" href="./home.notes/">Notes</a></h2></div>
-        </div>
-        <p>Write together with rich text, checklists, photos and folders. Pin the important things and pick up on another device.</p>
-        <div class="facts"><span>v0.3.4 · 157 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
-        <div class="install" role="group" aria-label="Notes" data-name="Notes">
-          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=essentials&amp;app=home.notes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
-          <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
-          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=essentials&amp;app=home.notes">Open web app <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-      <article class="product" id="app-home.paint" data-id="home.paint" data-groups="creativity" data-tags="Creativity Drawing Co-Editing">
-        <div class="identity">
-          <img src="../assets/library/home.paint.png" alt="" width="64" height="64" loading="lazy">
-          <div><span>Creativity</span><h2><a class="listing" href="./home.paint/">Paint</a></h2></div>
-        </div>
-        <p>Draw together with brushes and shapes, move individual marks, work on separate layers and export a PNG.</p>
-        <div class="facts"><span>v0.3.5 · 81 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
-        <div class="install" role="group" aria-label="Paint" data-name="Paint">
-          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=creativity&amp;app=home.paint"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
-          <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
-          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=creativity&amp;app=home.paint">Open web app <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-      <article class="product" id="app-home.passwords" data-id="home.passwords" data-groups="utilities" data-tags="Utilities Privacy Co-Editing">
-        <div class="identity">
-          <img src="../assets/library/home.passwords.png" alt="" width="64" height="64" loading="lazy">
-          <div><span>Utilities</span><h2><a class="listing" href="./home.passwords/">Password Generator</a></h2></div>
-        </div>
-        <p>Generate a password, passphrase or PIN on this device. Co-edit the recipe with others while each person generates their own result.</p>
-        <div class="facts"><span>v0.3.2 · 86 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
-        <div class="install" role="group" aria-label="Password Generator" data-name="Password Generator">
-          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=utilities&amp;app=home.passwords"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
-          <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
-          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=utilities&amp;app=home.passwords">Open web app <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-      <article class="product" id="app-home.pdf" data-id="home.pdf" data-groups="productivity" data-tags="Productivity Documents Co-Editing">
-        <div class="identity">
-          <img src="../assets/library/home.pdf.png" alt="" width="64" height="64" loading="lazy">
-          <div><span>Productivity</span><h2><a class="listing" href="./home.pdf/">PDF</a></h2></div>
-        </div>
-        <p>Read, search and arrange PDFs, then draw, highlight or sign by hand. Invite a guest to mark up just the page you choose.</p>
-        <div class="facts"><span>v0.3.5 · 823 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
-        <div class="install" role="group" aria-label="PDF" data-name="PDF">
-          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=productivity&amp;app=home.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
-          <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
-          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=productivity&amp;app=home.pdf">Open web app <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-      <article class="product" id="app-home.photos" data-id="home.photos" data-groups="creativity" data-tags="Creativity Photography Co-Editing">
-        <div class="identity">
-          <img src="../assets/library/home.photos.png" alt="" width="64" height="64" loading="lazy">
-          <div><span>Creativity</span><h2><a class="listing" href="./home.photos/">Photos</a></h2></div>
-        </div>
-        <p>Collect photos into albums, add captions, make reversible edits and run a slideshow. Work on one shared photo with a guest.</p>
-        <div class="facts"><span>v0.3.5 · 83 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
-        <div class="install" role="group" aria-label="Photos" data-name="Photos">
-          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=creativity&amp;app=home.photos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
-          <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
-          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=creativity&amp;app=home.photos">Open web app <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-      <article class="product" id="app-home.qr" data-id="home.qr" data-groups="utilities" data-tags="Utilities QR Co-Editing">
-        <div class="identity">
-          <img src="../assets/library/home.qr.png" alt="" width="64" height="64" loading="lazy">
-          <div><span>Utilities</span><h2><a class="listing" href="./home.qr/">QR Studio</a></h2></div>
-        </div>
-        <p>Create and style QR codes together. Read codes from images on this device, review the result privately and export PNG or SVG.</p>
-        <div class="facts"><span>v0.3.5 · 145 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
-        <div class="install" role="group" aria-label="QR Studio" data-name="QR Studio">
-          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=utilities&amp;app=home.qr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
-          <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
-          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=utilities&amp;app=home.qr">Open web app <span aria-hidden="true">↗</span></a>
         </div>
       </article>
       <article class="product" id="app-game.room" data-id="game.room" data-groups="games" data-tags="">
@@ -409,30 +482,131 @@
           <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=games&amp;app=game.room">Open web app <span aria-hidden="true">↗</span></a>
         </div>
       </article>
-      <article class="product" id="app-home.recorder" data-id="home.recorder" data-groups="creativity" data-tags="Creativity Audio Co-Editing">
+      <article class="product" id="app-home.sudoku" data-id="home.sudoku" data-groups="games" data-tags="Games Puzzle Co-Editing">
         <div class="identity">
-          <img src="../assets/library/home.recorder.png" alt="" width="64" height="64" loading="lazy">
-          <div><span>Creativity</span><h2><a class="listing" href="./home.recorder/">Recorder</a></h2></div>
+          <img src="../assets/library/home.sudoku.png" alt="" width="64" height="64" loading="lazy">
+          <div><span>Games · Classics</span><h2><a class="listing" href="./home.sudoku/">Sudoku</a></h2></div>
         </div>
-        <p>Trim voice memos, replay a section, co-edit notes and export WAV. Record with a live meter, review in AMS or import audio.</p>
-        <div class="facts"><span>v0.3.5 · 78 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
-        <div class="install" role="group" aria-label="Recorder" data-name="Recorder">
-          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=creativity&amp;app=home.recorder"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
+        <p>Solve together with shared pencil marks, conflict highlighting, hints and three saved difficulty levels.</p>
+        <div class="facts"><ul class="play-modes" aria-label="Multiplayer"><li class="live"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3.5"/><path d="M2 20v-2a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v2M16 4a3.5 3.5 0 0 1 0 7m2 3c2.4.5 4 2 4 4.5V20"/></svg>Live · 2–8 players</li></ul><span>v0.3.2 · 78 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
+        <div class="install" role="group" aria-label="Sudoku" data-name="Sudoku">
+          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=games%2Fclassics&amp;app=home.sudoku"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
           <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
-          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=creativity&amp;app=home.recorder">Open web app <span aria-hidden="true">↗</span></a>
+          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=games%2Fclassics&amp;app=home.sudoku">Open web app <span aria-hidden="true">↗</span></a>
         </div>
       </article>
-      <article class="product" id="app-home.scanner" data-id="home.scanner" data-groups="productivity" data-tags="Productivity Documents Co-Editing">
-        <div class="identity">
-          <img src="../assets/library/home.scanner.png" alt="" width="64" height="64" loading="lazy">
-          <div><span>Productivity</span><h2><a class="listing" href="./home.scanner/">Scanner</a></h2></div>
         </div>
-        <p>Photograph or import pages, straighten perspective together and export a PDF. Invite a guest to help adjust one image at a time.</p>
-        <div class="facts"><span>v0.3.5 · 266 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
-        <div class="install" role="group" aria-label="Scanner" data-name="Scanner">
-          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=productivity&amp;app=home.scanner"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
+      </section>
+      <section class="shelf" aria-label="Utilities">
+        <h2>Utilities</h2>
+        <div class="catalogue">
+      <article class="product" id="app-home.archive" data-id="home.archive" data-groups="utilities" data-tags="Utilities Files Co-Editing">
+        <div class="identity">
+          <img src="../assets/library/home.archive.png" alt="" width="64" height="64" loading="lazy">
+          <div><span>Utilities</span><h2><a class="listing" href="./home.archive/">Archive</a></h2></div>
+        </div>
+        <p>Create ZIPs, review a packing list together, extract selected files or save a smaller archive.</p>
+        <div class="facts"><span>v0.3.5 · 127 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
+        <div class="install" role="group" aria-label="Archive" data-name="Archive">
+          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=utilities&amp;app=home.archive"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
           <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
-          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=productivity&amp;app=home.scanner">Open web app <span aria-hidden="true">↗</span></a>
+          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=utilities&amp;app=home.archive">Open web app <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="product" id="app-home.bookmarks" data-id="home.bookmarks" data-groups="utilities" data-tags="Utilities Reading Co-Editing">
+        <div class="identity">
+          <img src="../assets/library/home.bookmarks.png" alt="" width="64" height="64" loading="lazy">
+          <div><span>Utilities</span><h2><a class="listing" href="./home.bookmarks/">Bookmarks</a></h2></div>
+        </div>
+        <p>Keep a searchable shelf of links with tags, notes, favorites and a reading list. Edit a bookmark together or pass it to a phone with a QR code.</p>
+        <div class="facts"><span>v0.3.2 · 90 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
+        <div class="install" role="group" aria-label="Bookmarks" data-name="Bookmarks">
+          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=utilities&amp;app=home.bookmarks"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
+          <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
+          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=utilities&amp;app=home.bookmarks">Open web app <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="product" id="app-home.colors" data-id="home.colors" data-groups="utilities" data-tags="Utilities Design Co-Editing">
+        <div class="identity">
+          <img src="../assets/library/home.colors.png" alt="" width="64" height="64" loading="lazy">
+          <div><span>Utilities</span><h2><a class="listing" href="./home.colors/">Color Picker</a></h2></div>
+        </div>
+        <p>Create palettes together, sample local photos, inspect contrast and export CSS colors.</p>
+        <div class="facts"><span>v0.3.5 · 78 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
+        <div class="install" role="group" aria-label="Color Picker" data-name="Color Picker">
+          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=utilities&amp;app=home.colors"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
+          <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
+          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=utilities&amp;app=home.colors">Open web app <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="product" id="app-home.devtools" data-id="home.devtools" data-groups="utilities" data-tags="Utilities Developer Co-Editing">
+        <div class="identity">
+          <img src="../assets/library/home.devtools.png" alt="" width="64" height="64" loading="lazy">
+          <div><span>Utilities</span><h2><a class="listing" href="./home.devtools/">Developer Tools</a></h2></div>
+        </div>
+        <p>Co-edit a scratchpad for each tool. Format JSON, transform text, convert timestamps and generate UUIDs offline.</p>
+        <div class="facts"><span>v0.3.2 · 88 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
+        <div class="install" role="group" aria-label="Developer Tools" data-name="Developer Tools">
+          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=utilities&amp;app=home.devtools"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
+          <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
+          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=utilities&amp;app=home.devtools">Open web app <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="product" id="app-home.image-tools" data-id="home.image-tools" data-groups="utilities" data-tags="Utilities Images Co-Editing">
+        <div class="identity">
+          <img src="../assets/library/home.image-tools.png" alt="" width="64" height="64" loading="lazy">
+          <div><span>Utilities</span><h2><a class="listing" href="./home.image-tools/">Image Tools</a></h2></div>
+        </div>
+        <p>Resize, compress and convert a batch of images. Tune settings on any device or work with someone on one preview.</p>
+        <div class="facts"><span>v0.3.5 · 90 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
+        <div class="install" role="group" aria-label="Image Tools" data-name="Image Tools">
+          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=utilities&amp;app=home.image-tools"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
+          <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
+          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=utilities&amp;app=home.image-tools">Open web app <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="product" id="app-home.passwords" data-id="home.passwords" data-groups="utilities" data-tags="Utilities Privacy Co-Editing">
+        <div class="identity">
+          <img src="../assets/library/home.passwords.png" alt="" width="64" height="64" loading="lazy">
+          <div><span>Utilities</span><h2><a class="listing" href="./home.passwords/">Password Generator</a></h2></div>
+        </div>
+        <p>Generate a password, passphrase or PIN on this device. Co-edit the recipe with others while each person generates their own result.</p>
+        <div class="facts"><span>v0.3.2 · 86 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
+        <div class="install" role="group" aria-label="Password Generator" data-name="Password Generator">
+          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=utilities&amp;app=home.passwords"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
+          <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
+          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=utilities&amp;app=home.passwords">Open web app <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="product" id="app-home.qr" data-id="home.qr" data-groups="utilities" data-tags="Utilities QR Co-Editing">
+        <div class="identity">
+          <img src="../assets/library/home.qr.png" alt="" width="64" height="64" loading="lazy">
+          <div><span>Utilities</span><h2><a class="listing" href="./home.qr/">QR Studio</a></h2></div>
+        </div>
+        <p>Create and style QR codes together. Read codes from images on this device, review the result privately and export PNG or SVG.</p>
+        <div class="facts"><span>v0.3.5 · 145 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
+        <div class="install" role="group" aria-label="QR Studio" data-name="QR Studio">
+          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=utilities&amp;app=home.qr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
+          <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
+          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=utilities&amp;app=home.qr">Open web app <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+        </div>
+      </section>
+      <section class="shelf" aria-label="Made for AllMyStuff">
+        <h2>Made for AllMyStuff</h2>
+        <div class="catalogue">
+      <article class="product" id="app-home.family" data-id="home.family" data-groups="made-for-ams" data-tags="Made for AllMyStuff Planning Co-Editing">
+        <div class="identity">
+          <img src="../assets/library/home.family.png" alt="" width="64" height="64" loading="lazy">
+          <div><span>Made for AllMyStuff</span><h2><a class="listing" href="./home.family/">Family Board</a></h2></div>
+        </div>
+        <p>Coordinate household events, chores, shopping and notes. Give each list a name and check items off together.</p>
+        <div class="facts"><span>v0.3.2 · 74 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
+        <div class="install" role="group" aria-label="Family Board" data-name="Family Board">
+          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=made-for-ams&amp;app=home.family"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
+          <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
+          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=made-for-ams&amp;app=home.family">Open web app <span aria-hidden="true">↗</span></a>
         </div>
       </article>
       <article class="product" id="app-home.scoreboard" data-id="home.scoreboard" data-groups="made-for-ams" data-tags="Made for AllMyStuff Sports Co-Editing">
@@ -448,71 +622,6 @@
           <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=made-for-ams&amp;app=home.scoreboard">Open web app <span aria-hidden="true">↗</span></a>
         </div>
       </article>
-      <article class="product" id="app-home.sheets" data-id="home.sheets" data-groups="productivity" data-tags="Productivity Spreadsheets Co-Editing">
-        <div class="identity">
-          <img src="../assets/library/home.sheets.png" alt="" width="64" height="64" loading="lazy">
-          <div><span>Productivity</span><h2><a class="listing" href="./home.sheets/">Sheets</a></h2></div>
-        </div>
-        <p>Work on a budget or a list together. Calculate totals, compare columns in a chart and bring in CSV data. Invite someone to a single sheet.</p>
-        <div class="facts"><span>v0.3.5 · 105 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
-        <div class="install" role="group" aria-label="Sheets" data-name="Sheets">
-          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=productivity&amp;app=home.sheets"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
-          <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
-          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=productivity&amp;app=home.sheets">Open web app <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-      <article class="product" id="app-home.sketchbook" data-id="home.sketchbook" data-groups="creativity" data-tags="Creativity Drawing Co-Editing">
-        <div class="identity">
-          <img src="../assets/library/home.sketchbook.png" alt="" width="64" height="64" loading="lazy">
-          <div><span>Creativity</span><h2><a class="listing" href="./home.sketchbook/">Sketchbook</a></h2></div>
-        </div>
-        <p>Sketch in pencil or ink, trace the previous page, flip through a sequence and draw on one page together.</p>
-        <div class="facts"><span>v0.3.5 · 71 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
-        <div class="install" role="group" aria-label="Sketchbook" data-name="Sketchbook">
-          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=creativity&amp;app=home.sketchbook"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
-          <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
-          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=creativity&amp;app=home.sketchbook">Open web app <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-      <article class="product" id="app-home.slides" data-id="home.slides" data-groups="productivity" data-tags="Productivity Presentations Co-Editing">
-        <div class="identity">
-          <img src="../assets/library/home.slides.png" alt="" width="64" height="64" loading="lazy">
-          <div><span>Productivity</span><h2><a class="listing" href="./home.slides/">Slides</a></h2></div>
-        </div>
-        <p>Build a deck together, present it on a computer and advance slides from your phone. Keep speaking notes and private drafts out of guest rooms.</p>
-        <div class="facts"><span>v0.3.4 · 131 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
-        <div class="install" role="group" aria-label="Slides" data-name="Slides">
-          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=productivity&amp;app=home.slides"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
-          <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
-          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=productivity&amp;app=home.slides">Open web app <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-      <article class="product" id="app-home.sudoku" data-id="home.sudoku" data-groups="games" data-tags="Games Puzzle Co-Editing">
-        <div class="identity">
-          <img src="../assets/library/home.sudoku.png" alt="" width="64" height="64" loading="lazy">
-          <div><span>Games · Classics</span><h2><a class="listing" href="./home.sudoku/">Sudoku</a></h2></div>
-        </div>
-        <p>Solve together with shared pencil marks, conflict highlighting, hints and three saved difficulty levels.</p>
-        <div class="facts"><ul class="play-modes" aria-label="Multiplayer"><li class="live"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3.5"/><path d="M2 20v-2a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v2M16 4a3.5 3.5 0 0 1 0 7m2 3c2.4.5 4 2 4 4.5V20"/></svg>Live · 2–8 players</li></ul><span>v0.3.2 · 78 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
-        <div class="install" role="group" aria-label="Sudoku" data-name="Sudoku">
-          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=games%2Fclassics&amp;app=home.sudoku"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
-          <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
-          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=games%2Fclassics&amp;app=home.sudoku">Open web app <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-      <article class="product" id="app-home.tasks" data-id="home.tasks" data-groups="essentials" data-tags="Essentials Planning Co-Editing">
-        <div class="identity">
-          <img src="../assets/library/home.tasks.png" alt="" width="64" height="64" loading="lazy">
-          <div><span>Essentials · Time and planning</span><h2><a class="listing" href="./home.tasks/">Tasks</a></h2></div>
-        </div>
-        <p>A shared to-do list for today and later. Organize by list, set a priority, repeat on a schedule and check things off together.</p>
-        <div class="facts"><span>v0.3.2 · 86 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
-        <div class="install" role="group" aria-label="Tasks" data-name="Tasks">
-          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=essentials%2Fplanning&amp;app=home.tasks"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
-          <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
-          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=essentials%2Fplanning&amp;app=home.tasks">Open web app <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
       <article class="product" id="app-home.teleprompter" data-id="home.teleprompter" data-groups="made-for-ams" data-tags="Made for AllMyStuff Presentation Co-Editing">
         <div class="identity">
           <img src="../assets/library/home.teleprompter.png" alt="" width="64" height="64" loading="lazy">
@@ -524,19 +633,6 @@
           <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=made-for-ams&amp;app=home.teleprompter"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
           <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
           <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=made-for-ams&amp;app=home.teleprompter">Open web app <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-      <article class="product" id="app-home.text" data-id="home.text" data-groups="productivity" data-tags="Productivity Developer tools Co-Editing">
-        <div class="identity">
-          <img src="../assets/library/home.text.png" alt="" width="64" height="64" loading="lazy">
-          <div><span>Productivity</span><h2><a class="listing" href="./home.text/">Text Editor</a></h2></div>
-        </div>
-        <p>Edit text, Markdown and code together with syntax colors, search, replace and a safe reading view. Keep a private cursor on each screen.</p>
-        <div class="facts"><span>v0.3.5 · 333 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
-        <div class="install" role="group" aria-label="Text Editor" data-name="Text Editor">
-          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=productivity&amp;app=home.text"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
-          <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
-          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=productivity&amp;app=home.text">Open web app <span aria-hidden="true">↗</span></a>
         </div>
       </article>
       <article class="product" id="app-home.vote" data-id="home.vote" data-groups="made-for-ams" data-tags="Made for AllMyStuff Polls Co-Editing">
@@ -552,32 +648,8 @@
           <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=made-for-ams&amp;app=home.vote">Open web app <span aria-hidden="true">↗</span></a>
         </div>
       </article>
-      <article class="product" id="app-home.weather" data-id="home.weather" data-groups="essentials" data-tags="Essentials Travel Co-Editing">
-        <div class="identity">
-          <img src="../assets/library/home.weather.png" alt="" width="64" height="64" loading="lazy">
-          <div><span>Essentials · Time and planning</span><h2><a class="listing" href="./home.weather/">Weather</a></h2></div>
         </div>
-        <p>Plan the week together. Keep saved places, local forecasts and a shared plan for each place, with offline copies and clear update times.</p>
-        <div class="facts"><span>v0.3.3 · 89 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
-        <div class="install" role="group" aria-label="Weather" data-name="Weather">
-          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=essentials%2Fplanning&amp;app=home.weather"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
-          <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
-          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=essentials%2Fplanning&amp;app=home.weather">Open web app <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-      <article class="product" id="app-home.whiteboard" data-id="home.whiteboard" data-groups="productivity" data-tags="Productivity Drawing Co-Editing">
-        <div class="identity">
-          <img src="../assets/library/home.whiteboard.png" alt="" width="64" height="64" loading="lazy">
-          <div><span>Productivity</span><h2><a class="listing" href="./home.whiteboard/">Whiteboard</a></h2></div>
-        </div>
-        <p>Sketch a map, collect notes and plan a project on a shared canvas. Follow a presenter or work in your own corner.</p>
-        <div class="facts"><span>v0.3.5 · 79 KB</span><span class="coedit">Co-Editing · AMS 0.6.31+</span></div>
-        <div class="install" role="group" aria-label="Whiteboard" data-name="Whiteboard">
-          <a class="native" href="ams://library/add?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=productivity&amp;app=home.whiteboard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M2 20h20"/></svg>Open in AMS</a>
-          <button type="button" hidden data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy app link</button>
-          <a class="browser" href="/app/#library?url=https%3A%2F%2Fallmystuff.works%2Flibraries%2Ffeatured.amslib&amp;path=productivity&amp;app=home.whiteboard">Open web app <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
+      </section>
     </div>
   <!-- online-library:end -->
       <p class="results" aria-live="polite" aria-atomic="true"></p>
@@ -621,8 +693,7 @@
           <div>
             <h2>Explore</h2>
             <ul>
-              <li><a href="../features/apps/">Apps and guides</a></li>
-              <li><a href="../library/">Domain Library Online</a></li>
+              <li><a href="../library/">App Library</a></li>
               <li><a href="../hardware/">Hardware KVM</a></li>
               <li><a href="../layers/">How it works</a></li>
               <li><a href="../self-host/">Self-hosting</a></li>
