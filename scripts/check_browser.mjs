@@ -819,9 +819,10 @@ test("Domain Library Online matches the signed pages, packages, icons and both A
   assert.equal(root.expires,recipe.expires);
   assert.equal(root.title,recipe.title);
   const online=await sitePage("library/");
+  const galleries=JSON.parse(await readFile(new URL("screens/index.json",dir),"utf8"));
   assert.doesNotMatch(online,/href="[^"]*\.(amsapp|amslib)" download|browser-app\.js|ams-app\.js/);
   assert.match(online,/App Library → Add library/);
-  assert.ok((await sitePage("")).includes('href="library/#app-games.sunwake"'));
+  assert.ok((await sitePage("")).includes('href="library/games.sunwake/"'));
   assert.ok((await sitePage("features/apps/")).includes('href="../../library/"'));
   const expected=new Map();
   const queries=[new URLSearchParams({url:rootURL}).toString()];
@@ -857,6 +858,19 @@ test("Domain Library Online matches the signed pages, packages, icons and both A
     assert.ok(card?.includes('v'+item.version+" · "),item.name);
     assert.ok(card.includes("ams://library/add?"+query+'"') && card.includes("/app/#library?"+query+'"'));
     assert.ok(card.includes("data-copy-link"));
+    assert.ok(card.includes('href="./'+item.id+'/"'));
+    const detail=await sitePage("library/"+item.id+"/");
+    assert.ok(detail.includes('href="https://allmystuff.works/library/'+item.id+'/"'));
+    assert.ok(detail.includes("ams://library/add?"+query+'"') && detail.includes("/app/#library?"+query+'"'));
+    const gallery=galleries[item.package.sha256];
+    assert.ok(gallery?.length>=2,item.name);
+    for(const ref of gallery){
+      assert.match(ref.href,/^\/(libraries\/screens|assets\/apps\/sunwake)\/[a-z0-9_.-]+\.(png|jpg|webp)$/);
+      const shot=await readFile(new URL(".."+ref.href,import.meta.url));
+      assert.equal(shot.length,ref.bytes);
+      assert.equal(createHash("sha256").update(shot).digest("hex"),ref.sha256);
+      assert.ok(detail.includes('src="../..'+ref.href+'"'));
+    }
     if(item.icon?.startsWith("data:image/png;base64,")){
       assert.match(item.id,/^[a-z][a-z0-9_.-]{0,79}$/);
       const icon=await readFile(new URL("../assets/library/"+item.id+".png",import.meta.url));

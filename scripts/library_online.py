@@ -29,7 +29,106 @@ def actions(name: str, path=(), app_id=None) -> str:
         </div>'''
 
 
-def catalog(root: Path) -> tuple[str, dict[Path, bytes]]:
+def gallery(root, ident):
+    if ident == SUNWAKE:
+        return [root / "assets/apps/sunwake" / (name + ".jpg") for name in
+                ("bay-crossing", "suncrown-phone", "moon-orchard", "lotus-express", "first-post")]
+    folder = root / "libraries/screens"
+    return [folder / f"{ident}-{name}.png" for name in ("desktop", "phone", "game", "fish")
+            if (folder / f"{ident}-{name}.png").is_file()]
+
+
+def detail(root, entry, siblings, header, footer, template, files, screen_index):
+    ident, title = entry["id"], escape(entry["name"])
+    canonical = f"https://allmystuff.works/library/{ident}/"
+    icon = "../" + entry["src"]
+    description = escape(entry["summary"])
+    section = escape(" · ".join(entry["names"]) or "Other apps")
+    tags = "".join(f"<span>{escape(tag)}</span>" for tag in entry["tags"] if tag not in entry["names"])
+    images = []
+    refs = []
+    for path in gallery(root, ident):
+        src = path.relative_to(root).as_posix()
+        data = path.read_bytes()
+        if not 0 < len(data) <= 2 * 1024 * 1024:
+            raise ValueError(f"Screenshot exceeds 2 MiB: {src}")
+        refs.append(dict(href="/" + src, sha256=sha256(data).hexdigest(), bytes=len(data)))
+        device = "phone" if "phone" in path.stem else "desktop" if "desktop" in path.stem else "gameplay"
+        alt = f"{title} · {device} · {len(images)+1}"
+        images.append(f'<a class="capture" href="../../{src}" aria-label="Enlarge {alt}"><img src="../../{src}" alt="{alt}"></a>')
+    gallery_html = ""
+    if images:
+        if len(refs) > 6 or sum(ref["bytes"] for ref in refs) > 8 * 1024 * 1024:
+            raise ValueError(f"Screenshot gallery too large for AMS: {ident}")
+        screen_index[entry["package"]["sha256"]] = refs
+        gallery_html = f'''<section class="screens" aria-label="Screenshots">
+        <h2>Screenshots</h2>
+        <div class="reel">{"".join(images)}</div>
+      </section>'''
+    og = refs[0]["href"] if refs else "/" + entry["src"].removeprefix("../")
+    related = "".join(f'''<a href="../{a["id"]}/"><img src="../{a["src"]}" alt="" width="48" height="48">
+          <span>{escape(a["name"])}</span></a>''' for a in siblings[:4])
+    more = f'<section class="related"><h2>More in {escape(entry["names"][0])}</h2><div>{related}</div></section>' if related else ""
+    help_link = '<a class="story" href="../../features/apps/sunwake/#sunwake-request">Ask your agent to install Sunwake →</a>' if ident == SUNWAKE else ""
+    coedit = '\n        <div><dt>Co-Editing</dt><dd>AMS 0.6.31+</dd></div>' if 'Co-Editing' in entry["tags"] else ""
+    styles = template[template.index('  <link rel="icon"'):template.index('</head>')].replace('"../', '"../../')
+    transfer = template[template.index('    <dialog aria-labelledby="transfer-title"'):template.index('  </main>')]
+    html = f'''<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title} · AllMyStuff Domain Library</title>
+  <meta name="description" content="{description}">
+  <link rel="canonical" href="{canonical}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{title} · AllMyStuff">
+  <meta property="og:description" content="{description}">
+  <meta property="og:url" content="{canonical}">
+  <meta property="og:image" content="https://allmystuff.works{og}">
+{styles}</head>
+<body>
+  <!-- generated-library-detail -->
+  <!-- site-header:start -->
+{header}
+  <!-- site-header:end -->
+  <main class="online detail">
+    <div class="wrap">
+      <a class="library-back" href="../">‹ All apps</a>
+      <section class="mast" aria-labelledby="app-title">
+        <img width="108" height="108" src="{icon}" alt="">
+        <div><span>{section}</span><h1 id="app-title">{title}</h1></div>
+        {actions(entry["name"], entry["path"], ident)}
+      </section>
+      <p class="summary">{description}</p>
+      <dl class="facts">
+        <div><dt>Publisher</dt><dd>AllMyStuff</dd></div>
+        <div><dt>Version</dt><dd>{escape(entry["version"])}</dd></div>
+        <div><dt>Download</dt><dd>{entry["amount"]}</dd></div>{coedit}
+      </dl>
+      {gallery_html}
+      <section class="about"><h2>On your devices</h2>
+        <p>Choose <strong>Get</strong> in AMS to install {title}. Its icon appears on your fleet’s Home. Other devices download the app when you open it.</p>
+        <div class="tags">{tags}</div>{help_link}
+      </section>
+      {more}
+    </div>
+{transfer}    <dialog class="viewer" aria-label="Screenshot">
+      <form method="dialog"><button aria-label="Close">×</button></form>
+      <img alt="">
+      <div><button aria-label="Previous screenshot">‹</button><span aria-live="polite"></span><button aria-label="Next screenshot">›</button></div>
+    </dialog>
+  </main>
+  <!-- site-footer:start -->
+{footer}
+  <!-- site-footer:end -->
+</body>
+</html>
+'''
+    files[root / "library" / ident / "index.html"] = html
+
+
+def catalog(root: Path, header, footer, template) -> tuple[str, dict[Path, bytes | str]]:
     directory = root / "libraries"
     icons = {}
     entries = {}
@@ -106,20 +205,28 @@ def catalog(root: Path) -> tuple[str, dict[Path, bytes]]:
             description = description.replace(*requirements[ident])
         if feature and not description:
             description = "Fold into a paper plane and explore ten regions, solo or with up to five friends."
+        item.update(summary=description or f"Get {item['name']} for your AllMyStuff fleet.", amount=amount)
         more = ""
         if feature:
-            more = '<a class="story" href="../features/apps/sunwake/">Explore Sunwake →</a>'
+            more = '<a class="story" href="./games.sunwake/">Explore Sunwake →</a>'
         elif "Co-Editing" in item["tags"]:
             more = '<span class="coedit">Co-Editing · AMS 0.6.31+</span>'
         rows.append(f'''      <article class="product{' spotlight' if feature else ''}" id="app-{ident}" data-id="{ident}" data-groups="{categories_text}" data-tags="{tags}">
         <div class="identity">
           <img src="{item['src']}" alt="" width="64" height="64" {'fetchpriority="high"' if feature else 'loading="lazy"'}>
-          <div><span>{section}</span><h2>{name}</h2></div>
+          <div><span>{section}</span><h2><a class="listing" href="./{ident}/">{name}</a></h2></div>
         </div>
         <p>{escape(description)}</p>
         <div class="facts"><span>v{escape(item['version'])} · {amount}</span>{more}</div>
         {actions(item['name'], item['path'], ident)}
       </article>''')
+    screen_index = {}
+    for item in entries.values():
+        siblings = [other for other in entries.values() if other["id"] != item["id"] and
+                    item["names"] and other["categories"][0] == item["categories"][0]]
+        siblings.sort(key=lambda a: (a["path"] != item["path"], a["name"].casefold()))
+        detail(root, item, siblings, header, footer, template, icons, screen_index)
+    icons[directory / "screens/index.json"] = json.dumps(screen_index, sort_keys=True, indent=2) + "\n"
     total = len(entries)
     count = f"{total} app" + ("s" if total != 1 else "")
     collection = f'''      <aside class="collection" aria-label="Add the whole library">
